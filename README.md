@@ -11,9 +11,14 @@ Atlas Studio can create for different clients.
   filters, basket with totals, WhatsApp order.
 - **Café Ambre** — Café, warm modern style: menu with prices, gallery,
   opening hours, location, order-ahead.
+- **Riad Jasmin** — Hotel / Riad, elegant Moroccan style: rooms with prices
+  per night, photo gallery, check-in / check-out times, location, booking form.
+- **Douceur** — Juice Bar & Pâtisserie, fresh bright sweet style: fresh-made
+  juices, cupcakes and cakes with prices, gallery, hours, location, order section.
+- **Snack Atlas** — Snack / Fast Food, bold fast-food style: tacos, pizza,
+  sandwiches and hamburgers with prices, gallery, hours, location, order / delivery.
 
-Café, Hotel / Riad, Salon / Barbershop and Real Estate styles are also
-available on request.
+Salon / Barbershop and Real Estate styles are also available on request.
 
 ## Prices (MAD)
 
@@ -32,4 +37,5 @@ The site is in English, Arabic and French, with a language switcher.
 Contact details (phone and email) are added when provided — they are not
 invented here.
 
+Live: https://atlas-studio-topaz.vercel.app/
 Built with Muse. Deployed on Vercel.
