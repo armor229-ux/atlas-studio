@@ -54,7 +54,7 @@ function SectionList({
     /* Ateiler Shop (fashion e-commerce): editorial product grid — big
        3:4 photos, name + price, no boxes. The first product is the
        lookbook hero piece: full-width, wide photo. */
-    if (theme.model === "ateiler") {
+    if (theme.model === "furniro") {
       return (
         <div key={key} id={id} className="menu-section">
           <h2>{s.title}</h2>
@@ -77,7 +77,7 @@ function SectionList({
 
     /* Starbucks (cafe): alternating feature bands — photo one side, the
        category's items the other, band tint alternating. */
-    if (theme.model === "coffeestudio") {
+    if (theme.model === "kafe") {
       return (
         <div key={key} id={id} className={`menu-section sb-band${si % 2 === 1 ? " flip" : ""}`}>
           <div className="sb-media">
@@ -100,9 +100,9 @@ function SectionList({
       );
     }
 
-    /* Four Seasons (hotel): room cards — large photo, name, nightly rate,
+    /* Hideaway (hotel): room cards — large photo, name, nightly rate,
        book link. Zero-radius, tracked uppercase labels. */
-    if (theme.model === "riadnoor") {
+    if (theme.model === "hideaway") {
       return (
         <div key={key} id={id} className="menu-section">
           <h2>{s.title}</h2>
@@ -131,21 +131,21 @@ function SectionList({
       );
     }
 
-    /* Magnolia Bakery (juice & pastry): occasion collections — a wide
-       photo header per category, then the items as soft cards. */
-    if (theme.model === "lassippers") {
+    /* Foodbar (juice & pastry): pale bright hero, two-column menu with
+       dotted price leaders, gallery, testimonials, booking form. */
+    if (theme.model === "foodbar") {
       return (
-        <div key={key} id={id} className="menu-section mg-cat">
-          <div className="mg-head">
-            <Image src={pic(si)} alt={s.title} width={1200} height={520} />
-            <h2>{s.title}</h2>
-          </div>
-          <div className="menu-grid">
+        <div key={key} id={id} className="menu-section foodbar-menu">
+          <h2>{s.title}</h2>
+          <div className="foodbar-grid">
             {items.map((it) => (
-              <div key={it.name} className="menu-card">
-                <div className="mname">{it.name}</div>
-                {it.desc ? <div className="mdesc">{gite(it.desc)}</div> : null}
-                {it.unit ? <div className="mdesc">{it.unit}</div> : null}
+              <div key={it.name} className="menu-item menu-leader">
+                <div>
+                  <div className="mname">{it.name}</div>
+                  {it.desc ? <div className="mdesc">{gite(it.desc)}</div> : null}
+                  {it.unit ? <div className="mdesc">{it.unit}</div> : null}
+                </div>
+                {it.price > 0 ? <span className="leader" aria-hidden="true" /> : null}
                 {it.price > 0 ? <span className="mprice">{it.price.toLocaleString()} MAD</span> : null}
               </div>
             ))}
@@ -154,14 +154,12 @@ function SectionList({
       );
     }
 
-    /* Havilon (luxury real estate): houses as numbered lots, like an
-       auction catalogue — one full-width featured lot, then the rest.
-       Lot numbers are just the listing order, nothing invented. */
-    if (theme.model === "havilon") {
+    /* Arenanion (real estate): one full-width featured listing, then
+       editorial cards with price + "View listing". */
+    if (theme.model === "arenanion") {
       const filtering = !!match;
       const [first, ...rest] = items;
       const gridItems = filtering ? items : rest;
-      const lotNo = (i: number) => `Lot ${String(i + 1).padStart(2, "0")}`;
       return (
         <div key={key} id={id} className="menu-section">
           <h2>{s.title}</h2>
@@ -172,7 +170,6 @@ function SectionList({
               </div>
               <div className="st-body">
                 <span className="st-badge">{tr("demo.featured")}</span>
-                <span className="lot-no">{lotNo(0)}</span>
                 <h3>{first.name}</h3>
                 <p className="mprice">{first.price.toLocaleString()} MAD</p>
                 <a href="#book" className="btn">
@@ -188,7 +185,6 @@ function SectionList({
                   <Image src={pic(i + 1)} alt={it.name} width={800} height={560} />
                 </div>
                 <div className="st-body">
-                  <span className="lot-no">{lotNo(filtering ? i : i + 1)}</span>
                   <h3>{it.name}</h3>
                   <div className="listing-foot">
                     <span className="mprice">{it.price.toLocaleString()} MAD</span>
@@ -207,7 +203,7 @@ function SectionList({
     /* Enamel (dental clinic): a fee schedule — treatment, price, book.
        Clear pricing is the template's whole point: a nervous patient
        sees what it costs before they call. */
-    if (theme.model === "enamel") {
+    if (theme.model === "medicare") {
       return (
         <div key={key} id={id} className="menu-section fee-schedule">
           <h2>{s.title}</h2>
@@ -227,9 +223,9 @@ function SectionList({
       );
     }
 
-    /* Far-Out (travel): trip cards — photo, highlights, duration + price
+    /* Woox (travel): trip cards — photo, highlights, duration + price
        from, one book action. Facts sit up top, like the trip page. */
-    if (theme.model === "farout") {
+    if (theme.model === "woox") {
       return (
         <div key={key} id={id} className="menu-section">
           <h2>{s.title}</h2>
@@ -311,7 +307,7 @@ function SectionList({
                 {it.desc ? <div className="mdesc">{gite(it.desc)}</div> : null}
                 {it.unit ? <div className="mdesc">{it.unit}</div> : null}
                 {it.price > 0 ? <span className="mprice">{it.price.toLocaleString()} MAD</span> : null}
-                {theme.model === "enamel" ? (
+                {theme.model === "medicare" ? (
                   <a href="#book" className="card-book">
                     {tr("demo.nav.book")} →
                   </a>
@@ -365,7 +361,7 @@ function mainLinkKey(demo: Demo): string {
   }
 }
 
-/** Team grid (Heritage Barbershop / Mayo Clinic pattern): the people who
+/** Team grid (Beautilicious / Medicare pattern): the people who
     do the work, by name, each with a booking link. Built from the demo's
     own bookingPros — "First available" is not a person. */
 function TeamSection({ demo }: { demo: Demo }) {
@@ -426,7 +422,7 @@ function FactsStrip({ items }: { items: string[] }) {
   );
 }
 
-/** Equinox (gym): class timetable as day tabs + membership comparison.
+/** Gym-Fitcare (gym): class timetable as day tabs + membership comparison.
     The demo's own sections already group classes by day; the last section
     is the memberships. One CTA per screen, like Equinox. */
 function EquinoxContent({
@@ -502,40 +498,7 @@ function EquinoxContent({
   );
 }
 
-/** Riad Noor (guesthouse template): one day at the riad as a vertical
-    timeline. Moments are taken only from the demo's own data — breakfast
-    hours and check-in / reception times from its note and hours. */
-function DayTimeline({ demo }: { demo: Demo }) {
-  const { tr } = useLang();
-  const pool = imgPool(demo);
-  const moments = [
-    { label: tr("demo.day.breakfast"), time: "7:30 – 10:30", img: pool[1] },
-    { label: tr("demo.day.checkin"), time: "14:00", img: pool[2] },
-    { label: tr("demo.day.reception"), time: "7:00 – 23:00", img: pool[0] },
-  ];
-  return (
-    <section className="demo-day">
-      <div className="wrap">
-        <p className="label">{demo.category}</p>
-        <h2>{tr("demo.day.title")}</h2>
-        <ol className="day-rail">
-          {moments.map((m) => (
-            <li key={m.label} className="day-step">
-              <span className="day-time">{m.time}</span>
-              <span className="day-dot" aria-hidden="true" />
-              <div className="day-card">
-                <Image src={m.img} alt={m.label} width={600} height={400} />
-                <h3>{m.label}</h3>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-/** IRONCORE (gym template): stat counters from the demo's own data —
+/** Gym-Fitcare (gym template): stat counters from the demo's own data —
     class count, membership count, day-pass price. No invented numbers. */
 function StatsBar({ demo }: { demo: Demo }) {
   const { tr } = useLang();
@@ -572,11 +535,11 @@ export default function DemoClient({ demo }: { demo: Demo }) {
   const [menuTab, setMenuTab] = useState(0); // 0 = All, else section index + 1 — REAL filter, not anchors
   const [durFilter, setDurFilter] = useState(""); // Far-Out trip length filter ("" = all)
 
-  /* Templates with a real filterable menu: Maison (tasting courses),
-     Coffee Studio (drinks), Lassippers (juice / cupcakes / cakes),
-     Smash & Ember (tacos / pizza / sandwiches / burgers). Clicking a tab
+  /* Templates with a real filterable menu: Bistrofeast (tasting courses),
+     Kafe (drinks), Foodbar (juice / cupcakes / cakes),
+     Burger (tacos / pizza / sandwiches / burgers). Clicking a tab
      shows ONLY that category — the old anchor-jump tabs are gone. */
-  const tabModels = ["maison", "coffeestudio", "lassippers", "smashember"];
+  const tabModels = ["bistrofeast", "kafe", "foodbar", "burger"];
   const hasMenuTabs = tabModels.includes(theme.model) && (demo.sections?.length ?? 0) > 1;
   const visibleSections = hasMenuTabs
     ? menuTab === 0
@@ -590,16 +553,16 @@ export default function DemoClient({ demo }: { demo: Demo }) {
     return m ? Number(m[1]) : 0;
   };
   const durOptions =
-    theme.model === "farout"
+    theme.model === "woox"
       ? Array.from(
           new Set((demo.sections?.[0]?.items ?? []).map((it) => tripDays(it.unit)).filter((d) => d > 0)),
         ).sort((a, b) => a - b)
       : [];
 
   const match =
-    theme.model === "havilon" && query.trim()
+    theme.model === "arenanion" && query.trim()
       ? (it: MenuItem) => it.name.toLowerCase().includes(query.trim().toLowerCase())
-      : theme.model === "farout"
+      : theme.model === "woox"
         ? (it: MenuItem) =>
             (!dest || it.name === dest) && (!durFilter || tripDays(it.unit) === Number(durFilter))
         : undefined;
@@ -628,18 +591,18 @@ export default function DemoClient({ demo }: { demo: Demo }) {
     { href: "#visit", label: tr("demo.nav.visit") },
   ];
 
-  /* Mayo + Equinox: one CTA per screen — the hero keeps only the book
+  /* Medicare + Gym-Fitcare: one CTA per screen — the hero keeps only the book
      button, like the real sites. */
-  const singleCta = theme.model === "enamel" || theme.model === "ironcore";
+  const singleCta = theme.model === "medicare" || theme.model === "gymfitcare";
 
   const noteFacts = (demo.note ?? "")
     .split(". ")
     .map((s) => s.trim())
     .filter((s) => s.length > 0);
   const goodToKnow: string[] =
-    theme.model === "riadnoor" || theme.model === "enamel"
+    theme.model === "hideaway" || theme.model === "medicare"
       ? noteFacts
-      : theme.model === "farout"
+      : theme.model === "woox"
         ? [demo.note ?? "", demo.hours].filter((s) => s.length > 0)
         : [];
 
@@ -655,7 +618,7 @@ export default function DemoClient({ demo }: { demo: Demo }) {
     >
       {/* Ateiler Shop: sticky announcement bar above the nav — the
           shop's own note (free delivery over 300 MAD). */}
-      {theme.model === "ateiler" && demo.note ? (
+      {theme.model === "furniro" && demo.note ? (
         <div className="demo-announce">{demo.note}</div>
       ) : null}
 
@@ -724,8 +687,8 @@ export default function DemoClient({ demo }: { demo: Demo }) {
           <p className="demo-hero-meta">
             {demo.hours} · {demo.location}
           </p>
-          {/* Sotheby's: search sits in the hero, next to the headline. */}
-          {theme.model === "havilon" ? (
+          {/* Arenanion: search sits in the hero, next to the headline. */}
+          {theme.model === "arenanion" ? (
             <form
               className="hero-search"
               onSubmit={(e) => {
@@ -745,8 +708,8 @@ export default function DemoClient({ demo }: { demo: Demo }) {
               </button>
             </form>
           ) : null}
-          {/* Intrepid: destination search stays distinct from the campaign image. */}
-          {theme.model === "farout" ? (
+          {/* Woox: destination search stays distinct from the campaign image. */}
+          {theme.model === "woox" ? (
             <form
               className="hero-search"
               onSubmit={(e) => {
@@ -785,9 +748,9 @@ export default function DemoClient({ demo }: { demo: Demo }) {
         </div>
       ) : null}
 
-      {/* Far-Out: auto-scrolling destinations ticker — the trip names
+      {/* Woox: auto-scrolling destinations ticker — the trip names
           themselves, from the demo's own data. */}
-      {theme.model === "farout" && demo.sections?.[0] ? (
+      {theme.model === "woox" && demo.sections?.[0] ? (
         <div className="demo-strip demo-ticker" aria-hidden="true">
           <div className="demo-strip-track">
             {Array.from({ length: 4 }).map((_, i) => (
@@ -819,7 +782,7 @@ export default function DemoClient({ demo }: { demo: Demo }) {
       {/* Deal band (McDonald's / Equinox pattern): the offer, repeated in
           the open — delivery terms for the snack bar, first session free
           for the gym. Text only from the demo's own note. */}
-      {(theme.model === "smashember" || theme.model === "ironcore") && demo.note ? (
+      {(theme.model === "burger" || theme.model === "gymfitcare") && demo.note ? (
         <div className="note-band">
           <div className="wrap">
             <p>{demo.note}</p>
@@ -845,19 +808,16 @@ export default function DemoClient({ demo }: { demo: Demo }) {
         </div>
       </section>
 
-      {/* Heritage barbershop: the team, by name, before the price list. */}
-      {theme.model === "fade" ? <TeamSection demo={demo} /> : null}
+      {/* Beautilicious: the team, by name, before the price list. */}
+      {theme.model === "beautilicious" ? <TeamSection demo={demo} /> : null}
 
-      {/* Good to know: Riad Noor highlights / Far-Out trip facts. */}
-      {theme.model === "riadnoor" || theme.model === "farout" ? (
+      {/* Good to know: Hideaway highlights / Woox trip facts. */}
+      {theme.model === "hideaway" || theme.model === "woox" ? (
         <FactsStrip items={goodToKnow} />
       ) : null}
 
-      {/* Riad Noor: one day at the riad, as a timeline. */}
-      {theme.model === "riadnoor" ? <DayTimeline demo={demo} /> : null}
-
-      {/* IRONCORE: stat counters from the demo's own data. */}
-      {theme.model === "ironcore" ? <StatsBar demo={demo} /> : null}
+      {/* Gym-Fitcare: stat counters from the demo's own data. */}
+      {theme.model === "gymfitcare" ? <StatsBar demo={demo} /> : null}
 
       {/* The real content: menu / products / rooms / services / trips. */}
       <section className="demo-content">
@@ -889,9 +849,9 @@ export default function DemoClient({ demo }: { demo: Demo }) {
               ))}
             </div>
           ) : null}
-          {/* Far-Out: trip-length filter chips (2 / 3 / 4 days, from the
+          {/* Woox: trip-length filter chips (2 / 3 / 4 days, from the
               trips' own durations). */}
-          {theme.model === "farout" && durOptions.length > 0 ? (
+          {theme.model === "woox" && durOptions.length > 0 ? (
             <div className="cat-tabs" role="tablist" aria-label={tr("demo.nav.trips")}>
               <button
                 type="button"
@@ -916,7 +876,7 @@ export default function DemoClient({ demo }: { demo: Demo }) {
               ))}
             </div>
           ) : null}
-          {theme.model === "ironcore" ? (
+          {theme.model === "gymfitcare" ? (
             <EquinoxContent demo={demo} dayTab={dayTab} setDayTab={setDayTab} />
           ) : (
             <SectionList demo={demo} sections={visibleSections} theme={theme} match={match} />
@@ -924,9 +884,9 @@ export default function DemoClient({ demo }: { demo: Demo }) {
         </div>
       </section>
 
-      {/* Mayo Clinic: the team, after the services — doctors by name. */}
-      {theme.model === "enamel" ? <TeamSection demo={demo} /> : null}
-      {theme.model === "enamel" ? <FactsStrip items={goodToKnow} /> : null}
+      {/* Medicare: the team, after the services — doctors by name. */}
+      {theme.model === "medicare" ? <TeamSection demo={demo} /> : null}
+      {theme.model === "medicare" ? <FactsStrip items={goodToKnow} /> : null}
 
       {/* Gallery. */}
       <section className="demo-gallery-sec" id="gallery">
@@ -941,9 +901,9 @@ export default function DemoClient({ demo }: { demo: Demo }) {
         </div>
       </section>
 
-      {/* Canlis: "Before your visit" — hours, location, practical facts,
+      {/* Bistrofeast: "Before your visit" — hours, location, practical facts,
           answered before guests commit. Text only from the demo's own data. */}
-      {theme.model === "maison" ? (
+      {theme.model === "bistrofeast" ? (
         <section className="demo-before">
           <div className="wrap">
             <p className="label">{demo.category}</p>
