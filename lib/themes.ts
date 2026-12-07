@@ -9,21 +9,22 @@ export type HeroLayout = "full" | "split" | "center" | "band";
 export type SectionLayout = "rows" | "cards" | "tiles";
 export type GalleryLayout = "grid3" | "arch" | "wide2" | "strip";
 
-/** Famous real site whose STRUCTURE this demo copies (layout, section
-    order, hero treatment, card shapes, booking/order flow).
-    Design inspiration only — never their text, photos, brand or logo. */
+/** Unique TEMPLATE this demo copies (layout, decoration, typography,
+    colours, sections) — researched online 2026-12-07 from template
+    galleries / award sites. Design inspiration only — never their text,
+    photos, brand or logo. One different template per demo. */
 export type DemoModel =
-  | "canlis"
-  | "mcdonalds"
-  | "zara"
-  | "starbucks"
-  | "fourseasons"
-  | "magnolia"
-  | "heritage"
-  | "sothebys"
-  | "mayo"
-  | "equinox"
-  | "intrepid";
+  | "maison" // Maison fine-dining template (Themez) — Dar Zellij
+  | "ateiler" // Ateiler Shop editorial e-commerce (Framplates) — Zina
+  | "coffeestudio" // Coffee Studio cafe-as-fashion-brand (LazyDog) — Cafe Ambre
+  | "riadnoor" // Riad Noor day-timeline guesthouse (Firevibe) — Riad Jasmin
+  | "lassippers" // Lassippers juice-bar template (ThemeForest) — Douceur
+  | "smashember" // Smash & Ember / Dirty Patty burger template — Snack Atlas
+  | "fade" // Fade barbershop template (uiCookies) — Velvet & Blade
+  | "havilon" // Havilon luxury real-estate template (ThemeForest) — Maison Atlas
+  | "enamel" // Enamel dental-clinic template (BootstrapMade) — Clinique Nour
+  | "ironcore" // IRONCORE gym template (Framer) — Pulse Club
+  | "farout"; // Far-Out editorial travel template (Framer) — Sahara Atlas Travel
 
 export interface DemoTheme {
   /** page background */
@@ -60,17 +61,17 @@ export interface DemoTheme {
   strip: boolean;
   /** quick-facts bar under the hero: hours + location + Book (hotel / restaurant / travel pattern) */
   heroBar: boolean;
-  /** famous site whose structure this demo copies (see DemoModel) */
+  /** unique template this demo copies (see DemoModel) */
   model: DemoModel;
 }
 
 export const THEMES: Record<string, DemoTheme> = {
   "dar-zellij": {
-    bg: "#141210",
+    bg: "#12100e",
     ink: "#f5efe6",
     muted: "#b8b0a4",
     line: "#2e2822",
-    accent: "#c9a227",
+    accent: "#c5a059",
     accent2: "#8c6d1f",
     soft: "#1d1915",
     surface: "#201b16",
@@ -81,20 +82,20 @@ export const THEMES: Record<string, DemoTheme> = {
     gallery: "grid3",
     button: "pill",
     menu: "leaders",
-    strip: false,
+    strip: true,
     heroBar: true,
-    model: "canlis",
+    model: "maison",
   },
   zina: {
     bg: "#ffffff",
     ink: "#111111",
     muted: "#666666",
     line: "#eeeeee",
-    accent: "#ff2d55",
-    accent2: "#111111",
-    soft: "#fff5f7",
+    accent: "#111111",
+    accent2: "#ff2d55",
+    soft: "#f7f7f7",
     surface: "#ffffff",
-    radius: "14px",
+    radius: "2px",
     headFont: "sans",
     hero: "full",
     sections: "cards",
@@ -103,7 +104,7 @@ export const THEMES: Record<string, DemoTheme> = {
     menu: "cards",
     strip: false,
     heroBar: false,
-    model: "zara",
+    model: "ateiler",
   },
   "cafe-ambre": {
     bg: "#faf3e7",
@@ -123,7 +124,7 @@ export const THEMES: Record<string, DemoTheme> = {
     menu: "leaders",
     strip: false,
     heroBar: true,
-    model: "starbucks",
+    model: "coffeestudio",
   },
   "riad-jasmin": {
     bg: "#fdf9ef",
@@ -143,19 +144,20 @@ export const THEMES: Record<string, DemoTheme> = {
     menu: "listings",
     strip: false,
     heroBar: true,
-    model: "fourseasons",
+    model: "riadnoor",
   },
   douceur: {
-    bg: "#fffaf5",
+    bg: "#fff8ef",
     ink: "#2b1a1a",
     muted: "#8a6f6f",
     line: "#ffd9e0",
-    accent: "#ff8a00",
+    accent: "#ff5a1f",
     accent2: "#e83e8c",
     soft: "#fff0e0",
     surface: "#ffffff",
-    radius: "24px",
+    radius: "20px",
     headFont: "sans",
+    headUpper: true,
     hero: "center",
     sections: "cards",
     gallery: "grid3",
@@ -163,7 +165,7 @@ export const THEMES: Record<string, DemoTheme> = {
     menu: "cards",
     strip: true,
     heroBar: false,
-    model: "magnolia",
+    model: "lassippers",
   },
   "snack-atlas": {
     bg: "#1c1a17",
@@ -184,19 +186,20 @@ export const THEMES: Record<string, DemoTheme> = {
     menu: "tiles",
     strip: true,
     heroBar: true,
-    model: "mcdonalds",
+    model: "smashember",
   },
   "velvet-blade": {
-    bg: "#1a130f",
+    bg: "#141210",
     ink: "#f3ead9",
     muted: "#b39a7a",
     line: "#3a2c20",
-    accent: "#c98a4b",
-    accent2: "#8c5a2e",
+    accent: "#c9a227",
+    accent2: "#7a1f1f",
     soft: "#241a12",
     surface: "#2a1e14",
-    radius: "4px",
-    headFont: "serif",
+    radius: "2px",
+    headFont: "sans",
+    headUpper: true,
     hero: "split",
     sections: "rows",
     gallery: "grid3",
@@ -204,18 +207,18 @@ export const THEMES: Record<string, DemoTheme> = {
     menu: "leaders",
     strip: false,
     heroBar: false,
-    model: "heritage",
+    model: "fade",
   },
   "maison-atlas": {
-    bg: "#fbf8f1",
-    ink: "#14264a",
-    muted: "#5c6b85",
-    line: "#e3ddcc",
-    accent: "#14264a",
-    accent2: "#b08d3e",
-    soft: "#f2ecdd",
-    surface: "#ffffff",
-    radius: "6px",
+    bg: "#0f1420",
+    ink: "#f2ede3",
+    muted: "#9aa3b2",
+    line: "#2a3247",
+    accent: "#c9a227",
+    accent2: "#e8ddc0",
+    soft: "#171d2e",
+    surface: "#1a2138",
+    radius: "2px",
     headFont: "serif",
     hero: "full",
     sections: "cards",
@@ -224,18 +227,18 @@ export const THEMES: Record<string, DemoTheme> = {
     menu: "listings",
     strip: false,
     heroBar: true,
-    model: "sothebys",
+    model: "havilon",
   },
   "clinique-nour": {
-    bg: "#ffffff",
-    ink: "#123332",
-    muted: "#5a7a78",
-    line: "#d8e8e6",
-    accent: "#0e7c7b",
-    accent2: "#7fd1c0",
-    soft: "#eaf6f4",
+    bg: "#fdfbf9",
+    ink: "#2b1e24",
+    muted: "#7a6a72",
+    line: "#eadde2",
+    accent: "#a4133c",
+    accent2: "#0e7c7b",
+    soft: "#fbeef2",
     surface: "#ffffff",
-    radius: "12px",
+    radius: "16px",
     headFont: "sans",
     hero: "center",
     sections: "cards",
@@ -244,10 +247,10 @@ export const THEMES: Record<string, DemoTheme> = {
     menu: "cards",
     strip: false,
     heroBar: true,
-    model: "mayo",
+    model: "enamel",
   },
   "pulse-club": {
-    bg: "#14161a",
+    bg: "#0d0d0d",
     ink: "#f2f5f0",
     muted: "#9aa39a",
     line: "#2a2e26",
@@ -265,7 +268,7 @@ export const THEMES: Record<string, DemoTheme> = {
     menu: "tiles",
     strip: true,
     heroBar: true,
-    model: "equinox",
+    model: "ironcore",
   },
   "sahara-atlas-travel": {
     bg: "#f6ead3",
@@ -285,7 +288,7 @@ export const THEMES: Record<string, DemoTheme> = {
     menu: "listings",
     strip: false,
     heroBar: true,
-    model: "intrepid",
+    model: "farout",
   },
 };
 
@@ -308,7 +311,7 @@ export const DEFAULT_THEME: DemoTheme = {
   menu: "cards",
   strip: false,
   heroBar: false,
-  model: "canlis",
+  model: "maison",
 };
 
 export function getTheme(slug: string): DemoTheme {

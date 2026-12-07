@@ -449,12 +449,14 @@ footer .foot-grid { display: flex; justify-content: space-between; gap: 32px; fl
 .demo-page:not(.hero-band) .demo-hero-kicker { background: rgba(0,0,0,0.42); color: #fff; padding: 7px 16px; border-radius: 999px; backdrop-filter: blur(4px); }
 .demo-page:not(.hero-band) .demo-hero-kicker::before, .demo-page:not(.hero-band) .demo-hero-kicker::after { display: none; }
 
-/* ---- Famous-site structures (2026-12-07, approved): one real site per
-   demo — Canlis, McDonald's, Zara, Starbucks, Four Seasons, Magnolia
-   Bakery, Heritage Barbershop, Sotheby's, Mayo Clinic, Equinox, Intrepid.
-   Layout / section order / hero treatment / card shapes / booking flow
-   only. No copied text, photos, brand names or logos. Content, prices,
-   hours and forms are untouched. ---- */
+/* ---- Unique-template structures (2026-12-07, approved): one unique
+   template per
+   demo — Maison (fine dining), Ateiler Shop (e-commerce), Coffee Studio
+   (cafe), Riad Noor (guesthouse), Lassippers (juice bar), Smash & Ember
+   (burger), Fade (barbershop), Havilon (real estate), Enamel (clinic),
+   IRONCORE (gym), Far-Out (travel). Layout / decoration / typography /
+   colours / sections only. No copied text, photos, brand names or logos.
+   Content, prices, hours and forms are untouched. ---- */
 
 /* Hero search bar (Sotheby's / Intrepid): search sits in the hero, next
    to the headline, distinct from the campaign image. */
@@ -529,28 +531,28 @@ footer .foot-grid { display: flex; justify-content: space-between; gap: 32px; fl
 
 /* ---- Canlis (Dar Zellij): story-first, minimal. Centred narrow menu,
    centred hero, invitation before the menu board. ---- */
-.model-canlis .demo-hero-content { text-align: center; }
-.model-canlis .demo-hero-content .lede { margin-inline: auto; }
-.model-canlis .hero-actions { justify-content: center; }
-.model-canlis .menu-section { max-width: 780px; margin-inline: auto; }
-.model-canlis .menu-section > h2 { text-align: center; }
-.model-canlis .menu-section > h2::after { margin-inline: auto; }
-.model-canlis .demo-about-inner > div:first-child h2 { font-style: italic; }
+.model-maison .demo-hero-content { text-align: center; }
+.model-maison .demo-hero-content .lede { margin-inline: auto; }
+.model-maison .hero-actions { justify-content: center; }
+.model-maison .menu-section { max-width: 780px; margin-inline: auto; }
+.model-maison .menu-section > h2 { text-align: center; }
+.model-maison .menu-section > h2::after { margin-inline: auto; }
+.model-maison .demo-about-inner > div:first-child h2 { font-style: italic; }
 
 /* ---- McDonald's (Snack Atlas): bold tiles, three across, deal band. ---- */
-.model-mcdonalds .menu-tiles { grid-template-columns: repeat(3, 1fr); }
-.model-mcdonalds .menu-card .mname { text-transform: uppercase; font-size: 20px; font-weight: 900; }
-.model-mcdonalds .menu-card .mprice { font-size: 26px; }
+.model-smashember .menu-tiles { grid-template-columns: repeat(3, 1fr); }
+.model-smashember .menu-card .mname { text-transform: uppercase; font-size: 20px; font-weight: 900; }
+.model-smashember .menu-card .mprice { font-size: 26px; }
 
 /* ---- Zara (Zina): stripped chrome, giant wordmark, editorial 2-up
    product grid with big 3:4 photos, name + price, no boxes. ---- */
-.model-zara .demo-hero-content { text-align: center; }
-.model-zara .demo-hero-content h1 {
+.model-ateiler .demo-hero-content { text-align: center; }
+.model-ateiler .demo-hero-content h1 {
   font-size: clamp(72px, 13vw, 170px); letter-spacing: 0.06em; font-weight: 800;
 }
-.model-zara .demo-hero-content .lede { margin-inline: auto; }
-.model-zara .hero-actions { justify-content: center; }
-.model-zara .demo-links a { font-size: 12px; letter-spacing: 0.14em; }
+.model-ateiler .demo-hero-content .lede { margin-inline: auto; }
+.model-ateiler .hero-actions { justify-content: center; }
+.model-ateiler .demo-links a { font-size: 12px; letter-spacing: 0.14em; }
 .zara-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 20px; margin-top: 8px; }
 .zara-card { background: transparent; }
 .zara-media { aspect-ratio: 3 / 4; overflow: hidden; background: var(--d-soft); }
@@ -559,9 +561,9 @@ footer .foot-grid { display: flex; justify-content: space-between; gap: 32px; fl
 .zara-info { display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; font-size: 15px; }
 .zara-info .mname { font-weight: 600; }
 .zara-info .mprice { font-weight: 700; }
-.model-zara .gallery { grid-template-columns: 1fr 1fr; }
-.model-zara .gallery img:first-child { grid-column: span 2; aspect-ratio: 16 / 9; }
-.model-zara .gallery img:not(:first-child) { grid-column: span 1; }
+.model-ateiler .gallery { grid-template-columns: 1fr 1fr; }
+.model-ateiler .gallery img:first-child { grid-column: span 2; aspect-ratio: 16 / 9; }
+.model-ateiler .gallery img:not(:first-child) { grid-column: span 1; }
 
 /* ---- Starbucks (Cafe Ambre): alternating feature bands, photo one side,
    the category's items the other, tint alternating. ---- */
@@ -577,9 +579,9 @@ footer .foot-grid { display: flex; justify-content: space-between; gap: 32px; fl
 
 /* ---- Four Seasons (Riad Jasmin): zero-radius controls, tracked
    uppercase labels, room cards with large photos and nightly rates. ---- */
-.model-fourseasons .label { letter-spacing: 0.18em; text-transform: uppercase; font-size: 12px; }
-.model-fourseasons .btn { border-radius: 0; letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px; }
-.model-fourseasons .demo-herobar { border-bottom: 2px solid var(--d-ink); }
+.model-riadnoor .label { letter-spacing: 0.18em; text-transform: uppercase; font-size: 12px; }
+.model-riadnoor .btn { border-radius: 0; letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px; }
+.model-riadnoor .demo-herobar { border-bottom: 2px solid var(--d-ink); }
 .fs-rooms { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px; }
 .fs-room { background: var(--d-surface); border: 1px solid var(--d-line); border-radius: 0; overflow: hidden; }
 .fs-media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
@@ -665,7 +667,7 @@ footer .foot-grid { display: flex; justify-content: space-between; gap: 32px; fl
   .sb-band, .st-featured, .fs-rooms, .st-grid { grid-template-columns: 1fr; }
   .sb-band { padding: 24px; gap: 24px; }
   .sb-band.flip .sb-media { order: 0; }
-  .model-mcdonalds .menu-tiles { grid-template-columns: 1fr 1fr; }
+  .model-smashember .menu-tiles { grid-template-columns: 1fr 1fr; }
   .zara-grid { gap: 24px 14px; }
   .cat-tabs { position: static; }
   .hero-search { max-width: none; }
@@ -673,8 +675,117 @@ footer .foot-grid { display: flex; justify-content: space-between; gap: 32px; fl
 
 @media (max-width: 640px) {
   .zara-grid { grid-template-columns: 1fr; }
-  .model-mcdonalds .menu-tiles { grid-template-columns: 1fr; }
+  .model-smashember .menu-tiles { grid-template-columns: 1fr; }
   .hero-search { flex-direction: column; }
   .hero-search .btn { width: 100%; }
   .team-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- Unique templates round 2 (2026-12-07, approved): Mohamed did not
+   like the famous-brand demos. Each demo now copies a DIFFERENT unique
+   template found online — Maison, Ateiler, Coffee Studio, Riad Noor,
+   Lassippers, Smash & Ember, Fade, Havilon, Enamel, IRONCORE, Far-Out.
+   Plus: category tabs now REALLY filter (they used to only jump down
+   the page). Design inspiration only; no copied text or photos. ---- */
+
+/* Real filter tabs: buttons (not anchors) — All + one per category. */
+.cat-tabs button {
+  font: inherit; font-size: 13px; font-weight: 800;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  border: 2px solid var(--d-line); border-radius: 999px; padding: 9px 18px;
+  background: var(--d-surface); color: var(--d-ink); cursor: pointer;
+}
+.cat-tabs button:hover { border-color: var(--d-accent); color: var(--d-accent); }
+.cat-tabs button.active { background: var(--d-accent); border-color: var(--d-accent); color: #fff; }
+
+/* Ateiler Shop (Zina): sticky announcement bar above the nav. */
+.demo-announce {
+  background: var(--d-ink); color: var(--d-bg);
+  text-align: center; font-size: 14px; font-weight: 700;
+  letter-spacing: 0.04em; padding: 10px 20px;
+  position: relative; z-index: 61;
+}
+/* Ateiler: first product is the lookbook hero piece — full width. */
+.model-ateiler .zara-grid { grid-template-columns: 1fr 1fr; }
+.model-ateiler .zara-grid .zara-card:first-child { grid-column: span 2; }
+.model-ateiler .zara-grid .zara-card:first-child .zara-media { aspect-ratio: 16 / 9; }
+
+/* Maison (Dar Zellij): degustation filter + terroir marquee strip. */
+.model-maison .demo-strip { background: var(--d-soft); color: var(--d-accent); border-block: 1px solid var(--d-line); }
+.model-maison .demo-strip-track { font-family: var(--d-head); text-transform: none; letter-spacing: 0.02em; font-size: 18px; font-style: italic; }
+
+/* Lassippers (Douceur): sticker badges + bold display type. */
+.model-lassippers .menu-card { border: 2px solid var(--d-line); box-shadow: 6px 6px 0 var(--d-soft); }
+.model-lassippers .menu-card:hover { box-shadow: 6px 6px 0 var(--d-accent2); }
+.model-lassippers .menu-section > h2 { text-transform: uppercase; font-weight: 900; }
+
+/* Smash & Ember (Snack Atlas): cinematic dark, giant type, sticker deal band. */
+.model-smashember .note-band { background: var(--d-accent); color: #fff; }
+.model-smashember .menu-card .mprice { color: var(--d-accent2); }
+
+/* Fade (Velvet & Blade): charcoal + brass + oxblood, condensed display. */
+.model-fade .team-card { background: var(--d-surface); border-color: var(--d-line); }
+.model-fade .team-avatar { background: var(--d-accent2); }
+.model-fade .menu-leader .mname { text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Havilon (Maison Atlas): houses as numbered lots, auction-catalogue feel. */
+.lot-no {
+  font-family: var(--font-mono), monospace; font-size: 12px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--d-accent);
+  display: block; margin-bottom: 2px;
+}
+.model-havilon .st-featured { border: 1px solid var(--d-accent); }
+.model-havilon .st-featured h3 { font-size: 34px; }
+.model-havilon .demo-hero-content h1 { letter-spacing: 0.02em; }
+
+/* Enamel (Clinique Nour): fee schedule — porcelain, mulberry, rounded. */
+.fee-schedule .fee-row {
+  display: grid; grid-template-columns: 1fr auto auto; gap: 20px; align-items: center;
+  background: var(--d-surface); border: 1px solid var(--d-line);
+  border-radius: var(--d-radius); padding: 18px 22px; margin-bottom: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+}
+.fee-schedule .fee-row .mname { font-weight: 700; font-size: 18px; }
+.fee-schedule .fee-row .mprice { font-family: var(--d-head); font-size: 22px; white-space: nowrap; }
+.fee-schedule .fee-row .card-book { margin-top: 0; white-space: nowrap; }
+
+/* Riad Noor: one day at the riad — vertical timeline rail. */
+.demo-day { background: var(--d-soft); }
+.day-rail { list-style: none; padding: 0; margin: 36px 0 0; position: relative; }
+.day-rail::before {
+  content: ""; position: absolute; inset-inline-start: 88px; top: 0; bottom: 0;
+  width: 2px; background: var(--d-line);
+}
+.day-step { display: grid; grid-template-columns: 120px 24px 1fr; gap: 16px; align-items: start; margin-bottom: 28px; position: relative; }
+.day-time { font-family: var(--font-mono), monospace; font-weight: 700; font-size: 15px; text-align: end; padding-top: 6px; }
+.day-dot {
+  width: 16px; height: 16px; border-radius: 50%; background: var(--d-accent);
+  border: 3px solid var(--d-bg); box-shadow: 0 0 0 2px var(--d-accent);
+  margin: 8px auto 0; position: relative; z-index: 1;
+}
+.day-card { background: var(--d-surface); border: 1px solid var(--d-line); border-radius: var(--d-radius); overflow: hidden; max-width: 560px; }
+.day-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.day-card h3 { padding: 18px 22px; margin: 0; font-size: 22px; }
+
+/* IRONCORE (Pulse Club): stat counters + skewed buttons. */
+.stats-bar { background: var(--d-ink); color: var(--d-bg); padding: 30px 0; }
+.stats-inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; }
+.stat-n { display: block; font-family: var(--d-head); font-size: 44px; font-weight: 900; color: var(--d-accent); line-height: 1; }
+.stat-l { display: block; margin-top: 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; }
+.model-ironcore .btn { clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); border-radius: 0; padding-inline: 34px; }
+.model-ironcore .demo-hero-content h1 { font-style: italic; }
+
+/* Far-Out (Travel): destinations ticker in sunset orange. */
+.demo-ticker { background: var(--d-accent2); color: #fff; }
+.demo-ticker .demo-strip-track { font-size: 15px; }
+
+@media (max-width: 860px) {
+  .model-ateiler .zara-grid .zara-card:first-child { grid-column: span 1; }
+  .model-ateiler .zara-grid .zara-card:first-child .zara-media { aspect-ratio: 3 / 4; }
+  .fee-schedule .fee-row { grid-template-columns: 1fr auto; }
+  .fee-schedule .fee-row .card-book { grid-column: 1 / -1; }
+  .day-rail::before { inset-inline-start: 20px; }
+  .day-step { grid-template-columns: 1fr 24px 1fr; }
+  .day-time { text-align: start; }
+  .stats-inner { grid-template-columns: 1fr; gap: 18px; }
 }
