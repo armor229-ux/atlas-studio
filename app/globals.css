@@ -448,3 +448,233 @@ footer .foot-grid { display: flex; justify-content: space-between; gap: 32px; fl
 /* Kicker scrim pill (all heroes except the band hero, which has its own accent pill). */
 .demo-page:not(.hero-band) .demo-hero-kicker { background: rgba(0,0,0,0.42); color: #fff; padding: 7px 16px; border-radius: 999px; backdrop-filter: blur(4px); }
 .demo-page:not(.hero-band) .demo-hero-kicker::before, .demo-page:not(.hero-band) .demo-hero-kicker::after { display: none; }
+
+/* ---- Famous-site structures (2026-12-07, approved): one real site per
+   demo — Canlis, McDonald's, Zara, Starbucks, Four Seasons, Magnolia
+   Bakery, Heritage Barbershop, Sotheby's, Mayo Clinic, Equinox, Intrepid.
+   Layout / section order / hero treatment / card shapes / booking flow
+   only. No copied text, photos, brand names or logos. Content, prices,
+   hours and forms are untouched. ---- */
+
+/* Hero search bar (Sotheby's / Intrepid): search sits in the hero, next
+   to the headline, distinct from the campaign image. */
+.hero-search {
+  display: flex; max-width: 640px; margin-top: 28px;
+  background: #fff; border-radius: var(--d-radius);
+  box-shadow: 0 14px 34px rgba(0,0,0,0.28); overflow: hidden;
+}
+.hero-search input, .hero-search select {
+  flex: 1; min-width: 0; border: none; outline: none; background: transparent;
+  padding: 16px 18px; font: inherit; font-size: 16px; color: #111;
+}
+.hero-search input:focus, .hero-search select:focus { box-shadow: inset 0 0 0 2px var(--d-accent); }
+.hero-search .btn { border-radius: 0; padding: 14px 28px; box-shadow: none; white-space: nowrap; }
+.search-none { color: var(--d-muted); padding: 24px 0; }
+
+/* Category tabs (McDonald's): pill anchors above the menu. */
+.cat-tabs {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px;
+  position: sticky; top: 72px; z-index: 5;
+  background: var(--d-bg); padding: 14px 0;
+}
+.cat-tabs a {
+  text-decoration: none; font-weight: 800; font-size: 13px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  border: 2px solid var(--d-line); border-radius: 999px; padding: 9px 18px;
+  background: var(--d-surface); color: var(--d-ink);
+}
+.cat-tabs a:hover { border-color: var(--d-accent); color: var(--d-accent); }
+
+/* Deal band (McDonald's / Equinox): the offer, in the open. Inverted
+   colours so it reads on both the red snack bar and the volt-lime gym. */
+.note-band { background: var(--d-ink); color: var(--d-bg); padding: 18px 0; }
+.note-band p { margin: 0; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; font-size: 15px; }
+
+/* Team grid (Heritage Barbershop / Mayo Clinic): the people who do the
+   work, by name, each with a booking link. */
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 28px; }
+.team-card {
+  border: 1px solid var(--d-line); background: var(--d-surface);
+  border-radius: var(--d-radius); padding: 28px 24px; text-align: center;
+}
+.team-avatar {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--d-accent); color: #fff; font-weight: 800; font-size: 22px;
+  margin-bottom: 14px;
+}
+.team-card h3 { font-size: 21px; margin-bottom: 4px; }
+.team-card p { color: var(--d-muted); font-size: 15px; margin-bottom: 14px; }
+.team-book { color: var(--d-accent); font-weight: 700; text-decoration: none; font-size: 15px; }
+.team-book:hover { text-decoration: underline; }
+
+/* Good-to-know strip (Four Seasons highlights / Mayo trust points /
+   Intrepid trip facts): facts from the demo's own note and hours. */
+.demo-facts { background: var(--d-soft); }
+.facts-list {
+  list-style: none; padding: 0; margin: 28px 0 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;
+}
+.facts-list li { font-size: 17px; line-height: 1.5; }
+.facts-list li span { color: var(--d-accent); font-weight: 800; margin-inline-end: 6px; }
+
+/* Before your visit (Canlis): practical facts before guests commit. */
+.before-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 28px; }
+.before-grid .info-box p { margin-bottom: 4px; }
+
+/* Card booking link (Mayo Clinic): every service card answers cost and
+   routes straight to the appointment form. */
+.card-book { display: block; margin-top: 12px; color: var(--d-accent); font-weight: 700; text-decoration: none; font-size: 15px; }
+.card-book:hover { text-decoration: underline; }
+
+/* ---- Canlis (Dar Zellij): story-first, minimal. Centred narrow menu,
+   centred hero, invitation before the menu board. ---- */
+.model-canlis .demo-hero-content { text-align: center; }
+.model-canlis .demo-hero-content .lede { margin-inline: auto; }
+.model-canlis .hero-actions { justify-content: center; }
+.model-canlis .menu-section { max-width: 780px; margin-inline: auto; }
+.model-canlis .menu-section > h2 { text-align: center; }
+.model-canlis .menu-section > h2::after { margin-inline: auto; }
+.model-canlis .demo-about-inner > div:first-child h2 { font-style: italic; }
+
+/* ---- McDonald's (Snack Atlas): bold tiles, three across, deal band. ---- */
+.model-mcdonalds .menu-tiles { grid-template-columns: repeat(3, 1fr); }
+.model-mcdonalds .menu-card .mname { text-transform: uppercase; font-size: 20px; font-weight: 900; }
+.model-mcdonalds .menu-card .mprice { font-size: 26px; }
+
+/* ---- Zara (Zina): stripped chrome, giant wordmark, editorial 2-up
+   product grid with big 3:4 photos, name + price, no boxes. ---- */
+.model-zara .demo-hero-content { text-align: center; }
+.model-zara .demo-hero-content h1 {
+  font-size: clamp(72px, 13vw, 170px); letter-spacing: 0.06em; font-weight: 800;
+}
+.model-zara .demo-hero-content .lede { margin-inline: auto; }
+.model-zara .hero-actions { justify-content: center; }
+.model-zara .demo-links a { font-size: 12px; letter-spacing: 0.14em; }
+.zara-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 20px; margin-top: 8px; }
+.zara-card { background: transparent; }
+.zara-media { aspect-ratio: 3 / 4; overflow: hidden; background: var(--d-soft); }
+.zara-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.zara-card:hover .zara-media img { transform: scale(1.04); }
+.zara-info { display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; font-size: 15px; }
+.zara-info .mname { font-weight: 600; }
+.zara-info .mprice { font-weight: 700; }
+.model-zara .gallery { grid-template-columns: 1fr 1fr; }
+.model-zara .gallery img:first-child { grid-column: span 2; aspect-ratio: 16 / 9; }
+.model-zara .gallery img:not(:first-child) { grid-column: span 1; }
+
+/* ---- Starbucks (Cafe Ambre): alternating feature bands, photo one side,
+   the category's items the other, tint alternating. ---- */
+.sb-band {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+  background: var(--d-soft); border-radius: var(--d-radius); padding: 40px;
+}
+.sb-band.flip { background: var(--d-surface); border: 1px solid var(--d-line); }
+.sb-band.flip .sb-media { order: 2; }
+.sb-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--d-radius); }
+.sb-body h2 { margin-bottom: 8px; }
+.sb-body .menu-item { border-bottom-color: var(--d-line); }
+
+/* ---- Four Seasons (Riad Jasmin): zero-radius controls, tracked
+   uppercase labels, room cards with large photos and nightly rates. ---- */
+.model-fourseasons .label { letter-spacing: 0.18em; text-transform: uppercase; font-size: 12px; }
+.model-fourseasons .btn { border-radius: 0; letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px; }
+.model-fourseasons .demo-herobar { border-bottom: 2px solid var(--d-ink); }
+.fs-rooms { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px; }
+.fs-room { background: var(--d-surface); border: 1px solid var(--d-line); border-radius: 0; overflow: hidden; }
+.fs-media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.fs-body { padding: 24px 26px; }
+.fs-body h3 { font-size: 24px; margin-bottom: 6px; }
+.fs-body p { margin-bottom: 6px; }
+.fs-body .mprice { font-family: var(--d-head); font-size: 26px; }
+.fs-body .listing-cta { display: inline-block; margin-top: 10px; }
+
+/* ---- Magnolia Bakery (Douceur): occasion collections — wide photo
+   header per category, then soft rounded cards. ---- */
+.mg-head img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: var(--d-radius); }
+.mg-head h2 { margin-top: 22px; }
+.mg-cat .menu-grid { margin-top: 8px; }
+.mg-cat .menu-card { background: var(--d-soft); border: none; }
+
+/* ---- Sotheby's (Maison Atlas): one full-width featured listing, then
+   editorial cards. Navy header, serif headlines, generous whitespace. ---- */
+.st-featured {
+  display: grid; grid-template-columns: 1.35fr 1fr;
+  background: var(--d-surface); border: 1px solid var(--d-line);
+  border-radius: var(--d-radius); overflow: hidden; margin-bottom: 20px;
+}
+.st-featured .st-media img { width: 100%; height: 100%; object-fit: cover; }
+.st-featured .st-body { padding: 36px 34px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.st-badge {
+  font-size: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--d-accent); border: 1px solid var(--d-accent); border-radius: 999px; padding: 5px 12px;
+}
+.st-featured h3 { font-size: 30px; line-height: 1.25; }
+.st-featured .mprice { font-family: var(--d-head); font-size: 34px; }
+.st-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.st-card { background: var(--d-surface); border: 1px solid var(--d-line); border-radius: var(--d-radius); overflow: hidden; }
+.st-card .st-media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.st-card .st-body { padding: 22px 24px; }
+.st-card h3 { font-size: 20px; line-height: 1.35; margin-bottom: 4px; }
+.st-card .listing-foot { margin-top: 12px; }
+.st-card .listing-foot .mprice { font-size: 24px; }
+
+/* ---- Intrepid Travel: trip cards with photo, highlights, duration +
+   price from, one book action; facts up top. ---- */
+.in-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 8px; }
+.in-trip {
+  background: var(--d-surface); border: 1px solid var(--d-line);
+  border-radius: var(--d-radius); overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.in-media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.in-body { padding: 22px 24px; display: flex; flex-direction: column; flex: 1; }
+.in-body h3 { font-size: 22px; margin-bottom: 6px; }
+.in-body .mdesc { font-size: 15px; }
+.in-body .listing-foot { margin: 14px 0 16px; }
+.in-body .listing-foot .mprice { font-family: var(--d-head); font-size: 24px; }
+.in-body .btn { margin-top: auto; align-self: flex-start; }
+
+/* ---- Equinox (Pulse Club): one CTA per screen, day-tabbed timetable,
+   membership comparison with the popular plan called out. ---- */
+.day-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.day-tabs button {
+  font: inherit; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  border: 2px solid var(--d-line); border-radius: 999px; padding: 10px 20px;
+  background: transparent; color: var(--d-ink); cursor: pointer;
+}
+.day-tabs button.active { background: var(--d-accent); border-color: var(--d-accent); color: var(--d-bg); }
+.timetable .menu-item { border-bottom-color: var(--d-line); padding: 16px 0; }
+.membership-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 8px; }
+.membership-card {
+  position: relative; border: 1px solid var(--d-line); background: var(--d-surface);
+  border-radius: var(--d-radius); padding: 30px 26px; text-align: center;
+}
+.membership-card.popular { border: 2px solid var(--d-accent); box-shadow: 0 16px 36px rgba(0,0,0,0.16); }
+.pop-badge {
+  position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+  background: var(--d-accent); color: var(--d-bg); font-size: 12px; font-weight: 800;
+  letter-spacing: 0.1em; text-transform: uppercase; border-radius: 999px; padding: 5px 14px; white-space: nowrap;
+}
+.membership-card h3 { font-size: 22px; margin-bottom: 8px; }
+.membership-card .mprice { font-family: var(--d-head); font-size: 34px; display: block; }
+.membership-card .mdesc { color: var(--d-muted); font-size: 15px; margin-bottom: 18px; }
+.membership-card .btn { margin-top: 6px; }
+
+@media (max-width: 860px) {
+  .sb-band, .st-featured, .fs-rooms, .st-grid { grid-template-columns: 1fr; }
+  .sb-band { padding: 24px; gap: 24px; }
+  .sb-band.flip .sb-media { order: 0; }
+  .model-mcdonalds .menu-tiles { grid-template-columns: 1fr 1fr; }
+  .zara-grid { gap: 24px 14px; }
+  .cat-tabs { position: static; }
+  .hero-search { max-width: none; }
+}
+
+@media (max-width: 640px) {
+  .zara-grid { grid-template-columns: 1fr; }
+  .model-mcdonalds .menu-tiles { grid-template-columns: 1fr; }
+  .hero-search { flex-direction: column; }
+  .hero-search .btn { width: 100%; }
+  .team-grid { grid-template-columns: 1fr; }
+}

@@ -9,6 +9,22 @@ export type HeroLayout = "full" | "split" | "center" | "band";
 export type SectionLayout = "rows" | "cards" | "tiles";
 export type GalleryLayout = "grid3" | "arch" | "wide2" | "strip";
 
+/** Famous real site whose STRUCTURE this demo copies (layout, section
+    order, hero treatment, card shapes, booking/order flow).
+    Design inspiration only — never their text, photos, brand or logo. */
+export type DemoModel =
+  | "canlis"
+  | "mcdonalds"
+  | "zara"
+  | "starbucks"
+  | "fourseasons"
+  | "magnolia"
+  | "heritage"
+  | "sothebys"
+  | "mayo"
+  | "equinox"
+  | "intrepid";
+
 export interface DemoTheme {
   /** page background */
   bg: string;
@@ -44,6 +60,8 @@ export interface DemoTheme {
   strip: boolean;
   /** quick-facts bar under the hero: hours + location + Book (hotel / restaurant / travel pattern) */
   heroBar: boolean;
+  /** famous site whose structure this demo copies (see DemoModel) */
+  model: DemoModel;
 }
 
 export const THEMES: Record<string, DemoTheme> = {
@@ -65,6 +83,7 @@ export const THEMES: Record<string, DemoTheme> = {
     menu: "leaders",
     strip: false,
     heroBar: true,
+    model: "canlis",
   },
   zina: {
     bg: "#ffffff",
@@ -82,8 +101,9 @@ export const THEMES: Record<string, DemoTheme> = {
     gallery: "grid3",
     button: "pill",
     menu: "cards",
-    strip: true,
+    strip: false,
     heroBar: false,
+    model: "zara",
   },
   "cafe-ambre": {
     bg: "#faf3e7",
@@ -103,6 +123,7 @@ export const THEMES: Record<string, DemoTheme> = {
     menu: "leaders",
     strip: false,
     heroBar: true,
+    model: "starbucks",
   },
   "riad-jasmin": {
     bg: "#fdf9ef",
@@ -122,6 +143,7 @@ export const THEMES: Record<string, DemoTheme> = {
     menu: "listings",
     strip: false,
     heroBar: true,
+    model: "fourseasons",
   },
   douceur: {
     bg: "#fffaf5",
@@ -141,6 +163,7 @@ export const THEMES: Record<string, DemoTheme> = {
     menu: "cards",
     strip: true,
     heroBar: false,
+    model: "magnolia",
   },
   "snack-atlas": {
     bg: "#1c1a17",
@@ -161,6 +184,7 @@ export const THEMES: Record<string, DemoTheme> = {
     menu: "tiles",
     strip: true,
     heroBar: true,
+    model: "mcdonalds",
   },
   "velvet-blade": {
     bg: "#1a130f",
@@ -180,6 +204,7 @@ export const THEMES: Record<string, DemoTheme> = {
     menu: "leaders",
     strip: false,
     heroBar: false,
+    model: "heritage",
   },
   "maison-atlas": {
     bg: "#fbf8f1",
@@ -199,6 +224,7 @@ export const THEMES: Record<string, DemoTheme> = {
     menu: "listings",
     strip: false,
     heroBar: true,
+    model: "sothebys",
   },
   "clinique-nour": {
     bg: "#ffffff",
@@ -218,6 +244,7 @@ export const THEMES: Record<string, DemoTheme> = {
     menu: "cards",
     strip: false,
     heroBar: true,
+    model: "mayo",
   },
   "pulse-club": {
     bg: "#14161a",
@@ -238,6 +265,7 @@ export const THEMES: Record<string, DemoTheme> = {
     menu: "tiles",
     strip: true,
     heroBar: true,
+    model: "equinox",
   },
   "sahara-atlas-travel": {
     bg: "#f6ead3",
@@ -257,6 +285,7 @@ export const THEMES: Record<string, DemoTheme> = {
     menu: "listings",
     strip: false,
     heroBar: true,
+    model: "intrepid",
   },
 };
 
@@ -279,6 +308,7 @@ export const DEFAULT_THEME: DemoTheme = {
   menu: "cards",
   strip: false,
   heroBar: false,
+  model: "canlis",
 };
 
 export function getTheme(slug: string): DemoTheme {
