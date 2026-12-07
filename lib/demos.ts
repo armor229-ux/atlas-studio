@@ -21,6 +21,8 @@ export interface Demo {
   note?: string;
   sections?: MenuSection[];
   bookingKind: BookingKind;
+  /** Hero secondary-button label: "viewMenu" by default; Zina (shop) uses "viewShop". */
+  heroCtaKey?: "viewMenu" | "viewShop";
   /** booking options: key, label, price (MAD). Price meaning depends on kind. */
   bookingItems: { key: string; label: string; price: number; unit?: string }[];
   bookingPros?: string[];
@@ -84,6 +86,7 @@ export const DEMOS: Demo[] = [
     hours: "Mon–Sat 10:00–20:00, Sun 11:00–18:00",
     location: "5 Avenue Hassan II, Ville Nouvelle, Fès",
     note: "Free delivery over 300 MAD. Cash on delivery available.",
+    heroCtaKey: "viewShop",
     sections: [
       {
         title: "Products",

@@ -171,7 +171,7 @@ export default function DemoClient({ demo }: { demo: Demo }) {
               {tr("demo.nav.book")}
             </a>
             <a href="#menu" className="btn ghost">
-              {tr("demo.nav.viewMenu")}
+              {tr(demo.heroCtaKey === "viewShop" ? "demo.nav.viewShop" : "demo.nav.viewMenu")}
             </a>
           </div>
           <p className="demo-hero-meta">
