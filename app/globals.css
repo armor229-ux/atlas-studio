@@ -1218,3 +1218,141 @@ footer .foot-grid { display: flex; justify-content: space-between; gap: 32px; fl
    height:100%, which stretches the img to its 600px intrinsic height —
    reset it so aspect-ratio:1/1 sizes the tile from its column width. */
 .model-bistrofeast .demo-gallery-sec .gallery img { height: auto; }
+
+/* ---- Furniro (Zina, 2026-12-07, approved): rebuilt pixel-close from the
+   template's own published design — Poppins; gold #b88e2f; cream #fff3e3;
+   card grey #f4f5f7; ink #3a3a3a; muted #9f9f9f; discount red #e97171;
+   new teal #2ec1ac; sharp corners; hero photo + beige New Arrival card;
+   Browse The Range; 4-column product grid with hover Add to cart;
+   inspiration panel; Share-your-setup collage; 4-column shop footer.
+   Design/layout only; all products, prices, hours and photos are Zina's
+   own. No template code was downloaded. ---- */
+.model-furniro, .model-furniro button, .model-furniro input,
+.model-furniro select, .model-furniro textarea {
+  font-family: var(--font-poppins), "Poppins", system-ui, sans-serif;
+}
+.model-furniro .demo-nav { background: #fff; border-bottom: 1px solid #eee; }
+.model-furniro .demo-brand-name { font-size: 28px; font-weight: 700; color: #000; }
+.model-furniro .demo-brand-mark { border-radius: 0; background: var(--d-accent); }
+.model-furniro .demo-links a { font-size: 16px; font-weight: 500; color: #000; }
+.model-furniro .demo-announce { background: var(--d-soft); color: var(--d-accent); font-weight: 500; }
+.model-furniro .btn { border-radius: 0; }
+
+/* Hero: full-width photo, beige card on the right. */
+.fur-hero { position: relative; min-height: 720px; }
+.fur-hero-media { position: absolute; inset: 0; }
+.fur-hero-media img { width: 100%; height: 100%; object-fit: cover; }
+.fur-hero-card {
+  position: relative; z-index: 2; float: right;
+  width: 640px; max-width: calc(100% - 32px);
+  margin: 150px 56px 150px 0; padding: 48px 40px;
+  background: var(--d-soft);
+}
+.fur-hero-card::after { content: ""; display: table; clear: both; }
+.fur-eyebrow { font-size: 16px; font-weight: 600; letter-spacing: 3px; color: #333; text-transform: uppercase; margin-bottom: 8px; }
+.fur-hero-card h1 { font-size: 52px; line-height: 1.25; font-weight: 700; color: var(--d-ink); margin-bottom: 16px; }
+.fur-hero-card p { font-size: 18px; line-height: 1.6; color: #333; margin-bottom: 32px; }
+.fur-btn {
+  display: inline-block; background: var(--d-accent); color: #fff;
+  font-size: 16px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.05em; padding: 24px 64px; border: none; cursor: pointer;
+  text-decoration: none;
+}
+.fur-btn:hover { background: #a07d26; color: #fff; }
+
+/* Browse The Range: three portrait cards. */
+.fur-range { padding: 56px 0 32px; }
+.fur-range h2, .fur-products h2 { text-align: center; font-size: 32px; font-weight: 700; color: var(--d-ink); }
+.fur-sub { text-align: center; font-size: 20px; color: #666; margin: 8px 0 48px; }
+.fur-range-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.fur-range-card { text-decoration: none; color: inherit; }
+.fur-range-media { overflow: hidden; border-radius: 10px; }
+.fur-range-media img { width: 100%; aspect-ratio: 381 / 480; object-fit: cover; transition: transform 0.4s ease; }
+.fur-range-card:hover .fur-range-media img { transform: scale(1.04); }
+.fur-range-card h3 { text-align: center; font-size: 24px; font-weight: 600; color: var(--d-ink); margin-top: 24px; }
+
+/* Our Products: 4-column grid, grey cards, hover Add to cart. */
+.fur-products { padding: 32px 0 56px; }
+.fur-products h2 { margin-bottom: 32px; }
+.fur-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.fur-card { background: var(--d-surface); }
+.fur-media { position: relative; overflow: hidden; }
+.fur-media img { width: 100%; aspect-ratio: 285 / 301; object-fit: cover; display: block; }
+.fur-overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(58, 58, 58, 0.72); opacity: 0; transition: opacity 0.25s ease;
+}
+.fur-card:hover .fur-overlay, .fur-card:focus-within .fur-overlay { opacity: 1; }
+.fur-add {
+  background: #fff; color: var(--d-accent); border: none; cursor: pointer;
+  font-size: 16px; font-weight: 600; padding: 12px 52px;
+}
+.fur-add:hover { background: var(--d-soft); }
+.fur-info { padding: 16px 16px 24px; }
+.fur-info .mname { display: block; font-size: 24px; font-weight: 600; color: var(--d-ink); }
+.fur-info .mprice { display: block; font-size: 20px; font-weight: 600; color: var(--d-ink); margin-top: 8px; }
+
+/* Inspiration panel: cream text block + two photos. */
+.fur-inspo {
+  display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: center;
+  background: #fcf8f3; padding: 44px; margin: 0 auto 56px; max-width: 1240px;
+}
+.fur-inspo-text h2 { font-size: 40px; line-height: 1.2; font-weight: 700; color: var(--d-ink); margin-bottom: 16px; }
+.fur-inspo-text p { font-size: 16px; line-height: 1.5; color: #616161; margin-bottom: 24px; }
+.fur-inspo-text .fur-btn { padding: 12px 36px; font-size: 14px; }
+.fur-inspo-media { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.fur-inspo-media img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.fur-inspo-media img:first-child { margin-top: 40px; }
+
+/* Share your setup: centred heading + 4-photo collage. */
+.fur-share { padding: 32px 0 56px; text-align: center; }
+.fur-share h2 { font-size: 40px; font-weight: 700; color: var(--d-ink); margin-bottom: 32px; }
+.fur-share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.fur-share-grid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.fur-share-grid img:nth-child(2) { aspect-ratio: 3 / 5; }
+.fur-share-grid img:nth-child(3) { aspect-ratio: 3 / 5; }
+
+/* Shop footer: 4 columns, underline newsletter. */
+.fur-footer { border-top: 1px solid var(--d-line); padding: 48px 0 0; background: #fff; }
+.fur-footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.4fr; gap: 32px; }
+.fur-footer-brand { font-size: 24px; font-weight: 700; color: #000; margin-bottom: 24px; }
+.fur-footer-grid p { font-size: 16px; line-height: 1.6; color: var(--d-muted); margin-bottom: 8px; }
+.fur-footer-title { font-size: 16px; font-weight: 500; color: var(--d-muted); margin-bottom: 24px; }
+.fur-footer-links { list-style: none; padding: 0; margin: 0; }
+.fur-footer-links li { margin-bottom: 16px; font-size: 16px; color: #000; }
+.fur-footer-links a { color: #000; text-decoration: none; }
+.fur-footer-links a:hover { text-decoration: underline; }
+.fur-news { display: flex; gap: 12px; align-items: flex-end; }
+.fur-news input {
+  flex: 1; border: none; border-bottom: 1px solid #000; border-radius: 0;
+  padding: 6px 0; font-size: 14px; background: transparent; min-width: 0;
+}
+.fur-news input:focus { outline: none; border-bottom-color: var(--d-accent); }
+.fur-news button {
+  background: none; border: none; border-bottom: 1px solid #000; border-radius: 0;
+  padding: 6px 0; font-size: 14px; font-weight: 500; text-transform: uppercase;
+  cursor: pointer; white-space: nowrap;
+}
+.fur-news button:hover { color: var(--d-accent); border-bottom-color: var(--d-accent); }
+.fur-footer-bottom { border-top: 1px solid var(--d-line); margin-top: 48px; }
+.fur-footer-bottom-inner { display: flex; justify-content: space-between; gap: 16px; padding: 32px 0; font-size: 16px; }
+.fur-footer-bottom-inner a { color: #000; }
+
+@media (max-width: 1000px) {
+  .fur-grid { grid-template-columns: repeat(2, 1fr); }
+  .fur-inspo { grid-template-columns: 1fr; }
+  .fur-footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 860px) {
+  .fur-hero { min-height: 0; }
+  .fur-hero-media { position: relative; height: 320px; }
+  .fur-hero-card { float: none; margin: 0 auto; width: 100%; max-width: 640px; padding: 32px 24px; }
+  .fur-hero-card h1 { font-size: 36px; }
+  .fur-range-grid { grid-template-columns: 1fr; }
+  .fur-share-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .fur-grid { grid-template-columns: 1fr; }
+  .fur-footer-grid { grid-template-columns: 1fr; }
+  .fur-btn { padding: 16px 32px; }
+}

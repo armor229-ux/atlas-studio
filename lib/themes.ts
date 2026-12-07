@@ -93,15 +93,19 @@ export const THEMES: Record<string, DemoTheme> = {
     model: "bistrofeast",
   },
   zina: {
-    bg: "#f9f1e7",
-    ink: "#242424",
-    muted: "#7a6f63",
-    line: "#ead9c2",
+    /* Furniro (ThemeWagon) exact design tokens, from the template's own
+       published design (Poppins; gold #b88e2f; cream #fff3e3 / #f9f1e7;
+       card grey #f4f5f7; ink #3a3a3a; muted grey #9f9f9f / #898989;
+       discount red #e97171; new teal #2ec1ac; sharp corners). */
+    bg: "#ffffff",
+    ink: "#3a3a3a",
+    muted: "#9f9f9f",
+    line: "#d9d9d9",
     accent: "#b88e2f",
-    accent2: "#d9480f",
+    accent2: "#e97171",
     soft: "#fff3e3",
-    surface: "#ffffff",
-    radius: "4px",
+    surface: "#f4f5f7",
+    radius: "0px",
     headFont: "sans",
     hero: "full",
     sections: "cards",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import type { Demo } from "@/lib/demos";
 import { useLang } from "./LanguageProvider";
 
@@ -36,6 +36,17 @@ export default function BookingForm({ demo }: { demo: Demo }) {
   const [error, setError] = useState("");
 
   const item = demo.bookingItems.find((i) => i.key === itemKey) ?? demo.bookingItems[0];
+
+  /* Furniro "Add to cart" on a product card pre-selects that product
+     here (same form, same order flow — the card just jumps to it). */
+  useEffect(() => {
+    const onAdd = (e: Event) => {
+      const d = (e as CustomEvent<{ slug?: string; itemKey?: string }>).detail;
+      if (d?.slug === demo.slug && d?.itemKey) setItemKey(d.itemKey);
+    };
+    window.addEventListener("atlas:add-to-order", onAdd);
+    return () => window.removeEventListener("atlas:add-to-order", onAdd);
+  }, [demo.slug]);
 
   // Client-side preview only — the server recomputes the authoritative total.
   const preview = useMemo(() => {

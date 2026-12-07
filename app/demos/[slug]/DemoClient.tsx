@@ -22,6 +22,15 @@ function imgPool(demo: Demo): string[] {
   return [demo.image, ...demo.gallery];
 }
 
+/** Furniro "Add to cart": pre-selects the product in the order form and
+    scrolls to it — the card and the form are one basket flow. */
+function addToOrder(demo: Demo, itemKey: string) {
+  window.dispatchEvent(
+    new CustomEvent("atlas:add-to-order", { detail: { slug: demo.slug, itemKey } }),
+  );
+  document.querySelector("#book")?.scrollIntoView({ behavior: "smooth" });
+}
+
 function SectionList({
   demo,
   sections,
@@ -51,25 +60,39 @@ function SectionList({
     visible += items.length;
     const key = `${s.title}-${n}`;
 
-    /* Ateiler Shop (fashion e-commerce): editorial product grid — big
-       3:4 photos, name + price, no boxes. The first product is the
-       lookbook hero piece: full-width, wide photo. */
+    /* Furniro (Zina): the template's own shop — "Our Products", a
+       4-column grid of #f4f5f7 cards (name + price, Poppins), with a
+       dark hover overlay and a working "Add to cart" that pre-selects
+       the product in the order form below. No discount badges: Zina
+       has no discounts in its data, so none are invented. */
     if (theme.model === "furniro") {
       return (
-        <div key={key} id={id} className="menu-section">
-          <h2>{s.title}</h2>
-          <div className="zara-grid">
-            {items.map((it, i) => (
-              <article key={it.name} className="zara-card">
-                <div className="zara-media">
-                  <Image src={pic(i)} alt={it.name} width={800} height={1067} />
-                </div>
-                <div className="zara-info">
-                  <span className="mname">{it.name}</span>
-                  {it.price > 0 ? <span className="mprice">{it.price.toLocaleString()} MAD</span> : null}
-                </div>
-              </article>
-            ))}
+        <div key={key} id={id} className="menu-section fur-products">
+          <h2>{tr("demo.furniro.products")}</h2>
+          <div className="fur-grid">
+            {items.map((it, i) => {
+              const itemKey = demo.bookingItems[i]?.key ?? "";
+              return (
+                <article key={it.name} className="fur-card">
+                  <div className="fur-media">
+                    <Image src={pic(i)} alt={it.name} width={800} height={845} />
+                    <div className="fur-overlay">
+                      <button
+                        type="button"
+                        className="fur-add"
+                        onClick={() => addToOrder(demo, itemKey)}
+                      >
+                        {tr("demo.furniro.addCart")}
+                      </button>
+                    </div>
+                  </div>
+                  <div className="fur-info">
+                    <span className="mname">{it.name}</span>
+                    {it.price > 0 ? <span className="mprice">{it.price.toLocaleString()} MAD</span> : null}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       );
@@ -573,7 +596,6 @@ function darCounts(demo: Demo) {
     hours, location, dishes and prices. */
 function BistroHero({ demo }: { demo: Demo }) {
   const { tr } = useLang();
-  const { dishes, courses, daysOpen } = darCounts(demo);
   const specials = (demo.sections ?? []).slice(0, 3).map((s) => s.items[0]).filter(Boolean);
   const city = demo.location.split(",").pop()?.trim() ?? "";
   const words = demo.name.split(" ");
@@ -602,20 +624,6 @@ function BistroHero({ demo }: { demo: Demo }) {
               {tr("demo.nav.viewMenu")} →
             </button>
           </div>
-          <dl className="tv-sig__facts">
-            <div>
-              <dt>{tr("demo.facts.dishes")}</dt>
-              <dd>{dishes}</dd>
-            </div>
-            <div>
-              <dt>{tr("demo.facts.courses")}</dt>
-              <dd>{courses}</dd>
-            </div>
-            <div>
-              <dt>{tr("demo.facts.days")}</dt>
-              <dd>{daysOpen}</dd>
-            </div>
-          </dl>
         </div>
         <figure className="tv-sig__art">
           <Image src={demo.image} alt={`${demo.name} — ${demo.category}`} width={900} height={1125} priority />
@@ -652,7 +660,7 @@ function BistroFeatures({ demo }: { demo: Demo }) {
     { n: "01", title: tr("demo.nav.menu"), text: `${dishes} ${tr("demo.facts.dishes").toLowerCase()} · ${courses} ${tr("demo.facts.courses").toLowerCase()}` },
     { n: "02", title: tr("demo.hours"), text: demo.hours },
     { n: "03", title: tr("demo.location"), text: demo.location },
-    { n: "04", title: tr("demo.nav.book"), text: demo.tagline },
+    { n: "04", title: tr("demo.nav.book"), text: tr("demo.bookDesc") },
   ];
   return (
     <section className="tv-features">
@@ -838,7 +846,7 @@ function BistroFooter({ demo, navLinks }: { demo: Demo; navLinks: { href: string
                 required
               />
               <button className="btn" type="submit">
-                {tr("demo.search.go")}
+                {tr("demo.subscribe")}
               </button>
             </form>
           )}
@@ -849,6 +857,166 @@ function BistroFooter({ demo, navLinks }: { demo: Demo; navLinks: { href: string
           <p>
             © 2026 {demo.name} — {demo.tagline}
           </p>
+          <p>
+            <Link href="/#demos">{tr("demo.byAtlas")}</Link> · <Link href="/#demos">{tr("demo.allDemos")}</Link>
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+/** Furniro hero: full-width lifestyle photo with the beige "New Arrival"
+    card on the right — Zina's own tagline and description inside it. */
+function FurniroHero({ demo }: { demo: Demo }) {
+  const { tr } = useLang();
+  return (
+    <section className="fur-hero" id="hero">
+      <div className="fur-hero-media">
+        <Image src={demo.image} alt={`${demo.name} — ${demo.category}`} width={1600} height={900} priority />
+      </div>
+      <div className="fur-hero-card">
+        <p className="fur-eyebrow">{tr("demo.furniro.new")}</p>
+        <h1>{demo.tagline}</h1>
+        <p>{demo.description}</p>
+        <a href="#menu" className="btn fur-btn">
+          {tr("demo.nav.viewShop")}
+        </a>
+      </div>
+    </section>
+  );
+}
+
+/** Furniro "Browse The Range": three cards from Zina's own first three
+    products, with the demo's own gallery photos. */
+function FurniroRange({ demo }: { demo: Demo }) {
+  const { tr } = useLang();
+  const pool = imgPool(demo);
+  const range = (demo.sections?.[0]?.items ?? []).slice(0, 3);
+  return (
+    <section className="fur-range">
+      <div className="wrap">
+        <h2>{tr("demo.furniro.range")}</h2>
+        <p className="fur-sub">{tr("demo.furniro.rangeSub")}</p>
+        <div className="fur-range-grid">
+          {range.map((it, i) => (
+            <a key={it.name} href="#menu" className="fur-range-card">
+              <div className="fur-range-media">
+                <Image src={pool[(i + 1) % pool.length]} alt={it.name} width={800} height={1000} />
+              </div>
+              <h3>{it.name}</h3>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Furniro inspiration panel: cream block with Zina's delivery note and
+    an Explore link, beside two of the demo's own photos. */
+function FurniroInspo({ demo }: { demo: Demo }) {
+  const { tr } = useLang();
+  const pool = imgPool(demo);
+  return (
+    <section className="fur-inspo">
+      <div className="fur-inspo-text">
+        <h2>{tr("demo.furniro.inspo")}</h2>
+        <p>{demo.note}</p>
+        <a href="#gallery" className="btn fur-btn">
+          {tr("demo.furniro.explore")}
+        </a>
+      </div>
+      <div className="fur-inspo-media">
+        <Image src={pool[1]} alt={demo.name} width={800} height={1000} />
+        <Image src={pool[2]} alt={demo.name} width={800} height={1000} />
+      </div>
+    </section>
+  );
+}
+
+/** Furniro "Share your setup": the demo's own photos as a collage under
+    the shop's hashtag. Replaces the generic gallery for Zina. */
+function FurniroShare({ demo }: { demo: Demo }) {
+  const { tr } = useLang();
+  const pool = imgPool(demo);
+  return (
+    <section className="fur-share" id="gallery">
+      <div className="wrap">
+        <p className="fur-eyebrow">{tr("demo.furniro.share")}</p>
+        <h2>#{demo.name}</h2>
+        <div className="fur-share-grid">
+          {pool.slice(0, 4).map((src, i) => (
+            <Image key={i} src={src} alt={`${demo.name} photo ${i + 1}`} width={800} height={1000} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Furniro footer: brand + address, Links, Help, and a newsletter box
+    (local-only: it just confirms, it sends nothing). */
+function FurniroFooter({ demo, navLinks }: { demo: Demo; navLinks: { href: string; label: string }[] }) {
+  const { tr } = useLang();
+  const [email, setEmail] = useState("");
+  const [done, setDone] = useState(false);
+  return (
+    <footer className="fur-footer">
+      <div className="wrap fur-footer-grid">
+        <div>
+          <p className="fur-footer-brand">{demo.name}.</p>
+          <p>{demo.location}</p>
+          <p>{demo.hours}</p>
+        </div>
+        <div>
+          <p className="fur-footer-title">{tr("demo.furniro.links")}</p>
+          <ul className="fur-footer-links">
+            {navLinks.map((l) => (
+              <li key={l.href + l.label}>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+            <li>
+              <a href="#book">{tr("demo.nav.book")}</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p className="fur-footer-title">{tr("demo.furniro.help")}</p>
+          <ul className="fur-footer-links">
+            <li>{demo.note}</li>
+            <li>{tr("demo.freeDelivery")}</li>
+          </ul>
+        </div>
+        <div>
+          <p className="fur-footer-title">{tr("demo.furniro.news")}</p>
+          {done ? (
+            <p>{tr("demo.subscribed")}</p>
+          ) : (
+            <form
+              className="fur-news"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (email.trim()) setDone(true);
+              }}
+            >
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder={tr("demo.email")}
+                aria-label={tr("demo.email")}
+                required
+              />
+              <button type="submit">{tr("demo.subscribe")}</button>
+            </form>
+          )}
+        </div>
+      </div>
+      <div className="fur-footer-bottom">
+        <div className="wrap fur-footer-bottom-inner">
+          <p>© 2026 {demo.name} — {demo.tagline}</p>
           <p>
             <Link href="/#demos">{tr("demo.byAtlas")}</Link> · <Link href="/#demos">{tr("demo.allDemos")}</Link>
           </p>
@@ -912,7 +1080,9 @@ export default function DemoClient({ demo }: { demo: Demo }) {
     "--d-head":
       theme.model === "bistrofeast"
         ? "var(--font-grotesk), 'Space Grotesk', system-ui, sans-serif"
-        : theme.headFont === "serif"
+        : theme.model === "furniro"
+          ? "var(--font-poppins), 'Poppins', system-ui, sans-serif"
+          : theme.headFont === "serif"
           ? "var(--font-serif), 'Playfair Display', Georgia, serif"
           : "var(--font-body), 'Source Sans 3', system-ui, sans-serif",
   } as CSSProperties;
@@ -1005,9 +1175,12 @@ export default function DemoClient({ demo }: { demo: Demo }) {
       </header>
 
       {/* Bistrofeast signature hero (dark split + Tonight's board strip).
-          All other demos keep the full-bleed hero below. */}
+          Furniro hero (photo + beige New Arrival card). All other demos
+          keep the full-bleed hero below. */}
       {theme.model === "bistrofeast" ? (
         <BistroHero demo={demo} />
+      ) : theme.model === "furniro" ? (
+        <FurniroHero demo={demo} />
       ) : (
       <section className="demo-hero">
         <div className="demo-hero-media">
@@ -1142,13 +1315,16 @@ export default function DemoClient({ demo }: { demo: Demo }) {
       ) : null}
 
       {/* Bistrofeast: features + about split + stats band, in the
-          template's order. All other demos keep the generic About strip. */}
+          template's order. Furniro: Browse The Range instead of an About
+          strip. All other demos keep the generic About strip. */}
       {theme.model === "bistrofeast" ? (
         <>
           <BistroFeatures demo={demo} />
           <BistroAbout demo={demo} />
           <BistroStats demo={demo} />
         </>
+      ) : theme.model === "furniro" ? (
+        <FurniroRange demo={demo} />
       ) : (
       <section className="demo-about">
         <div className="wrap demo-about-inner">
@@ -1248,7 +1424,13 @@ export default function DemoClient({ demo }: { demo: Demo }) {
       {theme.model === "medicare" ? <TeamSection demo={demo} /> : null}
       {theme.model === "medicare" ? <FactsStrip items={goodToKnow} /> : null}
 
-      {/* Gallery. */}
+      {/* Furniro: inspiration panel after the products. */}
+      {theme.model === "furniro" ? <FurniroInspo demo={demo} /> : null}
+
+      {/* Gallery — Furniro's Share-your-setup collage for Zina. */}
+      {theme.model === "furniro" ? (
+        <FurniroShare demo={demo} />
+      ) : (
       <section className="demo-gallery-sec" id="gallery">
         <div className="wrap">
           <p className="label">{demo.category}</p>
@@ -1260,6 +1442,7 @@ export default function DemoClient({ demo }: { demo: Demo }) {
           </div>
         </div>
       </section>
+      )}
 
       {/* Bistrofeast "Join us" banner — before Visit + booking. */}
       {theme.model === "bistrofeast" ? <BistroCta demo={demo} /> : null}
@@ -1288,9 +1471,12 @@ export default function DemoClient({ demo }: { demo: Demo }) {
       </section>
 
       {/* The business's own footer — Bistrofeast's dark 4-column footer
-          for Dar, the generic footer for everyone else. */}
+          for Dar, Furniro's shop footer for Zina, the generic footer for
+          everyone else. */}
       {theme.model === "bistrofeast" ? (
         <BistroFooter demo={demo} navLinks={navLinks} />
+      ) : theme.model === "furniro" ? (
+        <FurniroFooter demo={demo} navLinks={navLinks} />
       ) : (
       <footer className="demo-footer">
         <div className="wrap demo-footer-inner">
