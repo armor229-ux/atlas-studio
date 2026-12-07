@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { LANGS } from "@/lib/i18n";
 import { useLang } from "./LanguageProvider";
 
@@ -17,6 +18,10 @@ export function Logo({ size = 34 }: { size?: number }) {
 
 export default function Navbar() {
   const { lang, setLang, tr } = useLang();
+  const pathname = usePathname();
+  // Demo pages are real websites of their own: they carry their own
+  // navigation, so the Atlas agency bar stays out of the way there.
+  if (pathname?.startsWith("/demos/")) return null;
   return (
     <header className="topbar">
       <div className="wrap topbar-inner">

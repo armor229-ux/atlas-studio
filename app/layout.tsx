@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Source_Sans_3, IBM_Plex_Mono, Amiri, Noto_Sans_Arabic } from "next/font/google";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import "./globals.css";
 
@@ -23,18 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <LanguageProvider>
           <Navbar />
           <main>{children}</main>
-          <footer>
-            <div className="wrap foot-grid">
-              <div>
-                <strong>Atlas Studio</strong>
-                <p>Web design studio — Fès, Morocco.</p>
-              </div>
-              <div>
-                <p>Phone — Number coming soon</p>
-                <p>Email — Email coming soon</p>
-              </div>
-            </div>
-          </footer>
+          <Footer />
         </LanguageProvider>
       </body>
     </html>
