@@ -143,6 +143,76 @@ main { padding-top: 56px; }
 .demo-hero.dark { background: #141210; color: #f5f0e8; }
 .demo-hero.dark .label, .demo-hero.dark p { color: #b8b0a4; }
 .demo-hero.dark section { border-top-color: #2a2622; }
+
+/* ---- Per-demo themes: each demo page paints itself with its own colours,
+   mood and layout via --d-* variables set in DemoClient. The Atlas site
+   chrome (navbar, home, prices, footer) is untouched. ---- */
+.demo-page { background: var(--d-bg); color: var(--d-ink); }
+.demo-page section { border-top: none; padding-top: 64px; }
+.demo-page .label { color: var(--d-muted); }
+.demo-page p { color: inherit; }
+.demo-page h1, .demo-page h2, .demo-page h3 { font-family: var(--d-head); color: var(--d-ink); }
+.demo-page.head-upper h1, .demo-page.head-upper h2 { text-transform: uppercase; font-weight: 900; letter-spacing: 0.02em; }
+.demo-page .lede { color: var(--d-muted); }
+.demo-page .hero-img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border: 1px solid var(--d-line); border-radius: var(--d-radius); }
+.demo-page .info-box { border: 1px solid var(--d-line); background: var(--d-surface); border-radius: var(--d-radius); }
+.demo-page .info-box p { color: var(--d-ink); }
+.demo-page .info-box .label { color: var(--d-muted); }
+.demo-page .gallery img { border: 1px solid var(--d-line); border-radius: var(--d-radius); }
+.demo-page .menu-item { border-bottom-color: var(--d-line); }
+.demo-page .menu-item .mdesc { color: var(--d-muted); }
+.demo-page .mprice { color: var(--d-accent); font-weight: 700; }
+.demo-page .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.demo-page .menu-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.demo-page .menu-card {
+  border: 1px solid var(--d-line); background: var(--d-surface);
+  border-radius: var(--d-radius); padding: 18px 20px;
+}
+.demo-page .menu-card .mname { font-weight: 700; }
+.demo-page .menu-card .mdesc { color: var(--d-muted); font-size: 14px; }
+.demo-page .menu-card .mprice { display: block; margin-top: 10px; font-size: 20px; }
+.demo-page.sec-tiles .menu-card { border-inline-start: 5px solid var(--d-accent); border-radius: var(--d-radius); }
+.demo-page.sec-tiles .menu-card .mname { text-transform: uppercase; letter-spacing: 0.03em; }
+.demo-page .btn { background: var(--d-accent); border-color: var(--d-accent); border-radius: var(--d-radius); }
+.demo-page .btn:hover { background: var(--d-accent2); border-color: var(--d-accent2); }
+.demo-page .btn.ghost { background: transparent; color: var(--d-ink); border-color: var(--d-ink); }
+.demo-page.btn-square .btn { border-radius: 0; }
+.demo-page.btn-slant .btn { border-radius: 0; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); padding-inline: 34px; }
+.demo-page .field input, .demo-page .field select, .demo-page .field textarea {
+  background: var(--d-surface); border-color: var(--d-line); color: var(--d-ink); border-radius: var(--d-radius);
+}
+.demo-page .field input:focus, .demo-page .field select:focus, .demo-page .field textarea:focus {
+  outline-color: var(--d-accent); border-color: var(--d-accent);
+}
+.demo-page .field label { color: var(--d-ink); }
+.demo-page .confirm { border-color: var(--d-line); border-inline-start-color: var(--d-accent); background: var(--d-soft); }
+.demo-page .confirm h3 { color: var(--d-ink); }
+.demo-page .mono { color: var(--d-muted); }
+.demo-page .error { color: #ff6b6b; }
+
+/* Hero layouts */
+.hero-split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.hero-split .hero-img { aspect-ratio: 4 / 3; }
+.hero-center { text-align: center; }
+.hero-center .lede { margin-inline: auto; }
+.hero-center .hero-img { max-width: 920px; margin-inline: auto; }
+.hero-band { margin-bottom: 28px; }
+.hero-band-inner { background: var(--d-accent); color: #fff; padding: 44px 32px; border-radius: var(--d-radius); }
+.hero-band-inner h1 { color: #fff; }
+.hero-band-inner .label, .hero-band-inner .lede, .hero-band-inner p { color: rgba(255, 255, 255, 0.88); }
+.hero-band-inner a { color: #fff; }
+
+/* Gallery layouts */
+.gal-arch .gallery img { border-radius: 180px 180px var(--d-radius) var(--d-radius); aspect-ratio: 3 / 4; }
+.gal-wide2 .gallery { grid-template-columns: 1fr 1fr; }
+.gal-wide2 .gallery img { aspect-ratio: 16 / 10; }
+.gal-strip .gallery { grid-template-columns: repeat(4, 1fr); }
+.gal-strip .gallery img { aspect-ratio: 1 / 1; }
+
+/* Home catalog: each card carries its demo's accent colour */
+.demo-card .thumb-accent { height: 6px; background: var(--card-accent, var(--accent)); }
+.demo-card h3 .arrow { color: var(--card-accent, var(--accent)); }
+
 .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
 .info-box { border: 1px solid var(--line); padding: 20px 22px; }
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }

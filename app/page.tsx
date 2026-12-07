@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type CSSProperties, type FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { DEMOS, PLANS } from "@/lib/demos";
+import { getTheme } from "@/lib/themes";
 import { useLang } from "@/components/LanguageProvider";
 
 export default function HomePage() {
@@ -58,10 +59,16 @@ export default function HomePage() {
           <p>{tr("catalog.sub")}</p>
           <div className="demo-grid">
             {DEMOS.map((d, i) => (
-              <Link key={d.slug} href={`/demos/${d.slug}`} className="demo-card">
+              <Link
+                key={d.slug}
+                href={`/demos/${d.slug}`}
+                className="demo-card"
+                style={{ "--card-accent": getTheme(d.slug).accent } as CSSProperties}
+              >
                 <div className="thumb">
                   <Image src={d.image} alt={`${d.name} — ${d.category}`} width={800} height={600} />
                 </div>
+                <div className="thumb-accent" aria-hidden="true" />
                 <p className="mono" style={{ marginTop: 12 }}>
                   {String(i + 1).padStart(2, "0")} — {d.category} · {d.style}
                 </p>
