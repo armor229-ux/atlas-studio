@@ -37,6 +37,13 @@ export interface DemoTheme {
   gallery: GalleryLayout;
   /** button shape */
   button: "pill" | "square" | "slant";
+  /** how the content sections render: dotted-leader menu board, product
+      cards, editorial listing cards, or bold tiles (researched patterns) */
+  menu: "leaders" | "cards" | "tiles" | "listings";
+  /** scrolling promo strip under the hero (fast-food / shop / juice-bar pattern) */
+  strip: boolean;
+  /** quick-facts bar under the hero: hours + location + Book (hotel / restaurant / travel pattern) */
+  heroBar: boolean;
 }
 
 export const THEMES: Record<string, DemoTheme> = {
@@ -55,6 +62,9 @@ export const THEMES: Record<string, DemoTheme> = {
     sections: "rows",
     gallery: "grid3",
     button: "pill",
+    menu: "leaders",
+    strip: false,
+    heroBar: true,
   },
   zina: {
     bg: "#ffffff",
@@ -67,10 +77,13 @@ export const THEMES: Record<string, DemoTheme> = {
     surface: "#ffffff",
     radius: "14px",
     headFont: "sans",
-    hero: "split",
+    hero: "full",
     sections: "cards",
     gallery: "grid3",
     button: "pill",
+    menu: "cards",
+    strip: true,
+    heroBar: false,
   },
   "cafe-ambre": {
     bg: "#faf3e7",
@@ -87,6 +100,9 @@ export const THEMES: Record<string, DemoTheme> = {
     sections: "rows",
     gallery: "grid3",
     button: "pill",
+    menu: "leaders",
+    strip: false,
+    heroBar: true,
   },
   "riad-jasmin": {
     bg: "#fdf9ef",
@@ -99,10 +115,13 @@ export const THEMES: Record<string, DemoTheme> = {
     surface: "#fffdf6",
     radius: "8px",
     headFont: "serif",
-    hero: "split",
+    hero: "full",
     sections: "cards",
     gallery: "arch",
     button: "pill",
+    menu: "listings",
+    strip: false,
+    heroBar: true,
   },
   douceur: {
     bg: "#fffaf5",
@@ -119,6 +138,9 @@ export const THEMES: Record<string, DemoTheme> = {
     sections: "cards",
     gallery: "grid3",
     button: "pill",
+    menu: "cards",
+    strip: true,
+    heroBar: false,
   },
   "snack-atlas": {
     bg: "#1c1a17",
@@ -136,6 +158,9 @@ export const THEMES: Record<string, DemoTheme> = {
     sections: "tiles",
     gallery: "strip",
     button: "slant",
+    menu: "tiles",
+    strip: true,
+    heroBar: true,
   },
   "velvet-blade": {
     bg: "#1a130f",
@@ -152,6 +177,9 @@ export const THEMES: Record<string, DemoTheme> = {
     sections: "rows",
     gallery: "grid3",
     button: "pill",
+    menu: "leaders",
+    strip: false,
+    heroBar: false,
   },
   "maison-atlas": {
     bg: "#fbf8f1",
@@ -168,6 +196,9 @@ export const THEMES: Record<string, DemoTheme> = {
     sections: "cards",
     gallery: "wide2",
     button: "square",
+    menu: "listings",
+    strip: false,
+    heroBar: true,
   },
   "clinique-nour": {
     bg: "#ffffff",
@@ -184,6 +215,9 @@ export const THEMES: Record<string, DemoTheme> = {
     sections: "cards",
     gallery: "grid3",
     button: "pill",
+    menu: "cards",
+    strip: false,
+    heroBar: true,
   },
   "pulse-club": {
     bg: "#14161a",
@@ -201,6 +235,9 @@ export const THEMES: Record<string, DemoTheme> = {
     sections: "tiles",
     gallery: "strip",
     button: "square",
+    menu: "tiles",
+    strip: true,
+    heroBar: true,
   },
   "sahara-atlas-travel": {
     bg: "#f6ead3",
@@ -217,6 +254,9 @@ export const THEMES: Record<string, DemoTheme> = {
     sections: "cards",
     gallery: "wide2",
     button: "pill",
+    menu: "listings",
+    strip: false,
+    heroBar: true,
   },
 };
 
@@ -236,6 +276,9 @@ export const DEFAULT_THEME: DemoTheme = {
   sections: "rows",
   gallery: "grid3",
   button: "pill",
+  menu: "cards",
+  strip: false,
+  heroBar: false,
 };
 
 export function getTheme(slug: string): DemoTheme {

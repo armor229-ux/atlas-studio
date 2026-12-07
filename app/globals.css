@@ -326,3 +326,125 @@ footer .foot-grid { display: flex; justify-content: space-between; gap: 32px; fl
   .demo-about-inner, .demo-visit-inner { grid-template-columns: 1fr; }
   .demo-nav-cta { display: none; }
 }
+
+/* ---- Premium redesign (research-first, 2026-12-07): patterns from the
+   best sites per category — Canlis/Atomix (fine dining), Shopify Prestige/
+   Impulse (fashion shop), Ceremony/Blue Bottle (cafe), Aman/Leela (hotel),
+   Magnolia/Milk Bar (bakery), Shake Shack (fast food), Grand Noir (salon),
+   The Agency/Sotheby's (luxury real estate), One Medical/Mayo (clinic),
+   Equinox/Gymsite (gym), Intrepid/Much Better Adventures (travel).
+   Design inspiration only; no copied text or images. ---- */
+.demo-page .wrap { max-width: 1240px; }
+.demo-page section { padding: 96px 0; }
+.demo-page h2 { font-size: clamp(34px, 4.4vw, 52px); letter-spacing: -0.015em; }
+.demo-page .menu-section { margin-top: 56px; }
+.demo-page .menu-section > h2::after {
+  content: ""; display: block; width: 64px; height: 2px;
+  background: var(--d-accent); margin-top: 14px;
+}
+.demo-page .menu-section .label, .demo-page section > .wrap > .label { display: block; margin-bottom: 10px; }
+
+/* Nav: premium — taller, tracked uppercase links, refined brand mark */
+.demo-nav-inner { min-height: 72px; }
+.demo-brand-mark { width: 42px; height: 42px; font-size: 22px; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35); }
+.demo-links a { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; padding-bottom: 4px; border-bottom: 2px solid transparent; }
+.demo-links a:hover { border-bottom-color: var(--d-accent); }
+.demo-nav-cta { padding: 10px 22px; box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+
+/* Hero: taller, stronger shade, kicker rules, bigger type, lifted buttons */
+.demo-page .demo-hero { min-height: 88vh; }
+.demo-hero-shade { background: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.38) 50%, rgba(0,0,0,0.78) 100%); }
+.demo-hero-kicker { display: inline-flex; align-items: center; gap: 14px; }
+.demo-hero-kicker::before, .demo-hero-kicker::after { content: ""; width: 44px; height: 1px; background: rgba(255,255,255,0.7); }
+.demo-hero-content h1 { letter-spacing: -0.02em; }
+.demo-hero-content .lede { font-size: 23px; }
+.demo-hero-content .btn { padding: 15px 32px; font-size: 17px; box-shadow: 0 10px 26px rgba(0,0,0,0.28); }
+.demo-hero-content .btn.ghost { backdrop-filter: blur(6px); background: rgba(255,255,255,0.08); }
+
+/* Promo strip: scrolling band (Shake Shack / cafe marquee pattern) */
+.demo-strip { background: var(--d-accent); color: #fff; overflow: hidden; padding: 12px 0; }
+.demo-strip-track { display: flex; white-space: nowrap; width: max-content; animation: demo-strip-scroll 36s linear infinite; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 14px; }
+.demo-strip-track span { padding-inline-end: 8px; }
+@keyframes demo-strip-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Quick-facts bar under the hero (Aman / Leela booking-bar pattern) */
+.demo-herobar { background: var(--d-surface); border-bottom: 1px solid var(--d-line); padding: 22px 0; }
+.demo-herobar-inner { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 32px; align-items: center; }
+.demo-herobar-inner p { margin: 0; font-size: 15px; }
+.demo-herobar-inner .label { margin-bottom: 2px; }
+.demo-herobar .btn { white-space: nowrap; }
+
+/* About: editorial — large description, refined card */
+.demo-about-inner { gap: 64px; }
+.demo-about-inner > div:first-child p:last-child { font-size: 20px; line-height: 1.7; color: var(--d-muted); }
+.demo-about-card { padding: 30px 32px; box-shadow: 0 14px 34px rgba(0,0,0,0.10); border-top: 4px solid var(--d-accent); }
+
+/* Dotted-leader menu board (fine dining / salon / cafe pattern) */
+.menu-leader { align-items: baseline; padding: 18px 0; }
+.menu-leader .mname { font-family: var(--d-head); font-size: 19px; }
+.menu-leader .leader { flex: 1; border-bottom: 1px dotted var(--d-muted); transform: translateY(-4px); min-width: 24px; }
+.menu-leader .mprice { font-family: var(--d-head); font-size: 20px; }
+
+/* Editorial listing cards (luxury real estate / hotel / travel pattern) */
+.menu-listings { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 8px; }
+.menu-listing {
+  border: 1px solid var(--d-line); background: var(--d-surface); border-radius: var(--d-radius);
+  padding: 26px 28px; display: flex; flex-direction: column; gap: 18px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06); transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.menu-listing:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,0.12); }
+.menu-listing .mname { font-family: var(--d-head); font-size: 23px; line-height: 1.25; }
+.menu-listing .mdesc { font-size: 15px; margin-top: 6px; }
+.listing-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-top: 1px solid var(--d-line); padding-top: 16px; }
+.listing-foot .mprice { font-family: var(--d-head); font-size: 28px; }
+.listing-cta { color: var(--d-accent); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.listing-cta:hover { text-decoration: underline; }
+
+/* Product / service cards: hover lift + shadow (Prestige / salon pattern) */
+.demo-page .menu-card { padding: 22px 24px; box-shadow: 0 6px 20px rgba(0,0,0,0.05); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.demo-page .menu-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(0,0,0,0.12); }
+.demo-page .menu-card .mname { font-size: 18px; }
+.demo-page .menu-card .mprice { font-family: var(--d-head); font-size: 22px; }
+.demo-page.sec-tiles .menu-card { border-inline-start-width: 6px; padding: 24px 26px; }
+.demo-page.sec-tiles .menu-card .mprice { font-size: 24px; }
+
+/* Gallery: editorial mosaic — first photo large, hover zoom */
+.demo-gallery-sec .gallery img { transition: transform 0.4s ease; box-shadow: 0 10px 28px rgba(0,0,0,0.10); }
+.demo-gallery-sec .gallery img:hover { transform: scale(1.03); }
+.gal-grid3 .gallery, .demo-gallery-sec .gallery { grid-template-columns: repeat(6, 1fr); }
+.gal-grid3 .gallery img:first-child, .demo-gallery-sec .gallery img:first-child { grid-column: span 4; grid-row: span 2; aspect-ratio: 16 / 10; }
+.gal-grid3 .gallery img:not(:first-child), .demo-gallery-sec .gallery img:not(:first-child) { grid-column: span 2; aspect-ratio: 16 / 10; }
+.gal-arch .gallery img:first-child { grid-column: span 4; }
+.gal-wide2 .gallery img:first-child { grid-column: span 1; }
+.gal-strip .gallery img:first-child { grid-column: span 1; aspect-ratio: 1 / 1; }
+
+/* Booking box: premium panel, sticky on desktop */
+.demo-book-box { padding: 32px 34px; box-shadow: 0 18px 44px rgba(0,0,0,0.12); border-top: 4px solid var(--d-accent); }
+.demo-book-box .btn { width: 100%; padding: 14px 26px; font-size: 17px; }
+.demo-visit .info-box { padding: 24px 26px; }
+
+/* Footer: larger brand, tracked links */
+.demo-footer { padding: 72px 0 80px; }
+.demo-footer-brand { font-size: 34px; }
+.demo-footer-links a { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+
+@media (max-width: 860px) {
+  .demo-herobar-inner { grid-template-columns: 1fr; gap: 14px; }
+  .menu-listings { grid-template-columns: 1fr; }
+  .gal-grid3 .gallery, .demo-gallery-sec .gallery { grid-template-columns: 1fr; }
+  .gal-grid3 .gallery img:first-child, .demo-gallery-sec .gallery img:first-child,
+  .gal-grid3 .gallery img:not(:first-child), .demo-gallery-sec .gallery img:not(:first-child) { grid-column: auto; grid-row: auto; aspect-ratio: 16 / 10; }
+  .demo-page section { padding: 64px 0; }
+}
+
+/* Fix: band-hero kicker pill must stay compact (no full-width bar). */
+.hero-band .demo-hero-kicker::before, .hero-band .demo-hero-kicker::after { display: none; }
+.hero-band .demo-hero-kicker { width: fit-content; }
+.demo-hero-kicker { width: fit-content; }
+
+/* Hero kicker/meta readable on bright photos. */
+.demo-hero-kicker, .demo-hero-meta { text-shadow: 0 1px 10px rgba(0,0,0,0.65); }
+
+/* Kicker scrim pill (all heroes except the band hero, which has its own accent pill). */
+.demo-page:not(.hero-band) .demo-hero-kicker { background: rgba(0,0,0,0.42); color: #fff; padding: 7px 16px; border-radius: 999px; backdrop-filter: blur(4px); }
+.demo-page:not(.hero-band) .demo-hero-kicker::before, .demo-page:not(.hero-band) .demo-hero-kicker::after { display: none; }

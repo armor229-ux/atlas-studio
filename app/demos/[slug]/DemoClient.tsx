@@ -30,7 +30,35 @@ function SectionList({ sections, theme }: { sections: MenuSection[]; theme: Demo
         return (
           <div key={`${s.title}-${n}`} id={id} className="menu-section">
             <h2>{s.title}</h2>
-            {theme.sections === "rows" ? (
+            {theme.menu === "leaders" ? (
+              s.items.map((it) => (
+                <div key={it.name} className="menu-item menu-leader">
+                  <div>
+                    <div className="mname">{it.name}</div>
+                    {it.desc ? <div className="mdesc">{it.desc.replace("Mountain gîte night", tr("travel.inc.gite"))}</div> : null}
+                    {it.unit ? <div className="mdesc">{it.unit}</div> : null}
+                  </div>
+                  {it.price > 0 ? <span className="leader" aria-hidden="true" /> : null}
+                  {it.price > 0 ? <span className="mprice">{it.price.toLocaleString()} MAD</span> : null}
+                </div>
+              ))
+            ) : theme.menu === "listings" ? (
+              <div className="menu-listings">
+                {s.items.map((it) => (
+                  <article key={it.name} className="menu-listing">
+                    <div>
+                      <div className="mname">{it.name}</div>
+                      {it.desc ? <div className="mdesc">{it.desc.replace("Mountain gîte night", tr("travel.inc.gite"))}</div> : null}
+                      {it.unit ? <div className="mdesc">{it.unit}</div> : null}
+                    </div>
+                    <div className="listing-foot">
+                      {it.price > 0 ? <span className="mprice">{it.price.toLocaleString()} MAD</span> : null}
+                      <a href="#book" className="listing-cta">{tr("demo.nav.book")} →</a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : theme.sections === "rows" ? (
               s.items.map((it) => (
                 <div key={it.name} className="menu-item">
                   <div>
@@ -58,6 +86,19 @@ function SectionList({ sections, theme }: { sections: MenuSection[]; theme: Demo
       })}
     </>
   );
+}
+
+/** Hero secondary CTA label depends on what the business sells. */
+function heroCtaKey(demo: Demo): string {
+  if (demo.heroCtaKey === "viewShop") return "demo.nav.viewShop";
+  switch (demo.bookingKind) {
+    case "stay": return "demo.nav.viewRooms";
+    case "travel": return "demo.nav.viewTrips";
+    case "join": return "demo.nav.viewClasses";
+    case "viewing": return "demo.nav.viewListings";
+    case "appointment": return "demo.nav.viewServices";
+    default: return "demo.nav.viewMenu";
+  }
 }
 
 /** The nav's "main content" link depends on what the business sells. */
@@ -171,7 +212,7 @@ export default function DemoClient({ demo }: { demo: Demo }) {
               {tr("demo.nav.book")}
             </a>
             <a href="#menu" className="btn ghost">
-              {tr(demo.heroCtaKey === "viewShop" ? "demo.nav.viewShop" : "demo.nav.viewMenu")}
+              {tr(heroCtaKey(demo))}
             </a>
           </div>
           <p className="demo-hero-meta">
@@ -179,6 +220,34 @@ export default function DemoClient({ demo }: { demo: Demo }) {
           </p>
         </div>
       </section>
+
+      {/* Scrolling promo strip (fast-food / shop / juice-bar pattern). Text only from existing demo data. */}
+      {theme.strip ? (
+        <div className="demo-strip" aria-hidden="true">
+          <div className="demo-strip-track">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <span key={i}>{demo.name} ✦ {demo.category} ✦ {demo.tagline} ✦&nbsp;</span>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {/* Quick-facts bar under the hero (hotel / restaurant / travel pattern). */}
+      {theme.heroBar ? (
+        <div className="demo-herobar">
+          <div className="wrap demo-herobar-inner">
+            <div>
+              <p className="label">{tr("demo.hours")}</p>
+              <p>{demo.hours}</p>
+            </div>
+            <div>
+              <p className="label">{tr("demo.location")}</p>
+              <p>{demo.location}</p>
+            </div>
+            <a href="#book" className="btn">{tr("demo.nav.book")}</a>
+          </div>
+        </div>
+      ) : null}
 
       {/* About: what this place is, in its own words. */}
       <section className="demo-about">
