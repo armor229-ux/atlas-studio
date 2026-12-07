@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import type { Demo, MenuItem, MenuSection } from "@/lib/demos";
@@ -245,6 +245,36 @@ function SectionList({
                   <a href="#book" className="btn">
                     {tr("demo.nav.book")}
                   </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    /* Bistrofeast (Dar Zellij): the template's own two-column dish rows —
+       5rem square thumbnail, bold name, dotted leader, orange price.
+       Dar has no per-dish photos, so every thumb uses the demo's one
+       plated-dish photo (pool[1]) — cycling the pool would show a dining
+       room or ribs next to a Moroccan dish. No descriptions or tags in
+       Dar's data, so none are invented. */
+    if (theme.model === "bistrofeast") {
+      const foodPic = pool[1] ?? pool[0];
+      return (
+        <div key={key} id={id} className="menu-section tv-menu">
+          <h2>{s.title}</h2>
+          <div className="tv-dish-grid">
+            {items.map((it) => (
+              <article key={it.name} className="tv-dish">
+                <Image className="tv-dish__img" src={foodPic} alt={it.name} width={160} height={160} />
+                <div className="tv-dish__body">
+                  <div className="tv-dish__line">
+                    <h3>{it.name}</h3>
+                    <span className="tv-dish__dots" aria-hidden="true" />
+                    {it.price > 0 ? <strong>{it.price.toLocaleString()} MAD</strong> : null}
+                  </div>
+                  {it.desc ? <p>{gite(it.desc)}</p> : null}
                 </div>
               </article>
             ))}
@@ -526,6 +556,308 @@ function StatsBar({ demo }: { demo: Demo }) {
   );
 }
 
+/** Numbers derived from the demo's own data — dishes, courses, days and
+    hours open. Nothing invented: "Mon–Sun 12:00–23:00" is 7 days, 11 hours. */
+function darCounts(demo: Demo) {
+  const dishes = (demo.sections ?? []).reduce((n, s) => n + s.items.length, 0);
+  const courses = (demo.sections ?? []).length;
+  const hm = demo.hours.match(/(\d{1,2}):00[–-](\d{1,2}):00/);
+  const hoursOpen = hm ? Number(hm[2]) - Number(hm[1]) : 0;
+  const daysOpen = /Mon–Sun|Mon-Sun/.test(demo.hours) ? 7 : 0;
+  return { dishes, courses, hoursOpen, daysOpen };
+}
+
+/** Bistrofeast signature hero: full-bleed charcoal, split text / clipped
+    dish photo, amber accent word, facts row, and the glass "Tonight's
+    board" strip along the bottom. Content is Dar's own: name, tagline,
+    hours, location, dishes and prices. */
+function BistroHero({ demo }: { demo: Demo }) {
+  const { tr } = useLang();
+  const { dishes, courses, daysOpen } = darCounts(demo);
+  const specials = (demo.sections ?? []).slice(0, 3).map((s) => s.items[0]).filter(Boolean);
+  const city = demo.location.split(",").pop()?.trim() ?? "";
+  const words = demo.name.split(" ");
+  const last = words.pop() ?? "";
+  const first = words.join(" ");
+  const scrollToMenu = () => {
+    document.querySelector("#menu")?.scrollIntoView({ behavior: "smooth" });
+  };
+  return (
+    <section className="tv-sig" id="hero">
+      <div className="wrap tv-sig__grid">
+        <div className="tv-sig__copy">
+          <p className="tv-sig__eyebrow">
+            <span className="tv-sig__dot" aria-hidden="true" />
+            {city} · {demo.hours}
+          </p>
+          <h1 className="tv-sig__title">
+            {first} <span className="tv-sig__accent">{last}</span>
+          </h1>
+          <p className="tv-sig__lead">{demo.tagline}</p>
+          <div className="tv-sig__actions">
+            <a href="#book" className="btn">
+              {tr("demo.nav.book")}
+            </a>
+            <button type="button" className="tv-sig__link" onClick={scrollToMenu}>
+              {tr("demo.nav.viewMenu")} →
+            </button>
+          </div>
+          <dl className="tv-sig__facts">
+            <div>
+              <dt>{tr("demo.facts.dishes")}</dt>
+              <dd>{dishes}</dd>
+            </div>
+            <div>
+              <dt>{tr("demo.facts.courses")}</dt>
+              <dd>{courses}</dd>
+            </div>
+            <div>
+              <dt>{tr("demo.facts.days")}</dt>
+              <dd>{daysOpen}</dd>
+            </div>
+          </dl>
+        </div>
+        <figure className="tv-sig__art">
+          <Image src={demo.image} alt={`${demo.name} — ${demo.category}`} width={900} height={1125} priority />
+          <figcaption className="tv-sig__cap">{demo.location}</figcaption>
+        </figure>
+      </div>
+      <div className="tv-sig__board">
+        <div className="wrap tv-sig__board-in">
+          <span className="tv-sig__tag">{tr("demo.tonight")}</span>
+          <ul className="tv-sig__specials">
+            {specials.map((it) => (
+              <li key={it.name}>
+                <span className="tv-sig__dish">{it.name}</span>
+                <span className="tv-sig__dots" aria-hidden="true" />
+                <span className="tv-sig__price">{it.price.toLocaleString()} MAD</span>
+              </li>
+            ))}
+          </ul>
+          <button type="button" className="tv-sig__board-link" onClick={scrollToMenu}>
+            {tr("demo.nav.viewMenu")} →
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Bistrofeast "why" features: four icon-box cards, all from Dar's own
+    facts — menu size, hours, location, booking. */
+function BistroFeatures({ demo }: { demo: Demo }) {
+  const { tr } = useLang();
+  const { dishes, courses } = darCounts(demo);
+  const cards = [
+    { n: "01", title: tr("demo.nav.menu"), text: `${dishes} ${tr("demo.facts.dishes").toLowerCase()} · ${courses} ${tr("demo.facts.courses").toLowerCase()}` },
+    { n: "02", title: tr("demo.hours"), text: demo.hours },
+    { n: "03", title: tr("demo.location"), text: demo.location },
+    { n: "04", title: tr("demo.nav.book"), text: demo.tagline },
+  ];
+  return (
+    <section className="tv-features">
+      <div className="wrap">
+        <p className="tv-eyebrow">{demo.category}</p>
+        <h2>{tr("demo.why")}</h2>
+        <ul className="tv-feature-list">
+          {cards.map((c) => (
+            <li key={c.n}>
+              <span className="tv-icon-box" aria-hidden="true">{c.n}</span>
+              <div>
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** Bistrofeast about split: overlapping photos + copy with a checklist of
+    Dar's own facts. No founding year in the data, so no years badge. */
+function BistroAbout({ demo }: { demo: Demo }) {
+  const { tr } = useLang();
+  const { dishes, courses } = darCounts(demo);
+  const pool = imgPool(demo);
+  const checks = [
+    demo.hours,
+    demo.location,
+    `${dishes} ${tr("demo.facts.dishes").toLowerCase()} · ${courses} ${tr("demo.facts.courses").toLowerCase()}`,
+  ];
+  const scrollToMenu = () => {
+    document.querySelector("#menu")?.scrollIntoView({ behavior: "smooth" });
+  };
+  return (
+    <section className="tv-about" id="about">
+      <div className="wrap tv-about__grid">
+        <div className="tv-about__media">
+          <Image src={pool[0]} alt={demo.name} width={900} height={700} />
+          <div className="tv-about__media-2">
+            <Image src={pool[1]} alt={demo.name} width={500} height={500} />
+          </div>
+        </div>
+        <div className="tv-about__copy">
+          <p className="tv-eyebrow">{tr("demo.nav.ourStory")}</p>
+          <h2>{demo.tagline}</h2>
+          <p className="tv-lead">{demo.description}</p>
+          <ul className="tv-list-check">
+            {checks.map((c) => (
+              <li key={c}>✓ {c}</li>
+            ))}
+          </ul>
+          <div className="tv-about__actions">
+            <a href="#book" className="btn">
+              {tr("demo.nav.book")}
+            </a>
+            <button type="button" className="tv-sig__link tv-about__link" onClick={scrollToMenu}>
+              {tr("demo.nav.viewMenu")} →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Bistrofeast stats band (dark): Dar's own numbers. */
+function BistroStats({ demo }: { demo: Demo }) {
+  const { tr } = useLang();
+  const { dishes, courses, daysOpen, hoursOpen } = darCounts(demo);
+  const stats = [
+    { n: String(dishes), label: tr("demo.facts.dishes") },
+    { n: String(courses), label: tr("demo.facts.courses") },
+    { n: String(daysOpen), label: tr("demo.facts.days") },
+    { n: String(hoursOpen), label: tr("demo.facts.hours") },
+  ];
+  return (
+    <section className="tv-stats">
+      <div className="wrap tv-stats__grid">
+        {stats.map((s) => (
+          <div key={s.label} className="tv-stats__item">
+            <strong>{s.n}</strong>
+            <span>{s.label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** Bistrofeast "Join us" banner: photo panel with shade, Dar's tagline
+    and hours, book + menu actions. No phone number in the data. */
+function BistroCta({ demo }: { demo: Demo }) {
+  const { tr } = useLang();
+  const scrollToMenu = () => {
+    document.querySelector("#menu")?.scrollIntoView({ behavior: "smooth" });
+  };
+  return (
+    <section className="tv-cta">
+      <div className="wrap">
+        <div className="tv-cta__panel">
+          <Image className="tv-cta__bg" src={demo.image} alt="" width={1600} height={900} aria-hidden="true" />
+          <div className="tv-cta__shade" aria-hidden="true" />
+          <div className="tv-cta__box">
+            <p className="tv-eyebrow">{demo.category}</p>
+            <h2>{tr("demo.join")}</h2>
+            <p>
+              {demo.tagline} {demo.hours} · {demo.location}
+            </p>
+            <div className="tv-cta__actions">
+              <a href="#book" className="btn">
+                {tr("demo.nav.book")}
+              </a>
+              <button type="button" className="tv-sig__link" onClick={scrollToMenu}>
+                {tr("demo.nav.viewMenu")} →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Bistrofeast dark footer: brand, explore links, visit facts, and a
+    newsletter box (local-only: it just confirms, it sends nothing). */
+function BistroFooter({ demo, navLinks }: { demo: Demo; navLinks: { href: string; label: string }[] }) {
+  const { tr } = useLang();
+  const [email, setEmail] = useState("");
+  const [done, setDone] = useState(false);
+  return (
+    <footer className="tv-footer">
+      <div className="wrap tv-footer__grid">
+        <div>
+          <p className="tv-footer__brand">
+            <span className="tv-brand__mark" aria-hidden="true">{demo.name.charAt(0)}</span> {demo.name}
+          </p>
+          <p className="tv-footer__about">{demo.tagline}</p>
+          <p>
+            {demo.hours} · {demo.location}
+          </p>
+        </div>
+        <div>
+          <p className="tv-footer__title">{tr("demo.nav.home")}</p>
+          <ul className="tv-footer__links">
+            {navLinks.map((l) => (
+              <li key={l.href + l.label}>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+            <li>
+              <a href="#book">{tr("demo.nav.book")}</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p className="tv-footer__title">{tr("demo.visit.title")}</p>
+          <ul className="tv-footer__contact">
+            <li>{demo.hours}</li>
+            <li>{demo.location}</li>
+          </ul>
+        </div>
+        <div>
+          <p className="tv-footer__title">{tr("demo.news")}</p>
+          {done ? (
+            <p>{tr("demo.subscribed")}</p>
+          ) : (
+            <form
+              className="tv-footer__news"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (email.trim()) setDone(true);
+              }}
+            >
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder={tr("demo.email")}
+                aria-label={tr("demo.email")}
+                required
+              />
+              <button className="btn" type="submit">
+                {tr("demo.search.go")}
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+      <div className="tv-footer__bottom">
+        <div className="wrap tv-footer__bottom-inner">
+          <p>
+            © 2026 {demo.name} — {demo.tagline}
+          </p>
+          <p>
+            <Link href="/#demos">{tr("demo.byAtlas")}</Link> · <Link href="/#demos">{tr("demo.allDemos")}</Link>
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
 export default function DemoClient({ demo }: { demo: Demo }) {
   const { lang, setLang, tr } = useLang();
   const theme = getTheme(demo.slug);
@@ -578,13 +910,27 @@ export default function DemoClient({ demo }: { demo: Demo }) {
     "--d-surface": theme.surface,
     "--d-radius": theme.radius,
     "--d-head":
-      theme.headFont === "serif"
-        ? "var(--font-serif), 'Playfair Display', Georgia, serif"
-        : "var(--font-body), 'Source Sans 3', system-ui, sans-serif",
+      theme.model === "bistrofeast"
+        ? "var(--font-grotesk), 'Space Grotesk', system-ui, sans-serif"
+        : theme.headFont === "serif"
+          ? "var(--font-serif), 'Playfair Display', Georgia, serif"
+          : "var(--font-body), 'Source Sans 3', system-ui, sans-serif",
   } as CSSProperties;
+
+  /* Bistrofeast nav: transparent over the dark hero, white on scroll —
+     the template's overlay header. */
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    if (theme.model !== "bistrofeast") return;
+    const onScroll = () => setStuck(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [theme.model]);
 
   const navLinks: { href: string; label: string }[] = [
     { href: "#top", label: tr("demo.nav.home") },
+    ...(theme.model === "bistrofeast" ? [{ href: "#about", label: tr("demo.nav.ourStory") }] : []),
     { href: "#menu", label: tr(mainLinkKey(demo)) },
     ...(demo.bookingKind === "join" ? [{ href: "#memberships", label: tr("demo.nav.memberships") }] : []),
     { href: "#gallery", label: tr("demo.nav.gallery") },
@@ -623,7 +969,7 @@ export default function DemoClient({ demo }: { demo: Demo }) {
       ) : null}
 
       {/* The business's own navigation bar — like a real website. */}
-      <header className="demo-nav">
+      <header className={`demo-nav${theme.model === "bistrofeast" && stuck ? " is-stuck" : ""}`}>
         <div className="demo-nav-inner">
           <a href="#top" className="demo-brand">
             <span className="demo-brand-mark" aria-hidden="true">
@@ -658,7 +1004,11 @@ export default function DemoClient({ demo }: { demo: Demo }) {
         </div>
       </header>
 
-      {/* Full-bleed hero: the photo, the headline, the call to action. */}
+      {/* Bistrofeast signature hero (dark split + Tonight's board strip).
+          All other demos keep the full-bleed hero below. */}
+      {theme.model === "bistrofeast" ? (
+        <BistroHero demo={demo} />
+      ) : (
       <section className="demo-hero">
         <div className="demo-hero-media">
           <Image
@@ -736,6 +1086,7 @@ export default function DemoClient({ demo }: { demo: Demo }) {
           ) : null}
         </div>
       </section>
+      )}
 
       {/* Scrolling promo strip (fast-food / juice-bar pattern). Text only from existing demo data. */}
       {theme.strip ? (
@@ -790,7 +1141,15 @@ export default function DemoClient({ demo }: { demo: Demo }) {
         </div>
       ) : null}
 
-      {/* About: what this place is, in its own words. */}
+      {/* Bistrofeast: features + about split + stats band, in the
+          template's order. All other demos keep the generic About strip. */}
+      {theme.model === "bistrofeast" ? (
+        <>
+          <BistroFeatures demo={demo} />
+          <BistroAbout demo={demo} />
+          <BistroStats demo={demo} />
+        </>
+      ) : (
       <section className="demo-about">
         <div className="wrap demo-about-inner">
           <div>
@@ -807,6 +1166,7 @@ export default function DemoClient({ demo }: { demo: Demo }) {
           </div>
         </div>
       </section>
+      )}
 
       {/* Beautilicious: the team, by name, before the price list. */}
       {theme.model === "beautilicious" ? <TeamSection demo={demo} /> : null}
@@ -901,31 +1261,8 @@ export default function DemoClient({ demo }: { demo: Demo }) {
         </div>
       </section>
 
-      {/* Bistrofeast: "Before your visit" — hours, location, practical facts,
-          answered before guests commit. Text only from the demo's own data. */}
-      {theme.model === "bistrofeast" ? (
-        <section className="demo-before">
-          <div className="wrap">
-            <p className="label">{demo.category}</p>
-            <h2>{tr("demo.beforeVisit")}</h2>
-            <div className="before-grid">
-              <div className="info-box">
-                <p className="label">{tr("demo.hours")}</p>
-                <p>{demo.hours}</p>
-              </div>
-              <div className="info-box">
-                <p className="label">{tr("demo.location")}</p>
-                <p>{demo.location}</p>
-              </div>
-              {demo.note ? (
-                <div className="info-box">
-                  <p>{demo.note}</p>
-                </div>
-              ) : null}
-            </div>
-          </div>
-        </section>
-      ) : null}
+      {/* Bistrofeast "Join us" banner — before Visit + booking. */}
+      {theme.model === "bistrofeast" ? <BistroCta demo={demo} /> : null}
 
       {/* Visit + booking, side by side like a real site's contact section. */}
       <section className="demo-visit" id="visit">
@@ -950,7 +1287,11 @@ export default function DemoClient({ demo }: { demo: Demo }) {
         </div>
       </section>
 
-      {/* The business's own footer. */}
+      {/* The business's own footer — Bistrofeast's dark 4-column footer
+          for Dar, the generic footer for everyone else. */}
+      {theme.model === "bistrofeast" ? (
+        <BistroFooter demo={demo} navLinks={navLinks} />
+      ) : (
       <footer className="demo-footer">
         <div className="wrap demo-footer-inner">
           <div>
@@ -974,6 +1315,7 @@ export default function DemoClient({ demo }: { demo: Demo }) {
           </p>
         </div>
       </footer>
+      )}
     </div>
   );
 }

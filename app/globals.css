@@ -889,3 +889,332 @@ footer .foot-grid { display: flex; justify-content: space-between; gap: 32px; fl
   .model-furniro .zara-grid { grid-template-columns: 1fr; }
   .model-furniro .zara-grid .zara-card:first-child { grid-column: span 1; }
 }
+
+/* ---- Bistrofeast (Dar Zellij, 2026-12-07, approved): rebuilt pixel-close
+   from the live preview's own served CSS (demo.themevault.net) — design
+   tokens, hero, board, menu, gallery, CTA and footer copied from the
+   preview's style.css :root / .tv-sig / .tv-dish / .tv-footer rules.
+   Design/layout only; all text, dishes, prices, hours and photos are
+   Dar Zellij's own. No template code was downloaded. Eyebrow colour is
+   primary orange on light sections (the template's amber is unreadable
+   on white) and amber on dark sections, as in the preview. ---- */
+.model-bistrofeast {
+  font-family: var(--font-inter), "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px; line-height: 1.65; color: var(--d-muted);
+  background: #fff;
+}
+.model-bistrofeast h1, .model-bistrofeast h2, .model-bistrofeast h3, .model-bistrofeast h4,
+.model-bistrofeast .tv-sig__title, .model-bistrofeast .tv-sig__facts dd,
+.model-bistrofeast .tv-dish__line strong, .model-bistrofeast .tv-sig__price {
+  font-family: var(--d-head); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; color: var(--d-ink);
+}
+.model-bistrofeast h1 { font-size: clamp(2.25rem, 1.4rem + 3.2vw, 4rem); }
+.model-bistrofeast h2 { font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem); }
+.model-bistrofeast h3 { font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.6rem); }
+.model-bistrofeast .wrap { max-width: 1200px; }
+.model-bistrofeast section { padding: clamp(3.5rem, 3rem + 3vw, 6rem) 0; }
+.model-bistrofeast .tv-eyebrow {
+  display: inline-block; font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--d-accent); margin-bottom: 0.75rem;
+}
+.model-bistrofeast .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+  padding: 0.8rem 1.6rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+  line-height: 1.2; border: 2px solid transparent; box-shadow: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.model-bistrofeast .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px var(--d-accent); }
+.model-bistrofeast .btn.ghost { background: transparent; color: var(--d-accent); border-color: var(--d-accent); }
+.model-bistrofeast .btn.ghost:hover { background: var(--d-accent); color: #fff; }
+
+/* Overlay nav: transparent over the dark hero, white on scroll. */
+.model-bistrofeast .demo-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 90;
+  background: transparent; border-bottom: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+  color: #fff;
+}
+.model-bistrofeast .demo-nav-inner { min-height: 76px; }
+.model-bistrofeast .demo-brand { color: #fff; font-family: var(--d-head); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; }
+.model-bistrofeast .demo-brand-mark { width: 2.4rem; height: 2.4rem; border-radius: 0.7rem; font-size: 1.1rem; box-shadow: none; }
+.model-bistrofeast .demo-brand-name { font-size: 1.35rem; }
+.model-bistrofeast .demo-links a {
+  color: #fff; font-size: 0.95rem; letter-spacing: 0; text-transform: none;
+  font-weight: 600; padding: 0.5rem 0; border-bottom: none;
+}
+.model-bistrofeast .demo-links a:hover { color: var(--d-accent2); border-bottom: none; }
+.model-bistrofeast .demo-lang { border-color: rgba(255,255,255,0.35); }
+.model-bistrofeast .demo-lang button { color: rgba(255,255,255,0.85); }
+.model-bistrofeast .demo-nav-cta { box-shadow: none; }
+.model-bistrofeast .demo-nav.is-stuck {
+  background: #fff; color: var(--d-ink);
+  box-shadow: 0 8px 30px -18px rgba(0,0,0,0.35);
+}
+.model-bistrofeast .demo-nav.is-stuck .demo-brand,
+.model-bistrofeast .demo-nav.is-stuck .demo-links a { color: var(--d-ink); }
+.model-bistrofeast .demo-nav.is-stuck .demo-links a:hover { color: var(--d-accent); }
+.model-bistrofeast .demo-nav.is-stuck .demo-lang { border-color: var(--d-line); }
+.model-bistrofeast .demo-nav.is-stuck .demo-lang button { color: var(--d-muted); }
+
+/* Signature hero: full-bleed charcoal, split text / clipped photo. */
+.model-bistrofeast .tv-sig {
+  position: relative; background: var(--d-ink); color: #fff; overflow: hidden;
+  padding: calc(76px + clamp(3rem, 8vw, 6rem)) 0 0;
+}
+.model-bistrofeast .tv-sig::before {
+  content: ""; position: absolute; top: -20%; left: -10%; width: 55%; aspect-ratio: 1;
+  border-radius: 50%; background: radial-gradient(circle, var(--d-accent) 0%, transparent 65%);
+  opacity: 0.35; pointer-events: none;
+}
+.model-bistrofeast .tv-sig > * { position: relative; }
+.model-bistrofeast .tv-sig__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.model-bistrofeast .tv-sig__eyebrow {
+  display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.8125rem; font-weight: 500;
+  letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 1.5rem;
+}
+.model-bistrofeast .tv-sig__dot {
+  width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--d-accent2);
+  box-shadow: 0 0 0 4px rgba(244, 185, 66, 0.25);
+}
+.model-bistrofeast .tv-sig__title {
+  font-weight: 700; letter-spacing: -0.035em; line-height: 0.98;
+  font-size: clamp(2.6rem, 2rem + 4.2vw, 5.5rem); margin: 0 0 1.5rem; color: #fff;
+}
+.model-bistrofeast .tv-sig__accent { color: var(--d-accent2); }
+.model-bistrofeast .tv-sig__lead {
+  font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.25rem); line-height: 1.6;
+  color: rgba(255,255,255,0.72); max-width: 32rem; margin-bottom: 2rem;
+}
+.model-bistrofeast .tv-sig__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-bottom: 2.5rem; }
+.model-bistrofeast .tv-sig__link {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px;
+  color: #fff; font-weight: 600; text-decoration: none; background: none; border: none;
+  border-bottom: 1px solid rgba(255,255,255,0.35); font: inherit; cursor: pointer; padding: 0;
+}
+.model-bistrofeast .tv-sig__link:hover { color: var(--d-accent2); border-color: var(--d-accent2); }
+.model-bistrofeast .tv-sig__facts {
+  display: flex; flex-wrap: wrap; gap: 1.25rem 2.5rem; margin: 0 0 3rem;
+  padding: 1.25rem 0 0; border-top: 1px solid rgba(255,255,255,0.14);
+}
+.model-bistrofeast .tv-sig__facts dt {
+  font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(255,255,255,0.5); margin-bottom: 0.2rem;
+}
+.model-bistrofeast .tv-sig__facts dd { margin: 0; font-size: 1.375rem; letter-spacing: -0.02em; color: #fff; }
+.model-bistrofeast .tv-sig__facts dd span { font-weight: 400; font-size: 0.875rem; color: rgba(255,255,255,0.55); letter-spacing: 0; }
+.model-bistrofeast .tv-sig__art {
+  position: relative; margin: 0 0 3rem; border-radius: 12px; overflow: hidden;
+  aspect-ratio: 4 / 5; clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 100%, 0 88%);
+}
+.model-bistrofeast .tv-sig__art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.model-bistrofeast .tv-sig__cap {
+  position: absolute; left: 1.25rem; bottom: 1.25rem; padding: 0.45rem 0.8rem;
+  background: rgba(20, 18, 16, 0.72); backdrop-filter: blur(6px); border-radius: 6px;
+  font-family: var(--d-head); font-size: 0.8125rem; letter-spacing: 0.02em; color: #fff;
+}
+/* Tonight's board strip. */
+.model-bistrofeast .tv-sig__board {
+  background: rgba(255,255,255,0.06); border-top: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(8px);
+}
+.model-bistrofeast .tv-sig__board-in { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem; padding: 1rem 0; }
+.model-bistrofeast .tv-sig__tag {
+  display: inline-block; background: var(--d-accent); color: #fff; font-family: var(--d-head);
+  font-weight: 700; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.35rem 0.7rem; border-radius: 6px;
+}
+.model-bistrofeast .tv-sig__specials {
+  list-style: none; margin: 0; padding: 0; flex: 1; display: grid;
+  grid-template-columns: repeat(3, 1fr); gap: 0.5rem 2rem; min-width: 0;
+}
+.model-bistrofeast .tv-sig__specials li { display: flex; align-items: baseline; gap: 0.5rem; font-size: 0.9375rem; min-width: 0; }
+.model-bistrofeast .tv-sig__dish { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.model-bistrofeast .tv-sig__dots { flex: 1; border-bottom: 2px dotted rgba(255,255,255,0.35); transform: translateY(-0.3em); min-width: 0.75rem; }
+.model-bistrofeast .tv-sig__price { font-weight: 700; color: var(--d-accent2); }
+.model-bistrofeast .tv-sig__board-link {
+  display: inline-flex; align-items: center; gap: 0.4rem; min-height: 40px; color: #fff;
+  font-weight: 600; font-size: 0.875rem; text-decoration: none; white-space: nowrap;
+  background: none; border: none; font: inherit; cursor: pointer; padding: 0;
+}
+.model-bistrofeast .tv-sig__board-link:hover { color: var(--d-accent2); }
+
+/* Features list. */
+.model-bistrofeast .tv-features .tv-section__head { margin-bottom: 1.75rem; }
+.model-bistrofeast .tv-feature-list {
+  list-style: none; padding: 0; margin: 1.75rem 0 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 2.5rem;
+}
+.model-bistrofeast .tv-feature-list li { display: flex; gap: 1.1rem; align-items: flex-start; }
+.model-bistrofeast .tv-feature-list h3 { margin-bottom: 0.3rem; }
+.model-bistrofeast .tv-feature-list p { margin: 0; }
+.model-bistrofeast .tv-icon-box {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 3.25rem; height: 3.25rem; border-radius: 12px;
+  background: rgba(217, 72, 15, 0.12); color: var(--d-accent);
+  font-family: var(--d-head); font-size: 1.1rem; font-weight: 700; flex: none;
+}
+
+/* About split. */
+.model-bistrofeast .tv-about { background: var(--d-soft); }
+.model-bistrofeast .tv-about__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+.model-bistrofeast .tv-about__media { position: relative; }
+.model-bistrofeast .tv-about__media > img { border-radius: 12px; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.model-bistrofeast .tv-about__media-2 {
+  position: absolute; right: -1rem; bottom: -1.5rem; width: 42%; border-radius: 12px;
+  overflow: hidden; border: 0.5rem solid #fff; box-shadow: 0 20px 50px -20px rgba(0,0,0,0.28);
+}
+.model-bistrofeast .tv-about__media-2 img { aspect-ratio: 1; object-fit: cover; width: 100%; }
+.model-bistrofeast .tv-about__copy .tv-lead { color: var(--d-ink); font-size: 1.2rem; margin-bottom: 1rem; }
+.model-bistrofeast .tv-list-check { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 0.55rem; }
+.model-bistrofeast .tv-list-check li { color: var(--d-ink); font-weight: 500; }
+.model-bistrofeast .tv-list-check li::first-letter { color: var(--d-accent); }
+.model-bistrofeast .tv-about__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 1.5rem; }
+.model-bistrofeast .tv-about__link { color: var(--d-accent); border-bottom-color: var(--d-accent); }
+.model-bistrofeast .tv-about__link:hover { color: var(--d-accent2); border-color: var(--d-accent2); }
+
+/* Stats band (dark). */
+.model-bistrofeast .tv-stats { background: var(--d-ink); color: rgba(255,255,255,0.82); padding: 2.75rem 0; }
+.model-bistrofeast .tv-stats__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem 1rem; }
+.model-bistrofeast .tv-stats__item { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.model-bistrofeast .tv-stats__item strong {
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem); color: #fff; line-height: 1; margin-bottom: 0.3rem;
+}
+.model-bistrofeast .tv-stats__item span:last-child { font-size: 0.9rem; opacity: 0.85; }
+@media (min-width: 768px) {
+  .model-bistrofeast .tv-stats__item + .tv-stats__item { border-left: 1px solid rgba(255,255,255,0.15); }
+}
+
+/* Menu: centred head, segmented pills, two-column dish rows. */
+.model-bistrofeast .menu-section { max-width: none; margin-top: 0; }
+.model-bistrofeast .menu-section > h2 { text-align: center; }
+.model-bistrofeast .menu-section > h2::after { margin-inline: auto; }
+.model-bistrofeast .cat-tabs { justify-content: center; position: static; padding: 0 0 2rem; background: transparent; }
+.model-bistrofeast .cat-tabs button {
+  border: 1px solid var(--d-line); background: #fff; color: var(--d-muted);
+  padding: 0.5rem 1.1rem; border-radius: 999px; font: inherit; font-weight: 600; font-size: 0.9rem;
+  cursor: pointer; transition: background 0.25s ease, color 0.25s ease;
+}
+.model-bistrofeast .cat-tabs button:hover, .model-bistrofeast .cat-tabs button.active {
+  background: var(--d-accent); color: #fff; border-color: var(--d-accent);
+}
+.model-bistrofeast .tv-dish-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
+.model-bistrofeast .tv-dish { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 0; border-bottom: 1px dashed var(--d-line); }
+.model-bistrofeast .tv-dish__img { width: 5rem; height: 5rem; border-radius: 6px; object-fit: cover; flex: none; }
+.model-bistrofeast .tv-dish__body { flex: 1; min-width: 0; }
+.model-bistrofeast .tv-dish__line { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.25rem; }
+.model-bistrofeast .tv-dish__line h3 { margin: 0; font-size: 1.05rem; }
+.model-bistrofeast .tv-dish__dots { flex: 1; border-bottom: 2px dotted rgba(20, 18, 16, 0.35); min-width: 1rem; }
+.model-bistrofeast .tv-dish__line strong { font-family: var(--d-head); color: var(--d-accent); white-space: nowrap; }
+.model-bistrofeast .tv-dish p { font-size: 0.9rem; margin-bottom: 0.35rem; }
+
+/* Gallery: 2 across, 4 on desktop, square tiles, hover zoom. */
+.model-bistrofeast .demo-gallery-sec { background: var(--d-soft); }
+.model-bistrofeast .demo-gallery-sec .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+.model-bistrofeast .demo-gallery-sec .gallery img {
+  grid-column: auto; grid-row: auto; aspect-ratio: 1; border-radius: 6px; overflow: hidden;
+  object-fit: cover; transition: transform 0.5s ease; box-shadow: none; border: none;
+}
+.model-bistrofeast .demo-gallery-sec .gallery img:hover { transform: scale(1.06); }
+@media (min-width: 1200px) {
+  .model-bistrofeast .demo-gallery-sec .gallery { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Join-us CTA panel. */
+.model-bistrofeast .tv-cta { padding: calc(clamp(3.5rem, 3rem + 3vw, 6rem) * 0.7) 0; }
+.model-bistrofeast .tv-cta__panel {
+  position: relative; border-radius: 12px; overflow: hidden; color: #fff;
+  padding: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem); min-height: 22rem;
+  display: flex; align-items: center;
+}
+.model-bistrofeast .tv-cta__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.model-bistrofeast .tv-cta__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.75), rgba(0,0,0,0.3)); }
+.model-bistrofeast .tv-cta__box { position: relative; max-width: 34rem; }
+.model-bistrofeast .tv-cta .tv-eyebrow { color: var(--d-accent2); }
+.model-bistrofeast .tv-cta h2 { color: #fff; }
+.model-bistrofeast .tv-cta p { opacity: 0.9; margin-bottom: 1.5rem; }
+.model-bistrofeast .tv-cta__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+
+/* Booking form inputs, template style. */
+.model-bistrofeast .field input, .model-bistrofeast .field select, .model-bistrofeast .field textarea {
+  border-radius: 6px; padding: 0.85rem 1rem;
+}
+.model-bistrofeast .field input:focus, .model-bistrofeast .field select:focus, .model-bistrofeast .field textarea:focus {
+  border-color: var(--d-accent); box-shadow: 0 0 0 4px rgba(217, 72, 15, 0.12); outline: 0;
+}
+
+/* Dark 4-column footer with newsletter. */
+.model-bistrofeast .demo-footer, .model-bistrofeast .tv-footer {
+  background: var(--d-ink); color: rgba(255,255,255,0.75);
+  padding: calc(clamp(3.5rem, 3rem + 3vw, 6rem) * 0.8) 0 0; border-top: none;
+}
+.model-bistrofeast .tv-footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 2rem; }
+.model-bistrofeast .tv-footer__brand {
+  color: #fff; margin-bottom: 1rem; font-family: var(--d-head); font-weight: 800;
+  font-size: 1.35rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.6rem;
+}
+.model-bistrofeast .tv-brand__mark {
+  display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem;
+  border-radius: 0.7rem; background: var(--d-accent); color: #fff; font-size: 1.1rem;
+}
+.model-bistrofeast .tv-footer__about { max-width: 22rem; margin-bottom: 1.25rem; }
+.model-bistrofeast .tv-footer__title { color: #fff; font-size: 1rem; margin-bottom: 1.1rem; font-weight: 700; }
+.model-bistrofeast .tv-footer__links, .model-bistrofeast .tv-footer__contact {
+  list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem;
+}
+.model-bistrofeast .tv-footer a { color: rgba(255,255,255,0.75); text-decoration: none; }
+.model-bistrofeast .tv-footer a:hover { color: #fff; }
+.model-bistrofeast .tv-footer__news { display: flex; gap: 0.5rem; margin-top: 1.25rem; flex-wrap: wrap; }
+.model-bistrofeast .tv-footer__news input {
+  flex: 1 1 10rem; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  color: #fff; border-radius: 6px; padding: 0.85rem 1rem; font: inherit;
+}
+.model-bistrofeast .tv-footer__news input::placeholder { color: rgba(255,255,255,0.5); }
+.model-bistrofeast .tv-footer__bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin-top: calc(clamp(3.5rem, 3rem + 3vw, 6rem) * 0.6); padding: 1.25rem 0; font-size: 0.88rem;
+}
+.model-bistrofeast .tv-footer__bottom-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+.model-bistrofeast .tv-footer__bottom p { margin: 0; }
+
+@media (max-width: 991.98px) {
+  .model-bistrofeast .tv-sig__grid, .model-bistrofeast .tv-about__grid { grid-template-columns: 1fr; }
+  .model-bistrofeast .tv-sig__title { font-size: clamp(2.4rem, 1.6rem + 5vw, 4rem); }
+  .model-bistrofeast .tv-sig__facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; }
+  .model-bistrofeast .tv-sig__art { max-width: none; aspect-ratio: 16 / 9; margin-bottom: 2.5rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 8% 100%, 0 80%); }
+  .model-bistrofeast .tv-sig__specials { grid-template-columns: repeat(3, 1fr); gap: 0.5rem 1.25rem; flex-basis: 100%; order: 3; }
+  .model-bistrofeast .tv-sig__board-link { margin-left: auto; }
+  .model-bistrofeast .tv-dish-grid { grid-template-columns: 1fr; }
+  .model-bistrofeast .tv-about__media { margin-bottom: 3rem; }
+  .model-bistrofeast .tv-about__media-2 { right: 0; }
+  .model-bistrofeast .tv-feature-list { grid-template-columns: 1fr; }
+  .model-bistrofeast .tv-footer__grid { grid-template-columns: 1fr 1fr; }
+  .model-bistrofeast .tv-stats__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 767.98px) {
+  .model-bistrofeast .tv-sig__specials { grid-template-columns: 1fr; gap: 0.35rem; }
+  .model-bistrofeast .tv-sig__specials li { padding: 0.25rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .model-bistrofeast .tv-sig__specials li:last-child { border-bottom: 0; }
+}
+@media (max-width: 575.98px) {
+  .model-bistrofeast .tv-sig__title { font-size: clamp(2.3rem, 1.5rem + 6vw, 3.2rem); }
+  .model-bistrofeast .tv-sig__facts { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0.75rem; }
+  .model-bistrofeast .tv-sig__facts dd { font-size: 1.2rem; }
+  .model-bistrofeast .tv-sig__facts dd span { display: block; font-size: 0.75rem; }
+  .model-bistrofeast .tv-sig__art { aspect-ratio: 4 / 3; clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%, 0 84%); margin-bottom: 2rem; }
+  .model-bistrofeast .tv-sig__cap { left: 0.75rem; bottom: 0.75rem; }
+  .model-bistrofeast .tv-footer__grid { grid-template-columns: 1fr; }
+}
+
+/* Fix pass (2026-12-07, Dar screenshot review): Bistrofeast headings are
+   ink #141210 — the colour-rich text layer paints every section h2
+   orange, which the template does not. Board prices never wrap. */
+.model-bistrofeast .demo-about h2, .model-bistrofeast .demo-before h2,
+.model-bistrofeast .demo-content .menu-section > h2, .model-bistrofeast .demo-day h2,
+.model-bistrofeast .demo-facts h2, .model-bistrofeast .demo-gallery-sec h2,
+.model-bistrofeast .demo-team h2, .model-bistrofeast .demo-visit h2,
+.model-bistrofeast .demo-book-box h2 { color: var(--d-ink); }
+.model-bistrofeast .tv-sig__price { white-space: nowrap; }
+/* Gallery tiles are square in the template: the base .gallery rule sets
+   height:100%, which stretches the img to its 600px intrinsic height —
+   reset it so aspect-ratio:1/1 sizes the tile from its column width. */
+.model-bistrofeast .demo-gallery-sec .gallery img { height: auto; }
