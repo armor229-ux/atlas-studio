@@ -13,7 +13,8 @@ import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
-import { DEMOS, PLANS, type Demo } from "@/lib/demos";
+import WebsiteOrderForm from "@/components/WebsiteOrderForm";
+import { DEMOS, PLANS, type Demo, type PlanKey } from "@/lib/demos";
 import { LANGS } from "@/lib/i18n";
 import { useLang } from "@/components/LanguageProvider";
 import { FREE_OVER, ZINA_PRODUCTS, type ZinaProduct } from "@/lib/zina3d";
@@ -51,6 +52,7 @@ const HOW_STEPS = [
 
 export default function HomePage() {
   const { lang, setLang, tr } = useLang();
+  const [websitePlan, setWebsitePlan] = useState<PlanKey>("business");
   const [finish, setFinish] = useState<Finish>("gold");
   const [heroSpin, setHeroSpin] = useState(true);
   const [simple, setSimple] = useState(false);
@@ -412,7 +414,7 @@ export default function HomePage() {
                 className="fs-demo-card"
                 data-tilt
                 onPointerMove={(e) => {
-                  if (!window.matchMedia("(pointer: fine)").matches) return;
+                  if (!window.matchMedia("(pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
                   const card = e.currentTarget;
                   const r = card.getBoundingClientRect();
                   const rx = ((e.clientY - r.top) / r.height - 0.5) * -6;
@@ -467,11 +469,13 @@ export default function HomePage() {
                   <li key={f}>{f}</li>
                 ))}
               </ul>
-              <a className="btn btn-gold" href="#shop">{tr("fs.plans.choose")}</a>
+              <a className="btn btn-gold" href="#order" onClick={() => setWebsitePlan(p.key as PlanKey)}>{tr("fs.plans.choose")}</a>
             </article>
           ))}
         </div>
       </section>
+
+      <WebsiteOrderForm plan={websitePlan} onPlanChange={setWebsitePlan} />
 
       <footer className="pv-footer">
         <span className="fw">ATLAS STUDIO</span>

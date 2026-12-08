@@ -1701,3 +1701,63 @@ footer .foot-grid { display: flex; justify-content: space-between; gap: 32px; fl
   .pv .fs-demo-grid { grid-template-columns: 1fr; }
   .pv .fs-steps { grid-template-columns: 1fr; }
 }
+
+/* Atlas editorial refinement: the studio is the frame, the demos retain their own voices. */
+:focus-visible { outline: 3px solid #d05238; outline-offset: 3px; }
+.pv { --bg: #f7f5f0; --surface: #fffefa; --surface-2: #eee9df; --ink: #191b19; --ink-soft: #555a53; --line: #dcded5; --gold: #8a5a3d; --gold-bright: #e9a188; --stage: #181e1b; --stage-2: #29322c; --radius: 4px; }
+.pv .topbar { padding-block: 14px; }
+.pv .wordmark { letter-spacing: .12em; }
+.pv .preview-badge { border-radius: 2px; }
+.pv .hero-stage { height: min(82vh, 760px); }
+.pv .hero-copy { left: clamp(24px, 7vw, 108px); max-width: 620px; }
+.pv .hero-copy h1 { font-family: var(--font-serif), Georgia, serif; font-size: clamp(3rem, 6.6vw, 6rem); letter-spacing: -.045em; font-weight: 400; }
+.pv .hero-copy .kicker, .studio-eyebrow { font-family: var(--font-mono), monospace; letter-spacing: .16em; text-transform: uppercase; font-size: .72rem; }
+.pv .btn { border-radius: 3px; }
+.pv .facts { background: var(--bg); }
+.pv .fact { padding-block: 26px; }
+.pv .section { max-width: 1440px; padding-inline: clamp(24px, 7vw, 108px); padding-block: clamp(70px, 9vw, 130px); }
+.pv .section-head { max-width: 720px; margin-bottom: 42px; }
+.pv .section-head h2 { font-family: var(--font-serif), Georgia, serif; font-size: clamp(2.5rem, 5vw, 4.5rem); letter-spacing: -.04em; font-weight: 400; }
+.pv .fs-steps { gap: 28px; }
+.pv .fs-steps li { border-top: 1px solid var(--ink); padding-top: 22px; }
+.pv .fs-step-n { font-family: var(--font-mono), monospace; font-size: .8rem; }
+.pv .fs-steps h3 { font-size: 1.35rem; margin-top: 22px; }
+.pv .fs-demo-grid { gap: 42px 24px; }
+.pv .fs-demo-card { border: 0; border-radius: 0; background: transparent; }
+.pv .fs-demo-media { aspect-ratio: 4 / 3; }
+.pv .fs-demo-body { padding: 20px 0 0; gap: 8px; }
+.pv .fs-demo-name { font-family: var(--font-serif), Georgia, serif; font-size: clamp(1.6rem, 2.5vw, 2.3rem); letter-spacing: -.03em; }
+.pv .fs-demo-foot { margin-top: 12px; padding-top: 15px; }
+.pv .fs-plan { border-radius: 0; padding: 36px; box-shadow: none; }
+.pv .fs-plan.popular { box-shadow: none; border-color: var(--ink); }
+.pv .fs-plan .pop { border-radius: 0; background: var(--ink); color: var(--bg); }
+.pv .fs-plan-price { color: var(--ink); }
+.pv .viewer-card, .pv .panel, .pv .fs-photo-card { border-radius: 3px; }
+.pv .studio-order { border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(30px, 6vw, 100px); }
+.pv .studio-eyebrow { color: var(--gold); margin-bottom: 20px; }
+.studio-order-form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.studio-order-form label { display: grid; gap: 8px; font-size: .85rem; font-weight: 700; }
+.studio-order-form input, .studio-order-form select, .studio-order-form textarea { width: 100%; padding: 13px; border: 1px solid var(--line); border-radius: 0; background: var(--surface); color: var(--ink); font: inherit; }
+.studio-order-form .order-message { grid-column: 1 / -1; }
+.studio-order-form button { justify-self: start; }
+.studio-order-form p { align-self: center; }
+.studio-return { font-size: 12px; font-weight: 700; white-space: nowrap; text-decoration: none; border-bottom: 1px solid currentColor; }
+.demo-page .demo-content, .demo-page .demo-gallery-sec, .demo-page .demo-visit { padding-block: clamp(64px, 7vw, 110px); }
+.theme-riad-jasmin .demo-gallery img { border-radius: 50% 50% 0 0; }
+.theme-pulse-club .demo-hero h1, .theme-snack-atlas .demo-hero h1 { letter-spacing: -.045em; font-weight: 900; }
+.theme-sahara-atlas-travel .demo-hero h1 { font-family: var(--font-serif), Georgia, serif; font-weight: 400; letter-spacing: -.035em; }
+.theme-velvet-blade .demo-about { border-block: 1px solid var(--d-line); }
+@media (max-width: 900px) { .pv .studio-order { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .pv .hero-copy { left: 24px; right: 24px; }
+  .pv .hero-copy h1 { font-size: clamp(2.6rem, 11vw, 4rem); }
+  .pv .section { padding-inline: 24px; }
+  .studio-order-form { grid-template-columns: 1fr; }
+  .studio-order-form .order-message { grid-column: auto; }
+  .studio-return { font-size: 11px; }
+  .demo-nav-inner { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

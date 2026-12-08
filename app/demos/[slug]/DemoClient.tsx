@@ -1196,6 +1196,7 @@ export default function DemoClient({ demo }: { demo: Demo }) {
             ))}
           </nav>
           <div className="demo-nav-right">
+            <Link className="studio-return" href="/#demos">← Atlas Studio</Link>
             <div className="lang-switch demo-lang" role="group" aria-label="Language">
               {LANGS.map((l) => (
                 <button
