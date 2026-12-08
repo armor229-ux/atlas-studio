@@ -21,7 +21,8 @@ export default function Navbar() {
   const pathname = usePathname();
   // Demo pages are real websites of their own: they carry their own
   // navigation, so the Atlas agency bar stays out of the way there.
-  if (pathname?.startsWith("/demos/")) return null;
+  // The home page is the 3D preview layout and carries its own top bar.
+  if (pathname?.startsWith("/demos/") || pathname === "/") return null;
   return (
     <header className="topbar">
       <div className="wrap topbar-inner">
