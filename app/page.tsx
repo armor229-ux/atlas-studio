@@ -1,11 +1,15 @@
 "use client";
 
-import { useState, type CSSProperties, type FormEvent } from "react";
+import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import { DEMOS, PLANS } from "@/lib/demos";
 import { getTheme } from "@/lib/themes";
 import { useLang } from "@/components/LanguageProvider";
+
+/** 3D hero loads only in the browser, never on the server. */
+const AtlasHero3D = dynamic(() => import("@/components/three/AtlasHero3D"), { ssr: false });
 
 export default function HomePage() {
   const { tr } = useLang();
@@ -16,6 +20,28 @@ export default function HomePage() {
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState<{ price: number; deposit: number; planName: string } | null>(null);
   const [error, setError] = useState("");
+  const [finish, setFinish] = useState("gold");
+  const [simple, setSimple] = useState(false);
+
+  /* 3D tilt on demo cards — desktop pointer only; touch screens keep the
+     plain grid, fully usable with no hover. */
+  useEffect(() => {
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    const cards = Array.from(document.querySelectorAll<HTMLElement>(".demo-card"));
+    const cleanups = cards.map((card) => {
+      const move = (e: MouseEvent) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-4px)`;
+      };
+      const leave = () => { card.style.transform = ""; };
+      card.addEventListener("mousemove", move);
+      card.addEventListener("mouseleave", leave);
+      return () => { card.removeEventListener("mousemove", move); card.removeEventListener("mouseleave", leave); };
+    });
+    return () => cleanups.forEach((fn) => fn());
+  }, []);
 
   async function submitOrder(e: FormEvent) {
     e.preventDefault();
@@ -37,18 +63,38 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="hero">
-        <div className="wrap">
-          <p className="label">{tr("hero.kicker")}</p>
-          <h1>
-            Websites with <span className="accent">presence.</span>
-          </h1>
-          <p className="lede">{tr("hero.sub")}</p>
-          <div className="hero-actions">
-            <a className="btn" href="#demos">{tr("hero.cta1")}</a>
-            <a className="btn ghost" href="#order">{tr("hero.cta2")}</a>
+      <section className="hero hero-3d">
+        <div className="wrap hero-3d-inner">
+          <div>
+            <p className="label">{tr("hero.kicker")}</p>
+            <h1>
+              Websites with <span className="accent">presence.</span>
+            </h1>
+            <p className="lede">{tr("hero.sub")}</p>
+            <div className="hero-actions">
+              <a className="btn" href="#demos">{tr("hero.cta1")}</a>
+              <a className="btn ghost" href="#order">{tr("hero.cta2")}</a>
+            </div>
+            <p className="mono">{tr("hero.count")}</p>
+            <p className="mono">{tr("demo.3d.drag")}</p>
+            <div className="finish-row" role="group" aria-label={tr("demo.3d.finish")}>
+              <span>{tr("demo.3d.finish")}:</span>
+              {(["gold", "ivory", "midnight"] as const).map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  className={finish === f ? "active" : ""}
+                  onClick={() => setFinish(f)}
+                >
+                  {f === "gold" ? "Gold" : f === "ivory" ? "Ivory" : "Midnight"}
+                </button>
+              ))}
+              <button type="button" className={simple ? "active" : ""} onClick={() => setSimple((s) => !s)}>
+                {tr("demo.3d.simple")}
+              </button>
+            </div>
           </div>
-          <p className="mono">{tr("hero.count")}</p>
+          {simple ? null : <AtlasHero3D finish={finish} />}
         </div>
       </section>
 

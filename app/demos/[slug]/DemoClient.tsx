@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import type { Demo, MenuItem, MenuSection } from "@/lib/demos";
@@ -8,6 +9,11 @@ import { getTheme, type DemoTheme } from "@/lib/themes";
 import { LANGS } from "@/lib/i18n";
 import { useLang } from "@/components/LanguageProvider";
 import BookingForm from "@/components/BookingForm";
+
+/** 3D scenes load only in the browser, never on the server, and only
+    render for Zina — the other 10 demos keep their 2D heroes for now. */
+const ZinaHero3D = dynamic(() => import("@/components/three/ZinaHero3D"), { ssr: false });
+const ZinaViewer3D = dynamic(() => import("@/components/three/ZinaViewer3D"), { ssr: false });
 
 /** Anchor id from a section title: first word, lowercased ("Memberships" -> "memberships"). */
 function slugify(title: string): string {
@@ -866,15 +872,22 @@ function BistroFooter({ demo, navLinks }: { demo: Demo; navLinks: { href: string
   );
 }
 
-/** Furniro hero: full-width lifestyle photo with the beige "New Arrival"
-    card on the right — Zina's own tagline and description inside it. */
-function FurniroHero({ demo }: { demo: Demo }) {
+/** Furniro hero: Zina's 3D hero — one floating handbag, auto-rotate, drag
+    to turn — with the beige "New Arrival" card on top. Simple mode (or no
+    WebGL) falls back to the original full-width photo hero. */
+function FurniroHero({ demo, simple }: { demo: Demo; simple: boolean }) {
   const { tr } = useLang();
   return (
-    <section className="fur-hero" id="hero">
-      <div className="fur-hero-media">
-        <Image src={demo.image} alt={`${demo.name} — ${demo.category}`} width={1600} height={900} priority />
-      </div>
+    <section className="fur-hero fur-hero-3d" id="hero">
+      {simple ? (
+        <div className="fur-hero-media">
+          <Image src={demo.image} alt={`${demo.name} — ${demo.category}`} width={1600} height={900} priority />
+        </div>
+      ) : (
+        <div className="fur-hero-3d-bg">
+          <ZinaHero3D dragHint={tr("demo.3d.drag")} />
+        </div>
+      )}
       <div className="fur-hero-card">
         <p className="fur-eyebrow">{tr("demo.furniro.new")}</p>
         <h1>{demo.tagline}</h1>
@@ -882,6 +895,7 @@ function FurniroHero({ demo }: { demo: Demo }) {
         <a href="#menu" className="btn fur-btn">
           {tr("demo.nav.viewShop")}
         </a>
+        <p className="fur-3d-hint">{tr("demo.3d.drag")}</p>
       </div>
     </section>
   );
@@ -1034,6 +1048,7 @@ export default function DemoClient({ demo }: { demo: Demo }) {
   const [dayTab, setDayTab] = useState(0); // IRONCORE timetable day
   const [menuTab, setMenuTab] = useState(0); // 0 = All, else section index + 1 — REAL filter, not anchors
   const [durFilter, setDurFilter] = useState(""); // Far-Out trip length filter ("" = all)
+  const [simple3d, setSimple3d] = useState(false); // Zina Simple mode: photos, no Canvas
 
   /* Templates with a real filterable menu: Bistrofeast (tasting courses),
      Kafe (drinks), Foodbar (juice / cupcakes / cakes),
@@ -1180,7 +1195,7 @@ export default function DemoClient({ demo }: { demo: Demo }) {
       {theme.model === "bistrofeast" ? (
         <BistroHero demo={demo} />
       ) : theme.model === "furniro" ? (
-        <FurniroHero demo={demo} />
+        <FurniroHero demo={demo} simple={simple3d} />
       ) : (
       <section className="demo-hero">
         <div className="demo-hero-media">
@@ -1354,6 +1369,35 @@ export default function DemoClient({ demo }: { demo: Demo }) {
 
       {/* Gym-Fitcare: stat counters from the demo's own data. */}
       {theme.model === "gymfitcare" ? <StatsBar demo={demo} /> : null}
+
+      {/* Zina 3D product viewer — unique to Zina (rotating products +
+          colour swatches). Simple mode hides the Canvas; the 2D grid
+          below still sells every product. */}
+      {theme.model === "furniro" ? (
+        <section className="fur-viewer-sec">
+          <div className="wrap">
+            <div className="fur-viewer-head">
+              <div>
+                <h2>{tr("demo.3d.viewer")}</h2>
+                <p className="fur-sub">{tr("demo.furniro.rangeSub")}</p>
+              </div>
+              <button type="button" className={`btn ghost${simple3d ? " active" : ""}`} onClick={() => setSimple3d((s) => !s)}>
+                {tr("demo.3d.simple")}
+              </button>
+            </div>
+            {simple3d ? null : (
+              <ZinaViewer3D
+                products={demo.bookingItems.map((b) => ({ key: b.key, label: b.label, price: b.price }))}
+                onAdd={(itemKey) => addToOrder(demo, itemKey)}
+                dragHint={tr("demo.3d.drag")}
+                resetLabel={tr("demo.3d.reset")}
+                colourLabel={tr("demo.3d.colour")}
+                addLabel={tr("demo.furniro.addCart")}
+              />
+            )}
+          </div>
+        </section>
+      ) : null}
 
       {/* The real content: menu / products / rooms / services / trips. */}
       <section className="demo-content">
