@@ -18,6 +18,11 @@ export interface ZinaProduct {
   nameKey: string;
   descKey: string;
   glyph: "bag" | "sun" | "watch" | "shoe" | "candle" | "perfume";
+  /** Real photo of this exact product (Unsplash, verified 200 and
+      visually checked 2026-12-08: handbag, sunglasses, watch, sneakers,
+      lit candle, perfume bottle). Used in the shop grid and mini-grid
+      instead of a generic shop photo. */
+  photo: string;
   colours: ZinaColour[];
 }
 
@@ -31,6 +36,7 @@ const c = (key: string, nameKey: string, hex: number): ZinaColour => ({
 export const ZINA_PRODUCTS: ZinaProduct[] = [
   {
     id: "bag",
+    photo: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=900&auto=format&fit=crop",
     price: 450,
     nameKey: "pv.product.bag.name",
     descKey: "pv.product.bag.desc",
@@ -44,6 +50,7 @@ export const ZINA_PRODUCTS: ZinaProduct[] = [
   },
   {
     id: "sunglasses",
+    photo: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?q=80&w=900&auto=format&fit=crop",
     price: 220,
     nameKey: "pv.product.sunglasses.name",
     descKey: "pv.product.sunglasses.desc",
@@ -57,6 +64,7 @@ export const ZINA_PRODUCTS: ZinaProduct[] = [
   },
   {
     id: "watch",
+    photo: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=900&auto=format&fit=crop",
     price: 590,
     nameKey: "pv.product.watch.name",
     descKey: "pv.product.watch.desc",
@@ -70,6 +78,7 @@ export const ZINA_PRODUCTS: ZinaProduct[] = [
   },
   {
     id: "sneakers",
+    photo: "https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=900&auto=format&fit=crop",
     price: 480,
     nameKey: "pv.product.sneakers.name",
     descKey: "pv.product.sneakers.desc",
@@ -83,6 +92,7 @@ export const ZINA_PRODUCTS: ZinaProduct[] = [
   },
   {
     id: "candle",
+    photo: "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?q=80&w=900&auto=format&fit=crop",
     price: 120,
     nameKey: "pv.product.candle.name",
     descKey: "pv.product.candle.desc",
@@ -96,6 +106,7 @@ export const ZINA_PRODUCTS: ZinaProduct[] = [
   },
   {
     id: "perfume",
+    photo: "https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=900&auto=format&fit=crop",
     price: 350,
     nameKey: "pv.product.perfume.name",
     descKey: "pv.product.perfume.desc",

@@ -1,20 +1,22 @@
-// Atlas Studio home — rebuilt identically to the 3D preview:
-// sticky top bar → dark 3D hero → facts strip → Zina 3D shop → tilt
-// demo cards → plans → footer → basket drawer + toast.
-// The preview's basket is wired here to the REAL order system:
-// "Place the order" posts one /api/bookings line per basket item
-// (demo zina, server-computed prices, free delivery over 300 MAD),
-// never the preview's fake checkout. EN/FR/AR with RTL are kept
+// Atlas Studio home — FLAGSHIP:
+// minimalist, clean, organised, premium. One dark 3D hero (Atlas mark,
+// drag to turn, Gold/Ivory/Midnight finishes) → facts → how it works →
+// the Zina flagship shop in 3D with real product photos → all 11 demos
+// as photo-led flagship cards → plans → footer → basket drawer + toast.
+// The basket is wired to the REAL order system: "Place the order" posts
+// one /api/bookings line per basket item (demo zina, server-computed
+// prices, free delivery over 300 MAD). EN/FR/AR with RTL are kept
 // throughout; the global Navbar/Footer stay hidden on this page.
 "use client";
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { DEMOS, PLANS } from "@/lib/demos";
+import Image from "next/image";
+import { DEMOS, PLANS, type Demo } from "@/lib/demos";
 import { LANGS } from "@/lib/i18n";
 import { useLang } from "@/components/LanguageProvider";
-import { FREE_OVER, ZINA_GLYPHS, ZINA_PRODUCTS, type ZinaProduct } from "@/lib/zina3d";
+import { FREE_OVER, ZINA_PRODUCTS, type ZinaProduct } from "@/lib/zina3d";
 import { hasWebGL } from "@/components/three/webgl";
 
 const PreviewHero3D = dynamic(() => import("@/components/three/PreviewHero3D"), { ssr: false });
@@ -30,11 +32,21 @@ interface CartLine {
 
 const money = (n: number) => `${n.toLocaleString("en-US")} MAD`;
 
-const TILT_CARDS = [
-  { slug: "dar-zellij", cat: "RESTAURANT — DARK LUXURY", name: "Dar Zellij", descKey: "pv.tilt.dar", letter: "D" },
-  { slug: "cafe-ambre", cat: "CAFÉ — WARM MODERN", name: "Café Ambre", descKey: "pv.tilt.cafe", letter: "C" },
-  { slug: "riad-jasmin", cat: "HOTEL / RIAD — ELEGANT MOROCCAN", name: "Riad Jasmin", descKey: "pv.tilt.riad", letter: "R" },
-  { slug: "pulse-club", cat: "GYM / PADEL — HIGH ENERGY", name: "Pulse Club", descKey: "pv.tilt.pulse", letter: "P" },
+/** Lowest real price in a demo, from its own menu/rooms/listings data.
+    Nothing invented: every demo has priced items in lib/demos.ts. */
+function priceFrom(demo: Demo): number | null {
+  const prices = (demo.sections ?? [])
+    .flatMap((s) => s.items)
+    .map((it) => it.price)
+    .filter((p) => p > 0);
+  return prices.length ? Math.min(...prices) : null;
+}
+
+const HOW_STEPS = [
+  { t: "how.1t", d: "how.1d" },
+  { t: "how.2t", d: "how.2d" },
+  { t: "how.3t", d: "how.3d" },
+  { t: "how.4t", d: "how.4d" },
 ] as const;
 
 export default function HomePage() {
@@ -147,7 +159,7 @@ export default function HomePage() {
         <span className="wordmark">
           ATLAS <b>STUDIO</b>
         </span>
-        <span className="preview-badge">3D PREVIEW</span>
+        <span className="preview-badge">{tr("fs.hero.badge")}</span>
         <span className="spacer" />
         <div className="lang-switch" role="group" aria-label="Language">
           {LANGS.map((l) => (
@@ -183,7 +195,7 @@ export default function HomePage() {
       </header>
 
       {/* ======================= HERO ======================= */}
-      <section className="hero" aria-label="Atlas Studio 3D hero">
+      <section className="hero" aria-label="Atlas Studio flagship hero">
         <div className={`hero-stage${useFallback ? " fb" : ""}`}>
           {!useFallback ? (
             <PreviewHero3D finish={finish} autoSpin={heroSpin} />
@@ -195,12 +207,12 @@ export default function HomePage() {
             </div>
           ) : null}
           <div className="hero-copy">
-            <p className="kicker">{tr("pv.hero.kicker")}</p>
-            <h1>{tr("pv.hero.title")}</h1>
-            <p>{tr("pv.hero.sub")}</p>
+            <p className="kicker">{tr("fs.hero.kicker")}</p>
+            <h1>{tr("fs.hero.title")}</h1>
+            <p>{tr("fs.hero.sub")}</p>
             <div className="hero-ctas">
-              <a className="btn btn-gold" href="#shop">{tr("pv.hero.ctaShop")}</a>
-              <a className="btn btn-ghost" href="#plans">{tr("pv.hero.ctaPlans")}</a>
+              <a className="btn btn-gold" href="#demos">{tr("fs.hero.ctaDemos")}</a>
+              <a className="btn btn-ghost" href="#plans">{tr("fs.hero.ctaPlans")}</a>
             </div>
           </div>
           {!useFallback ? (
@@ -246,6 +258,22 @@ export default function HomePage() {
         <div className="fact"><span className="n">1,500 MAD</span><span className="t">{tr("pv.facts.3t")}</span></div>
         <div className="fact"><span className="n">360°</span><span className="t">{tr("pv.facts.4t")}</span></div>
       </div>
+
+      {/* ======================= HOW IT WORKS ======================= */}
+      <section className="section fs-how" aria-label={tr("fs.how.title")}>
+        <div className="section-head">
+          <h2>{tr("fs.how.title")}</h2>
+        </div>
+        <ol className="fs-steps">
+          {HOW_STEPS.map((s, i) => (
+            <li key={s.t}>
+              <span className="fs-step-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h3>{tr(s.t).replace(/^\d — /, "")}</h3>
+              <p>{tr(s.d)}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       {/* ======================= SHOP ======================= */}
       <section className="section" id="shop" aria-label="Zina 3D shop">
@@ -344,19 +372,23 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="mini-grid" aria-label="All Zina products">
+        {/* Real photos of every Zina product — no icons, no generic shop
+            photo. Each card opens that product in the 3D viewer above. */}
+        <div className="fs-photo-grid" aria-label={tr("fs.shop.realPhotos")}>
           {ZINA_PRODUCTS.map((p) => (
             <button
               key={p.id}
               type="button"
-              className="mini-card"
+              className="fs-photo-card"
               aria-pressed={p.id === product.id}
               onClick={() => {
                 selectProduct(p.id);
                 viewerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
               }}
             >
-              <span className="glyph">{ZINA_GLYPHS[p.glyph]}</span>
+              <span className="fs-photo-media">
+                <Image src={p.photo} alt={tr(p.nameKey)} width={600} height={600} />
+              </span>
               <span className="mn">{tr(p.nameKey)}</span>
               <span className="mp">{money(p.price)}</span>
             </button>
@@ -364,65 +396,79 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ======================= OTHER DEMOS ======================= */}
-      <section className="section" aria-label="More demos in 3D" style={{ paddingTop: 0 }}>
+      {/* ======================= ALL 11 DEMOS ======================= */}
+      <section className="section" id="demos" aria-label={tr("fs.demos.title")} style={{ paddingTop: 0 }}>
         <div className="section-head">
-          <h2>{tr("pv.tilt.title")}</h2>
-          <p>{tr("pv.tilt.sub")}</p>
+          <h2>{tr("fs.demos.title")}</h2>
+          <p>{tr("fs.demos.sub")}</p>
         </div>
-        <div className="tilt-grid">
-          {TILT_CARDS.map((d) => {
-            const demo = DEMOS.find((x) => x.slug === d.slug);
+        <div className="fs-demo-grid">
+          {DEMOS.map((d) => {
+            const from = priceFrom(d);
             return (
               <Link
                 key={d.slug}
                 href={`/demos/${d.slug}`}
-                className="tilt-card"
+                className="fs-demo-card"
                 data-tilt
                 onPointerMove={(e) => {
                   if (!window.matchMedia("(pointer: fine)").matches) return;
                   const card = e.currentTarget;
                   const r = card.getBoundingClientRect();
-                  const rx = ((e.clientY - r.top) / r.height - 0.5) * -11;
-                  const ry = ((e.clientX - r.left) / r.width - 0.5) * 13;
+                  const rx = ((e.clientY - r.top) / r.height - 0.5) * -6;
+                  const ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
                   card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
                 }}
                 onPointerLeave={(e) => {
                   e.currentTarget.style.transform = "rotateX(0) rotateY(0)";
                 }}
               >
-                <span className="cat">{d.cat}</span>
-                <h3>{d.name}</h3>
-                <p>{tr(d.descKey)}</p>
-                <span className="go">
-                  {tr("pv.tilt.open")}{" "}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                <span className="fs-demo-media">
+                  <Image src={d.image} alt={`${d.name} — ${d.category}`} width={800} height={520} />
                 </span>
-                <span className="big-letter">{d.letter}</span>
-                {demo ? <span style={{ display: "none" }}>{demo.tagline}</span> : null}
+                <span className="fs-demo-body">
+                  <span className="fs-demo-cat">{d.category}</span>
+                  <span className="fs-demo-name">{d.name}</span>
+                  <span className="fs-demo-tag">{d.tagline}</span>
+                  <span className="fs-demo-foot">
+                    {from !== null ? (
+                      <span className="fs-demo-price">
+                        {tr("fs.demos.from")} <b>{money(from)}</b>
+                      </span>
+                    ) : (
+                      <span />
+                    )}
+                    <span className="fs-demo-open">
+                      {tr("fs.demos.open")} →
+                    </span>
+                  </span>
+                </span>
               </Link>
             );
           })}
         </div>
-        <p className="tilt-note">{tr("pv.tilt.note")}</p>
       </section>
 
       {/* ======================= PLANS ======================= */}
-      <section className="section" id="plans" aria-label="Atlas Studio plans" style={{ paddingTop: 0 }}>
+      <section className="section" id="plans" aria-label={tr("fs.plans.title")} style={{ paddingTop: 0 }}>
         <div className="section-head">
-          <h2>{tr("pv.plans.title")}</h2>
-          <p>{tr("pv.plans.sub")}</p>
+          <h2>{tr("fs.plans.title")}</h2>
+          <p>{tr("fs.plans.sub")}</p>
         </div>
-        <div className="plan-rows">
+        <div className="fs-plan-grid">
           {PLANS.map((p) => (
-            <div key={p.key} className="plan-row">
-              <h3>
-                {p.name} {p.popular ? <span className="pop">{tr("prices.popular").toUpperCase()}</span> : null}
-              </h3>
-              <span className="pprice">{money(p.price)}</span>
-              <span className="feats">{p.features.join(" · ")}</span>
-              <span className="pdep">{money(p.deposit)} {tr("prices.start")}</span>
-            </div>
+            <article key={p.key} className={`fs-plan${p.popular ? " popular" : ""}`}>
+              {p.popular ? <span className="pop">{tr("prices.popular").toUpperCase()}</span> : null}
+              <h3>{p.name}</h3>
+              <p className="fs-plan-price">{money(p.price)}</p>
+              <p className="fs-plan-dep">{money(p.deposit)} {tr("prices.start")}</p>
+              <ul>
+                {p.features.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+              <a className="btn btn-gold" href="#shop">{tr("fs.plans.choose")}</a>
+            </article>
           ))}
         </div>
       </section>

@@ -1646,3 +1646,58 @@ footer .foot-grid { display: flex; justify-content: space-between; gap: 32px; fl
   .dar-table-canvas { height: 340px; }
   .dar-hero-3d { min-height: 320px; }
 }
+
+/* ================= FLAGSHIP HOME (fs-*) =================
+   Minimalist, clean, organised: one type scale, one 8px rhythm,
+   real photos everywhere, one gold accent only for price/action. */
+.pv .fs-how { padding-bottom: 0; }
+.pv .fs-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.pv .fs-steps li { border-top: 2px solid var(--gold); padding-top: 16px; }
+.pv .fs-step-n { font-family: var(--font-marcellus), "Marcellus", serif; font-size: 1.5rem; color: var(--gold); }
+.pv .fs-steps h3 { font-size: 1.05rem; margin: 8px 0 6px; }
+.pv .fs-steps p { margin: 0; color: var(--ink-soft); font-size: .92rem; line-height: 1.6; }
+
+.pv .fs-photo-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 26px; }
+.pv .fs-photo-card { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 0 0 14px; overflow: hidden; color: var(--ink); cursor: pointer; }
+.pv .fs-photo-card[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(169, 126, 31, .35); }
+.pv .fs-photo-media { display: block; aspect-ratio: 1; overflow: hidden; background: var(--surface-2); }
+.pv .fs-photo-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pv .fs-photo-card .mn { display: block; font-weight: 800; font-size: .92rem; padding: 12px 12px 2px; }
+.pv .fs-photo-card .mp { display: block; color: var(--gold); font-weight: 800; font-size: .88rem; padding: 0 12px; }
+
+.pv .fs-demo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; perspective: 1100px; }
+.pv .fs-demo-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: var(--ink); transform-style: preserve-3d; will-change: transform; }
+.pv .fs-demo-media { display: block; aspect-ratio: 8 / 5; overflow: hidden; background: var(--surface-2); }
+.pv .fs-demo-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.pv .fs-demo-card:hover .fs-demo-media img { transform: scale(1.04); }
+.pv .fs-demo-body { display: flex; flex-direction: column; gap: 6px; padding: 20px 20px 18px; }
+.pv .fs-demo-cat { font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.pv .fs-demo-name { font-family: var(--font-marcellus), "Marcellus", serif; font-size: 1.5rem; line-height: 1.15; }
+.pv .fs-demo-tag { color: var(--ink-soft); font-size: .92rem; line-height: 1.55; }
+.pv .fs-demo-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+.pv .fs-demo-price { font-size: .85rem; color: var(--ink-soft); }
+.pv .fs-demo-price b { color: var(--ink); font-size: 1rem; }
+.pv .fs-demo-open { font-weight: 800; font-size: .85rem; white-space: nowrap; }
+
+.pv .fs-plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pv .fs-plan { position: relative; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 28px 24px; display: flex; flex-direction: column; gap: 8px; }
+.pv .fs-plan.popular { border-color: var(--gold); box-shadow: 0 18px 44px rgba(23, 21, 15, .12); }
+.pv .fs-plan .pop { position: absolute; top: -12px; inset-inline-start: 24px; background: var(--gold); color: #191407; font-size: .68rem; font-weight: 800; letter-spacing: .12em; padding: 5px 10px; border-radius: 999px; }
+.pv .fs-plan h3 { margin: 0; font-size: 1.3rem; }
+.pv .fs-plan-price { font-family: var(--font-marcellus), "Marcellus", serif; font-size: 2rem; margin: 0; color: var(--gold); }
+.pv .fs-plan-dep { margin: 0; color: var(--ink-soft); font-size: .9rem; }
+.pv .fs-plan ul { list-style: none; margin: 8px 0 16px; padding: 0; display: grid; gap: 8px; color: var(--ink-soft); font-size: .94rem; line-height: 1.5; }
+.pv .fs-plan ul li::before { content: "✓ "; color: var(--gold); font-weight: 800; }
+.pv .fs-plan .btn { margin-top: auto; text-align: center; }
+
+@media (max-width: 900px) {
+  .pv .fs-steps { grid-template-columns: repeat(2, 1fr); }
+  .pv .fs-photo-grid { grid-template-columns: repeat(3, 1fr); }
+  .pv .fs-demo-grid { grid-template-columns: repeat(2, 1fr); }
+  .pv .fs-plan-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .pv .fs-photo-grid { grid-template-columns: repeat(2, 1fr); }
+  .pv .fs-demo-grid { grid-template-columns: 1fr; }
+  .pv .fs-steps { grid-template-columns: 1fr; }
+}

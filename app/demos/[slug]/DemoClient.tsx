@@ -9,6 +9,7 @@ import { getTheme, type DemoTheme } from "@/lib/themes";
 import { LANGS } from "@/lib/i18n";
 import { useLang } from "@/components/LanguageProvider";
 import BookingForm from "@/components/BookingForm";
+import { ZINA_PRODUCTS } from "@/lib/zina3d";
 
 /** 3D scenes load only in the browser, never on the server, and only
     render for Zina and Dar — the other 9 demos keep their 2D heroes. */
@@ -80,10 +81,14 @@ function SectionList({
           <div className="fur-grid">
             {items.map((it, i) => {
               const itemKey = demo.bookingItems[i]?.key ?? "";
+              /* Flagship: each product shows its OWN real photo
+                 (handbag, sunglasses, watch, sneakers, candle, perfume),
+                 verified against the product, never a generic shop photo. */
+              const realPhoto = ZINA_PRODUCTS.find((p) => p.id === itemKey)?.photo ?? pic(i);
               return (
                 <article key={it.name} className="fur-card">
                   <div className="fur-media">
-                    <Image src={pic(i)} alt={it.name} width={800} height={845} />
+                    <Image src={realPhoto} alt={it.name} width={800} height={845} />
                     <div className="fur-overlay">
                       <button
                         type="button"
