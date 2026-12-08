@@ -1622,3 +1622,27 @@ footer .foot-grid { display: flex; justify-content: space-between; gap: 32px; fl
   .pv .drag-hint svg { animation: none; }
   .pv * { transition-duration: .01ms !important; }
 }
+
+/* Dar Zellij 3D — dark-luxury table scene, unique to Dar. */
+.dar-hero-3d { height: 100%; min-height: 420px; background: #141210; }
+.dar-hero-3d canvas { width: 100% !important; height: 100% !important; outline: none; }
+.dar-table-sec { padding: 48px 0; background: #141210; color: #f3eee3; }
+.dar-table-sec h2 { font-size: 32px; font-weight: 700; color: #f3eee3; }
+.dar-table-sec .fur-sub { color: #b9b09c; }
+.dar-table { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; margin-top: 24px; }
+.dar-table:focus { outline: 2px solid #c9a227; outline-offset: 2px; }
+.dar-table-canvas { height: 460px; background: #1c1913; border: 1px solid #3a352a; }
+.dar-table-canvas canvas { width: 100% !important; height: 100% !important; outline: none; }
+.dar-table-label { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #c9a227; margin: 0; }
+.dar-table-side h3 { font-size: 28px; font-weight: 700; color: #f3eee3; margin: 8px 0 4px; }
+.dar-table-price { font-size: 22px; font-weight: 700; color: #c9a227; margin: 0 0 12px; }
+.dar-table-hint { font-size: 14px; color: #b9b09c; margin: 0 0 16px; }
+.dar-dish-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.dar-dish-chips button { border: 1px solid #3a352a; background: #1c1913; color: #f3eee3; padding: 6px 10px; cursor: pointer; font: inherit; font-size: 13px; }
+.dar-dish-chips button.active { background: #c9a227; color: #191407; border-color: #c9a227; }
+.dar-table-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+@media (max-width: 900px) {
+  .dar-table { grid-template-columns: 1fr; }
+  .dar-table-canvas { height: 340px; }
+  .dar-hero-3d { min-height: 320px; }
+}

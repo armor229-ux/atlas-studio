@@ -11,9 +11,11 @@ import { useLang } from "@/components/LanguageProvider";
 import BookingForm from "@/components/BookingForm";
 
 /** 3D scenes load only in the browser, never on the server, and only
-    render for Zina — the other 10 demos keep their 2D heroes for now. */
+    render for Zina and Dar — the other 9 demos keep their 2D heroes. */
 const ZinaHero3D = dynamic(() => import("@/components/three/ZinaHero3D"), { ssr: false });
 const ZinaViewer3D = dynamic(() => import("@/components/three/ZinaViewer3D"), { ssr: false });
+const DarHero3D = dynamic(() => import("@/components/three/DarHero3D"), { ssr: false });
+const DarTable3D = dynamic(() => import("@/components/three/DarTable3D"), { ssr: false });
 
 /** Anchor id from a section title: first word, lowercased ("Memberships" -> "memberships"). */
 function slugify(title: string): string {
@@ -596,11 +598,26 @@ function darCounts(demo: Demo) {
   return { dishes, courses, hoursOpen, daysOpen };
 }
 
+/** Dar dish -> procedural 3D model kind, from the dish name only.
+    No new dishes are invented: every kind maps to a real Dar dish. */
+function darDishKind(name: string): string {
+  const n = name.toLowerCase();
+  if (n.includes("harira")) return "soup";
+  if (n.includes("zaalouk")) return "salad";
+  if (n.includes("briouates")) return "pastry";
+  if (n.includes("pastilla")) return "pie";
+  if (n.includes("couscous")) return "couscous";
+  if (n.includes("sea bass")) return "fish";
+  if (n.includes("mint tea")) return "tea";
+  if (n.includes("crème") || n.includes("creme")) return "cream";
+  return "tagine";
+}
+
 /** Bistrofeast signature hero: full-bleed charcoal, split text / clipped
     dish photo, amber accent word, facts row, and the glass "Tonight's
     board" strip along the bottom. Content is Dar's own: name, tagline,
     hours, location, dishes and prices. */
-function BistroHero({ demo }: { demo: Demo }) {
+function BistroHero({ demo, simple }: { demo: Demo; simple: boolean }) {
   const { tr } = useLang();
   const specials = (demo.sections ?? []).slice(0, 3).map((s) => s.items[0]).filter(Boolean);
   const city = demo.location.split(",").pop()?.trim() ?? "";
@@ -632,7 +649,11 @@ function BistroHero({ demo }: { demo: Demo }) {
           </div>
         </div>
         <figure className="tv-sig__art">
-          <Image src={demo.image} alt={`${demo.name} — ${demo.category}`} width={900} height={1125} priority />
+          {simple ? (
+            <Image src={demo.image} alt={`${demo.name} — ${demo.category}`} width={900} height={1125} priority />
+          ) : (
+            <DarHero3D dragHint={tr("demo.3d.drag")} />
+          )}
           <figcaption className="tv-sig__cap">{demo.location}</figcaption>
         </figure>
       </div>
@@ -1048,7 +1069,7 @@ export default function DemoClient({ demo }: { demo: Demo }) {
   const [dayTab, setDayTab] = useState(0); // IRONCORE timetable day
   const [menuTab, setMenuTab] = useState(0); // 0 = All, else section index + 1 — REAL filter, not anchors
   const [durFilter, setDurFilter] = useState(""); // Far-Out trip length filter ("" = all)
-  const [simple3d, setSimple3d] = useState(false); // Zina Simple mode: photos, no Canvas
+  const [simple3d, setSimple3d] = useState(false); // Zina / Dar Simple mode: photos, no Canvas
 
   /* Templates with a real filterable menu: Bistrofeast (tasting courses),
      Kafe (drinks), Foodbar (juice / cupcakes / cakes),
@@ -1193,7 +1214,7 @@ export default function DemoClient({ demo }: { demo: Demo }) {
           Furniro hero (photo + beige New Arrival card). All other demos
           keep the full-bleed hero below. */}
       {theme.model === "bistrofeast" ? (
-        <BistroHero demo={demo} />
+        <BistroHero demo={demo} simple={simple3d} />
       ) : theme.model === "furniro" ? (
         <FurniroHero demo={demo} simple={simple3d} />
       ) : (
@@ -1337,6 +1358,34 @@ export default function DemoClient({ demo }: { demo: Demo }) {
           <BistroFeatures demo={demo} />
           <BistroAbout demo={demo} />
           <BistroStats demo={demo} />
+          {/* Dar 3D table — unique to Dar (a restaurant table you turn,
+              not Zina's product viewer). Simple mode hides the Canvas;
+              the 2D menu below still lists every dish. */}
+          <section className="dar-table-sec">
+            <div className="wrap">
+              <div className="fur-viewer-head">
+                <div>
+                  <h2>{tr("demo.dar.tableTitle")}</h2>
+                  <p className="fur-sub">{tr("demo.dar.tableSub")}</p>
+                </div>
+                <button type="button" className={`btn ghost${simple3d ? " active" : ""}`} onClick={() => setSimple3d((v) => !v)}>
+                  {tr("demo.3d.simple")}
+                </button>
+              </div>
+              {simple3d ? null : (
+                <DarTable3D
+                  dishes={(demo.sections ?? []).flatMap((sec) =>
+                    sec.items.map((it) => ({ name: it.name, price: it.price, section: sec.title, kind: darDishKind(it.name) })),
+                  )}
+                  dragHint={tr("demo.3d.drag")}
+                  tapHint={tr("demo.dar.tapDish")}
+                  resetLabel={tr("demo.3d.reset")}
+                  reserveLabel={tr("demo.dar.reserveTable")}
+                  onReserve={() => document.querySelector("#book")?.scrollIntoView({ behavior: "smooth" })}
+                />
+              )}
+            </div>
+          </section>
         </>
       ) : theme.model === "furniro" ? (
         <FurniroRange demo={demo} />
