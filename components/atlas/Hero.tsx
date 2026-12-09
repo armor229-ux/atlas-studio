@@ -44,8 +44,9 @@ export default function Hero({ onReel }: { onReel: () => void }) {
         >
           {/* Exact building photograph from the first reference screenshot:
               tree, building, lit ground floor with LED lights, golden arc.
-              The live "06" card sits exactly over the card baked into the
-              screenshot, so the baked one never shows through. */}
+              Height-matched to the hero band so the whole photo shows
+              uncropped. The live "06" card sits exactly over the card baked
+              into the screenshot, so the baked one never shows through. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="dk-hero-img" src={HERO_IMG} alt="" fetchPriority="high" />
           <div className="dk-hero-card dk-hero-anim" aria-label="06 premium projects">

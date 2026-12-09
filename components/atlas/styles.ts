@@ -35,25 +35,33 @@ export const CSS = `
 .dk-burger{display:none;border:1px solid var(--line2);background:transparent;color:var(--ivory);border-radius:10px;padding:8px 12px;font-size:16px}
 .dk-mmenu{display:none;flex-direction:column;gap:4px;padding:84px 24px 18px;background:#0a0a0a;border-bottom:1px solid var(--line2);position:fixed;top:0;left:0;right:0;z-index:55}
 .dk-mmenu a{padding:12px 4px;font-weight:600;border-bottom:1px solid var(--line2)}
-/* hero */
-.dk-hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:#07070a}
+/* hero — short band like the FIRST reference screenshot: hero height is
+   ~39% of the viewport width (480px at the reference's 1234px), NOT a full
+   viewport tall. The text block sits at the top (eyebrow ~26% down), the
+   photo fills the whole band height, and Our Projects starts right below. */
+.dk-hero{position:relative;height:clamp(500px,39vw,640px);min-height:0;display:block;overflow:hidden;background:#07070a;padding:0;border-top:0}
 .dk-hero-bg{position:absolute;inset:0;overflow:hidden}
-/* Exact reference photograph: aspect-matched panel (584x431) so the whole
-   building is shown uncropped — tree, geometry, lit ground floor, golden arc.
-   Cropped from the reference below its navbar and right of its headline, so
-   no baked-in text from the screenshot is in the image. Only the left edge
-   fades into the black, like the reference. */
-.dk-hero-photo{position:absolute;top:0;right:0;width:min(68%,920px);aspect-ratio:584/431;transition:transform .35s ease-out;will-change:transform;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);mask-image:linear-gradient(90deg,transparent 0,#000 18%)}
+/* Exact reference photograph (584x431, text-free crop from the reference):
+   height-matched to the hero so the WHOLE building shows uncropped — tree,
+   geometry, lit ground floor, golden arc. No black band below the photo.
+   Only the left edge fades into the black, like the reference. */
+.dk-hero-photo{position:absolute;top:0;right:0;height:100%;aspect-ratio:584/431;width:auto;transition:transform .35s ease-out;will-change:transform;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%);mask-image:linear-gradient(90deg,transparent 0,#000 12%)}
 .dk-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.dk-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.96) 0%,rgba(5,5,5,.84) 34%,rgba(5,5,5,.32) 62%,rgba(5,5,5,.08) 100%),linear-gradient(0deg,rgba(5,5,5,.5) 0%,rgba(5,5,5,.16) 20%,transparent 42%),linear-gradient(180deg,rgba(5,5,5,.6) 0%,transparent 30%)}
+/* Dark overlay: strong only where the text sits (left), fading out over the
+   photo so the villa stays clearly visible. The old overlay (.96/.84 up to
+   34%) hid the left half of the photo. */
+.dk-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.9) 26%,rgba(5,5,5,.55) 40%,rgba(5,5,5,.22) 55%,rgba(5,5,5,.06) 70%,rgba(5,5,5,0) 85%),linear-gradient(0deg,rgba(5,5,5,.35) 0%,rgba(5,5,5,0) 22%),linear-gradient(180deg,rgba(5,5,5,.5) 0%,rgba(5,5,5,0) 24%)}
 .dk-hero-glow{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(216,185,138,.16),transparent 65%);top:8%;right:-6%;pointer-events:none;transition:transform .5s ease-out}
 .dk-hero-arc{position:absolute;top:-40px;right:-60px;width:640px;height:420px;pointer-events:none;opacity:.55}
-.dk-hero-inner{position:relative;z-index:2;max-width:1280px;width:100%;margin:0 auto;padding:140px clamp(20px,4vw,56px) 120px}
-.dk-eyebrow{font-family:var(--font-mono),monospace;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin:0 0 26px}
+/* Text block at the TOP of the hero like the reference (eyebrow ~26% down
+   the band, headline right below it), not vertically centered: padding-top
+   is 25.8% of the hero height, matching the reference proportions. */
+.dk-hero-inner{position:relative;z-index:2;max-width:1280px;width:100%;margin:0 auto;padding:calc(min(max(500px,39vw),640px)*.258) clamp(20px,4vw,56px) 48px}
+.dk-eyebrow{font-family:var(--font-mono),monospace;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin:0 0 14px}
 .dk-eyebrow-line{display:inline-block;width:64px;height:1px;background:var(--gold);opacity:.7}
-.dk-hero h1{font-size:clamp(40px,5vw,64px);line-height:1.08;margin:0 0 26px;max-width:660px;font-weight:500}
+.dk-hero h1{font-size:clamp(38px,4.3vw,58px);line-height:1.14;margin:0 0 14px;max-width:660px;font-weight:500}
 .dk-hero h1 em{color:var(--gold);font-size:1.05em}
-.dk-hero-sub{font-size:clamp(15px,1.6vw,18px);line-height:1.7;color:#d6cfc1;max-width:520px;margin:0 0 34px}
+.dk-hero-sub{font-size:clamp(15px,1.6vw,18px);line-height:1.7;color:#d6cfc1;max-width:520px;margin:0 0 20px}
 .dk-hero-actions{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
 .dk-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:15px 28px;font-size:14px;font-weight:700;border:1px solid transparent;transition:transform .2s,background .2s,color .2s,border-color .2s}
 .dk-btn:hover{transform:translateY(-2px)}
@@ -75,7 +83,11 @@ export const CSS = `
 .dk-bars{display:flex;align-items:flex-end;gap:4px;height:26px}
 .dk-bars b{width:4px;background:var(--gold);border-radius:2px;display:block}
 .dk-bars b:nth-child(1){height:10px}.dk-bars b:nth-child(2){height:18px}.dk-bars b:nth-child(3){height:14px}.dk-bars b:nth-child(4){height:24px}
-.dk-scroll{position:absolute;z-index:3;left:clamp(20px,4vw,56px);bottom:26px;display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+/* Hero scroll cue: hidden — the corrected hero band is only ~500px tall
+   and the buttons end ~27px above its bottom edge, so the 32px cue would
+   overlap the "Explore Our Work" button. The FIRST reference screenshot
+   has no scroll cue inside the hero either. */
+.dk-scroll{display:none;position:absolute;z-index:3;left:clamp(20px,4vw,56px);bottom:26px;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 .dk-mouse{width:20px;height:32px;border:1px solid rgba(243,237,225,.4);border-radius:12px;display:inline-flex;justify-content:center;padding-top:6px}
 .dk-mouse i{width:3px;height:8px;border-radius:3px;background:var(--gold);display:block;animation:dkscroll 1.8s ease-in-out infinite}
 @keyframes dkscroll{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
@@ -229,6 +241,7 @@ export const CSS = `
 .dk-reel-frame img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .dk-reel-frame span{display:block;padding:12px 14px;font-size:13px;font-weight:700;color:var(--ivory);background:#0d0d10}
 @media (max-width: 960px){
+  .dk-nav{grid-template-columns:1fr auto}
   .dk-links{display:none}
   .dk-burger{display:block}
   .dk-mmenu{display:flex}
@@ -241,7 +254,7 @@ export const CSS = `
   .dk-hero-card strong{font-size:28px}
   .dk-hero-card span{font-size:11px;max-width:84px}
   .dk-bars{display:none}
-  .dk-hero{flex-direction:column;align-items:flex-start;justify-content:center}
+  .dk-hero{display:block}
   .dk-scroll{display:none}
   .dk-footer-row{grid-template-columns:1fr;justify-items:center;gap:16px}
   .dk-footer-row .dk-brand,.dk-footer-nav,.dk-social{justify-self:center}
@@ -250,12 +263,15 @@ export const CSS = `
   .dk-grid,.dk-grid4,.dk-steps,.dk-plans{grid-template-columns:1fr}
   .dk-form{grid-template-columns:1fr}
   .dk-hero-inner{padding-top:40svh;padding-bottom:64px}
-  .dk-hero{justify-content:flex-start}
+  .dk-hero{justify-content:flex-start;height:auto;min-height:100svh}
   .dk-hero h1{font-size:42px}
   /* Photo keeps its true aspect ratio on phones too, so the baked "06"
      card stays at 59–94% x, 67–88% y of the panel — the live card below
-     covers it exactly. Text starts below the photo (40svh padding). */
-  .dk-hero-photo{width:100%}
+     covers it exactly. Text starts below the photo (40svh padding).
+     height:auto is required: the base rule sets height:100%, and with
+     both width and height set the aspect-ratio would be ignored and the
+     photo stretched. */
+  .dk-hero-photo{width:100%;height:auto}
   .dk-hero-card{left:57%;top:65%;width:38%;height:25%}
   .dk-talk{display:none}
   .dk-lang{display:none}
