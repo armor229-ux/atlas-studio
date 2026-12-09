@@ -99,7 +99,7 @@ export const CSS = `
 .dk-led-dot.on{background:var(--gold);transform:scale(1.4);box-shadow:0 0 10px rgba(216,185,138,.75),0 0 3px rgba(216,185,138,.9)}
 @media (max-width:820px){.dk-led{display:none}}
 /* work — 3 columns x 2 rows, image-led cards exactly like the reference */
-.dk-work{max-width:1280px;margin:0 auto;padding:96px clamp(20px,4vw,56px) 40px}
+.dk-work{max-width:1280px;margin:0 auto;padding:44px clamp(20px,4vw,56px) 40px;border-top:0}
 .dk-work-head{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap;margin-bottom:34px}
 .dk-work-head h2{font-size:clamp(30px,3.6vw,44px);margin:0;font-weight:500}
 .dk-work-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);min-width:60px}
