@@ -311,4 +311,60 @@ export const CSS = `
   .dk-modal-frame iframe{min-height:56vh}
   .dk-hero-arc{display:none}
 }
+
+/* ================================================================
+   FR / AR PARITY — scoped fixes only. The English version is the
+   approved master and is NOT touched by anything below: every rule
+   here is scoped to html[lang="fr"], [dir="rtl"], or the mobile
+   menu language row (which only renders inside the burger menu).
+   ================================================================ */
+
+/* 1. FR desktop hero grows with its longer headline so the CTA buttons
+   are never clipped below the band. EN keeps its fixed 500px band. */
+html[lang="fr"] .dk-hero{height:auto;min-height:clamp(500px,39vw,640px)}
+
+/* 2. Arabic font: Noto Sans Arabic (already bundled via next/font in
+   app/layout.tsx) with comfortable spacing, RTL only. EN typography
+   (Archivo / Fraunces) is unchanged. */
+[dir="rtl"] .dk{font-family:var(--font-arabic-body),"Noto Sans Arabic",var(--font-body),Archivo,system-ui,sans-serif}
+[dir="rtl"] .dk h1,[dir="rtl"] .dk h2,[dir="rtl"] .dk h3,[dir="rtl"] .dk em,[dir="rtl"] .dk-hero-card strong,[dir="rtl"] .dk-price,[dir="rtl"] .dk-about-stats strong,[dir="rtl"] .dk-chapter-num,[dir="rtl"] .dk-step-num{font-family:var(--font-arabic-body),"Noto Sans Arabic",sans-serif}
+
+/* 3. RTL hero mirror — photo panel to the left, text block on the
+   right over the black background: the same composition as EN,
+   mirrored. The "06" card lives inside the photo panel, so it stays
+   exactly over the baked-in card. */
+[dir="rtl"] .dk-hero-photo{right:auto;left:0}
+[dir="rtl"] .dk-hero-img{-webkit-mask-image:linear-gradient(270deg,transparent 0,#000 7%);mask-image:linear-gradient(270deg,transparent 0,#000 7%)}
+[dir="rtl"] .dk-hero-shade{background:linear-gradient(270deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.9) 26%,rgba(5,5,5,.45) 40%,rgba(5,5,5,.12) 55%,rgba(5,5,5,.04) 70%,rgba(5,5,5,0) 85%),linear-gradient(0deg,rgba(5,5,5,.35) 0%,rgba(5,5,5,0) 22%),linear-gradient(180deg,rgba(5,5,5,.25) 0%,rgba(5,5,5,0) 24%)}
+[dir="rtl"] .dk-hero-glow{right:auto;left:-6%}
+
+/* 4. RTL mirrors for the decorative arcs and glows (left <-> right). */
+[dir="rtl"] .dk-work-arc{left:auto;right:-950px}
+[dir="rtl"] .dk-work-glow{left:auto;right:-260px}
+[dir="rtl"] .dk-banner-arc{left:auto;right:-170px}
+[dir="rtl"] .dk-banner-arc2{left:auto;right:-210px}
+[dir="rtl"] .dk-banner-glow{left:auto;right:-140px}
+
+/* 5. RTL mirrors for card overlays: category + name bottom-right,
+   circular arrow bottom-left, like the EN layout mirrored. */
+[dir="rtl"] .dk-card-cat{left:auto;right:18px}
+[dir="rtl"] .dk-card-text{left:70px;right:18px}
+[dir="rtl"] .dk-card-go{right:auto;left:16px}
+
+/* 6. RTL separators and markers that are physical in EN. */
+[dir="rtl"] .dk-work-rule{background:linear-gradient(270deg,var(--line),transparent)}
+[dir="rtl"] .dk-about-stats div{border-left:0;border-right:1px solid var(--line2)}
+[dir="rtl"] .dk-about-stats div:first-child{border-right:0;padding-right:0}
+[dir="rtl"] .dk-partner{border-left:0;border-right:1px solid var(--line2)}
+[dir="rtl"] .dk-partner:first-child{border-right:0}
+[dir="rtl"] .dk-plan li{padding-left:0;padding-right:22px}
+[dir="rtl"] .dk-plan li::before{left:auto;right:0}
+[dir="rtl"] .dk-story-count{right:auto;left:16px}
+[dir="rtl"] .dk-modal-head>div:first-child{margin-right:0;margin-left:auto}
+
+/* 7. Mobile menu language row — the desktop .dk-lang pill is hidden
+   below 620px, so the burger menu carries the switcher on phones. */
+.dk-mmenu-lang{display:flex;gap:8px;padding:18px 4px 4px}
+.dk-mmenu-lang button{flex:1;border:1px solid var(--line2);border-radius:999px;background:transparent;color:var(--muted);padding:10px 0;font-size:12px;font-weight:700;letter-spacing:.05em}
+.dk-mmenu-lang button.on{background:var(--ivory);color:#0a0a0a}
 `;

@@ -5,7 +5,7 @@ import { TAGLINES, tr, type Lang } from "./data";
 export type Project = {
   id: string;
   name: string;
-  cat: string;
+  cat: Record<Lang, string>;
   url: string;
   img: string;
   shot: string;
@@ -42,14 +42,14 @@ export default function ProjectCard({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={project.img} alt={`${project.name} website preview`} loading="lazy" style={{ objectPosition: project.pos }} />
         <span className="dk-card-cat">
-          <b>0{index + 1}</b> / {project.cat}
+          <b>0{index + 1}</b> / {project.cat[lang]}
         </span>
         <span className="dk-card-text">
           <h3>{project.name}</h3>
           <p>{tr(lang, TAGLINES[project.id])}</p>
         </span>
         <span className="dk-card-go" aria-hidden="true">
-          →
+          {lang === "ar" ? "←" : "→"}
         </span>
       </button>
     </article>

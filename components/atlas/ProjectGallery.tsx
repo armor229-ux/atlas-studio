@@ -78,14 +78,14 @@ export default function ProjectGallery({
               aria-label="Previous project"
               onClick={() => setActive((a) => (a - 1 + PROJECTS.length) % PROJECTS.length)}
             >
-              ←
+              {l === "ar" ? "→" : "←"}
             </button>
             <button
               type="button"
               aria-label="Next project"
               onClick={() => setActive((a) => (a + 1) % PROJECTS.length)}
             >
-              →
+              {l === "ar" ? "←" : "→"}
             </button>
           </div>
         </div>
@@ -104,7 +104,7 @@ export default function ProjectGallery({
               <div>
                 <strong>{project.name}</strong>
                 <span>
-                  {project.cat} — {tr(l, "work.live")}
+                  {project.cat[l]} — {tr(l, "work.live")}
                 </span>
               </div>
               <div className="dk-device" role="group" aria-label="Preview device">
@@ -116,7 +116,7 @@ export default function ProjectGallery({
                 </button>
               </div>
               <a className="dk-btn dk-btn-gold dk-modal-visit" href={project.url} target="_blank" rel="noreferrer">
-                {tr(l, "work.visit")} ↗
+                {tr(l, "work.visit")} {l === "ar" ? "↖" : "↗"}
               </a>
               <button type="button" className="dk-modal-x" aria-label={tr(l, "modal.close")} onClick={() => setModal(false)}>
                 ✕

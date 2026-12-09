@@ -13,7 +13,7 @@ export default function ContactSection() {
   const [plan, setPlan] = useState("business");
   const [form, setForm] = useState({ name: "", contact: "", businessType: "", message: "" });
   const [sending, setSending] = useState(false);
-  const [result, setResult] = useState<null | { id: string; planName: string; price: number; deposit: number }>(null);
+  const [result, setResult] = useState<null | { id: string; planKey: string; price: number; deposit: number }>(null);
   const [formErr, setFormErr] = useState("");
 
   const choosePlan = (key: string) => {
@@ -34,7 +34,7 @@ export default function ContactSection() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error || "failed");
-      setResult({ id: data.id, planName: data.planName, price: data.price, deposit: data.deposit });
+      setResult({ id: data.id, planKey: data.plan, price: data.price, deposit: data.deposit });
     } catch {
       setFormErr(tr(l, "contact.err"));
     } finally {
@@ -85,7 +85,7 @@ export default function ContactSection() {
             className="dk-btn dk-btn-gold"
             onClick={() => document.getElementById("order-form")?.scrollIntoView({ behavior: "smooth" })}
           >
-            {tr(l, "banner.cta")} →
+            {tr(l, "banner.cta")} {l === "ar" ? "←" : "→"}
           </button>
         </div>
         <div className="dk-form-wrap reveal" id="order-form">
@@ -102,7 +102,7 @@ export default function ContactSection() {
               <strong>{tr(l, "contact.ok")}</strong>
               <p>{tr(l, "contact.okDetail")}</p>
               <p className="dk-ok-detail">
-                {result.planName} — {result.price.toLocaleString()} MAD · {tr(l, "price.sub")} · Ref {result.id}
+                {tr(l, PLANS.find((p) => p.key === result.planKey)?.name ?? "price.business")} — {result.price.toLocaleString()} MAD · {tr(l, "price.sub")} · Ref {result.id}
               </p>
             </div>
           ) : (
@@ -137,9 +137,11 @@ export default function ContactSection() {
               <label>
                 {tr(l, "contact.plan")}
                 <select value={plan} onChange={(e) => setPlan(e.target.value)}>
-                  <option value="starter">Starter — 1,500 MAD</option>
-                  <option value="business">Business — 2,900 MAD</option>
-                  <option value="premium">Premium — 4,900 MAD</option>
+                  {PLANS.map((p) => (
+                    <option key={p.key} value={p.key}>
+                      {tr(l, p.name)} — {p.price} MAD
+                    </option>
+                  ))}
                 </select>
               </label>
               <label className="dk-full">

@@ -90,7 +90,7 @@ export default function Hero({ onReel }: { onReel: () => void }) {
         <p className="dk-hero-sub dk-hero-anim">{tr(l, "hero.support")}</p>
         <div className="dk-hero-actions dk-hero-anim">
           <a href="#work" className="dk-btn dk-btn-gold">
-            {tr(l, "hero.explore")} <span>→</span>
+            {tr(l, "hero.explore")} <span>{l === "ar" ? "←" : "→"}</span>
           </a>
           <button type="button" className="dk-reel-btn" onClick={onReel}>
             <span className="dk-play" aria-hidden="true">

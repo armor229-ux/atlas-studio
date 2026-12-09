@@ -106,7 +106,7 @@ export default function Header({ inHero = false }: { inHero?: boolean }) {
             ))}
           </div>
           <a href="#contact" className="dk-talk">
-            {tr(l, "nav.talk")} <span className="dk-talk-arrow">→</span>
+            {tr(l, "nav.talk")} <span className="dk-talk-arrow">{l === "ar" ? "←" : "→"}</span>
           </a>
           <button className="dk-burger" type="button" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
             ☰
@@ -119,6 +119,24 @@ export default function Header({ inHero = false }: { inHero?: boolean }) {
           <a href="#work" onClick={() => setMenu(false)}>{tr(l, "nav.work")}</a>
           <a href="#about" onClick={() => setMenu(false)}>{tr(l, "nav.about")}</a>
           <a href="#contact" onClick={() => setMenu(false)}>{tr(l, "nav.contact")}</a>
+          {/* Language switcher on phones: the desktop .dk-lang pill is
+              hidden below 620px, so without this a phone visitor could
+              never switch language (or switch back). */}
+          <div className="dk-mmenu-lang" role="group" aria-label="Language">
+            {(["en", "fr", "ar"] as Lang[]).map((code) => (
+              <button
+                key={code}
+                type="button"
+                className={l === code ? "on" : ""}
+                onClick={() => {
+                  setLang(code);
+                  setMenu(false);
+                }}
+              >
+                {code.toUpperCase()}
+              </button>
+            ))}
+          </div>
         </div>
       )}
     </>

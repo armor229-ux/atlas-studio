@@ -61,7 +61,9 @@ export default function StorySection() {
                 loading={i === 0 ? "eager" : "lazy"}
               />
             ))}
-            <span className="dk-story-count">
+            {/* dir="ltr": inside the RTL page the bidi algorithm would flip
+                "01 / 04" into "04 / 01". */}
+            <span className="dk-story-count" dir="ltr">
               {String(active + 1).padStart(2, "0")} / 04
             </span>
           </div>
