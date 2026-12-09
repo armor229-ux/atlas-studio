@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
 import { CSS } from "@/components/atlas/styles";
-import Header from "@/components/atlas/Header";
 import Hero from "@/components/atlas/Hero";
 import ProjectGallery from "@/components/atlas/ProjectGallery";
+import StorySection from "@/components/atlas/StorySection";
 import PartnersSection from "@/components/atlas/PartnersSection";
 import ServicesSection, { AboutSection } from "@/components/atlas/ServicesSection";
 import ContactSection from "@/components/atlas/ContactSection";
@@ -27,7 +27,7 @@ export default function AtlasHome() {
   /* Scroll reveals for sections outside the gallery (the gallery observes
    * its own .reveal elements). */
   useEffect(() => {
-    const els = document.querySelectorAll(".dk-partners .reveal, .dk-about .reveal, .dk-sec .reveal, .dk-contact .reveal");
+    const els = document.querySelectorAll(".dk-partners .reveal, .dk-about .reveal, .dk-sec .reveal, .dk-contact .reveal, .dk-story .reveal");
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
@@ -45,9 +45,9 @@ export default function AtlasHome() {
   return (
     <div className="dk" dir={l === "ar" ? "rtl" : "ltr"}>
       <style>{CSS}</style>
-      <Header />
       <Hero onReel={() => setReel(true)} />
       <ProjectGallery reel={reel} setReel={setReel} />
+      <StorySection />
       <PartnersSection />
       <AboutSection />
       <ServicesSection />

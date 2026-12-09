@@ -13,6 +13,9 @@ export const CSS = `
 .reveal.in{opacity:1;transform:none}
 /* nav — logo left, links truly centered, actions right */
 .dk-nav{position:fixed;top:0;left:0;right:0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:18px clamp(20px,4vw,56px);background:linear-gradient(180deg,rgba(5,5,5,.92),rgba(5,5,5,.75) 70%,transparent);backdrop-filter:blur(10px)}
+/* navbar inside the hero, overlaying the hero image like the reference */
+.dk-nav.dk-nav-hero{position:absolute;background:transparent;backdrop-filter:none}
+.dk-nav.dk-nav-stuck{position:fixed;background:linear-gradient(180deg,rgba(5,5,5,.94),rgba(5,5,5,.82) 70%,transparent);backdrop-filter:blur(10px)}
 .dk-brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.22em;font-size:14px;justify-self:start}
 .dk-links{display:flex;gap:36px;font-size:14px;font-weight:500;justify-self:center}
 .dk-links a{padding:6px 2px;color:#cfc8ba;position:relative;transition:color .2s}
@@ -31,8 +34,8 @@ export const CSS = `
 /* hero */
 .dk-hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:#07070a}
 .dk-hero-bg{position:absolute;inset:0;overflow:hidden}
-.dk-hero-img{width:100%;height:100%;object-fit:cover;object-position:68% center;transition:transform .35s ease-out;will-change:transform}
-.dk-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.96) 0%,rgba(5,5,5,.84) 34%,rgba(5,5,5,.32) 62%,rgba(5,5,5,.08) 100%),linear-gradient(0deg,rgba(5,5,5,.96) 0%,transparent 46%),linear-gradient(180deg,rgba(5,5,5,.6) 0%,transparent 30%)}
+.dk-hero-img{position:absolute;top:0;right:0;width:min(68%,920px);height:64%;object-fit:cover;object-position:center 18%;transition:transform .35s ease-out;will-change:transform;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%),linear-gradient(0deg,transparent 0,#000 16%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 16%),linear-gradient(0deg,transparent 0,#000 16%);mask-composite:intersect}
+.dk-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.96) 0%,rgba(5,5,5,.84) 34%,rgba(5,5,5,.32) 62%,rgba(5,5,5,.08) 100%),linear-gradient(0deg,rgba(5,5,5,.96) 0%,rgba(5,5,5,.55) 30%,transparent 62%),linear-gradient(180deg,rgba(5,5,5,.6) 0%,transparent 30%)}
 .dk-hero-glow{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(216,185,138,.16),transparent 65%);top:8%;right:-6%;pointer-events:none;transition:transform .5s ease-out}
 .dk-hero-arc{position:absolute;top:-40px;right:-60px;width:640px;height:420px;pointer-events:none;opacity:.55}
 .dk-hero-inner{position:relative;z-index:2;max-width:1280px;width:100%;margin:0 auto;padding:140px clamp(20px,4vw,56px) 120px}
@@ -84,6 +87,23 @@ export const CSS = `
 .dk-card-text p{margin:0;color:#ddd5c5;font-size:13.5px;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .dk-card-go{position:absolute;right:16px;bottom:16px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid rgba(243,237,225,.55);display:flex;align-items:center;justify-content:center;color:var(--ivory);background:rgba(5,5,5,.35);backdrop-filter:blur(6px);transition:background .2s,border-color .2s,transform .2s}
 .dk-card:hover .dk-card-go{background:var(--gold);border-color:var(--gold);color:#0a0a0a;transform:rotate(-45deg)}
+/* story — "Every brand has a story." scroll-driven, minimal */
+.dk-story{max-width:1280px;margin:0 auto;padding:96px clamp(20px,4vw,56px);border-top:1px solid var(--line2)}
+.dk-story-inner{max-width:1280px;margin:0 auto}
+.dk-story-head{max-width:720px;margin-bottom:44px}
+.dk-story-head h2{font-size:clamp(30px,4vw,46px);margin:14px 0 0;font-weight:500}
+.dk-story-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:start}
+.dk-story-visual{position:sticky;top:96px;aspect-ratio:16/11;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:var(--panel)}
+.dk-story-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.dk-story-visual img.on{opacity:1}
+.dk-story-count{position:absolute;right:16px;bottom:14px;z-index:2;font-family:var(--font-mono),monospace;font-size:12px;letter-spacing:.14em;color:var(--ivory);background:rgba(5,5,5,.55);border:1px solid rgba(243,237,225,.16);border-radius:999px;padding:7px 12px;backdrop-filter:blur(6px)}
+.dk-story-chapters{display:flex;flex-direction:column}
+.dk-chapter{display:flex;gap:22px;padding:30px 6px;border-top:1px solid var(--line2);cursor:pointer;opacity:.45;transition:opacity .4s ease}
+.dk-chapter:last-child{border-bottom:1px solid var(--line2)}
+.dk-chapter.active{opacity:1}
+.dk-chapter-num{font-family:var(--font-serif),Georgia,serif;font-size:26px;color:var(--gold);line-height:1.1;min-width:44px}
+.dk-chapter h3{font-size:21px;margin:2px 0 10px}
+.dk-chapter p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
 /* partners — Selected Concepts, ivory wordmarks only */
 .dk-partners{max-width:1280px;margin:0 auto;padding:72px clamp(20px,4vw,56px) 8px;text-align:center}
 .dk-partners .dk-eyebrow{justify-content:center}
@@ -193,6 +213,8 @@ export const CSS = `
   .dk-grid{grid-template-columns:repeat(2,1fr)}
   .dk-grid4,.dk-steps,.dk-plans{grid-template-columns:repeat(2,1fr)}
   .dk-form-wrap{grid-template-columns:1fr}
+  .dk-story-grid{grid-template-columns:1fr;gap:28px}
+  .dk-story-visual{position:relative}
   .dk-hero-card{position:static;margin:-70px clamp(20px,4vw,56px) 0;align-self:flex-start}
   .dk-hero{flex-direction:column;align-items:flex-start;justify-content:center}
   .dk-scroll{display:none}
@@ -204,6 +226,7 @@ export const CSS = `
   .dk-form{grid-template-columns:1fr}
   .dk-hero-inner{padding-top:120px}
   .dk-hero h1{font-size:42px}
+  .dk-hero-img{width:100%;height:50%}
   .dk-talk{display:none}
   .dk-lang{display:none}
   .dk-work-arrows{display:none}

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useLang } from "@/components/LanguageProvider";
 import { HERO_IMG, tr, type Lang } from "./data";
+import Header from "./Header";
 
 export default function Hero({ onReel }: { onReel: () => void }) {
   const { lang } = useLang();
@@ -35,6 +36,7 @@ export default function Hero({ onReel }: { onReel: () => void }) {
 
   return (
     <section className="dk-hero" id="top" ref={heroRef} onMouseMove={onHeroMouse}>
+      <Header inHero />
       <div className="dk-hero-bg" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

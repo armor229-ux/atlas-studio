@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
 import { tr, type Lang } from "./data";
 
@@ -17,13 +17,28 @@ export function AtlasMark({ size = 30 }: { size?: number }) {
   );
 }
 
-export default function Header() {
+/**
+ * Header. When inHero it renders absolutely inside the hero section,
+ * overlaying the hero image exactly like the reference; once the user
+ * scrolls past the hero it becomes a slim fixed bar so navigation stays
+ * reachable. Logo, labels and proportions are unchanged.
+ */
+export default function Header({ inHero = false }: { inHero?: boolean }) {
   const { lang, setLang } = useLang();
   const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
   const [menu, setMenu] = useState(false);
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    if (!inHero) return;
+    const onScroll = () => setStuck(window.scrollY > window.innerHeight - 90);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [inHero]);
+  const cls = `dk-nav${inHero && !stuck ? " dk-nav-hero" : ""}${stuck ? " dk-nav-stuck" : ""}`;
   return (
     <>
-      <header className="dk-nav">
+      <header className={cls}>
         <a href="#top" className="dk-brand" aria-label="Atlas Studio — home">
           <AtlasMark />
           <span>ATLAS&nbsp;STUDIO</span>
