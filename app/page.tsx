@@ -10,9 +10,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import Image from "next/image";
-import { DEMOS, PLANS, type Demo } from "@/lib/demos";
+import { PLANS } from "@/lib/demos";
 import { LANGS } from "@/lib/i18n";
 import { useLang } from "@/components/LanguageProvider";
 import { FREE_OVER, ZINA_PRODUCTS, type ZinaProduct } from "@/lib/zina3d";
@@ -31,14 +30,55 @@ interface CartLine {
 
 const money = (n: number) => `${n.toLocaleString("en-US")} MAD`;
 
-/** Lowest real price in a demo, from its own menu/rooms/listings data. */
-function priceFrom(demo: Demo): number | null {
-  const prices = (demo.sections ?? [])
-    .flatMap((s) => s.items)
-    .map((it) => it.price)
-    .filter((p) => p > 0);
-  return prices.length ? Math.min(...prices) : null;
-}
+/** The six NEW demos — originals extracted verbatim from Mohamed's file
+ *  atlas_studio_site_6_dpsx.html, live as static pages under
+ *  /ATLAS-STUDIO-DEMO-WEBSITES/. Photos are real Unsplash photos matching
+ *  each demo (the extracted demo pages themselves are gradient hero pages
+ *  with no photos, so the preview uses a real photo of the same trade). */
+const NEW_DEMOS = [
+  {
+    name: "Amara Café",
+    category: "Café · Coffee house",
+    tagline: "A little pause.",
+    image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1200&auto=format&fit=crop",
+    href: "/ATLAS-STUDIO-DEMO-WEBSITES/amara-cafe/index.html",
+  },
+  {
+    name: "Maison Table",
+    category: "Restaurant · Fine dining",
+    tagline: "Food worth gathering for.",
+    image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1200&auto=format&fit=crop",
+    href: "/ATLAS-STUDIO-DEMO-WEBSITES/maison-table/index.html",
+  },
+  {
+    name: "Azur Hotel",
+    category: "Hotel · Hospitality",
+    tagline: "Find your own horizon.",
+    image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=1200&auto=format&fit=crop",
+    href: "/ATLAS-STUDIO-DEMO-WEBSITES/azur-hotel/index.html",
+  },
+  {
+    name: "Forma Estates",
+    category: "Real estate · Property",
+    tagline: "A place to call yours.",
+    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop",
+    href: "/ATLAS-STUDIO-DEMO-WEBSITES/forma-estates/index.html",
+  },
+  {
+    name: "Fresh Press",
+    category: "Juice bar · Smoothie shop",
+    tagline: "Goodness in every drop.",
+    image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?q=80&w=1200&auto=format&fit=crop",
+    href: "/ATLAS-STUDIO-DEMO-WEBSITES/fresh-press/index.html",
+  },
+  {
+    name: "Bun Club",
+    category: "Fast food · Burger shop",
+    tagline: "GOOD FOOD. GOOD MOOD.",
+    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1200&auto=format&fit=crop",
+    href: "/ATLAS-STUDIO-DEMO-WEBSITES/bun-club/index.html",
+  },
+] as const;
 
 const HOW_STEPS = [
   { t: "how.1t", d: "how.1d" },
@@ -314,44 +354,36 @@ export default function HomePage() {
       <section className="nx-sec" id="work" aria-label={tr("nx.work.eyebrow")}>
         <div className="nx-wrap">
           <div className="nx-sec-head nx-reveal">
-            <p className="nx-eyebrow">{tr("nx.work.eyebrow")} — 01–11</p>
+            <p className="nx-eyebrow">{tr("nx.work.eyebrow")} — 01–06</p>
             <h2>{tr("nx.work.title")}</h2>
             <p>{tr("nx.work.sub")}</p>
           </div>
           <div>
-            {DEMOS.map((d, di) => {
-              const from = priceFrom(d);
-              return (
-                <Link key={d.slug} href={`/demos/${d.slug}`} className="nx-work-row nx-reveal">
-                  <span className="nx-work-head">
-                    <span className="nx-work-idx">{String(di + 1).padStart(2, "0")}</span>
-                    <span className="nx-work-name">{d.name}</span>
-                    <span className="nx-work-cat">{d.category}</span>
-                    <span className="nx-spacer" style={{ flex: 1 }} />
-                    {from !== null ? (
-                      <span className="nx-work-from">
-                        {tr("nx.work.from")} <b>{money(from)}</b>
-                      </span>
-                    ) : null}
-                    <span className="nx-work-arrow" aria-hidden="true">↗</span>
+            {NEW_DEMOS.map((d, di) => (
+              <a key={d.name} href={d.href} className="nx-work-row nx-reveal">
+                <span className="nx-work-head">
+                  <span className="nx-work-idx">{String(di + 1).padStart(2, "0")}</span>
+                  <span className="nx-work-name">{d.name}</span>
+                  <span className="nx-work-cat">{d.category}</span>
+                  <span className="nx-spacer" style={{ flex: 1 }} />
+                  <span className="nx-work-arrow" aria-hidden="true">↗</span>
+                </span>
+                <span className="nx-work-tag">{d.tagline}</span>
+                <span className="nx-work-media">
+                  <span className="nx-work-main">
+                    <Image src={d.image} alt={`${d.name} — ${d.category}`} width={1200} height={600} />
                   </span>
-                  <span className="nx-work-tag">{d.tagline}</span>
-                  <span className="nx-work-media">
-                    <span className="nx-work-main">
-                      <Image src={d.image} alt={`${d.name} — ${d.category}`} width={1200} height={600} />
-                    </span>
-                    <span className="nx-work-phone" aria-hidden="true">
-                      <Image src={d.image} alt="" width={300} height={533} />
-                    </span>
+                  <span className="nx-work-phone" aria-hidden="true">
+                    <Image src={d.image} alt="" width={300} height={533} />
                   </span>
-                  <span className="nx-work-cap">
-                    <span>{tr("nx.work.desktop")}</span>
-                    <span>{tr("nx.work.mobile")}</span>
-                    <span>{tr("nx.work.open")} →</span>
-                  </span>
-                </Link>
-              );
-            })}
+                </span>
+                <span className="nx-work-cap">
+                  <span>{tr("nx.work.desktop")}</span>
+                  <span>{tr("nx.work.mobile")}</span>
+                  <span>{tr("nx.work.open")} →</span>
+                </span>
+              </a>
+            ))}
           </div>
         </div>
       </section>
@@ -368,7 +400,7 @@ export default function HomePage() {
               <p><b>{tr("nx.studio.p1")}</b></p>
               <p>{tr("nx.studio.p2")}</p>
               <div className="nx-studio-stats">
-                <div className="nx-studio-stat"><span className="n">11</span><span className="t">{tr("pv.facts.1t")}</span></div>
+                <div className="nx-studio-stat"><span className="n">6</span><span className="t">{tr("pv.facts.1t")}</span></div>
                 <div className="nx-studio-stat"><span className="n">3</span><span className="t">{tr("pv.facts.2t")}</span></div>
                 <div className="nx-studio-stat"><span className="n">50%</span><span className="t">{tr("prices.start")}</span></div>
               </div>
