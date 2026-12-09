@@ -75,6 +75,7 @@ export default function ContactSection() {
         <div className="dk-banner reveal">
           <div className="dk-banner-arc" aria-hidden="true" />
           <div className="dk-banner-arc2" aria-hidden="true" />
+          <div className="dk-banner-glow" aria-hidden="true" />
           <div>
             <h2>{tr(l, "banner.title")}</h2>
             <p>{tr(l, "banner.sub")}</p>

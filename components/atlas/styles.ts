@@ -59,7 +59,7 @@ export const CSS = `
 /* Dark overlay: strong only where the text sits (left), fading out over the
    photo so the villa stays clearly visible. The old overlay (.96/.84 up to
    34%) hid the left half of the photo. */
-.dk-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.9) 26%,rgba(5,5,5,.45) 40%,rgba(5,5,5,.12) 55%,rgba(5,5,5,.04) 70%,rgba(5,5,5,0) 85%),linear-gradient(0deg,rgba(5,5,5,.35) 0%,rgba(5,5,5,0) 22%),linear-gradient(180deg,rgba(5,5,5,.5) 0%,rgba(5,5,5,0) 24%)}
+.dk-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.9) 26%,rgba(5,5,5,.45) 40%,rgba(5,5,5,.12) 55%,rgba(5,5,5,.04) 70%,rgba(5,5,5,0) 85%),linear-gradient(0deg,rgba(5,5,5,.35) 0%,rgba(5,5,5,0) 22%),linear-gradient(180deg,rgba(5,5,5,.35) 0%,rgba(5,5,5,0) 24%)}
 .dk-hero-glow{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(216,185,138,.16),transparent 65%);top:8%;right:-6%;pointer-events:none;transition:transform .5s ease-out}
 .dk-hero-arc{position:absolute;top:-40px;right:-60px;width:640px;height:420px;pointer-events:none;opacity:.55}
 /* Text block at the TOP of the hero like the reference (eyebrow ~26% down
@@ -119,6 +119,11 @@ export const CSS = `
    row. It sits behind the cards, so it only shows in the left margin,
    like the reference. Hidden on phones. */
 .dk-work-arc{position:absolute;left:-950px;top:-210px;width:1000px;height:1000px;border-radius:50%;border:1px solid rgba(216,185,138,.45);box-shadow:0 0 100px rgba(216,185,138,.3),inset 0 0 80px rgba(216,185,138,.12);pointer-events:none;z-index:0}
+/* Broad warm glow bathing the far-left margin behind the first card row,
+   like the FIRST reference: the reference's left margin is warmly lit
+   (mean R ~29 over x 0-50), not just a thin line. Centred on the arc's
+   brightest zone (section-relative (0,285)). */
+.dk-work-glow{position:absolute;left:-260px;top:25px;width:520px;height:520px;border-radius:50%;background:radial-gradient(ellipse 240px 170px at 50% 50%,rgba(216,185,138,.17),rgba(216,185,138,.05) 60%,transparent 75%);pointer-events:none;z-index:0}
 .dk-work-head,.dk-grid{position:relative;z-index:1}
 .dk-work-head{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap;margin-bottom:34px}
 .dk-work-head h2{font-size:clamp(30px,3.6vw,44px);margin:0;font-weight:500}
@@ -210,6 +215,10 @@ export const CSS = `
 /* Second, fainter concentric arc — the reference banner shows two arcs:
    a bright one and a fainter parallel one sweeping the same way. */
 .dk-banner-arc2{position:absolute;left:-210px;bottom:-230px;width:400px;height:400px;border-radius:50%;border:1px solid rgba(216,185,138,.3);box-shadow:0 0 70px rgba(216,185,138,.14);pointer-events:none}
+/* Broad warm halo filling the banner's left third, like the FIRST
+   reference: the reference banner glows warm gold around the arc, not
+   just along the thin line. */
+.dk-banner-glow{position:absolute;left:-140px;top:-90px;width:620px;height:380px;background:radial-gradient(ellipse at 40% 50%,rgba(216,185,138,.38),rgba(216,185,138,.16) 40%,rgba(216,185,138,.05) 65%,transparent 80%);pointer-events:none}
 .dk-banner h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 10px;font-weight:500;position:relative}
 .dk-banner p{margin:0;color:var(--muted);font-size:15px;position:relative}
 .dk-banner .dk-btn{position:relative}
