@@ -123,7 +123,7 @@ export const CSS = `
    like the FIRST reference: the reference's left margin is warmly lit
    (mean R ~29 over x 0-50), not just a thin line. Centred on the arc's
    brightest zone (section-relative (0,285)). */
-.dk-work-glow{position:absolute;left:-260px;top:25px;width:520px;height:520px;border-radius:50%;background:radial-gradient(ellipse 240px 170px at 50% 50%,rgba(216,185,138,.17),rgba(216,185,138,.05) 60%,transparent 75%);pointer-events:none;z-index:0}
+.dk-work-glow{position:absolute;left:-260px;top:25px;width:520px;height:520px;border-radius:50%;background:radial-gradient(ellipse 240px 170px at 50% 50%,rgba(216,185,138,.12),rgba(216,185,138,.035) 60%,transparent 75%);pointer-events:none;z-index:0}
 .dk-work-head,.dk-grid{position:relative;z-index:1}
 .dk-work-head{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap;margin-bottom:34px}
 .dk-work-head h2{font-size:clamp(30px,3.6vw,44px);margin:0;font-weight:500}
@@ -218,7 +218,7 @@ export const CSS = `
 /* Broad warm halo filling the banner's left third, like the FIRST
    reference: the reference banner glows warm gold around the arc, not
    just along the thin line. */
-.dk-banner-glow{position:absolute;left:-140px;top:-90px;width:620px;height:380px;background:radial-gradient(ellipse at 40% 50%,rgba(216,185,138,.38),rgba(216,185,138,.16) 40%,rgba(216,185,138,.05) 65%,transparent 80%);pointer-events:none}
+.dk-banner-glow{position:absolute;left:-140px;top:-90px;width:620px;height:380px;background:radial-gradient(ellipse at 40% 50%,rgba(216,185,138,.26),rgba(216,185,138,.11) 40%,rgba(216,185,138,.035) 65%,transparent 80%);pointer-events:none}
 .dk-banner h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 10px;font-weight:500;position:relative}
 .dk-banner p{margin:0;color:var(--muted);font-size:15px;position:relative}
 .dk-banner .dk-btn{position:relative}
