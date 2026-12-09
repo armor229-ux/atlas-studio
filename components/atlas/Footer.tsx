@@ -1,8 +1,7 @@
 "use client";
 
 import { useLang } from "@/components/LanguageProvider";
-import { tr, type Lang } from "./data";
-import { AtlasMark } from "./Header";
+import { LOGO_IMG, tr, type Lang } from "./data";
 
 export default function Footer() {
   const { lang } = useLang();
@@ -11,8 +10,8 @@ export default function Footer() {
     <footer className="dk-footer">
       <div className="dk-footer-row">
         <a href="#top" className="dk-brand" aria-label="Atlas Studio — home">
-          <AtlasMark size={26} />
-          <span>ATLAS&nbsp;STUDIO</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="dk-brand-img" src={LOGO_IMG} alt="Atlas Studio" height={30} />
         </a>
         <nav className="dk-footer-nav" aria-label="Footer">
           <a href="#top">{tr(l, "nav.home")}</a>

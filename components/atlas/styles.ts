@@ -17,14 +17,18 @@ export const CSS = `
 .dk-nav.dk-nav-hero{position:absolute;background:transparent;backdrop-filter:none}
 .dk-nav.dk-nav-stuck{position:fixed;background:linear-gradient(180deg,rgba(5,5,5,.94),rgba(5,5,5,.82) 70%,transparent);backdrop-filter:blur(10px)}
 .dk-brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.22em;font-size:14px;justify-self:start}
-.dk-links{display:flex;gap:36px;font-size:14px;font-weight:500;justify-self:center}
+.dk-brand-img{height:34px;width:auto;display:block}
+.dk-links{display:flex;gap:36px;font-size:14px;font-weight:500;justify-self:center;position:relative}
 .dk-links a{padding:6px 2px;color:#cfc8ba;position:relative;transition:color .2s}
-.dk-links a:hover,.dk-links a.on{color:var(--ivory)}
-.dk-links a.on::after{content:"";position:absolute;left:50%;bottom:-4px;width:5px;height:5px;border-radius:50%;background:var(--gold);transform:translateX(-50%)}
+.dk-links a:hover{color:var(--gold)}
+.dk-links a.on{color:var(--ivory)}
+.dk-nav-dot{position:absolute;bottom:-4px;width:5px;height:5px;border-radius:50%;background:var(--gold);transform:translateX(-50%);transition:left .38s cubic-bezier(.22,1,.36,1),opacity .25s;pointer-events:none}
 .dk-nav-right{display:flex;align-items:center;gap:14px;justify-self:end}
 .dk-lang{display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.03)}
-.dk-lang button{border:0;background:transparent;padding:6px 10px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em}
-.dk-lang button.on{background:var(--gold);color:#0a0a0a}
+.dk-lang button{border:0;background:transparent;padding:6px 10px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em;transition:color .2s,background .2s}
+.dk-lang button:hover{color:var(--gold)}
+.dk-lang button.on{background:var(--ivory);color:#0a0a0a}
+.dk-lang button.on:hover{background:var(--gold);color:#0a0a0a}
 .dk-talk{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(243,237,225,.28);border-radius:999px;padding:9px 10px 9px 18px;font-size:13px;font-weight:600;transition:border-color .2s,background .2s;white-space:nowrap}
 .dk-talk:hover{border-color:var(--gold);background:rgba(216,185,138,.08)}
 .dk-talk-arrow{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--ivory);color:#0a0a0a;font-size:13px}
@@ -34,8 +38,14 @@ export const CSS = `
 /* hero */
 .dk-hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:#07070a}
 .dk-hero-bg{position:absolute;inset:0;overflow:hidden}
-.dk-hero-img{position:absolute;top:0;right:0;width:min(68%,920px);height:64%;object-fit:cover;object-position:center 18%;transition:transform .35s ease-out;will-change:transform;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%),linear-gradient(0deg,transparent 0,#000 16%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 16%),linear-gradient(0deg,transparent 0,#000 16%);mask-composite:intersect}
-.dk-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.96) 0%,rgba(5,5,5,.84) 34%,rgba(5,5,5,.32) 62%,rgba(5,5,5,.08) 100%),linear-gradient(0deg,rgba(5,5,5,.96) 0%,rgba(5,5,5,.55) 30%,transparent 62%),linear-gradient(180deg,rgba(5,5,5,.6) 0%,transparent 30%)}
+/* Exact reference photograph: aspect-matched panel (584x431) so the whole
+   building is shown uncropped — tree, geometry, lit ground floor, golden arc.
+   Cropped from the reference below its navbar and right of its headline, so
+   no baked-in text from the screenshot is in the image. Only the left edge
+   fades into the black, like the reference. */
+.dk-hero-photo{position:absolute;top:0;right:0;width:min(68%,920px);aspect-ratio:584/431;transition:transform .35s ease-out;will-change:transform;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);mask-image:linear-gradient(90deg,transparent 0,#000 18%)}
+.dk-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.dk-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.96) 0%,rgba(5,5,5,.84) 34%,rgba(5,5,5,.32) 62%,rgba(5,5,5,.08) 100%),linear-gradient(0deg,rgba(5,5,5,.5) 0%,rgba(5,5,5,.16) 20%,transparent 42%),linear-gradient(180deg,rgba(5,5,5,.6) 0%,transparent 30%)}
 .dk-hero-glow{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(216,185,138,.16),transparent 65%);top:8%;right:-6%;pointer-events:none;transition:transform .5s ease-out}
 .dk-hero-arc{position:absolute;top:-40px;right:-60px;width:640px;height:420px;pointer-events:none;opacity:.55}
 .dk-hero-inner{position:relative;z-index:2;max-width:1280px;width:100%;margin:0 auto;padding:140px clamp(20px,4vw,56px) 120px}
@@ -54,7 +64,12 @@ export const CSS = `
 .dk-reel-btn{display:inline-flex;align-items:center;gap:12px;background:transparent;border:0;color:var(--ivory);font-size:14px;font-weight:600}
 .dk-play{width:46px;height:46px;border-radius:50%;border:1px solid rgba(243,237,225,.4);display:inline-flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s}
 .dk-reel-btn:hover .dk-play{border-color:var(--gold);background:rgba(216,185,138,.14)}
-.dk-hero-card{position:absolute;z-index:3;right:clamp(20px,4vw,56px);bottom:64px;display:flex;align-items:center;gap:16px;background:rgba(16,16,19,.55);border:1px solid rgba(243,237,225,.14);border-radius:18px;padding:20px 24px;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+/* "06 Premium Projects" card — positioned in % inside the photo panel so it
+   sits exactly over the card baked into the reference screenshot at any size,
+   hiding it. Baked card is at 59–94% x, 67–88% y of the photo; the live card
+   covers 57–95% x, 65–90% y. Near-opaque so the baked text cannot show
+   through the glass. */
+.dk-hero-card{position:absolute;z-index:3;left:57%;top:65%;width:38%;height:25%;display:flex;align-items:center;gap:14px;background:rgba(13,13,16,.94);border:1px solid rgba(243,237,225,.14);border-radius:14px;padding:16px 18px;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .dk-hero-card strong{font-family:var(--font-serif),Georgia,serif;font-size:44px;font-weight:500;line-height:1}
 .dk-hero-card span{font-size:13px;color:#d6cfc1;max-width:110px;line-height:1.4}
 .dk-bars{display:flex;align-items:flex-end;gap:4px;height:26px}
@@ -64,6 +79,13 @@ export const CSS = `
 .dk-mouse{width:20px;height:32px;border:1px solid rgba(243,237,225,.4);border-radius:12px;display:inline-flex;justify-content:center;padding-top:6px}
 .dk-mouse i{width:3px;height:8px;border-radius:3px;background:var(--gold);display:block;animation:dkscroll 1.8s ease-in-out infinite}
 @keyframes dkscroll{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+/* golden scroll LED — vertical section indicator on the right edge, like the reference */
+.dk-led{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;align-items:center;gap:18px}
+.dk-led-line{position:absolute;top:8px;bottom:8px;width:1px;background:rgba(243,237,225,.16)}
+.dk-led-dot{position:relative;width:7px;height:7px;border-radius:50%;border:0;padding:0;background:rgba(243,237,225,.35);transition:background .3s,box-shadow .3s,transform .3s}
+.dk-led-dot:hover{background:var(--gold)}
+.dk-led-dot.on{background:var(--gold);transform:scale(1.4);box-shadow:0 0 10px rgba(216,185,138,.75),0 0 3px rgba(216,185,138,.9)}
+@media (max-width:820px){.dk-led{display:none}}
 /* work — 3 columns x 2 rows, image-led cards exactly like the reference */
 .dk-work{max-width:1280px;margin:0 auto;padding:96px clamp(20px,4vw,56px) 40px}
 .dk-work-head{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap;margin-bottom:34px}
@@ -215,7 +237,10 @@ export const CSS = `
   .dk-form-wrap{grid-template-columns:1fr}
   .dk-story-grid{grid-template-columns:1fr;gap:28px}
   .dk-story-visual{position:relative}
-  .dk-hero-card{position:static;margin:-70px clamp(20px,4vw,56px) 0;align-self:flex-start}
+  .dk-hero-card{left:55%;top:62%;width:42%;height:30%;padding:10px 12px;gap:10px}
+  .dk-hero-card strong{font-size:28px}
+  .dk-hero-card span{font-size:11px;max-width:84px}
+  .dk-bars{display:none}
   .dk-hero{flex-direction:column;align-items:flex-start;justify-content:center}
   .dk-scroll{display:none}
   .dk-footer-row{grid-template-columns:1fr;justify-items:center;gap:16px}
@@ -224,9 +249,14 @@ export const CSS = `
 @media (max-width: 620px){
   .dk-grid,.dk-grid4,.dk-steps,.dk-plans{grid-template-columns:1fr}
   .dk-form{grid-template-columns:1fr}
-  .dk-hero-inner{padding-top:120px}
+  .dk-hero-inner{padding-top:40svh;padding-bottom:64px}
+  .dk-hero{justify-content:flex-start}
   .dk-hero h1{font-size:42px}
-  .dk-hero-img{width:100%;height:50%}
+  /* Photo keeps its true aspect ratio on phones too, so the baked "06"
+     card stays at 59–94% x, 67–88% y of the panel — the live card below
+     covers it exactly. Text starts below the photo (40svh padding). */
+  .dk-hero-photo{width:100%}
+  .dk-hero-card{left:57%;top:65%;width:38%;height:25%}
   .dk-talk{display:none}
   .dk-lang{display:none}
   .dk-work-arrows{display:none}

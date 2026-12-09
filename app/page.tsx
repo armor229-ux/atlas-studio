@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
 import { CSS } from "@/components/atlas/styles";
 import Hero from "@/components/atlas/Hero";
+import ScrollLed from "@/components/atlas/ScrollLed";
 import ProjectGallery from "@/components/atlas/ProjectGallery";
 import StorySection from "@/components/atlas/StorySection";
 import PartnersSection from "@/components/atlas/PartnersSection";
@@ -45,6 +46,7 @@ export default function AtlasHome() {
   return (
     <div className="dk" dir={l === "ar" ? "rtl" : "ltr"}>
       <style>{CSS}</style>
+      <ScrollLed />
       <Hero onReel={() => setReel(true)} />
       <ProjectGallery reel={reel} setReel={setReel} />
       <StorySection />

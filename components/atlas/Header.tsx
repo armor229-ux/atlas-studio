@@ -1,33 +1,65 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
-import { tr, type Lang } from "./data";
-
-/** Atlas mark — a single gold peak "A", as in the reference screenshot. */
-export function AtlasMark({ size = 30 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden="true">
-      <path
-        d="M20 3 L36 37 H29.2 L20 16.5 L10.8 37 H4 Z"
-        fill="#d8b98a"
-      />
-      <rect x="13.4" y="26" width="13.2" height="2.6" fill="#050505" />
-    </svg>
-  );
-}
+import { LOGO_IMG, tr, type Lang } from "./data";
 
 /**
  * Header. When inHero it renders absolutely inside the hero section,
  * overlaying the hero image exactly like the reference; once the user
  * scrolls past the hero it becomes a slim fixed bar so navigation stays
  * reachable. Logo, labels and proportions are unchanged.
+ *
+ * Logo: the exact logo cropped from the first reference screenshot
+ * (gold "A" mark + "ATLAS STUDIO" wordmark), embedded as LOGO_IMG.
+ *
+ * Nav indicator: ONE tiny champagne dot that slides smoothly to the
+ * hovered / active nav item (like the reference), instead of a static
+ * dot under each item.
  */
 export default function Header({ inHero = false }: { inHero?: boolean }) {
   const { lang, setLang } = useLang();
   const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
   const [menu, setMenu] = useState(false);
   const [stuck, setStuck] = useState(false);
+  const [active, setActive] = useState(0);
+  const [hover, setHover] = useState<number | null>(null);
+  const [dot, setDot] = useState<{ left: number; show: boolean }>({ left: 0, show: false });
+  const navRef = useRef<HTMLElement>(null);
+  const linkRefs = useRef<Array<HTMLAnchorElement | null>>([]);
+
+  const links = [
+    { href: "#top", key: "nav.home" },
+    { href: "#work", key: "nav.work" },
+    { href: "#about", key: "nav.about" },
+    { href: "#contact", key: "nav.contact" },
+  ] as const;
+
+  /* Position the dot under the hovered item, or the active item. */
+  const placeDot = (idx: number) => {
+    const nav = navRef.current;
+    const el = linkRefs.current[idx];
+    if (!nav || !el) return;
+    const nr = nav.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    setDot({ left: r.left - nr.left + r.width / 2, show: true });
+  };
+
+  useEffect(() => {
+    placeDot(hover ?? active);
+    // Re-measure after fonts / language changes settle.
+    const t = setTimeout(() => placeDot(hover ?? active), 350);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [l, hover, active, menu]);
+
+  useEffect(() => {
+    const onResize = () => placeDot(hover ?? active);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hover, active]);
+
   useEffect(() => {
     if (!inHero) return;
     const onScroll = () => setStuck(window.scrollY > window.innerHeight - 90);
@@ -35,19 +67,35 @@ export default function Header({ inHero = false }: { inHero?: boolean }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [inHero]);
+
   const cls = `dk-nav${inHero && !stuck ? " dk-nav-hero" : ""}${stuck ? " dk-nav-stuck" : ""}`;
   return (
     <>
       <header className={cls}>
         <a href="#top" className="dk-brand" aria-label="Atlas Studio — home">
-          <AtlasMark />
-          <span>ATLAS&nbsp;STUDIO</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="dk-brand-img" src={LOGO_IMG} alt="Atlas Studio" height={34} />
         </a>
-        <nav className="dk-links" aria-label="Main">
-          <a href="#top" className="on">{tr(l, "nav.home")}</a>
-          <a href="#work">{tr(l, "nav.work")}</a>
-          <a href="#about">{tr(l, "nav.about")}</a>
-          <a href="#contact">{tr(l, "nav.contact")}</a>
+        <nav className="dk-links" aria-label="Main" ref={navRef} onMouseLeave={() => setHover(null)}>
+          {links.map((it, i) => (
+            <a
+              key={it.href}
+              href={it.href}
+              ref={(el) => {
+                linkRefs.current[i] = el;
+              }}
+              className={active === i ? "on" : ""}
+              onMouseEnter={() => setHover(i)}
+              onClick={() => setActive(i)}
+            >
+              {tr(l, it.key)}
+            </a>
+          ))}
+          <span
+            className="dk-nav-dot"
+            aria-hidden="true"
+            style={{ left: dot.left, opacity: dot.show ? 1 : 0 }}
+          />
         </nav>
         <div className="dk-nav-right">
           <div className="dk-lang" role="group" aria-label="Language">
