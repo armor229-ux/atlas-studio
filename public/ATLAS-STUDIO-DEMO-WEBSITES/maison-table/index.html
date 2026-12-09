@@ -7,7 +7,7 @@
 <meta name="description" content="Maison Table — Modern French dining with a timeless soul in Fès, Morocco. Elegant plates, warm light, and flavors that linger. Celebrating our 50th Anniversary.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,18 +15,17 @@
 <!-- ============ NAV ============ -->
 <header class="nav" id="top">
   <div class="nav-inner">
-    <a href="#top" class="brand">MAISON <span>TABLE</span></a>
+    <a href="#top" class="brand"><span class="brand-mark">M</span>MAISON <span>TABLE</span></a>
     <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="#about">Heritage</a>
       <a href="#tasting">Tasting</a>
       <a href="#menu">À la carte</a>
-      <a href="#reservations">Reservations</a>
-      <a href="#about">About</a>
       <a href="#gallery">Gallery</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact">Visit</a>
     </nav>
     <div class="nav-actions">
       <button class="cart-btn" id="cartOpenBtn" type="button" aria-label="Open your order">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l-1.2 12.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l-1.2 12.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
         Order <span class="cart-count" id="cartCount">0</span>
       </button>
       <a href="#reservations" class="btn btn-gold btn-sm nav-book">Book a Table</a>
@@ -39,41 +38,59 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80')"></div>
+  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=80')"></div>
   <div class="hero-overlay"></div>
+  <div class="hero-frame" aria-hidden="true"></div>
   <div class="hero-content reveal">
     <p class="hero-eyebrow">Fès &middot; Morocco &middot; Est. 1976</p>
-    <div class="anniversary-badge"><span class="badge-num">50</span><span class="badge-text">th<br>Anniversary</span></div>
+    <div class="anniversary-badge">
+      <span class="badge-laurel" aria-hidden="true">&#10086;</span>
+      <span class="badge-num">50</span>
+      <span class="badge-text">th<br>Anniversary</span>
+      <span class="badge-laurel" aria-hidden="true">&#10087;</span>
+    </div>
     <h1>Modern French dining<br>with a <em>timeless soul</em></h1>
     <p class="hero-sub">Elegant plates, warm light, and flavors that linger.</p>
     <div class="hero-cta">
       <a href="#reservations" class="btn btn-gold">Reserve a Table</a>
       <a href="#menu" class="btn btn-outline">Explore the Menu</a>
     </div>
-    <p class="hero-hours">Open daily &middot; 12:00 &ndash; 23:00 &middot; Fès, Morocco</p>
+    <p class="hero-hours">Open daily &middot; 12:00 &ndash; 23:00 &middot; Old Medina, Fès</p>
   </div>
   <a class="scroll-hint" href="#about" aria-label="Scroll down">&#8964;</a>
 </section>
 
-<!-- ============ ABOUT / OUR STORY ============ -->
+<!-- ============ GOLD RIBBON ============ -->
+<div class="ribbon" aria-hidden="true">
+  <span>Est. 1976</span><i>&#10022;</i><span>French Technique</span><i>&#10022;</i><span>Moroccan Soul</span><i>&#10022;</i><span>Candlelit Evenings</span><i>&#10022;</i><span>Fifty Years at the Table</span><i>&#10022;</i>
+</div>
+
+<!-- ============ ABOUT / HERITAGE ============ -->
 <section class="section about" id="about">
   <div class="container about-grid">
-    <div class="about-img reveal">
-      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80" alt="Warm candlelit dining room at Maison Table" loading="lazy">
+    <div class="about-imgs reveal">
+      <img class="about-img-main" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80" alt="Warm candlelit dining room at Maison Table" loading="lazy">
+      <img class="about-img-small" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800&q=80" alt="Elegant table setting at Maison Table" loading="lazy">
       <div class="about-frame"><p>Est. 1976</p><span>Fifty years at the table</span></div>
     </div>
     <div class="about-text reveal">
-      <p class="eyebrow">Our Story</p>
+      <p class="eyebrow">Our Heritage</p>
       <h2>A table set for <em>fifty years</em></h2>
-      <p>Founded in 1976 in the heart of Fès, Maison Table began as a small family dining room with six tables, a wood-fired oven and one belief: that a meal should be remembered long after the plates are cleared.</p>
+      <p>Founded in 1976 in the heart of the old medina, Maison Table began as a small family dining room with six tables, a wood-fired oven and one belief: that a meal should be remembered long after the plates are cleared.</p>
       <p>Today, our kitchen pairs classic French technique with the spices and soul of Morocco — saffron, preserved lemon, ras el-hanout — served under warm candlelight in a room that has welcomed three generations of guests.</p>
       <ul class="about-points">
         <li><strong>50</strong><span>years of dining</span></li>
-        <li><strong>12</strong><span>signature dishes</span></li>
-        <li><strong>1</strong><span>unforgettable room</span></li>
+        <li><strong>15</strong><span>dishes, à la carte</span></li>
+        <li><strong>7</strong><span>courses, tasting</span></li>
       </ul>
       <a href="#tasting" class="btn btn-burgundy">Discover the Tasting Menu</a>
     </div>
+  </div>
+  <div class="container timeline reveal">
+    <div class="timeline-item"><span class="timeline-year">1976</span><h3>The First Table</h3><p>Six tables in the old medina. A wood-fired oven, a family recipe book, and a room full of candlelight.</p></div>
+    <div class="timeline-item"><span class="timeline-year">1994</span><h3>Pastilla, Perfected</h3><p>Our chicken pastilla becomes the dish Fès talks about — flaky warqa, saffron, almonds and cinnamon.</p></div>
+    <div class="timeline-item"><span class="timeline-year">2010</span><h3>A New Generation</h3><p>The founder&rsquo;s daughter takes the kitchen, bringing French training home to Moroccan spice.</p></div>
+    <div class="timeline-item"><span class="timeline-year">2026</span><h3>Fifty Years</h3><p>Our golden anniversary. The same room, the same candlelight — and a table waiting for you.</p></div>
   </div>
 </section>
 
@@ -87,7 +104,7 @@
     </div>
     <div class="tasting-grid">
       <article class="tasting-card reveal">
-        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1200&q=80" alt="Elegant plated starter" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&q=80" alt="Elegant plated starter" loading="lazy">
         <div class="tasting-body"><span class="course">Course I &ndash; III</span><h3>The Beginning</h3><p>Harira &amp; dates, zaalouk, and golden briouates — Morocco on the first plate.</p></div>
       </article>
       <article class="tasting-card reveal">
@@ -95,13 +112,14 @@
         <div class="tasting-body"><span class="course">Course IV &ndash; V</span><h3>The Heart</h3><p>Pastilla, lamb tagine and grilled sea bass — the soul of the house, course after course.</p></div>
       </article>
       <article class="tasting-card reveal">
-        <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=1200&q=80" alt="Refined fish course" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=1200&q=80" alt="Refined dessert course" loading="lazy">
         <div class="tasting-body"><span class="course">Course VI &ndash; VII</span><h3>The Finale</h3><p>Crème brûlée, chocolate fondant and a Moroccan cheese board to close the evening.</p></div>
       </article>
     </div>
     <div class="tasting-price reveal">
       <p>Tasting menu &mdash; <strong>280 MAD</strong> per guest &nbsp;&middot;&nbsp; Wine pairing +120 MAD</p>
       <button class="btn btn-gold" type="button" data-add="Tasting Menu (7 courses)" data-price="280">Add Tasting Menu — 280 MAD</button>
+      <p class="tasting-note">Served for the whole table &middot; Please tell us about allergies when booking</p>
     </div>
   </div>
 </section>
@@ -112,7 +130,7 @@
     <div class="section-head reveal">
       <p class="eyebrow">À la Carte</p>
       <h2>The <em>menu</em></h2>
-      <p class="section-sub">Choose your dishes and add them to your order. Prices in Moroccan dirhams (MAD).</p>
+      <p class="section-sub">Fifteen dishes, from 35 to 140 MAD. Choose your dishes and add them to your order.</p>
     </div>
     <div class="tabs reveal" role="tablist" aria-label="Menu categories">
       <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="starters">Starters</button>
@@ -122,31 +140,101 @@
     </div>
 
     <div class="menu-panel active" id="panel-starters">
-      <article class="dish reveal"><div><h3>Harira &amp; Dates</h3><p>Slow-simmered tomato, lentil &amp; herb soup, served with Medjool dates and warm bread.</p></div><div class="dish-side"><span class="price">35 MAD</span><button class="btn btn-add" type="button" data-add="Harira &amp; Dates" data-price="35">Add to order</button></div></article>
-      <article class="dish reveal"><div><h3>Zaalouk</h3><p>Smoky roasted aubergine &amp; tomato, cumin, garlic and olive oil, with grilled bread.</p></div><div class="dish-side"><span class="price">40 MAD</span><button class="btn btn-add" type="button" data-add="Zaalouk" data-price="40">Add to order</button></div></article>
-      <article class="dish reveal"><div><h3>Briouates</h3><p>Crisp golden parcels of spiced chicken &amp; almonds, dusted with cinnamon and icing sugar.</p></div><div class="dish-side"><span class="price">45 MAD</span><button class="btn btn-add" type="button" data-add="Briouates" data-price="45">Add to order</button></div></article>
+      <article class="dish reveal">
+        <img class="dish-photo" src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&q=80" alt="Harira soup" loading="lazy">
+        <div class="dish-info"><h3>Harira &amp; Dates</h3><p>Slow-simmered tomato, lentil &amp; herb soup, served with Medjool dates and warm bread.</p></div>
+        <div class="dish-side"><span class="price">35 MAD</span><button class="btn btn-add" type="button" data-add="Harira &amp; Dates" data-price="35">Add to order</button></div>
+      </article>
+      <article class="dish reveal">
+        <img class="dish-photo" src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&q=80" alt="Zaalouk" loading="lazy">
+        <div class="dish-info"><h3>Zaalouk</h3><p>Smoky roasted aubergine &amp; tomato, cumin, garlic and olive oil, with grilled bread.</p></div>
+        <div class="dish-side"><span class="price">40 MAD</span><button class="btn btn-add" type="button" data-add="Zaalouk" data-price="40">Add to order</button></div>
+      </article>
+      <article class="dish reveal">
+        <img class="dish-photo" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80" alt="Briouates" loading="lazy">
+        <div class="dish-info"><h3>Briouates</h3><p>Crisp golden parcels of spiced chicken &amp; almonds, dusted with cinnamon and icing sugar.</p></div>
+        <div class="dish-side"><span class="price">45 MAD</span><button class="btn btn-add" type="button" data-add="Briouates" data-price="45">Add to order</button></div>
+      </article>
     </div>
 
     <div class="menu-panel" id="panel-mains">
-      <article class="dish reveal"><div><h3>Pastilla — Chicken</h3><p>Flaky warqa pastry, saffron chicken, almonds and cinnamon. Our signature since 1976.</p></div><div class="dish-side"><span class="price">85 MAD</span><button class="btn btn-add" type="button" data-add="Pastilla — Chicken" data-price="85">Add to order</button></div></article>
-      <article class="dish reveal"><div><h3>Tagine — Lamb</h3><p>Slow-braised lamb with prunes, almonds and caramelised onion, cooked in clay.</p></div><div class="dish-side"><span class="price">110 MAD</span><button class="btn btn-add" type="button" data-add="Tagine — Lamb" data-price="110">Add to order</button></div></article>
-      <article class="dish reveal"><div><h3>Couscous</h3><p>Fine hand-rolled semolina, seven vegetables, chickpeas and your choice of chicken or lamb.</p></div><div class="dish-side"><span class="price">90 MAD</span><button class="btn btn-add" type="button" data-add="Couscous" data-price="90">Add to order</button></div></article>
-      <article class="dish reveal"><div><h3>Grilled Sea Bass</h3><p>Char-grilled sea bass, chermoula, preserved lemon and saffron potatoes.</p></div><div class="dish-side"><span class="price">140 MAD</span><button class="btn btn-add" type="button" data-add="Grilled Sea Bass" data-price="140">Add to order</button></div></article>
-      <article class="dish reveal"><div><h3>Chicken Tagine</h3><p>Free-range chicken, preserved lemon, green olives and ginger, with saffron couscous.</p></div><div class="dish-side"><span class="price">95 MAD</span><button class="btn btn-add" type="button" data-add="Chicken Tagine" data-price="95">Add to order</button></div></article>
+      <article class="dish reveal">
+        <img class="dish-photo" src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&q=80" alt="Chicken pastilla" loading="lazy">
+        <div class="dish-info"><h3>Pastilla — Chicken</h3><p>Flaky warqa pastry, saffron chicken, almonds and cinnamon. Our signature since 1976.</p></div>
+        <div class="dish-side"><span class="price">85 MAD</span><button class="btn btn-add" type="button" data-add="Pastilla — Chicken" data-price="85">Add to order</button></div>
+      </article>
+      <article class="dish reveal">
+        <img class="dish-photo" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=80" alt="Lamb tagine" loading="lazy">
+        <div class="dish-info"><h3>Tagine — Lamb</h3><p>Slow-braised lamb with prunes, almonds and caramelised onion, cooked in clay.</p></div>
+        <div class="dish-side"><span class="price">110 MAD</span><button class="btn btn-add" type="button" data-add="Tagine — Lamb" data-price="110">Add to order</button></div>
+      </article>
+      <article class="dish reveal">
+        <img class="dish-photo" src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=400&q=80" alt="Couscous" loading="lazy">
+        <div class="dish-info"><h3>Couscous</h3><p>Fine hand-rolled semolina, seven vegetables, chickpeas and your choice of chicken or lamb.</p></div>
+        <div class="dish-side"><span class="price">90 MAD</span><button class="btn btn-add" type="button" data-add="Couscous" data-price="90">Add to order</button></div>
+      </article>
+      <article class="dish reveal">
+        <img class="dish-photo" src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&q=80" alt="Grilled sea bass" loading="lazy">
+        <div class="dish-info"><h3>Grilled Sea Bass</h3><p>Char-grilled sea bass, chermoula, preserved lemon and saffron potatoes.</p></div>
+        <div class="dish-side"><span class="price">140 MAD</span><button class="btn btn-add" type="button" data-add="Grilled Sea Bass" data-price="140">Add to order</button></div>
+      </article>
+      <article class="dish reveal">
+        <img class="dish-photo" src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=400&q=80" alt="Chicken tagine" loading="lazy">
+        <div class="dish-info"><h3>Chicken Tagine</h3><p>Free-range chicken, preserved lemon, green olives and ginger, with saffron couscous.</p></div>
+        <div class="dish-side"><span class="price">95 MAD</span><button class="btn btn-add" type="button" data-add="Chicken Tagine" data-price="95">Add to order</button></div>
+      </article>
     </div>
 
     <div class="menu-panel" id="panel-desserts">
-      <article class="dish reveal"><div><h3>Crème Brûlée</h3><p>Vanilla bean custard with a crackling caramel top, orange-blossom cream.</p></div><div class="dish-side"><span class="price">45 MAD</span><button class="btn btn-add" type="button" data-add="Crème Brûlée" data-price="45">Add to order</button></div></article>
-      <article class="dish reveal"><div><h3>Chocolate Fondant</h3><p>Dark chocolate fondant, molten centre, salted caramel and vanilla ice cream.</p></div><div class="dish-side"><span class="price">50 MAD</span><button class="btn btn-add" type="button" data-add="Chocolate Fondant" data-price="50">Add to order</button></div></article>
-      <article class="dish reveal"><div><h3>Cheese Board</h3><p>French &amp; Moroccan cheeses, fig jam, honey, walnuts and toasted bread.</p></div><div class="dish-side"><span class="price">60 MAD</span><button class="btn btn-add" type="button" data-add="Cheese Board" data-price="60">Add to order</button></div></article>
+      <article class="dish reveal">
+        <img class="dish-photo" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&q=80" alt="Crème brûlée" loading="lazy">
+        <div class="dish-info"><h3>Crème Brûlée</h3><p>Vanilla bean custard with a crackling caramel top, orange-blossom cream.</p></div>
+        <div class="dish-side"><span class="price">45 MAD</span><button class="btn btn-add" type="button" data-add="Crème Brûlée" data-price="45">Add to order</button></div>
+      </article>
+      <article class="dish reveal">
+        <img class="dish-photo" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80" alt="Chocolate fondant" loading="lazy">
+        <div class="dish-info"><h3>Chocolate Fondant</h3><p>Dark chocolate fondant, molten centre, salted caramel and vanilla ice cream.</p></div>
+        <div class="dish-side"><span class="price">50 MAD</span><button class="btn btn-add" type="button" data-add="Chocolate Fondant" data-price="50">Add to order</button></div>
+      </article>
+      <article class="dish reveal">
+        <img class="dish-photo" src="https://images.unsplash.com/photo-1452195100486-9cc805987862?w=400&q=80" alt="Cheese board" loading="lazy">
+        <div class="dish-info"><h3>Cheese Board</h3><p>French &amp; Moroccan cheeses, fig jam, honey, walnuts and toasted bread.</p></div>
+        <div class="dish-side"><span class="price">60 MAD</span><button class="btn btn-add" type="button" data-add="Cheese Board" data-price="60">Add to order</button></div>
+      </article>
     </div>
 
     <div class="menu-panel" id="panel-drinks">
-      <article class="dish reveal"><div><h3>Mint Tea &amp; Pastries</h3><p>Traditional Moroccan mint tea poured high, with a selection of house pastries.</p></div><div class="dish-side"><span class="price">35 MAD</span><button class="btn btn-add" type="button" data-add="Mint Tea &amp; Pastries" data-price="35">Add to order</button></div></article>
-      <article class="dish reveal"><div><h3>Orange Blossom Lemonade</h3><p>Fresh lemon, orange blossom water and mint, served over ice.</p></div><div class="dish-side"><span class="price">35 MAD</span><button class="btn btn-add" type="button" data-add="Orange Blossom Lemonade" data-price="35">Add to order</button></div></article>
-      <article class="dish reveal"><div><h3>Avocado Smoothie</h3><p>Avocado, almond milk, honey and orange blossom — thick, creamy, lightly sweet.</p></div><div class="dish-side"><span class="price">40 MAD</span><button class="btn btn-add" type="button" data-add="Avocado Smoothie" data-price="40">Add to order</button></div></article>
-      <article class="dish reveal"><div><h3>Spiced Coffee</h3><p>Espresso with cinnamon, cardamom and a touch of condensed milk.</p></div><div class="dish-side"><span class="price">35 MAD</span><button class="btn btn-add" type="button" data-add="Spiced Coffee" data-price="35">Add to order</button></div></article>
+      <article class="dish reveal">
+        <img class="dish-photo" src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=400&q=80" alt="Mint tea" loading="lazy">
+        <div class="dish-info"><h3>Mint Tea &amp; Pastries</h3><p>Traditional Moroccan mint tea poured high, with a selection of house pastries.</p></div>
+        <div class="dish-side"><span class="price">35 MAD</span><button class="btn btn-add" type="button" data-add="Mint Tea &amp; Pastries" data-price="35">Add to order</button></div>
+      </article>
+      <article class="dish reveal">
+        <img class="dish-photo" src="https://images.unsplash.com/photo-1437418747212-8d9709afab22?w=400&q=80" alt="Orange blossom lemonade" loading="lazy">
+        <div class="dish-info"><h3>Orange Blossom Lemonade</h3><p>Fresh lemon, orange blossom water and mint, served over ice.</p></div>
+        <div class="dish-side"><span class="price">35 MAD</span><button class="btn btn-add" type="button" data-add="Orange Blossom Lemonade" data-price="35">Add to order</button></div>
+      </article>
+      <article class="dish reveal">
+        <img class="dish-photo" src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?w=400&q=80" alt="Avocado smoothie" loading="lazy">
+        <div class="dish-info"><h3>Avocado Smoothie</h3><p>Avocado, almond milk, honey and orange blossom — thick, creamy, lightly sweet.</p></div>
+        <div class="dish-side"><span class="price">40 MAD</span><button class="btn btn-add" type="button" data-add="Avocado Smoothie" data-price="40">Add to order</button></div>
+      </article>
+      <article class="dish reveal">
+        <img class="dish-photo" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80" alt="Spiced coffee" loading="lazy">
+        <div class="dish-info"><h3>Spiced Coffee</h3><p>Espresso with cinnamon, cardamom and a touch of condensed milk.</p></div>
+        <div class="dish-side"><span class="price">35 MAD</span><button class="btn btn-add" type="button" data-add="Spiced Coffee" data-price="35">Add to order</button></div>
+      </article>
     </div>
+    <p class="menu-foot reveal">All prices in Moroccan dirhams (MAD), service 10% added at checkout. &middot; Vegetarian options available on request.</p>
+  </div>
+</section>
+
+<!-- ============ CHEF'S NOTE ============ -->
+<section class="chefs-note">
+  <div class="container reveal">
+    <p class="quote-mark" aria-hidden="true">&ldquo;</p>
+    <blockquote>A plate should arrive like a letter from the kitchen —<br>warm, personal, and worth keeping.</blockquote>
+    <p class="quote-by">— Chef Amina El Fassi, <span>Second Generation, Maison Table</span></p>
   </div>
 </section>
 
@@ -158,9 +246,10 @@
       <h2>Book your <em>table</em></h2>
       <p>Tables for up to 8 guests can be booked online. For larger parties or private dining, call us directly.</p>
       <ul class="res-list">
-        <li><strong>Phone</strong><span>+212 5 35 00 00 00</span></li>
+        <li><strong>Phone</strong><span><a href="tel:+212535000000">+212 5 35 00 00 00</a></span></li>
         <li><strong>Hours</strong><span>Mon – Sun, 12:00 – 23:00</span></li>
         <li><strong>Address</strong><span>Old Medina, Fès, Morocco</span></li>
+        <li><strong>Private dining</strong><span>Up to 20 guests, by request</span></li>
       </ul>
     </div>
     <form class="res-form reveal" id="resForm" novalidate>
@@ -211,14 +300,17 @@
     <div class="section-head reveal">
       <p class="eyebrow">Gallery</p>
       <h2>Moments at <em>Maison Table</em></h2>
+      <p class="section-sub">Candlelight, saffron, and plates worth remembering.</p>
     </div>
     <div class="gallery-grid">
-      <img class="reveal" src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=1200&q=80" alt="Plated dish at Maison Table" loading="lazy">
-      <img class="reveal" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=80" alt="Signature plated dish" loading="lazy">
-      <img class="reveal" src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1200&q=80" alt="Restaurant interior" loading="lazy">
-      <img class="reveal" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1200&q=80" alt="Elegant table setting" loading="lazy">
-      <img class="reveal" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&q=80" alt="Slow-cooked dish" loading="lazy">
-      <img class="reveal" src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=1200&q=80" alt="Fresh fish course" loading="lazy">
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1200&q=80" alt="Restaurant interior" loading="lazy"><figcaption>The dining room</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=80" alt="Restaurant bar and dining area" loading="lazy"><figcaption>Evenings at the bar</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=1200&q=80" alt="Set table with wine glasses" loading="lazy"><figcaption>A table, set</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1200&q=80" alt="Elegant table setting" loading="lazy"><figcaption>Candlelit detail</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1592861956120-e524fc739696?w=1200&q=80" alt="Dining table in the restaurant" loading="lazy"><figcaption>Your table awaits</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1200&q=80" alt="Elegant plated starter" loading="lazy"><figcaption>From the kitchen</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=1200&q=80" alt="Dessert" loading="lazy"><figcaption>Sweet endings</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=1200&q=80" alt="Drinks at the bar" loading="lazy"><figcaption>Golden hour</figcaption></figure>
     </div>
   </div>
 </section>
@@ -231,9 +323,21 @@
       <h2>Loved in <em>Fès</em> — and beyond</h2>
     </div>
     <div class="testi-grid">
-      <blockquote class="reveal"><p>&ldquo;The pastilla alone is worth the trip to Fès. Candlelight, saffron in the air, and a room that feels like 1976 in the best possible way.&rdquo;</p><footer><strong>Salma B.</strong><span>Casablanca</span></footer></blockquote>
-      <blockquote class="reveal"><p>&ldquo;Our anniversary dinner at Maison Table was flawless — the lamb tagine, the tasting menu, the staff remembering our names. Fifty years well earned.&rdquo;</p><footer><strong>Julien &amp; Marie</strong><span>Paris, France</span></footer></blockquote>
-      <blockquote class="reveal"><p>&ldquo;Elegant without being stiff. The grilled sea bass with chermoula was the best fish I ate in Morocco, and the crème brûlée finished it perfectly.&rdquo;</p><footer><strong>Omar E.</strong><span>Rabat</span></footer></blockquote>
+      <blockquote class="reveal">
+        <p class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <p>&ldquo;The pastilla alone is worth the trip to Fès. Candlelight, saffron in the air, and a room that feels like 1976 in the best possible way.&rdquo;</p>
+        <footer><strong>Salma B.</strong><span>Casablanca</span></footer>
+      </blockquote>
+      <blockquote class="reveal">
+        <p class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <p>&ldquo;Our anniversary dinner at Maison Table was flawless — the lamb tagine, the tasting menu, the staff remembering our names. Fifty years well earned.&rdquo;</p>
+        <footer><strong>Julien &amp; Marie</strong><span>Paris, France</span></footer>
+      </blockquote>
+      <blockquote class="reveal">
+        <p class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <p>&ldquo;Elegant without being stiff. The grilled sea bass with chermoula was the best fish I ate in Morocco, and the crème brûlée finished it perfectly.&rdquo;</p>
+        <footer><strong>Omar E.</strong><span>Rabat</span></footer>
+      </blockquote>
     </div>
   </div>
 </section>
@@ -251,9 +355,10 @@
         <div><dt>Phone</dt><dd><a href="tel:+212535000000">+212 5 35 00 00 00</a></dd></div>
       </dl>
       <a href="#reservations" class="btn btn-gold">Reserve a Table</a>
+      <a href="#menu" class="btn btn-outline">Order from the Menu</a>
     </div>
     <div class="map-card reveal">
-      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80" alt="Dining room at Maison Table, Fès" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=80" alt="Dining room at Maison Table, Fès" loading="lazy">
       <p><strong>Maison Table</strong> — Old Medina, Fès, Morocco<br>Open daily 12:00 – 23:00</p>
     </div>
   </div>
@@ -263,17 +368,19 @@
 <footer class="footer">
   <div class="container footer-grid">
     <div>
-      <a href="#top" class="brand">MAISON <span>TABLE</span></a>
+      <a href="#top" class="brand"><span class="brand-mark">M</span>MAISON <span>TABLE</span></a>
       <p>Modern French dining with a timeless soul.<br>Est. 1976 — celebrating 50 years in Fès.</p>
+      <p class="footer-badge">50th Anniversary &middot; 1976 – 2026</p>
     </div>
     <div>
       <h4>Explore</h4>
-      <a href="#tasting">Tasting</a><a href="#menu">À la carte</a>
-      <a href="#reservations">Reservations</a><a href="#gallery">Gallery</a>
+      <a href="#about">Heritage</a><a href="#tasting">Tasting</a>
+      <a href="#menu">À la carte</a><a href="#reservations">Reservations</a>
+      <a href="#gallery">Gallery</a>
     </div>
     <div>
       <h4>Visit</h4>
-      <p>Old Medina, Fès, Morocco<br>Mon – Sun, 12:00 – 23:00<br>+212 5 35 00 00 00</p>
+      <p>Old Medina, Fès, Morocco<br>Mon – Sun, 12:00 – 23:00<br><a href="tel:+212535000000">+212 5 35 00 00 00</a></p>
     </div>
   </div>
   <p class="footer-bottom">&copy; 2026 Maison Table, Fès. All rights reserved. &middot; 50th Anniversary</p>
@@ -286,15 +393,37 @@
     <h3>Your Order</h3>
     <button class="drawer-close" id="cartCloseBtn" type="button" aria-label="Close order">&times;</button>
   </div>
-  <p class="drawer-empty" id="cartEmpty">Your order is empty.<br>Add a dish from the menu to begin.</p>
-  <ul class="cart-items" id="cartItems"></ul>
-  <div class="drawer-foot" id="cartFoot" hidden>
-    <div class="cart-row"><span>Subtotal</span><strong id="cartSubtotal">0 MAD</strong></div>
-    <div class="cart-row"><span>Service (10%)</span><strong id="cartService">0 MAD</strong></div>
-    <div class="cart-row total"><span>Total</span><strong id="cartTotal">0 MAD</strong></div>
-    <button class="btn btn-gold btn-block" id="placeOrderBtn" type="button">Place Order</button>
-    <button class="btn btn-outline btn-block" id="clearCartBtn" type="button">Clear Order</button>
-    <p class="order-success" id="orderSuccess" hidden>Thank you — your order has been placed. Please show this screen at the restaurant, or call +212 5 35 00 00 00 to confirm.</p>
+  <div class="drawer-body">
+    <p class="drawer-empty" id="cartEmpty">Your order is empty.<br>Add a dish from the menu to begin.</p>
+    <ul class="cart-items" id="cartItems"></ul>
+
+    <div class="drawer-foot" id="cartFoot" hidden>
+      <div class="cart-row"><span>Subtotal</span><strong id="cartSubtotal">0 MAD</strong></div>
+      <div class="cart-row"><span>Service (10%)</span><strong id="cartService">0 MAD</strong></div>
+      <div class="cart-row total"><span>Total</span><strong id="cartTotal">0 MAD</strong></div>
+
+      <form class="checkout-form" id="checkoutForm" novalidate>
+        <p class="checkout-title">Checkout</p>
+        <label>Your name<input type="text" id="coName" placeholder="Full name" required></label>
+        <label>Phone<input type="tel" id="coPhone" placeholder="+212 6 XX XX XX XX" required></label>
+        <div class="fulfil">
+          <label class="radio"><input type="radio" name="fulfil" value="Pickup" checked> Pickup at the restaurant</label>
+          <label class="radio"><input type="radio" name="fulfil" value="Delivery"> Delivery in Fès (+20 MAD)</label>
+        </div>
+        <label id="coAddressWrap" hidden>Delivery address<input type="text" id="coAddress" placeholder="Street, neighbourhood, Fès"></label>
+        <label>Notes (optional)<textarea id="coNotes" rows="2" placeholder="Allergies, cutlery, timing…"></textarea></label>
+        <p class="form-error" id="coError" role="alert" hidden></p>
+        <button class="btn btn-gold btn-block" type="submit">Place Order</button>
+        <button class="btn btn-outline-dark btn-block" id="clearCartBtn" type="button">Clear Order</button>
+      </form>
+
+      <div class="order-success" id="orderSuccess" hidden>
+        <h3>Merci — your order is confirmed.</h3>
+        <p id="orderSuccessText"></p>
+        <p>Pay at the restaurant, or call <a href="tel:+212535000000">+212 5 35 00 00 00</a> with your order number.</p>
+        <button class="btn btn-gold btn-block" id="orderDoneBtn" type="button">Done</button>
+      </div>
+    </div>
   </div>
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>

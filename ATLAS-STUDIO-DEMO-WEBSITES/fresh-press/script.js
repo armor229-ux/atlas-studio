@@ -1,4 +1,4 @@
-// Fresh Press — menu tabs, cart, checkout
+// Fresh Press — nav, menu tabs, cart, checkout, lightbox, open-now
 (function () {
   'use strict';
 
@@ -8,6 +8,12 @@
 
   function $(s) { return document.querySelector(s); }
   function $all(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+
+  /* ---------- Sticky header shadow ---------- */
+  var header = document.querySelector('.site-header');
+  window.addEventListener('scroll', function () {
+    header.classList.toggle('scrolled', window.scrollY > 8);
+  }, { passive: true });
 
   /* ---------- Hamburger ---------- */
   var hamburger = $('#hamburger');
@@ -26,6 +32,22 @@
     });
   });
 
+  /* ---------- Active nav link on scroll ---------- */
+  var navAnchors = $all('#navLinks a[href^="#"]');
+  var sections = navAnchors
+    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+    .filter(function (el) { return el; });
+  var sectionObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var id = '#' + entry.target.id;
+      navAnchors.forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === id);
+      });
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(function (s) { sectionObserver.observe(s); });
+
   /* ---------- Menu tabs ---------- */
   var tabs = $all('.tab');
   var cards = $all('.menu-card');
@@ -41,7 +63,6 @@
       cards.forEach(function (card) {
         var show = card.getAttribute('data-category') === cat;
         card.classList.toggle('hidden', !show);
-        if (show) card.classList.add('visible');
       });
     });
   });
@@ -95,21 +116,28 @@
     document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
   });
 
+  function selectedMethod() {
+    var checked = document.querySelector('input[name="method"]:checked');
+    return checked ? checked.value : 'delivery';
+  }
+
   function cartTotals() {
     var subtotal = 0, count = 0;
     Object.keys(cart).forEach(function (id) {
       subtotal += cart[id].price * cart[id].qty;
       count += cart[id].qty;
     });
-    var method = $('#checkoutMethod').value;
     var delivery = 0;
-    if (method === 'delivery') delivery = subtotal >= FREE_DELIVERY_OVER ? 0 : DELIVERY_FEE;
+    if (selectedMethod() === 'delivery') delivery = subtotal >= FREE_DELIVERY_OVER ? 0 : DELIVERY_FEE;
     return { subtotal: subtotal, count: count, delivery: delivery, total: subtotal + delivery };
   }
 
   function renderCart() {
     var t = cartTotals();
     cartCount.textContent = t.count;
+    cartCount.classList.remove('bump');
+    void cartCount.offsetWidth; // restart bump animation
+    cartCount.classList.add('bump');
     cartEmpty.hidden = t.count > 0;
     cartContent.hidden = t.count === 0;
     if (t.count === 0) { orderSuccess.hidden = true; return; }
@@ -135,10 +163,20 @@
     $('#cartSubtotal').textContent = t.subtotal + ' MAD';
     $('#cartDelivery').textContent = t.delivery === 0 ? 'FREE' : t.delivery + ' MAD';
     $('#cartTotal').textContent = t.total + ' MAD';
-    $('#freeDeliveryNote').textContent =
-      $('#checkoutMethod').value === 'delivery'
-        ? (t.delivery === 0 ? '🎉 You unlocked FREE delivery!' : 'Add ' + (FREE_DELIVERY_OVER - t.subtotal) + ' MAD more for free delivery.')
-        : 'Pickup selected — no delivery fee.';
+
+    var note = $('#freeDeliveryNote');
+    var bar = $('#deliveryProgressBar');
+    if (selectedMethod() === 'delivery') {
+      if (t.delivery === 0) {
+        note.textContent = '🎉 You unlocked FREE delivery!';
+      } else {
+        note.textContent = 'Add ' + (FREE_DELIVERY_OVER - t.subtotal) + ' MAD more for free delivery.';
+      }
+      bar.style.width = Math.min(100, Math.round((t.subtotal / FREE_DELIVERY_OVER) * 100)) + '%';
+    } else {
+      note.textContent = 'Pickup selected — no delivery fee.';
+      bar.style.width = '100%';
+    }
   }
 
   function changeQty(id, delta) {
@@ -148,7 +186,7 @@
     renderCart();
   }
 
-  function addToCart(card) {
+  function addToCart(card, btn) {
     var id = card.getAttribute('data-id');
     var name = card.getAttribute('data-name');
     var price = parseInt(card.getAttribute('data-price'), 10);
@@ -156,19 +194,35 @@
     cart[id].qty += 1;
     renderCart();
     showToast('✓ ' + name + ' added to your order');
+    if (btn) {
+      btn.classList.add('added');
+      btn.textContent = 'Added ✓';
+      setTimeout(function () {
+        btn.classList.remove('added');
+        btn.textContent = 'Add +';
+      }, 900);
+    }
   }
 
   $all('.btn-add').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      addToCart(btn.closest('.menu-card'));
+      addToCart(btn.closest('.menu-card'), btn);
     });
   });
 
-  /* Delivery / pickup toggle */
-  $('#checkoutMethod').addEventListener('change', function () {
-    var isDelivery = this.value === 'delivery';
-    $('#addressLabel').style.display = isDelivery ? '' : 'none';
+  $('#cartClearBtn').addEventListener('click', function () {
+    cart = {};
     renderCart();
+    showToast('Order cleared');
+  });
+
+  /* Delivery / pickup toggle */
+  $all('input[name="method"]').forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      var isDelivery = selectedMethod() === 'delivery';
+      $('#addressLabel').style.display = isDelivery ? '' : 'none';
+      renderCart();
+    });
   });
 
   /* ---------- Checkout ---------- */
@@ -177,8 +231,9 @@
     var errorEl = $('#formError');
     var name = $('#checkoutName').value.trim();
     var phone = $('#checkoutPhone').value.trim();
-    var method = $('#checkoutMethod').value;
+    var method = selectedMethod();
     var address = $('#checkoutAddress').value.trim();
+    var note = $('#checkoutNote').value.trim();
     var t = cartTotals();
 
     var error = '';
@@ -199,13 +254,15 @@
     $('#successDetail').textContent =
       t.count + ' item' + (t.count > 1 ? 's' : '') + ' — ' + t.total + ' MAD total, ' +
       (method === 'delivery' ? 'delivered to ' + address : 'pickup at Avenue Hassan II, Fès') +
-      '. We will call ' + phone + ' to confirm.';
+      '. We will call ' + phone + ' to confirm.' +
+      (note ? ' Note: ' + note : '');
     cartContent.hidden = true;
     cartEmpty.hidden = true;
     orderSuccess.hidden = false;
     cart = {};
     cartCount.textContent = '0';
     this.reset();
+    $('#addressLabel').style.display = '';
     showToast('🎉 Order ' + orderId + ' confirmed!');
   });
 
@@ -215,6 +272,50 @@
     renderCart();
     document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
   });
+
+  /* ---------- Gallery lightbox ---------- */
+  var lightbox = $('#lightbox');
+  var lightboxImg = $('#lightboxImg');
+  var lightboxCaption = $('#lightboxCaption');
+  $all('.gallery-item').forEach(function (item) {
+    item.addEventListener('click', function () {
+      var img = item.querySelector('img');
+      lightboxImg.src = img.src.replace('w=1200', 'w=1600');
+      lightboxImg.alt = img.alt;
+      lightboxCaption.textContent = item.querySelector('figcaption').textContent;
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  $('#lightboxClose').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLightbox(); });
+
+  /* ---------- Open-now indicator ---------- */
+  (function openNow() {
+    var el = $('#openNow');
+    if (!el) return;
+    var now = new Date();
+    var day = now.getDay(); // 0 = Sunday
+    var hour = now.getHours() + now.getMinutes() / 60;
+    var open, close;
+    if (day === 0) { open = 9; close = 18; }
+    else if (day === 6) { open = 9; close = 21; }
+    else { open = 8; close = 20; }
+    if (hour >= open && hour < close) {
+      el.textContent = '● Open now — come and say hi!';
+      el.classList.remove('closed');
+    } else {
+      el.textContent = '● Currently closed — opens at ' + open + ':00.';
+      el.classList.add('closed');
+    }
+  })();
 
   /* ---------- Scroll reveal ---------- */
   var revealObserver = new IntersectionObserver(function (entries) {

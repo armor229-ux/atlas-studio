@@ -1,4 +1,6 @@
-// BUN CLUB — cart, menu tabs, hamburger, checkout validation, scroll reveal
+// BUN CLUB — flagship build
+// Cart, menu tabs, hamburger, checkout validation, gallery lightbox,
+// scroll-spy nav, scroll reveal.
 (function () {
   'use strict';
 
@@ -10,6 +12,11 @@
   function $(sel) { return document.querySelector(sel); }
   function $all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
   function fmt(n) { return n + ' MAD'; }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
 
   var toastEl = $('#toast');
   var toastTimer = null;
@@ -23,17 +30,18 @@
   // ---------- Mobile hamburger ----------
   var hamburger = $('#hamburger');
   var mainNav = $('#mainNav');
+  function closeNav() {
+    mainNav.classList.remove('open');
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+  }
   hamburger.addEventListener('click', function () {
     var open = mainNav.classList.toggle('open');
     hamburger.classList.toggle('open', open);
     hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
   $all('.main-nav a, .main-nav .nav-cta').forEach(function (link) {
-    link.addEventListener('click', function () {
-      mainNav.classList.remove('open');
-      hamburger.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-    });
+    link.addEventListener('click', closeNav);
   });
 
   // ---------- Smooth scroll for buttons with data-scroll-to ----------
@@ -43,6 +51,24 @@
       if (target) target.scrollIntoView({ behavior: 'smooth' });
     });
   });
+
+  // ---------- Scroll-spy: highlight the nav link of the section in view ----------
+  var spyLinks = $all('.main-nav a[href^="#"]');
+  var spySections = spyLinks
+    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+    .filter(function (el) { return !!el; });
+  function onScrollSpy() {
+    var pos = window.scrollY + 120;
+    var current = null;
+    spySections.forEach(function (sec) {
+      if (sec.offsetTop <= pos) current = '#' + sec.id;
+    });
+    spyLinks.forEach(function (a) {
+      a.classList.toggle('active', current !== null && a.getAttribute('href') === current);
+    });
+  }
+  window.addEventListener('scroll', onScrollSpy, { passive: true });
+  onScrollSpy();
 
   // ---------- Menu tabs ----------
   $all('.tab').forEach(function (tab) {
@@ -117,12 +143,6 @@
     }
   }
 
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-
   function addToCart(id, name, price) {
     if (cart[id]) { cart[id].qty += 1; }
     else { cart[id] = { id: id, name: name, price: price, qty: 1 }; }
@@ -131,7 +151,7 @@
     openCart();
   }
 
-  // Add-to-order buttons (menu + combos)
+  // Add-to-order buttons (menu + combos) and cart quantity controls
   document.addEventListener('click', function (e) {
     var addBtn = e.target.closest('.add-btn');
     if (addBtn) {
@@ -175,7 +195,7 @@
   $('#closeCart').addEventListener('click', closeCart);
   overlay.addEventListener('click', function () { closeCart(); closeModal(); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closeCart(); closeModal(); }
+    if (e.key === 'Escape') { closeCart(); closeModal(); closeLightbox(); }
   });
 
   // ---------- Checkout modal ----------
@@ -247,6 +267,34 @@
     cart = {};
     renderCart();
   });
+
+  // ---------- Gallery lightbox ----------
+  var lightbox = $('#lightbox');
+  var lightboxImg = $('#lightboxImg');
+  var lightboxCaption = $('#lightboxCaption');
+  function openLightbox(img, caption) {
+    // Load a larger version of the same photo for the viewer.
+    lightboxImg.src = img.src.replace('w=1200', 'w=1600');
+    lightboxImg.alt = img.alt || caption || 'BUN CLUB photo';
+    lightboxCaption.textContent = caption || '';
+    lightbox.classList.add('show');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('show');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  $all('.gallery-grid figure').forEach(function (fig) {
+    fig.addEventListener('click', function () {
+      var img = fig.querySelector('img');
+      var cap = fig.querySelector('figcaption');
+      openLightbox(img, cap ? cap.textContent : '');
+    });
+  });
+  $('#closeLightbox').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
 
   // ---------- Scroll reveal ----------
   var observer = new IntersectionObserver(function (entries) {

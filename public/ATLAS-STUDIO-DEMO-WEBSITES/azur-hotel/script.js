@@ -1,4 +1,4 @@
-/* AZUR HOTEL — booking, menu, scroll reveal */
+/* AZUR HOTEL — flagship: menu, header state, scroll reveal, booking */
 (function () {
   "use strict";
 
@@ -29,6 +29,14 @@
       });
     });
   }
+
+  /* ---------- Header shadow on scroll ---------- */
+  var header = document.querySelector(".site-header");
+  function onScroll() {
+    if (header) header.classList.toggle("scrolled", window.scrollY > 24);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
   /* ---------- Scroll reveal ---------- */
   var revealEls = document.querySelectorAll(".reveal");

@@ -7,62 +7,101 @@
 <meta name="description" content="Fresh Press juice bar in Fès — 100% fresh, cold-pressed juices, smoothies and bowls. No sugar added. Order online for delivery or pickup.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<!-- ============ STICKY NAV ============ -->
 <header class="site-header" id="top">
   <nav class="nav container" aria-label="Main navigation">
-    <a class="logo" href="#top" aria-label="Fresh Press — home">FRESH<span> PRESS</span><span class="logo-dot">.</span></a>
+    <a class="logo" href="#top" aria-label="Fresh Press — home">
+      <span class="logo-mark">🍊</span> Fresh <span class="logo-press">Press</span>
+    </a>
     <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#menu">Juices</a></li>
-      <li><a href="#menu">Smoothies</a></li>
-      <li><a href="#menu">Bowls</a></li>
-      <li><a href="#benefits">Why Fresh</a></li>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#fresh">Why Fresh</a></li>
       <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
       <li><a href="#visit">Visit Us</a></li>
-      <li><a href="#menu" class="nav-cta">Order Now</a></li>
-      <li><button class="cart-btn" id="cartOpenBtn" type="button" aria-label="Open your order">🛒 Order <span class="cart-count" id="cartCount">0</span></button></li>
+      <li><button class="cart-btn" id="cartOpenBtn" type="button" aria-label="Open your order">
+        <span class="cart-icon">🧃</span> My Order <span class="cart-count" id="cartCount">0</span>
+      </button></li>
     </ul>
   </nav>
 </header>
 
 <main>
-  <!-- HERO -->
+  <!-- ============ HERO ============ -->
   <section class="hero">
+    <div class="hero-sun" aria-hidden="true"></div>
+    <div class="hero-blob blob-1" aria-hidden="true"></div>
+    <div class="hero-blob blob-2" aria-hidden="true"></div>
     <div class="hero-inner container">
       <div class="hero-copy reveal">
-        <p class="hero-eyebrow">🍊 100% Fresh • Cold-Pressed • Fès</p>
-        <h1>Freshness in <span>Every Sip</span></h1>
-        <p class="hero-sub">Juices, smoothies and bowls pressed fresh every morning — no sugar added, no shortcuts, just real fruit.</p>
+        <p class="hero-eyebrow"><span class="pill-dot"></span> 100% Fresh &nbsp;•&nbsp; Cold-Pressed &nbsp;•&nbsp; Fès</p>
+        <h1>Freshness in <span class="h1-sip">Every Sip</span></h1>
+        <p class="hero-sub">Juices, smoothies and bowls pressed fresh every morning — no sugar added, no shortcuts, just real fruit from the Fès market.</p>
         <div class="hero-actions">
-          <a class="btn btn-dark" href="#menu">See the Menu →</a>
-          <button class="btn btn-light" type="button" id="heroOrderBtn">Order Now — from 15 MAD</button>
+          <a class="btn btn-brown" href="#menu">See the Menu →</a>
+          <button class="btn btn-white" type="button" id="heroOrderBtn">Order Now — from 15 MAD</button>
         </div>
         <ul class="hero-stats">
           <li><strong>12+</strong><span>fresh recipes</span></li>
-          <li><strong>0g</strong><span>added sugar</span></li>
+          <li><strong>0 g</strong><span>added sugar</span></li>
           <li><strong>30 min</strong><span>delivery in Fès</span></li>
         </ul>
       </div>
-      <div class="hero-photo reveal">
-        <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=1600&q=80" alt="Freshly pressed juice bottle at Fresh Press" width="1200" height="900">
-        <div class="hero-badge">🥤 Pressed today<br><strong>from 15 MAD</strong></div>
-        <div class="hero-sticker">★ 4.9 — 320 reviews</div>
+      <div class="hero-visual reveal">
+        <div class="hero-photo-frame">
+          <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=1600&q=80" alt="Freshly pressed juice bottle at Fresh Press" width="1200" height="900" fetchpriority="high">
+        </div>
+        <div class="hero-sticker sticker-1">🥤 Pressed today<br><strong>from 15 MAD</strong></div>
+        <div class="hero-sticker sticker-2">★ 4.9 · 320 reviews</div>
+        <div class="hero-mini-card">
+          <img src="https://images.unsplash.com/photo-1626200419199-391ae4be7a41?w=600&q=80" alt="Fresh orange juice glass" loading="lazy">
+          <div><strong>Orange Juice</strong><span>20 MAD · best seller</span></div>
+        </div>
       </div>
     </div>
-    <div class="marquee" aria-hidden="true"><span>ORANGE • MANGO • AVOCADO • BERRY • DETOX • WATERMELON • LEMON MINT •&nbsp;</span><span>ORANGE • MANGO • AVOCADO • BERRY • DETOX • WATERMELON • LEMON MINT •&nbsp;</span></div>
+    <div class="marquee" aria-hidden="true">
+      <span>ORANGE 🍊 MANGO 🥭 AVOCADO 🥑 BERRY 🍓 DETOX 🥒 WATERMELON 🍉 LEMON MINT 🍋&nbsp;</span>
+      <span>ORANGE 🍊 MANGO 🥭 AVOCADO 🥑 BERRY 🍓 DETOX 🥒 WATERMELON 🍉 LEMON MINT 🍋&nbsp;</span>
+    </div>
   </section>
 
-  <!-- BENEFITS -->
-  <section class="benefits section" id="benefits">
+  <!-- ============ ABOUT / FRESHNESS ============ -->
+  <section class="about section" id="about">
+    <div class="container about-grid">
+      <div class="about-photo reveal">
+        <img src="https://images.unsplash.com/photo-1497534446932-c925b458314e?w=1200&q=80" alt="Fresh smoothie made with real fruit at Fresh Press" loading="lazy">
+        <div class="about-badge">🍊<span>Pressed<br><strong>every morning</strong></span></div>
+      </div>
+      <div class="about-copy reveal">
+        <p class="section-kicker">Our Story</p>
+        <h2 class="section-title">Pressed at sunrise,<br>poured by noon.</h2>
+        <p>Fresh Press started with one cold-press machine and a simple idea: Fès deserves juice that tastes like the fruit it came from. Every morning we buy oranges, mangoes, avocados and berries fresh from the market, press them slowly, and serve them the same day.</p>
+        <p>Nothing is pasteurised, nothing is sweetened, nothing sits in a fridge for a week. When the fruit runs out, the flavour runs out — and we think that is exactly how it should be.</p>
+        <ul class="about-list">
+          <li><span class="tick">✓</span> Fruit bought fresh every morning in Fès</li>
+          <li><span class="tick">✓</span> Cold-pressed slowly — vitamins stay in</li>
+          <li><span class="tick">✓</span> Bottled to order, never stored for days</li>
+        </ul>
+        <a class="btn btn-orange" href="#menu">Taste the difference →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BENEFITS / INGREDIENTS ============ -->
+  <section class="fresh section" id="fresh">
     <div class="container">
-      <h2 class="section-title reveal">Why Fresh Press?</h2>
-      <p class="section-sub reveal">Real fruit. Real press. Nothing hidden.</p>
+      <p class="section-kicker center reveal">Why Fresh</p>
+      <h2 class="section-title center reveal">Real fruit. Real press.<br>Nothing hidden.</h2>
+      <p class="section-sub center reveal">What goes into every bottle — and what never does.</p>
       <div class="benefits-grid">
         <article class="benefit-card reveal">
           <div class="benefit-icon">🍊</div>
@@ -70,7 +109,7 @@
           <p>Every bottle is pressed to order from fruit bought fresh that morning at the Fès market.</p>
         </article>
         <article class="benefit-card reveal">
-          <div class="benefit-icon">🚫🍬</div>
+          <div class="benefit-icon">🚫</div>
           <h3>No Sugar Added</h3>
           <p>Zero added sugar, zero syrups, zero concentrates. Sweetness comes only from the fruit itself.</p>
         </article>
@@ -79,87 +118,111 @@
           <h3>Cold-Pressed</h3>
           <p>Slow cold-pressing keeps the vitamins, colour and taste — no heat, no pasteurisation.</p>
         </article>
+        <article class="benefit-card reveal">
+          <div class="benefit-icon">🌱</div>
+          <h3>Good For You</h3>
+          <p>Every recipe is built around real nutrition — fibre, vitamins and energy that lasts the day.</p>
+        </article>
+      </div>
+      <div class="ingredients reveal">
+        <h3>Inside our bottles</h3>
+        <ul class="ingredient-chips">
+          <li>🍊 Orange</li>
+          <li>🥭 Mango</li>
+          <li>🥑 Avocado</li>
+          <li>🍓 Strawberry</li>
+          <li>🍌 Banana</li>
+          <li>🥕 Carrot</li>
+          <li>🫚 Ginger</li>
+          <li>🍋 Lemon</li>
+          <li>🌿 Mint</li>
+          <li>🍉 Watermelon</li>
+          <li>🥒 Cucumber</li>
+          <li>🫐 Blueberry</li>
+        </ul>
+        <p class="ingredients-note">And never: added sugar · syrups · concentrates · preservatives · colouring</p>
       </div>
     </div>
   </section>
 
-  <!-- MENU -->
+  <!-- ============ MENU ============ -->
   <section class="menu section" id="menu">
     <div class="container">
-      <h2 class="section-title reveal">The Menu</h2>
-      <p class="section-sub reveal">Tap a tab, pick your favourite, add it to your order. Prices in MAD.</p>
+      <p class="section-kicker center reveal">The Menu</p>
+      <h2 class="section-title center reveal">Pick your favourite</h2>
+      <p class="section-sub center reveal">Tap a tab, add to your order, and we press it fresh. Prices in MAD.</p>
 
       <div class="tabs reveal" role="tablist" aria-label="Menu categories">
-        <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="juices">🥤 Juices</button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="smoothies">🥑 Smoothies</button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="bowls">🥣 Bowls &amp; Snacks</button>
+        <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="juices">🥤 Juices <span class="tab-count">5</span></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="smoothies">🥑 Smoothies <span class="tab-count">4</span></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="bowls">🥣 Bowls &amp; Snacks <span class="tab-count">3</span></button>
       </div>
 
       <div class="menu-grid" id="menuGrid">
         <!-- Juices -->
         <article class="menu-card reveal" data-category="juices" data-id="orange-juice" data-name="Orange Juice" data-price="20">
-          <img src="https://images.unsplash.com/photo-1613478223719-2ab802602423?w=1200&q=80" alt="Fresh orange juice" loading="lazy">
+          <div class="menu-img-wrap"><img src="https://images.unsplash.com/photo-1613478223719-2ab802602423?w=1200&q=80" alt="Fresh orange juice" loading="lazy"><span class="menu-tag">Best seller</span></div>
           <div class="menu-body"><h3>Orange Juice</h3><p>Freshly squeezed oranges, nothing else. The classic.</p>
-          <div class="menu-foot"><span class="price">20 MAD</span><button class="btn btn-add" type="button">Add to order +</button></div></div>
+          <div class="menu-foot"><span class="price">20 MAD</span><button class="btn btn-add" type="button">Add +</button></div></div>
         </article>
         <article class="menu-card reveal" data-category="juices" data-id="carrot-ginger" data-name="Carrot Ginger" data-price="22">
-          <img src="https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=1200&q=80" alt="Carrot ginger juice" loading="lazy">
+          <div class="menu-img-wrap"><img src="https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=1200&q=80" alt="Carrot ginger juice" loading="lazy"></div>
           <div class="menu-body"><h3>Carrot Ginger</h3><p>Sweet carrot with a warm kick of fresh ginger.</p>
-          <div class="menu-foot"><span class="price">22 MAD</span><button class="btn btn-add" type="button">Add to order +</button></div></div>
+          <div class="menu-foot"><span class="price">22 MAD</span><button class="btn btn-add" type="button">Add +</button></div></div>
         </article>
         <article class="menu-card reveal" data-category="juices" data-id="green-detox" data-name="Green Detox" data-price="24">
-          <img src="https://images.unsplash.com/photo-1437418747212-8d9709afab22?w=1200&q=80" alt="Green detox juice" loading="lazy">
+          <div class="menu-img-wrap"><img src="https://images.unsplash.com/photo-1437418747212-8d9709afab22?w=1200&q=80" alt="Green detox juice" loading="lazy"><span class="menu-tag tag-green">Detox</span></div>
           <div class="menu-body"><h3>Green Detox</h3><p>Apple, cucumber, spinach and lemon. Light and fresh.</p>
-          <div class="menu-foot"><span class="price">24 MAD</span><button class="btn btn-add" type="button">Add to order +</button></div></div>
+          <div class="menu-foot"><span class="price">24 MAD</span><button class="btn btn-add" type="button">Add +</button></div></div>
         </article>
         <article class="menu-card reveal" data-category="juices" data-id="lemon-mint" data-name="Lemon Mint" data-price="18">
-          <img src="https://images.unsplash.com/photo-1502741224143-90386d7f8c82?w=1200&q=80" alt="Lemon mint juice" loading="lazy">
+          <div class="menu-img-wrap"><img src="https://images.unsplash.com/photo-1502741224143-90386d7f8c82?w=1200&q=80" alt="Lemon mint juice" loading="lazy"></div>
           <div class="menu-body"><h3>Lemon Mint</h3><p>Zesty lemon, fresh mint and a touch of honey.</p>
-          <div class="menu-foot"><span class="price">18 MAD</span><button class="btn btn-add" type="button">Add to order +</button></div></div>
+          <div class="menu-foot"><span class="price">18 MAD</span><button class="btn btn-add" type="button">Add +</button></div></div>
         </article>
         <article class="menu-card reveal" data-category="juices" data-id="watermelon" data-name="Watermelon" data-price="20">
-          <img src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?w=1200&q=80" alt="Watermelon juice" loading="lazy">
+          <div class="menu-img-wrap"><img src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?w=1200&q=80" alt="Watermelon juice" loading="lazy"><span class="menu-tag">Summer hit</span></div>
           <div class="menu-body"><h3>Watermelon</h3><p>Ice-cold watermelon, pressed fresh. Summer in a cup.</p>
-          <div class="menu-foot"><span class="price">20 MAD</span><button class="btn btn-add" type="button">Add to order +</button></div></div>
+          <div class="menu-foot"><span class="price">20 MAD</span><button class="btn btn-add" type="button">Add +</button></div></div>
         </article>
 
         <!-- Smoothies -->
         <article class="menu-card reveal hidden" data-category="smoothies" data-id="avocado-smoothie" data-name="Avocado Smoothie" data-price="28">
-          <img src="https://images.unsplash.com/photo-1497534446932-c925b458314e?w=1200&q=80" alt="Avocado smoothie" loading="lazy">
+          <div class="menu-img-wrap"><img src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=1200&q=80" alt="Avocado smoothie" loading="lazy"><span class="menu-tag">Best seller</span></div>
           <div class="menu-body"><h3>Avocado Smoothie</h3><p>Creamy avocado, milk, banana and almonds.</p>
-          <div class="menu-foot"><span class="price">28 MAD</span><button class="btn btn-add" type="button">Add to order +</button></div></div>
+          <div class="menu-foot"><span class="price">28 MAD</span><button class="btn btn-add" type="button">Add +</button></div></div>
         </article>
         <article class="menu-card reveal hidden" data-category="smoothies" data-id="mango-smoothie" data-name="Mango Smoothie" data-price="26">
-          <img src="https://images.unsplash.com/photo-1546173159-315724a31696?w=1200&q=80" alt="Mango smoothie" loading="lazy">
+          <div class="menu-img-wrap"><img src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=1200&q=80" alt="Mango smoothie" loading="lazy"></div>
           <div class="menu-body"><h3>Mango Smoothie</h3><p>Ripe mango, yoghurt and a squeeze of orange.</p>
-          <div class="menu-foot"><span class="price">26 MAD</span><button class="btn btn-add" type="button">Add to order +</button></div></div>
+          <div class="menu-foot"><span class="price">26 MAD</span><button class="btn btn-add" type="button">Add +</button></div></div>
         </article>
         <article class="menu-card reveal hidden" data-category="smoothies" data-id="berry-blast" data-name="Berry Blast" data-price="30">
-          <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=1600&q=80" alt="Berry blast smoothie" loading="lazy">
+          <div class="menu-img-wrap"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=1200&q=80" alt="Berry blast smoothie" loading="lazy"><span class="menu-tag">New</span></div>
           <div class="menu-body"><h3>Berry Blast</h3><p>Strawberry, blueberry and raspberry with yoghurt.</p>
-          <div class="menu-foot"><span class="price">30 MAD</span><button class="btn btn-add" type="button">Add to order +</button></div></div>
+          <div class="menu-foot"><span class="price">30 MAD</span><button class="btn btn-add" type="button">Add +</button></div></div>
         </article>
         <article class="menu-card reveal hidden" data-category="smoothies" data-id="banana-smoothie" data-name="Banana Smoothie" data-price="25">
-          <img src="https://images.unsplash.com/photo-1613478223719-2ab802602423?w=1200&q=80" alt="Banana smoothie" loading="lazy">
+          <div class="menu-img-wrap"><img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=1200&q=80" alt="Banana smoothie" loading="lazy"></div>
           <div class="menu-body"><h3>Banana Smoothie</h3><p>Banana, milk, oats and a drizzle of honey.</p>
-          <div class="menu-foot"><span class="price">25 MAD</span><button class="btn btn-add" type="button">Add to order +</button></div></div>
+          <div class="menu-foot"><span class="price">25 MAD</span><button class="btn btn-add" type="button">Add +</button></div></div>
         </article>
 
         <!-- Bowls & Snacks -->
         <article class="menu-card reveal hidden" data-category="bowls" data-id="fruit-bowl" data-name="Fruit Bowl" data-price="32">
-          <img src="https://images.unsplash.com/photo-1497534446932-c925b458314e?w=1200&q=80" alt="Fresh fruit bowl" loading="lazy">
+          <div class="menu-img-wrap"><img src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=1200&q=80" alt="Fresh fruit bowl" loading="lazy"><span class="menu-tag">Most filling</span></div>
           <div class="menu-body"><h3>Fruit Bowl</h3><p>Seasonal fruit, granola and yoghurt. Big and filling.</p>
-          <div class="menu-foot"><span class="price">32 MAD</span><button class="btn btn-add" type="button">Add to order +</button></div></div>
+          <div class="menu-foot"><span class="price">32 MAD</span><button class="btn btn-add" type="button">Add +</button></div></div>
         </article>
         <article class="menu-card reveal hidden" data-category="bowls" data-id="energy-bowl" data-name="Energy Bowl" data-price="30">
-          <img src="https://images.unsplash.com/photo-1546173159-315724a31696?w=1200&q=80" alt="Energy bowl" loading="lazy">
+          <div class="menu-img-wrap"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200&q=80" alt="Energy bowl" loading="lazy"></div>
           <div class="menu-body"><h3>Energy Bowl</h3><p>Oats, banana, peanut butter, seeds and honey.</p>
-          <div class="menu-foot"><span class="price">30 MAD</span><button class="btn btn-add" type="button">Add to order +</button></div></div>
+          <div class="menu-foot"><span class="price">30 MAD</span><button class="btn btn-add" type="button">Add +</button></div></div>
         </article>
         <article class="menu-card reveal hidden" data-category="bowls" data-id="cupcake" data-name="Cupcake" data-price="15">
-          <img src="https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=1200&q=80" alt="Fresh cupcake" loading="lazy">
+          <div class="menu-img-wrap"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=1200&q=80" alt="Fresh cupcake" loading="lazy"><span class="menu-tag">Sweet treat</span></div>
           <div class="menu-body"><h3>Cupcake</h3><p>Soft vanilla cupcake with fresh fruit on top.</p>
-          <div class="menu-foot"><span class="price">15 MAD</span><button class="btn btn-add" type="button">Add to order +</button></div></div>
+          <div class="menu-foot"><span class="price">15 MAD</span><button class="btn btn-add" type="button">Add +</button></div></div>
         </article>
       </div>
 
@@ -167,38 +230,56 @@
     </div>
   </section>
 
-  <!-- GALLERY -->
+  <!-- ============ GALLERY ============ -->
   <section class="gallery section" id="gallery">
     <div class="container">
-      <h2 class="section-title reveal">Fresh from the press</h2>
-      <p class="section-sub reveal">Pressed, poured and photographed — no filters needed.</p>
+      <p class="section-kicker center reveal">Gallery</p>
+      <h2 class="section-title center reveal">Fresh from the press</h2>
+      <p class="section-sub center reveal">Pressed, poured and photographed — no filters needed. Tap any photo to see it big.</p>
       <div class="gallery-grid">
-        <img class="reveal" src="https://images.unsplash.com/photo-1613478223719-2ab802602423?w=1200&q=80" alt="Fresh orange juice being poured" loading="lazy">
-        <img class="reveal" src="https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=1200&q=80" alt="Colourful fresh juice" loading="lazy">
-        <img class="reveal" src="https://images.unsplash.com/photo-1437418747212-8d9709afab22?w=1200&q=80" alt="Green juice with fresh ingredients" loading="lazy">
-        <img class="reveal" src="https://images.unsplash.com/photo-1502741224143-90386d7f8c82?w=1200&q=80" alt="Lemon mint drink" loading="lazy">
-        <img class="reveal" src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?w=1200&q=80" alt="Watermelon juice" loading="lazy">
-        <img class="reveal" src="https://images.unsplash.com/photo-1497534446932-c925b458314e?w=1200&q=80" alt="Fresh smoothie bowl" loading="lazy">
+        <figure class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1546173159-315724a31696?w=1200&q=80" alt="Colourful smoothie bowl" loading="lazy"><figcaption>Smoothie bowl</figcaption></figure>
+        <figure class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1553530979-fbb9e4aee36f?w=1200&q=80" alt="Fresh juice glasses" loading="lazy"><figcaption>Fresh juice glasses</figcaption></figure>
+        <figure class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1603569283847-aa295f0d016a?w=1200&q=80" alt="Berry smoothie" loading="lazy"><figcaption>Berry smoothie</figcaption></figure>
+        <figure class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1576673442511-7e39b6545c87?w=1200&q=80" alt="Green smoothie" loading="lazy"><figcaption>Green smoothie</figcaption></figure>
+        <figure class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=1200&q=80" alt="Fresh pineapple" loading="lazy"><figcaption>Fresh pineapple</figcaption></figure>
+        <figure class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1200&q=80" alt="Fresh fruit bowl" loading="lazy"><figcaption>Fruit, ready to press</figcaption></figure>
+        <figure class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1528825871115-3581a5387919?w=1200&q=80" alt="Ripe bananas" loading="lazy"><figcaption>Ripe bananas</figcaption></figure>
+        <figure class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?w=1200&q=80" alt="Fresh mango" loading="lazy"><figcaption>Fresh mango</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <!-- TESTIMONIALS -->
+  <!-- ============ TESTIMONIALS ============ -->
   <section class="testimonials section" id="reviews">
     <div class="container">
-      <h2 class="section-title reveal">What Fès says</h2>
+      <p class="section-kicker center reveal">Reviews</p>
+      <h2 class="section-title center reveal">What Fès says</h2>
+      <p class="section-sub center reveal">★ 4.9 out of 5 — from 320 reviews</p>
       <div class="testimonials-grid">
-        <blockquote class="testimonial reveal"><p>“The avocado smoothie is the best in Fès. Thick, fresh, and never too sweet.”</p><footer>★★★★★ — Salma B.</footer></blockquote>
-        <blockquote class="testimonial reveal"><p>“I order the Green Detox every morning before work. It arrives cold and on time.”</p><footer>★★★★★ — Youssef E.</footer></blockquote>
-        <blockquote class="testimonial reveal"><p>“My kids love the Berry Blast and the fruit bowl. Real fruit, you can taste it.”</p><footer>★★★★★ — Khadija M.</footer></blockquote>
+        <blockquote class="testimonial reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>“The avocado smoothie is the best in Fès. Thick, fresh, and never too sweet.”</p>
+          <footer><span class="avatar">S</span><span><strong>Salma B.</strong><br>Regular since 2024</span></footer>
+        </blockquote>
+        <blockquote class="testimonial reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>“I order the Green Detox every morning before work. It arrives cold and on time.”</p>
+          <footer><span class="avatar">Y</span><span><strong>Youssef E.</strong><br>Morning regular</span></footer>
+        </blockquote>
+        <blockquote class="testimonial reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>“My kids love the Berry Blast and the fruit bowl. Real fruit, you can taste it.”</p>
+          <footer><span class="avatar">K</span><span><strong>Khadija M.</strong><br>Family orders</span></footer>
+        </blockquote>
       </div>
     </div>
   </section>
 
-  <!-- HOURS & LOCATION -->
+  <!-- ============ HOURS & LOCATION ============ -->
   <section class="visit section" id="visit">
     <div class="container visit-grid">
       <div class="reveal">
+        <p class="section-kicker">Visit Us</p>
         <h2 class="section-title">Hours &amp; Location</h2>
         <p>Come and watch your juice being pressed — or order for delivery.</p>
         <ul class="hours-list">
@@ -206,20 +287,38 @@
           <li><span>Saturday</span><strong>9:00 – 21:00</strong></li>
           <li><span>Sunday</span><strong>9:00 – 18:00</strong></li>
         </ul>
-        <p class="address">📍 Avenue Hassan II, Fès, Morocco<br>📞 <a href="tel:+212600000000">+212 600 000 000</a> &nbsp;•&nbsp; <a href="mailto:hello@freshpress.ma">hello@freshpress.ma</a></p>
-        <button class="btn btn-dark" type="button" id="visitOrderBtn">Order for Pickup</button>
+        <p class="open-now" id="openNow">● Open now — come and say hi!</p>
+        <p class="address">📍 Avenue Hassan II, Fès, Morocco<br>📞 <a href="tel:+212600000000">+212 600 000 000</a><br>✉️ <a href="mailto:hello@freshpress.ma">hello@freshpress.ma</a></p>
+        <div class="visit-actions">
+          <button class="btn btn-brown" type="button" id="visitOrderBtn">Order for Pickup</button>
+          <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Avenue+Hassan+II+Fes+Morocco" target="_blank" rel="noopener">Get Directions →</a>
+        </div>
       </div>
       <div class="visit-photo reveal">
-        <img src="https://images.unsplash.com/photo-1546173159-315724a31696?w=1200&q=80" alt="Fresh Press juice bar in Fès" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1590502593747-42a996133562?w=1200&q=80" alt="Fresh juice bottles at Fresh Press" loading="lazy">
         <p class="visit-caption">Fresh Press — Avenue Hassan II, Fès</p>
       </div>
     </div>
   </section>
+
+  <!-- ============ CTA BANNER ============ -->
+  <section class="cta-banner">
+    <div class="container cta-inner reveal">
+      <h2>Thirsty? Your juice is<br>one tap away.</h2>
+      <p>Pressed fresh, delivered cold, in about 30 minutes.</p>
+      <a class="btn btn-white" href="#menu">Order Now — from 15 MAD →</a>
+    </div>
+  </section>
 </main>
 
+<!-- ============ FOOTER ============ -->
 <footer class="site-footer">
   <div class="container footer-grid">
-    <div><a class="logo" href="#top">FRESH<span> PRESS</span><span class="logo-dot">.</span></a><p>Freshness in every sip.<br>Pressed fresh daily in Fès.</p></div>
+    <div>
+      <a class="logo" href="#top"><span class="logo-mark">🍊</span> Fresh <span class="logo-press">Press</span></a>
+      <p>Freshness in every sip.<br>Pressed fresh daily in Fès.</p>
+      <p class="footer-social">Follow us: <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a></p>
+    </div>
     <div><h4>Menu</h4><ul><li><a href="#menu">Juices</a></li><li><a href="#menu">Smoothies</a></li><li><a href="#menu">Bowls &amp; Snacks</a></li></ul></div>
     <div><h4>Visit</h4><ul><li><a href="#visit">Hours &amp; Location</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#reviews">Reviews</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="tel:+212600000000">+212 600 000 000</a></li><li><a href="mailto:hello@freshpress.ma">hello@freshpress.ma</a></li><li>Avenue Hassan II, Fès</li></ul></div>
@@ -227,26 +326,29 @@
   <p class="footer-bottom">© 2026 Fresh Press, Fès. All prices in Moroccan Dirham (MAD).</p>
 </footer>
 
-<!-- CART DRAWER -->
+<!-- ============ CART DRAWER ============ -->
 <div class="cart-overlay" id="cartOverlay" aria-hidden="true"></div>
 <aside class="cart-drawer" id="cartDrawer" aria-label="Your order" aria-hidden="true">
   <div class="cart-head">
-    <h2>Your Order 🛒</h2>
+    <h2>Your Order 🧃</h2>
     <button class="cart-close" id="cartCloseBtn" type="button" aria-label="Close order">✕</button>
   </div>
 
   <div id="cartEmpty" class="cart-empty">
-    <p>Your order is empty.</p>
+    <p class="cart-empty-emoji">🧃</p>
+    <p><strong>Your order is empty.</strong></p>
     <p>Add a juice, smoothie or bowl from the menu to get started.</p>
-    <button class="btn btn-dark" type="button" id="emptyBrowseBtn">Browse the Menu</button>
+    <button class="btn btn-brown" type="button" id="emptyBrowseBtn">Browse the Menu</button>
   </div>
 
   <div id="cartContent" hidden>
     <ul class="cart-items" id="cartItems"></ul>
+    <button class="cart-clear" id="cartClearBtn" type="button">Clear order</button>
     <div class="cart-totals">
       <p><span>Subtotal</span><strong id="cartSubtotal">0 MAD</strong></p>
       <p><span>Delivery</span><strong id="cartDelivery">15 MAD</strong></p>
       <p class="free-delivery-note" id="freeDeliveryNote"></p>
+      <div class="delivery-progress"><div class="delivery-progress-bar" id="deliveryProgressBar"></div></div>
       <p class="cart-total"><span>Total</span><strong id="cartTotal">0 MAD</strong></p>
     </div>
 
@@ -254,15 +356,15 @@
       <h3>Checkout</h3>
       <label>Name<input type="text" id="checkoutName" name="name" placeholder="Your full name" autocomplete="name" required></label>
       <label>Phone<input type="tel" id="checkoutPhone" name="phone" placeholder="06 XX XX XX XX" autocomplete="tel" required></label>
-      <label>Delivery or pickup?
-        <select id="checkoutMethod" name="method">
-          <option value="delivery">Delivery — 15 MAD (free over 150 MAD)</option>
-          <option value="pickup">Pickup — free, Avenue Hassan II, Fès</option>
-        </select>
-      </label>
+      <fieldset class="method-fieldset">
+        <legend>Delivery or pickup?</legend>
+        <label class="method-option"><input type="radio" name="method" value="delivery" checked> <span>🚚 Delivery — 15 MAD <em>(free over 150 MAD)</em></span></label>
+        <label class="method-option"><input type="radio" name="method" value="pickup"> <span>🛍️ Pickup — free, Avenue Hassan II, Fès</span></label>
+      </fieldset>
       <label id="addressLabel">Address<textarea id="checkoutAddress" name="address" rows="2" placeholder="Street, building, neighbourhood in Fès"></textarea></label>
+      <label>Note (optional)<input type="text" id="checkoutNote" name="note" placeholder="e.g. no ice, extra honey"></label>
       <p class="form-error" id="formError" role="alert" hidden></p>
-      <button class="btn btn-dark btn-full" type="submit">Place Order →</button>
+      <button class="btn btn-brown btn-full" type="submit">Place Order →</button>
       <p class="pay-note">Pay on delivery or at pickup — cash accepted.</p>
     </form>
   </div>
@@ -273,9 +375,16 @@
     <p>Your order <strong id="successOrderId"></strong> is confirmed.</p>
     <p id="successDetail"></p>
     <p>We will call you shortly to confirm. Freshness is on its way! 🍊</p>
-    <button class="btn btn-dark btn-full" type="button" id="successCloseBtn">Back to the Menu</button>
+    <button class="btn btn-brown btn-full" type="button" id="successCloseBtn">Back to the Menu</button>
   </div>
 </aside>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photo viewer">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo">✕</button>
+  <img id="lightboxImg" src="" alt="">
+  <p id="lightboxCaption"></p>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 

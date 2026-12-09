@@ -4,70 +4,73 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AZUR HOTEL — With the Sea in the Eyes | Santorini</title>
-<meta name="description" content="Azur Hotel — a bright Aegean escape in Santorini. Sea-view rooms, island dining, and experiences with the sea in the eyes.">
+<meta name="description" content="Azur Hotel — a Mediterranean luxury resort in Santorini. Sea-view suites, island dining, and slow days above the Aegean. Find your own horizon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="site-header" id="top">
   <nav class="nav container">
-    <a href="#top" class="logo">AZUR <span>HOTEL</span></a>
+    <a href="#top" class="logo" aria-label="Azur Hotel — home">AZUR<span>&nbsp;HOTEL</span></a>
     <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
     <ul class="nav-links" id="navLinks">
+      <li><a href="#resort">The Resort</a></li>
       <li><a href="#rooms">Rooms</a></li>
       <li><a href="#dining">Dining</a></li>
       <li><a href="#experiences">Experiences</a></li>
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a href="#booking" class="btn btn-primary nav-cta">Book Now</a></li>
+      <li><a href="#booking" class="btn btn-sea nav-cta">Book Now</a></li>
     </ul>
   </nav>
 </header>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-overlay"></div>
-  <div class="hero-content container">
-    <p class="hero-eyebrow">Santorini &middot; Aegean Sea &middot; Greece</p>
-    <h1>With the sea<br>in the eyes</h1>
-    <p class="hero-sub">Whitewashed terraces, endless blue, and slow island mornings — Azur Hotel is Santorini at its brightest and calmest.</p>
-    <div class="hero-actions">
-      <a href="#booking" class="btn btn-primary">Book Your Stay</a>
+  <div class="hero-bg" role="img" aria-label="Whitewashed Santorini domes above the Aegean Sea"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-inner container">
+    <p class="hero-kicker reveal-hero">Santorini &middot; Aegean Sea &middot; Greece</p>
+    <h1 class="reveal-hero">WITH THE SEA<br><em>IN THE EYES</em></h1>
+    <p class="hero-lede reveal-hero">A Mediterranean luxury resort above the caldera — whitewashed terraces, endless blue, and slow island mornings. Find your own horizon.</p>
+    <div class="hero-actions reveal-hero">
+      <a href="#booking" class="btn btn-sea">Book Your Stay</a>
       <a href="#rooms" class="btn btn-ghost">Explore Rooms</a>
     </div>
-    <div class="hero-facts">
-      <div><strong>4.9 / 5</strong><span>Guest rating</span></div>
-      <div><strong>28 rooms</strong><span>Sea-facing</span></div>
-      <div><strong>From 650 MAD</strong><span>Per night</span></div>
-    </div>
   </div>
-  <a href="#welcome" class="scroll-hint" aria-label="Scroll down">&#8964;</a>
+  <div class="hero-foot container reveal-hero">
+    <div class="hero-stat"><strong>4.9 / 5</strong><span>Guest rating</span></div>
+    <div class="hero-stat"><strong>28 rooms</strong><span>All sea-facing</span></div>
+    <div class="hero-stat"><strong>From 650 MAD</strong><span>Per night</span></div>
+    <a href="#resort" class="hero-scroll" aria-label="Scroll to the resort">Scroll <span>&darr;</span></a>
+  </div>
 </section>
 
-<!-- ABOUT / WELCOME -->
-<section class="section welcome" id="welcome">
-  <div class="container welcome-grid reveal">
-    <div class="welcome-text">
-      <p class="eyebrow">Welcome to Azur</p>
+<!-- RESORT / ABOUT -->
+<section class="section resort" id="resort">
+  <div class="container resort-grid">
+    <div class="resort-text reveal">
+      <p class="eyebrow"><span class="num">01</span> The Resort</p>
       <h2>A bright Aegean escape,<br>above the blue</h2>
-      <p>Perched on the caldera edge, Azur Hotel pairs Cycladic white with deep Aegean blue. Wake to the sun on the water, breakfast on a terrace that feels suspended over the sea, and end the day watching the sky turn gold from your private balcony.</p>
+      <p class="lede">Perched on the caldera edge, Azur Hotel pairs Cycladic white with deep Aegean blue. Wake to the sun on the water, breakfast on a terrace that feels suspended over the sea, and end the day watching the sky turn gold from your private balcony.</p>
       <p>Every room faces the water. Every detail — from the hand-painted tiles to the linen, the light, and the quiet — is made for slow, beautiful days.</p>
-      <ul class="welcome-list">
+      <ul class="check-list">
         <li>Private balconies with caldera views</li>
         <li>Infinity pool &amp; sun terrace</li>
         <li>Breakfast served until 11:30</li>
         <li>Free Wi-Fi &amp; airport transfers</li>
       </ul>
-      <a href="#experiences" class="btn btn-outline">Discover Experiences</a>
+      <a href="#experiences" class="text-link">Discover experiences &rarr;</a>
     </div>
-    <div class="welcome-media">
-      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=80" alt="Azur Hotel pool and terrace overlooking the Aegean Sea" loading="lazy">
-      <div class="welcome-badge">
+    <div class="resort-media reveal">
+      <img class="resort-img-main" src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=1200&q=80" alt="Whitewashed Santorini village above the blue Aegean Sea" loading="lazy">
+      <img class="resort-img-small" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900&q=80" alt="Azur Hotel pool and terrace overlooking the sea" loading="lazy">
+      <div class="resort-badge">
         <strong>Since 1998</strong>
         <span>Family-run<br>with love</span>
       </div>
@@ -75,11 +78,20 @@
   </div>
 </section>
 
+<!-- HORIZON BAND -->
+<section class="horizon-band">
+  <div class="horizon-bg" role="img" aria-label="Open Aegean sea meeting the sky at the horizon"></div>
+  <div class="container horizon-inner reveal">
+    <p class="horizon-quote">&ldquo;Find your own horizon&rdquo;</p>
+    <p class="horizon-sub">Somewhere between the white domes and the deep blue, the days slow down.</p>
+  </div>
+</section>
+
 <!-- ROOMS -->
 <section class="section rooms" id="rooms">
   <div class="container">
     <div class="section-head reveal">
-      <p class="eyebrow">Rooms &amp; Suites</p>
+      <p class="eyebrow"><span class="num">02</span> Rooms &amp; Suites</p>
       <h2>Choose your view of the blue</h2>
       <p>Four room types, one promise: the sea, in the eyes, from the moment you wake.</p>
     </div>
@@ -87,7 +99,7 @@
 
       <article class="room-card reveal">
         <div class="room-img">
-          <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1200&q=80" alt="Sea View Suite with panoramic sea view" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1200&q=80" alt="Sea View Suite with panoramic sea view and plunge pool terrace" loading="lazy">
           <span class="room-tag">Most loved</span>
         </div>
         <div class="room-body">
@@ -96,13 +108,13 @@
           <ul class="amenities">
             <li>Plunge pool</li><li>King bed</li><li>Sea-view terrace</li><li>Breakfast included</li>
           </ul>
-          <button class="btn btn-primary book-room" data-room="suite">Book Sea View Suite</button>
+          <button class="btn btn-sea book-room" data-room="suite" type="button">Book Sea View Suite</button>
         </div>
       </article>
 
       <article class="room-card reveal">
         <div class="room-img">
-          <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200&q=80" alt="Deluxe Room with bright Aegean decor" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200&q=80" alt="Deluxe Room with bright Aegean decor and private balcony" loading="lazy">
         </div>
         <div class="room-body">
           <div class="room-top"><h3>Deluxe Room</h3><p class="price">950 <span>MAD / night</span></p></div>
@@ -110,13 +122,13 @@
           <ul class="amenities">
             <li>Private balcony</li><li>Soaking tub</li><li>Queen bed</li><li>Breakfast included</li>
           </ul>
-          <button class="btn btn-primary book-room" data-room="deluxe">Book Deluxe Room</button>
+          <button class="btn btn-sea book-room" data-room="deluxe" type="button">Book Deluxe Room</button>
         </div>
       </article>
 
       <article class="room-card reveal">
         <div class="room-img">
-          <img src="https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=1200&q=80" alt="Superior Room with white and blue interior" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=1200&q=80" alt="Superior Room with white and blue Cycladic interior" loading="lazy">
         </div>
         <div class="room-body">
           <div class="room-top"><h3>Superior Room</h3><p class="price">780 <span>MAD / night</span></p></div>
@@ -124,13 +136,13 @@
           <ul class="amenities">
             <li>Shaded terrace</li><li>Rain shower</li><li>Queen bed</li><li>Breakfast included</li>
           </ul>
-          <button class="btn btn-primary book-room" data-room="superior">Book Superior Room</button>
+          <button class="btn btn-sea book-room" data-room="superior" type="button">Book Superior Room</button>
         </div>
       </article>
 
       <article class="room-card reveal">
         <div class="room-img">
-          <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=1200&q=80" alt="Classic Room with cosy white interior" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=1200&q=80" alt="Classic Room with cosy white interior and garden patio" loading="lazy">
         </div>
         <div class="room-body">
           <div class="room-top"><h3>Classic Room</h3><p class="price">650 <span>MAD / night</span></p></div>
@@ -138,7 +150,7 @@
           <ul class="amenities">
             <li>Garden patio</li><li>Double bed</li><li>Air conditioning</li><li>Breakfast included</li>
           </ul>
-          <button class="btn btn-primary book-room" data-room="classic">Book Classic Room</button>
+          <button class="btn btn-sea book-room" data-room="classic" type="button">Book Classic Room</button>
         </div>
       </article>
 
@@ -151,7 +163,7 @@
 <section class="section booking" id="booking">
   <div class="container booking-grid">
     <div class="booking-intro reveal">
-      <p class="eyebrow">Book Your Stay</p>
+      <p class="eyebrow"><span class="num">03</span> Book Your Stay</p>
       <h2>Reserve your<br>piece of blue</h2>
       <p>Pick your dates and room — your price updates instantly, including the city tax. No payment is taken now; we confirm every booking by email within 24 hours.</p>
       <ul class="booking-points">
@@ -212,7 +224,7 @@
       </div>
 
       <p class="form-error" id="formError" role="alert" hidden></p>
-      <button type="submit" class="btn btn-primary btn-block">Confirm Booking Request</button>
+      <button type="submit" class="btn btn-sea btn-block">Confirm Booking Request</button>
       <p class="form-fineprint">No payment now. We will email your confirmation within 24 hours.</p>
     </form>
 
@@ -237,10 +249,11 @@
 <section class="section dining" id="dining">
   <div class="container dining-grid reveal">
     <div class="dining-media">
-      <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1200&q=80" alt="Dining terrace at Azur Hotel at sunset" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80" alt="Thalassa restaurant table set for dinner over the water" loading="lazy">
+      <img class="dining-img-small" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=900&q=80" alt="Fresh Aegean dishes served at Thalassa" loading="lazy">
     </div>
     <div class="dining-text">
-      <p class="eyebrow">Dining</p>
+      <p class="eyebrow"><span class="num">04</span> Dining</p>
       <h2>Thalassa — dinner<br>over the water</h2>
       <p>Our terrace restaurant serves Aegean classics with a modern touch: grilled octopus, tomato keftedes, fresh-caught fish, and Santorini wines poured as the sun goes down.</p>
       <ul class="dining-list">
@@ -257,14 +270,15 @@
 <section class="section experiences" id="experiences">
   <div class="container">
     <div class="section-head reveal">
-      <p class="eyebrow">Experiences</p>
+      <p class="eyebrow"><span class="num">05</span> Experiences</p>
       <h2>Days made of sea and light</h2>
       <p>Three ways to live the island — all bookable at reception.</p>
     </div>
     <div class="exp-grid">
       <article class="exp-card reveal">
-        <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=1200&q=80" alt="Sunset sailing on the Aegean Sea" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80" alt="Turquoise Aegean water on a sunset sailing day" loading="lazy">
         <div class="exp-body">
+          <p class="exp-num">01</p>
           <h3>Sunset Catamaran Cruise</h3>
           <p>Sail the caldera at golden hour, swim in warm springs, and dine on board as Santorini glows.</p>
           <p class="exp-meta">5 hours &middot; From 1,100 MAD / person</p>
@@ -272,8 +286,9 @@
         </div>
       </article>
       <article class="exp-card reveal">
-        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80" alt="Infinity pool at Azur Hotel" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&q=80" alt="Spa treatment room with soft light and sea calm" loading="lazy">
         <div class="exp-body">
+          <p class="exp-num">02</p>
           <h3>Pool &amp; Spa Ritual</h3>
           <p>A slow afternoon by the infinity pool, followed by an olive-oil massage in our sea-view spa room.</p>
           <p class="exp-meta">Half day &middot; From 650 MAD / person</p>
@@ -281,8 +296,9 @@
         </div>
       </article>
       <article class="exp-card reveal">
-        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=80" alt="Whitewashed village walk in Santorini" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=1200&q=80" alt="Blue domes and white lanes of an Oia village walk" loading="lazy">
         <div class="exp-body">
+          <p class="exp-num">03</p>
           <h3>Oia Village Walk</h3>
           <p>A guided morning walk through blue domes and white lanes, ending with coffee above the caldera.</p>
           <p class="exp-meta">3 hours &middot; From 320 MAD / person</p>
@@ -297,16 +313,38 @@
 <section class="section gallery" id="gallery">
   <div class="container">
     <div class="section-head reveal">
-      <p class="eyebrow">Gallery</p>
+      <p class="eyebrow"><span class="num">06</span> Gallery</p>
       <h2>Blue, white, and in between</h2>
     </div>
     <div class="gallery-grid reveal">
-      <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80" alt="Azur Hotel resort pool" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=80" alt="Hotel terrace and pool" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1200&q=80" alt="Sea View Suite interior" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200&q=80" alt="Deluxe Room interior" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=1200&q=80" alt="Superior Room interior" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1200&q=80" alt="Dining terrace at sunset" loading="lazy">
+      <figure class="g-wide">
+        <img src="https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=1600&q=80" alt="Santorini white village and blue domes above the sea" loading="lazy">
+        <figcaption>The village, from your terrace</figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1200&q=80" alt="Infinity pool at Azur Hotel" loading="lazy">
+        <figcaption>The infinity pool</figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1200&q=80" alt="Sea View Suite interior" loading="lazy">
+        <figcaption>Sea View Suite</figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200&q=80" alt="Deluxe Room interior" loading="lazy">
+        <figcaption>Deluxe Room</figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1200&q=80" alt="Dining terrace at sunset over the caldera" loading="lazy">
+        <figcaption>Dinner at golden hour</figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1200&q=80" alt="Quiet Aegean beach in the morning light" loading="lazy">
+        <figcaption>Morning by the water</figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=1200&q=80" alt="Clear blue sea at the shore" loading="lazy">
+        <figcaption>The Aegean, up close</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -315,7 +353,7 @@
 <section class="section testimonials">
   <div class="container">
     <div class="section-head reveal">
-      <p class="eyebrow">Guest Words</p>
+      <p class="eyebrow"><span class="num">07</span> Guest Words</p>
       <h2>What our guests say</h2>
     </div>
     <div class="testi-grid">
@@ -338,12 +376,32 @@
   </div>
 </section>
 
-<!-- FOOTER / LOCATION & CONTACT -->
-<footer class="site-footer" id="contact">
+<!-- LOCATION / CONTACT -->
+<section class="section location" id="contact">
+  <div class="container location-grid">
+    <div class="location-text reveal">
+      <p class="eyebrow"><span class="num">08</span> Find Us</p>
+      <h2>Oia, Santorini —<br>above the caldera</h2>
+      <p>Caldera Road 12, Oia, Santorini 847 02, Greece. Fifteen minutes from the airport, a two-minute walk from the village's blue domes — and a lifetime from the noise.</p>
+      <p class="location-contact">
+        <a href="tel:+302286031400">+30 22860 31400</a><br>
+        <a href="mailto:stay@azurhotel.com">stay@azurhotel.com</a><br>
+        Reception open 24 hours
+      </p>
+      <a class="btn btn-sea" href="https://www.google.com/maps/search/?api=1&amp;query=Oia+Santorini+Greece" target="_blank" rel="noopener">View on Google Maps</a>
+    </div>
+    <div class="location-media reveal">
+      <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=1200&q=80" alt="Santorini caldera view at sunset near Oia" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
       <a href="#top" class="logo">AZUR <span>HOTEL</span></a>
-      <p>With the sea in the eyes.<br>A bright Aegean escape in Santorini.</p>
+      <p>WITH THE SEA IN THE EYES.<br>A bright Aegean escape in Santorini.<br>Find your own horizon.</p>
     </div>
     <div class="footer-col">
       <h4>Location</h4>
@@ -358,9 +416,9 @@
     <div class="footer-col">
       <h4>Explore</h4>
       <ul>
+        <li><a href="#resort">The Resort</a></li>
         <li><a href="#rooms">Rooms</a></li>
         <li><a href="#dining">Dining</a></li>
-        <li><a href="#experiences">Experiences</a></li>
         <li><a href="#booking">Book Now</a></li>
       </ul>
     </div>
