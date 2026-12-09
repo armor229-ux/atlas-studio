@@ -49,6 +49,19 @@ export default function Hero({ onReel }: { onReel: () => void }) {
               into the screenshot, so the baked one never shows through. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="dk-hero-img" src={HERO_IMG} alt="" fetchPriority="high" />
+          {/* Golden arc overlay — traces the arc exactly as it renders on
+              screen (photo-local (169,0) -> (64,120) -> (12,180)), so it
+              lands on the photo's own dim arc and extends its lower sweep
+              over the tree, like the FIRST reference screenshot. */}
+          <svg className="dk-hero-arc-svg" viewBox="0 0 677 500" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <filter id="dk-arc-blur" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="2.5" />
+              </filter>
+            </defs>
+            <path d="M 169,-10 Q 112,55 64,120 L 12,180" fill="none" stroke="#d8b98a" strokeWidth="5" opacity="0.3" filter="url(#dk-arc-blur)" strokeLinecap="round" />
+            <path d="M 169,-10 Q 112,55 64,120 L 12,180" fill="none" stroke="#d8b98a" strokeWidth="1.6" opacity="0.95" strokeLinecap="round" />
+          </svg>
           <div className="dk-hero-card dk-hero-anim" aria-label="06 premium projects">
             <strong>06</strong>
             <span>{tr(l, "hero.count")}</span>
