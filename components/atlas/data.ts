@@ -113,6 +113,7 @@ export const T2: Record<string, Record<Lang, string>> = {
   "hero.reel": { en: "Watch Showreel", fr: "Voir le showreel", ar: "شاهد العرض" },
   "hero.count": { en: "Premium Projects", fr: "Projets Premium", ar: "مشاريع مميزة" },
   "hero.scroll": { en: "Scroll", fr: "Défiler", ar: "مرّر" },
+  "partners.kicker": { en: "Selected Concepts", fr: "Concepts sélectionnés", ar: "مفاهيم مختارة" },
   "story.kicker": { en: "Our process", fr: "Notre processus", ar: "طريقتنا" },
   "story.title": { en: "Every brand has a story.", fr: "Chaque marque a une histoire.", ar: "لكل علامة قصة." },
   "story.sub": { en: "Four chapters, one way of working — from the first conversation to a website that is live and ready for real customers.", fr: "Quatre chapitres, une seule façon de travailler — de la première conversation à un site en ligne, prêt pour de vrais clients.", ar: "أربعة فصول، وطريقة عمل واحدة — من أول محادثة إلى موقع مباشر جاهز لزبائن حقيقيين." },

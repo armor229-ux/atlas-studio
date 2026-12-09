@@ -120,6 +120,7 @@ export default function ContactSection() {
                 {tr(l, "contact.contact")}
                 <input
                   required
+                  dir="ltr"
                   value={form.contact}
                   onChange={(e) => setForm({ ...form, contact: e.target.value })}
                   placeholder="+212 6… / name@email.com"

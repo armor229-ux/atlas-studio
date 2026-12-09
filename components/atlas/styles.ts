@@ -328,6 +328,19 @@ html[lang="fr"] .dk-hero{height:auto;min-height:clamp(500px,39vw,640px)}
    (Archivo / Fraunces) is unchanged. */
 [dir="rtl"] .dk{font-family:var(--font-arabic-body),"Noto Sans Arabic",var(--font-body),Archivo,system-ui,sans-serif}
 [dir="rtl"] .dk h1,[dir="rtl"] .dk h2,[dir="rtl"] .dk h3,[dir="rtl"] .dk em,[dir="rtl"] .dk-hero-card strong,[dir="rtl"] .dk-price,[dir="rtl"] .dk-about-stats strong,[dir="rtl"] .dk-chapter-num,[dir="rtl"] .dk-step-num{font-family:var(--font-arabic-body),"Noto Sans Arabic",sans-serif}
+/* 2b. Letter-spacing breaks Arabic joining: with the base .32em the
+   eyebrow renders as disconnected letters ("ا س ت و د ي و") in every
+   section kicker. And letter-spacing:0 alone is NOT enough: the eyebrow
+   font is IBM Plex Mono, which has no Arabic glyphs at all, so the
+   letters stay isolated even at normal spacing (proven in the browser:
+   text width 87px in mono vs 66px in Noto Sans Arabic, zoomed screenshot
+   shows the join only after the font switch). RTL eyebrows therefore get
+   the Arabic font as well as no letter-spacing. .dk-ok-detail (the order
+   confirmation line, e.g. "المميز — 4,900 MAD …") is the same mono font
+   carrying Arabic text, so it gets the Arabic font too. Verified: .08em
+   still joins fine, so .dk-pop/.dk-card-cat need no change. */
+[dir="rtl"] .dk-eyebrow{font-family:var(--font-arabic-body),"Noto Sans Arabic",sans-serif;letter-spacing:0}
+[dir="rtl"] .dk-ok-detail{font-family:var(--font-arabic-body),"Noto Sans Arabic",sans-serif}
 
 /* 3. RTL hero mirror — photo panel to the left, text block on the
    right over the black background: the same composition as EN,
@@ -337,6 +350,13 @@ html[lang="fr"] .dk-hero{height:auto;min-height:clamp(500px,39vw,640px)}
 [dir="rtl"] .dk-hero-img{-webkit-mask-image:linear-gradient(270deg,transparent 0,#000 7%);mask-image:linear-gradient(270deg,transparent 0,#000 7%)}
 [dir="rtl"] .dk-hero-shade{background:linear-gradient(270deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.9) 26%,rgba(5,5,5,.45) 40%,rgba(5,5,5,.12) 55%,rgba(5,5,5,.04) 70%,rgba(5,5,5,0) 85%),linear-gradient(0deg,rgba(5,5,5,.35) 0%,rgba(5,5,5,0) 22%),linear-gradient(180deg,rgba(5,5,5,.25) 0%,rgba(5,5,5,0) 24%)}
 [dir="rtl"] .dk-hero-glow{right:auto;left:-6%}
+/* 3b. On phones the photo sits on top and the text below, so the
+   desktop side-to-side shade gradient is wrong in RTL: it darkens the
+   right side of the photo, where the "06" card sits, until the card
+   text is nearly unreadable (measured max brightness 92 vs 233 in EN
+   mobile). On mobile RTL keep only the vertical fades. EN mobile is
+   untouched. */
+@media (max-width:620px){[dir="rtl"] .dk-hero-shade{background:linear-gradient(0deg,rgba(5,5,5,.35) 0%,rgba(5,5,5,0) 22%),linear-gradient(180deg,rgba(5,5,5,.25) 0%,rgba(5,5,5,0) 24%)}}
 
 /* 4. RTL mirrors for the decorative arcs and glows (left <-> right). */
 [dir="rtl"] .dk-work-arc{left:auto;right:-950px}

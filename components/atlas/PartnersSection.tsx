@@ -18,7 +18,7 @@ export default function PartnersSection() {
   return (
     <section className="dk-partners" aria-label="Selected concepts">
       <div className="reveal">
-      <p className="dk-eyebrow">Selected Concepts</p>
+      <p className="dk-eyebrow">{tr(l, "partners.kicker")}</p>
       <p className="dk-partners-note">
         {l === "fr"
           ? "Six sites concepts conçus et construits par Atlas Studio."
