@@ -66,6 +66,7 @@ export default function ProjectGallery({
   return (
     <>
       <section className="dk-work" id="work">
+        <span className="dk-work-arc" aria-hidden="true" />
         <div className="dk-work-head reveal">
           <h2>{tr(l, "work.kicker")}</h2>
           <span className="dk-work-rule" aria-hidden="true" />
