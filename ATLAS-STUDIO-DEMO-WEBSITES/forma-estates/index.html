@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORMA ESTATES — Find Your Perfect Home With Confidence</title>
+<meta name="description" content="FORMA ESTATES — Buy, sell and rent exceptional homes in Fès, Casablanca, Rabat and Marrakech. Modern villas, riads, apartments and penthouses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="site-header" id="top">
+  <nav class="nav container">
+    <a href="#top" class="logo">FORMA <span>ESTATES</span></a>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#listings" data-filter-link="sale">Buy</a></li>
+      <li><a href="#listings" data-filter-link="rent">Rent</a></li>
+      <li><a href="#sell">Sell</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#listings" class="btn btn-nav">Browse Homes</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-inner container">
+    <div class="hero-copy reveal">
+      <p class="eyebrow">Real Estate · Fès · Casablanca · Rabat · Marrakech</p>
+      <h1>Find Your Perfect Home <em>With Confidence</em></h1>
+      <p class="hero-sub">Exceptional villas, riads, apartments and penthouses — hand-picked by local experts, transparent prices, and guidance from first visit to final signature.</p>
+      <div class="hero-stats">
+        <div><strong>240+</strong><span>Homes sold</span></div>
+        <div><strong>98%</strong><span>Happy clients</span></div>
+        <div><strong>12 yrs</strong><span>Local expertise</span></div>
+      </div>
+    </div>
+    <div class="hero-media reveal">
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80" alt="Modern villa with pool at dusk" loading="eager">
+      <div class="hero-badge">
+        <strong>2,450,000 MAD</strong>
+        <span>Modern Villa · Fès</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search bar -->
+  <form class="search-bar container" id="hero-search" novalidate>
+    <div class="search-field">
+      <label for="search-location">Location</label>
+      <select id="search-location">
+        <option value="">All locations</option>
+        <option value="Fès">Fès</option>
+        <option value="Casablanca">Casablanca</option>
+        <option value="Rabat">Rabat</option>
+        <option value="Marrakech">Marrakech</option>
+      </select>
+    </div>
+    <div class="search-field">
+      <label for="search-type">Property type</label>
+      <select id="search-type">
+        <option value="">All types</option>
+        <option value="Villa">Villa</option>
+        <option value="Apartment">Apartment</option>
+        <option value="Riad">Riad</option>
+        <option value="Penthouse">Penthouse</option>
+        <option value="House">House</option>
+        <option value="Studio">Studio</option>
+        <option value="Townhouse">Townhouse</option>
+      </select>
+    </div>
+    <div class="search-field">
+      <label for="search-price">Max price</label>
+      <select id="search-price">
+        <option value="">Any price</option>
+        <option value="1000000">Up to 1,000,000 MAD</option>
+        <option value="2000000">Up to 2,000,000 MAD</option>
+        <option value="3000000">Up to 3,000,000 MAD</option>
+        <option value="6000000">Up to 6,000,000 MAD</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-gold search-btn">Search Homes</button>
+  </form>
+</section>
+
+<!-- ============ LISTINGS ============ -->
+<section class="listings section" id="listings">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Featured Listings</p>
+      <h2>Homes that feel like <em>yours</em></h2>
+      <p class="section-sub">Every property is visited, verified and photographed by our own team — no surprises on viewing day.</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters reveal" id="filters">
+      <div class="status-pills" role="group" aria-label="Availability">
+        <button class="pill active" data-status="all" type="button">All</button>
+        <button class="pill" data-status="sale" type="button">For Sale</button>
+        <button class="pill" data-status="rent" type="button">For Rent</button>
+      </div>
+      <div class="filter-controls">
+        <input type="text" id="filter-text" placeholder="Search by location…" aria-label="Search by location">
+        <select id="filter-type" aria-label="Filter by type">
+          <option value="">All types</option>
+          <option value="Villa">Villa</option>
+          <option value="Apartment">Apartment</option>
+          <option value="Riad">Riad</option>
+          <option value="Penthouse">Penthouse</option>
+          <option value="House">House</option>
+          <option value="Studio">Studio</option>
+          <option value="Townhouse">Townhouse</option>
+        </select>
+        <select id="filter-sort" aria-label="Sort by price">
+          <option value="">Sort: Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="results-count" id="results-count" aria-live="polite"></p>
+    <div class="listings-grid" id="listings-grid"><!-- rendered by script.js --></div>
+    <p class="no-results hidden" id="no-results">No homes match your search yet — try widening the price or clearing a filter.</p>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services section" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Our Services</p>
+      <h2>One team, from search to <em>signature</em></h2>
+    </div>
+    <div class="services-grid">
+      <article class="service-card reveal">
+        <div class="service-icon">⌂</div>
+        <h3>Buy a Home</h3>
+        <p>Curated shortlists, honest valuations and negotiation on your side — plus help with notary, financing and paperwork in Arabic, French or English.</p>
+        <a href="#listings" class="text-link">Browse homes for sale →</a>
+      </article>
+      <article class="service-card reveal">
+        <div class="service-icon">✦</div>
+        <h3>Sell Your Property</h3>
+        <p>Professional photos, a realistic market price and qualified buyers only. Most of our homes sell within 45 days of listing.</p>
+        <a href="#sell" class="text-link">Get a free valuation →</a>
+      </article>
+      <article class="service-card reveal">
+        <div class="service-icon">⚿</div>
+        <h3>Rent With Ease</h3>
+        <p>Verified landlords, clear contracts and deposits handled transparently. Long-term family homes and short-term stays, furnished or unfurnished.</p>
+        <a href="#listings" data-filter-link="rent" class="text-link">See rentals →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SELL / VALUATION ============ -->
+<section class="sell section" id="sell">
+  <div class="container sell-wrap">
+    <div class="sell-copy reveal">
+      <p class="eyebrow">Sell With Forma</p>
+      <h2>What is your home <em>worth</em>?</h2>
+      <p>Get a free, no-obligation valuation within 24 hours. Tell us about your property and a local expert will call you back with a realistic market price.</p>
+      <ul class="sell-points">
+        <li>✓ Free valuation, no obligation</li>
+        <li>✓ Professional photos included</li>
+        <li>✓ Average sale time: 45 days</li>
+        <li>✓ Commission only when you sell</li>
+      </ul>
+    </div>
+    <form class="sell-form reveal" id="valuation-form" novalidate>
+      <h3>Free Home Valuation</h3>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="val-name">Full name *</label>
+          <input type="text" id="val-name" placeholder="Your name" autocomplete="name">
+          <small class="error" id="err-val-name"></small>
+        </div>
+        <div class="form-field">
+          <label for="val-phone">Phone *</label>
+          <input type="tel" id="val-phone" placeholder="+212 6 00 00 00 00" autocomplete="tel">
+          <small class="error" id="err-val-phone"></small>
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="val-email">Email *</label>
+        <input type="email" id="val-email" placeholder="you@example.com" autocomplete="email">
+        <small class="error" id="err-val-email"></small>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="val-type">Property type *</label>
+          <select id="val-type">
+            <option value="">Select type</option>
+            <option>Villa</option><option>Apartment</option><option>Riad</option>
+            <option>House</option><option>Studio</option><option>Townhouse</option><option>Penthouse</option>
+          </select>
+          <small class="error" id="err-val-type"></small>
+        </div>
+        <div class="form-field">
+          <label for="val-city">City *</label>
+          <select id="val-city">
+            <option value="">Select city</option>
+            <option>Fès</option><option>Casablanca</option><option>Rabat</option><option>Marrakech</option><option>Other</option>
+          </select>
+          <small class="error" id="err-val-city"></small>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="val-beds">Bedrooms</label>
+          <input type="number" id="val-beds" min="0" max="12" placeholder="e.g. 3">
+        </div>
+        <div class="form-field">
+          <label for="val-price">Expected price (MAD)</label>
+          <input type="number" id="val-price" min="0" placeholder="e.g. 1500000">
+        </div>
+      </div>
+      <button type="submit" class="btn btn-gold btn-block">Get My Free Valuation</button>
+      <p class="form-success hidden" id="valuation-success">✓ Thank you! Your valuation request has been received. A Forma Estates expert will contact you within 24 hours.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials section" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Testimonials</p>
+      <h2>What our clients <em>say</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <figure class="testimonial reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>“Forma found us our villa in Fès in three weeks. The price was exactly as advertised, the paperwork was handled for us, and we never felt pushed. I recommend them to everyone.”</blockquote>
+        <figcaption><strong>Salma El Idrissi</strong><span>Bought a villa in Fès</span></figcaption>
+      </figure>
+      <figure class="testimonial reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>“As a first-time buyer in Casablanca, I had a hundred questions. My advisor answered every one, in English, and negotiated 150,000 MAD off the asking price.”</blockquote>
+        <figcaption><strong>Youssef Amrani</strong><span>Bought a penthouse in Casablanca</span></figcaption>
+      </figure>
+      <figure class="testimonial reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>“We sold our riad through Forma in 38 days. The photos were beautiful, the valuation was honest, and the buyers were serious. Zero stress from start to finish.”</blockquote>
+        <figcaption><strong>Khadija &amp; Omar Bennis</strong><span>Sold a riad in Fès el Bali</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about section" id="about">
+  <div class="container about-wrap">
+    <div class="about-media reveal">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=80" alt="Bright modern living room interior" loading="lazy">
+    </div>
+    <div class="about-copy reveal">
+      <p class="eyebrow">About Forma Estates</p>
+      <h2>A boutique agency with <em>local roots</em></h2>
+      <p>Founded in Fès in 2013, Forma Estates began with one belief: buying a home in Morocco should feel clear, honest and calm. Today our team of 14 local experts serves buyers, sellers and tenants across Fès, Casablanca, Rabat and Marrakech.</p>
+      <p>We visit every property ourselves, verify every title, and publish real prices — no “price on request”, no hidden fees.</p>
+      <ul class="about-list">
+        <li><strong>14</strong> local property experts</li>
+        <li><strong>240+</strong> homes sold since 2013</li>
+        <li><strong>4</strong> cities covered across Morocco</li>
+      </ul>
+      <a href="#contact" class="btn btn-navy">Meet the Team</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT / FOOTER ============ -->
+<footer class="site-footer" id="contact">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#top" class="logo">FORMA <span>ESTATES</span></a>
+      <p>Find your perfect home with confidence. Boutique real estate across Morocco — villas, riads, apartments and penthouses.</p>
+      <p class="footer-contact-line">✉ contact@formaestates.ma<br>☎ +212 5 35 00 00 00</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#listings" data-filter-link="sale">Buy a home</a></li>
+        <li><a href="#listings" data-filter-link="rent">Rent a home</a></li>
+        <li><a href="#sell">Sell your property</a></li>
+        <li><a href="#services">Our services</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <address>
+        12 Avenue Hassan II<br>
+        Ville Nouvelle, Fès 30000<br>
+        Morocco<br><br>
+        Mon–Sat · 9:00 – 19:00<br>
+        <a href="mailto:contact@formaestates.ma">contact@formaestates.ma</a><br>
+        <a href="tel:+212535000000">+212 5 35 00 00 00</a>
+      </address>
+    </div>
+    <div class="footer-col">
+      <h4>Stay in the loop</h4>
+      <p>New listings every week, straight to your inbox.</p>
+      <form class="newsletter" id="newsletter-form" novalidate>
+        <input type="email" id="newsletter-email" placeholder="Your email address" aria-label="Email address">
+        <button type="submit" class="btn btn-gold">Subscribe</button>
+      </form>
+      <p class="form-success hidden" id="newsletter-success">✓ Thank you for subscribing!</p>
+      <small class="error" id="err-newsletter-email"></small>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <span>© 2026 Forma Estates. All rights reserved.</span>
+      <span>Privacy · Terms · Cookies</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ PROPERTY MODAL ============ -->
+<div class="modal-overlay hidden" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <button class="modal-close" id="modal-close" aria-label="Close details">×</button>
+    <img id="modal-img" src="" alt="">
+    <div class="modal-body">
+      <p class="modal-status" id="modal-status"></p>
+      <h3 id="modal-title"></h3>
+      <p class="modal-location" id="modal-location"></p>
+      <p class="modal-price" id="modal-price"></p>
+      <div class="modal-specs" id="modal-specs"></div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <form class="enquiry-form" id="enquiry-form" novalidate>
+        <h4>Enquire about this home</h4>
+        <div class="form-field">
+          <label for="enq-name">Full name *</label>
+          <input type="text" id="enq-name" placeholder="Your name" autocomplete="name">
+          <small class="error" id="err-enq-name"></small>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="enq-email">Email *</label>
+            <input type="email" id="enq-email" placeholder="you@example.com" autocomplete="email">
+            <small class="error" id="err-enq-email"></small>
+          </div>
+          <div class="form-field">
+            <label for="enq-phone">Phone</label>
+            <input type="tel" id="enq-phone" placeholder="+212 6 00 00 00 00" autocomplete="tel">
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="enq-msg">Message</label>
+          <textarea id="enq-msg" rows="3" placeholder="I would like to arrange a viewing…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold btn-block">Send Enquiry</button>
+        <p class="form-success hidden" id="enquiry-success">✓ Thank you! Your enquiry has been sent. Our team will contact you shortly.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
