@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Logo } from "@/components/Navbar";
+import gsap from "gsap";
 import { useLang } from "@/components/LanguageProvider";
 
 type Lang = "en" | "fr" | "ar";
@@ -101,11 +101,57 @@ const T: Record<string, Record<Lang, string>> = {
   "hero.word": { en: "restaurant", fr: "restaurant", ar: "مطعم" },
 };
 
-const WORDS: Record<Lang, string[]> = {
-  en: ["restaurant", "café", "hotel", "real estate", "fast food", "juice bar"],
-  fr: ["restaurant", "café", "hôtel", "immobilier", "fast food", "bar à jus"],
-  ar: ["مطعم", "مقهى", "فندق", "عقارات", "وجبات سريعة", "عصائر"],
+/* Extra translations for the dark flagship design. */
+const T2: Record<string, Record<Lang, string>> = {
+  "nav.home": { en: "Home", fr: "Accueil", ar: "الرئيسية" },
+  "nav.about": { en: "About", fr: "À propos", ar: "من نحن" },
+  "nav.talk": { en: "Let's Talk", fr: "Parlons-en", ar: "لنتحدث" },
+  "hero.eyebrow2": { en: "DIGITAL STUDIO", fr: "STUDIO DIGITAL", ar: "استوديو رقمي" },
+  "hero.line1": { en: "We build", fr: "Nous créons", ar: "نبني" },
+  "hero.line2": { en: "digital experiences that", fr: "des expériences digitales", ar: "تجارب رقمية" },
+  "hero.line3a": { en: "move brands", fr: "qui font avancer", ar: "تحرّك العلامات" },
+  "hero.line3b": { en: "forward.", fr: "les marques.", ar: "إلى الأمام." },
+  "hero.support": { en: "Strategy. Design. Development. All in one creative studio.", fr: "Stratégie. Design. Développement. Tout dans un seul studio créatif.", ar: "استراتيجية. تصميم. تطوير. كل ذلك في استوديو إبداعي واحد." },
+  "hero.explore": { en: "Explore Our Work", fr: "Découvrir nos projets", ar: "استكشف أعمالنا" },
+  "hero.reel": { en: "Watch Showreel", fr: "Voir le showreel", ar: "شاهد العرض" },
+  "hero.count": { en: "Premium Projects", fr: "Projets Premium", ar: "مشاريع مميزة" },
+  "hero.scroll": { en: "Scroll", fr: "Défiler", ar: "مرّر" },
+  "work.kicker": { en: "Our Projects", fr: "Nos Projets", ar: "مشاريعنا" },
+  "work.note": { en: "Six unique concepts. One studio.", fr: "Six concepts uniques. Un seul studio.", ar: "ستة مفاهيم فريدة. استوديو واحد." },
+  "work.view": { en: "View live", fr: "Voir en direct", ar: "عرض مباشر" },
+  "tag.maison": { en: "An experience beyond dining.", fr: "Une expérience au-delà du dîner.", ar: "تجربة أبعد من العشاء." },
+  "tag.amara": { en: "Make room for slow moments.", fr: "Faites place aux moments lents.", ar: "مساحة للحظات الهادئة." },
+  "tag.forma": { en: "Architecture for living.", fr: "L'architecture pour vivre.", ar: "عمارة للحياة." },
+  "tag.azur": { en: "Escape into the extraordinary.", fr: "Échappez-vous vers l'extraordinaire.", ar: "اهرب إلى الاستثنائي." },
+  "tag.bun": { en: "A better kind of craving.", fr: "Une autre façon d'avoir envie.", ar: "شوق بنكهة مختلفة." },
+  "tag.fresh": { en: "Freshness in every detail.", fr: "La fraîcheur dans chaque détail.", ar: "انتعاش في كل التفاصيل." },
+  "about.eyebrow": { en: "About the studio", fr: "À propos du studio", ar: "عن الاستوديو" },
+  "about.title": { en: "Small studio. Wide perspective.", fr: "Petit studio. Large perspective.", ar: "استوديو صغير. رؤية واسعة." },
+  "about.body": { en: "Atlas Studio is an independent digital studio in Fès, Morocco. We design and build complete, premium websites for restaurants, cafés, hotels, shops and more — each one with its own identity, its own character, and real tools that work: menus, carts, bookings and enquiries.", fr: "Atlas Studio est un studio digital indépendant à Fès, au Maroc. Nous concevons et construisons des sites web complets et premium pour restaurants, cafés, hôtels, boutiques et plus — chacun avec sa propre identité, son propre caractère, et de vrais outils qui fonctionnent : menus, paniers, réservations et demandes.", ar: "أطلس ستوديو هو استوديو رقمي مستقل في فاس، المغرب. نصمم ونبني مواقع كاملة وفاخرة للمطاعم والمقاهي والفنادق والمتاجر وغيرها — كل موقع بهويته وشخصيته، وأدوات حقيقية تعمل: قوائم وسلات وحجوزات واستفسارات." },
+  "about.s1": { en: "live demo websites", fr: "sites démo en ligne", ar: "مواقع تجريبية مباشرة" },
+  "about.s2": { en: "languages — English, French, Arabic", fr: "langues — anglais, français, arabe", ar: "لغات — الإنجليزية والفرنسية والعربية" },
+  "about.s3": { en: "to start, rest on delivery", fr: "pour démarrer, le reste à la livraison", ar: "لللبدء، والباقي عند التسليم" },
+  "reel.title": { en: "Showreel — six websites, one studio.", fr: "Showreel — six sites, un seul studio.", ar: "العرض — ستة مواقع، استوديو واحد." },
+  "reel.sub": { en: "A look at every project, live. Click any frame to open the full website.", fr: "Un aperçu de chaque projet, en direct. Cliquez sur une image pour ouvrir le site complet.", ar: "نظرة على كل مشروع، مباشرة. انقر على أي إطار لفتح الموقع الكامل." },
+  "banner.title": { en: "Have a project in mind?", fr: "Vous avez un projet en tête ?", ar: "لديك مشروع في ذهنك؟" },
+  "banner.sub": { en: "Let's create something exceptional together.", fr: "Créons quelque chose d'exceptionnel ensemble.", ar: "لنصنع شيئًا استثنائيًا معًا." },
+  "banner.cta": { en: "Start a Project", fr: "Démarrer un projet", ar: "ابدأ مشروعًا" },
+  "footer.tag": { en: "Digital experiences, built with intent.", fr: "Expériences digitales, construites avec intention.", ar: "تجارب رقمية تُبنى بقصد." },
+  "footer.rights": { en: "© 2026 Atlas Studio. All rights reserved.", fr: "© 2026 Atlas Studio. Tous droits réservés.", ar: "© 2026 أطلس ستوديو. جميع الحقوق محفوظة." },
+  "modal.close": { en: "Close preview", fr: "Fermer l'aperçu", ar: "إغلاق المعاينة" },
 };
+
+const TAGLINES: Record<string, string> = {
+  "maison-table": "tag.maison",
+  "amara-cafe": "tag.amara",
+  "forma-estates": "tag.forma",
+  "azur-hotel": "tag.azur",
+  "bun-club": "tag.bun",
+  "fresh-press": "tag.fresh",
+};
+
+const HERO_IMG =
+  "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1800&q=80";
 
 const PLANS = [
   { key: "starter", name: "price.starter", price: "1,500", features: ["price.s1", "price.s2", "price.s3"] },
@@ -113,56 +159,72 @@ const PLANS = [
   { key: "premium", name: "price.premium", price: "4,900", features: ["price.p1", "price.p2", "price.p3", "price.p4"] },
 ];
 
-export default function FlagshipHome() {
+export default function DarkFlagshipHome() {
   const { lang, setLang } = useLang();
   const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
-  const tr = (k: string) => T[k]?.[l] ?? T[k]?.en ?? k;
+  const tr = (k: string) => T[k]?.[l] ?? T2[k]?.[l] ?? T[k]?.en ?? T2[k]?.en ?? k;
   const [active, setActive] = useState(0);
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
   const [modal, setModal] = useState(false);
+  const [reel, setReel] = useState(false);
   const [menu, setMenu] = useState(false);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-  const [wordIdx, setWordIdx] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [plan, setPlan] = useState("business");
   const [form, setForm] = useState({ name: "", contact: "", businessType: "", message: "" });
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState<null | { id: string; planName: string; price: number; deposit: number }>(null);
   const [formErr, setFormErr] = useState("");
-  const stageRef = useRef<HTMLDivElement>(null);
+  const [mouse, setMouse] = useState({ x: 0, y: 0 });
+  const heroRef = useRef<HTMLElement>(null);
   const project = PROJECTS[active];
 
+  /* GSAP hero entrance + scroll reveals */
   useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".dk-hero-anim",
+        { y: 36, opacity: 0 },
+        { y: 0, opacity: 1, duration: 1.1, stagger: 0.12, ease: "power3.out", delay: 0.15 }
+      );
+      gsap.fromTo(
+        ".dk-hero-img",
+        { scale: 1.12, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 1.6, ease: "power2.out" }
+      );
+    }, heroRef);
     const els = document.querySelectorAll(".reveal");
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
+      { threshold: 0.12 }
+    );
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    return () => { ctx.revert(); io.disconnect(); };
   }, []);
 
+  /* Auto-advance the featured project */
   useEffect(() => {
-    const id = setInterval(() => setWordIdx((w) => (w + 1) % WORDS[l].length), 2200);
+    if (modal || reel) return;
+    const id = setInterval(() => setActive((a) => (a + 1) % PROJECTS.length), 7000);
     return () => clearInterval(id);
-  }, [l]);
+  }, [modal, reel]);
 
   useEffect(() => {
-    if (paused || modal) return;
-    const id = setInterval(() => setActive((a) => (a + 1) % PROJECTS.length), 6000);
-    return () => clearInterval(id);
-  }, [paused, modal]);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setModal(false); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setModal(false); setReel(false); }
+      if (modal || reel) return;
+      if (e.key === "ArrowRight") setActive((a) => (a + 1) % PROJECTS.length);
+      if (e.key === "ArrowLeft") setActive((a) => (a - 1 + PROJECTS.length) % PROJECTS.length);
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [modal, reel]);
 
-  const onTilt = (e: React.MouseEvent) => {
-    const r = stageRef.current?.getBoundingClientRect();
+  const onHeroMouse = (e: React.MouseEvent) => {
+    const r = heroRef.current?.getBoundingClientRect();
     if (!r) return;
-    const px = (e.clientX - r.left) / r.width - 0.5;
-    const py = (e.clientY - r.top) / r.height - 0.5;
-    setTilt({ rx: -py * 5, ry: px * 7 });
+    setMouse({ x: (e.clientX - r.left) / r.width - 0.5, y: (e.clientY - r.top) / r.height - 0.5 });
   };
+
+  const openDemo = (i: number) => { setActive(i); setDevice("desktop"); setModal(true); };
 
   const choosePlan = (key: string) => {
     setPlan(key);
@@ -183,221 +245,324 @@ export default function FlagshipHome() {
   };
 
   return (
-    <div className="fx" dir={l === "ar" ? "rtl" : "ltr"}>
+    <div className="dk" dir={l === "ar" ? "rtl" : "ltr"}>
       <style>{CSS}</style>
 
       {/* ---------- NAV ---------- */}
-      <header className="fx-nav">
-        <a href="#top" className="fx-brand"><Logo size={30} /><span>ATLAS <em>STUDIO</em></span></a>
-        <nav className="fx-links" aria-label="Main">
+      <header className="dk-nav">
+        <a href="#top" className="dk-brand" aria-label="Atlas Studio — home">
+          <svg width="30" height="30" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M3 34 L13 10 L19 24 L25 6 L37 34 H30.5 L25 18 L19 34 H16.5 L13 22 L9.5 34 Z" fill="#d8b98a" />
+            <circle cx="25" cy="5" r="2.6" fill="#d8b98a" />
+          </svg>
+          <span>ATLAS&nbsp;STUDIO</span>
+        </a>
+        <nav className="dk-links" aria-label="Main">
+          <a href="#top" className="on">{tr("nav.home")}</a>
           <a href="#work">{tr("nav.work")}</a>
-          <a href="#services">{tr("nav.services")}</a>
-          <a href="#pricing">{tr("nav.pricing")}</a>
-          <a href="#process">{tr("nav.process")}</a>
+          <a href="#about">{tr("nav.about")}</a>
           <a href="#contact">{tr("nav.contact")}</a>
         </nav>
-        <div className="fx-nav-right">
-          <div className="fx-lang" role="group" aria-label="Language">
+        <div className="dk-nav-right">
+          <div className="dk-lang" role="group" aria-label="Language">
             {(["en", "fr", "ar"] as Lang[]).map((code) => (
               <button key={code} type="button" className={l === code ? "on" : ""} onClick={() => setLang(code)}>{code.toUpperCase()}</button>
             ))}
           </div>
-          <a href="#contact" className="fx-cta">{tr("nav.cta")}</a>
-          <button className="fx-burger" type="button" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>☰</button>
+          <a href="#contact" className="dk-talk">{tr("nav.talk")} <span className="dk-talk-arrow">→</span></a>
+          <button className="dk-burger" type="button" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>☰</button>
         </div>
       </header>
       {menu && (
-        <div className="fx-mmenu">
+        <div className="dk-mmenu">
+          <a href="#top" onClick={() => setMenu(false)}>{tr("nav.home")}</a>
           <a href="#work" onClick={() => setMenu(false)}>{tr("nav.work")}</a>
-          <a href="#services" onClick={() => setMenu(false)}>{tr("nav.services")}</a>
-          <a href="#pricing" onClick={() => setMenu(false)}>{tr("nav.pricing")}</a>
-          <a href="#process" onClick={() => setMenu(false)}>{tr("nav.process")}</a>
+          <a href="#about" onClick={() => setMenu(false)}>{tr("nav.about")}</a>
           <a href="#contact" onClick={() => setMenu(false)}>{tr("nav.contact")}</a>
         </div>
       )}
 
       {/* ---------- HERO ---------- */}
-      <section className="fx-hero" id="top">
-        <div className="fx-hero-glow" aria-hidden="true" />
-        <p className="fx-eyebrow reveal">{tr("hero.eyebrow")}</p>
-        <h1 className="reveal">{tr("hero.titleA")} <span className="fx-serif-i">{tr("hero.titleB")}</span></h1>
-        <p className="fx-hero-sub reveal">{tr("hero.sub")}</p>
-        <p className="fx-hero-word reveal" aria-live="polite">
-          <span className="fx-dot" /> {WORDS[l][wordIdx]} <span className="fx-word-note">— {tr("hero.live")}</span>
-        </p>
-        <div className="fx-hero-actions reveal">
-          <a href="#work" className="fx-btn fx-btn-dark">{tr("hero.cta1")} ↓</a>
-          <a href="#contact" className="fx-btn fx-btn-light">{tr("hero.cta2")} →</a>
+      <section className="dk-hero" id="top" ref={heroRef} onMouseMove={onHeroMouse}>
+        <div className="dk-hero-bg" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="dk-hero-img" src={HERO_IMG} alt="" fetchPriority="high"
+            style={{ transform: `translate(${mouse.x * -14}px, ${mouse.y * -10}px) scale(1.06)` }} />
+          <div className="dk-hero-shade" />
+          <div className="dk-hero-glow" style={{ transform: `translate(${mouse.x * 40}px, ${mouse.y * 30}px)` }} />
         </div>
-        <div className="fx-hero-strip reveal" aria-hidden="true">
-          {PROJECTS.map((p, i) => (
-            <button key={p.id} type="button" data-demo-url={p.url} className={i === active ? "on" : ""} onClick={() => { setActive(i); document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }); }}>
-              <img src={p.img} alt="" loading="lazy" />
-              <span>{p.name}</span>
+        <div className="dk-hero-inner">
+          <p className="dk-eyebrow dk-hero-anim">{tr("hero.eyebrow2")} <span className="dk-eyebrow-line" /></p>
+          <h1 className="dk-hero-anim">
+            {tr("hero.line1")}<br />
+            {tr("hero.line2")}<br />
+            {tr("hero.line3a")} <em>{tr("hero.line3b")}</em>
+          </h1>
+          <p className="dk-hero-sub dk-hero-anim">{tr("hero.support")}</p>
+          <div className="dk-hero-actions dk-hero-anim">
+            <a href="#work" className="dk-btn dk-btn-gold">{tr("hero.explore")} <span>→</span></a>
+            <button type="button" className="dk-reel-btn" onClick={() => setReel(true)}>
+              <span className="dk-play">▶</span> {tr("hero.reel")}
             </button>
-          ))}
+          </div>
         </div>
-        <div className="fx-stats reveal">
-          <div><strong>6</strong><span>{tr("hero.stat1")}</span></div>
-          <div><strong>6</strong><span>{tr("hero.stat2")}</span></div>
-          <div><strong>50%</strong><span>{tr("hero.stat3")}</span></div>
+        <div className="dk-hero-card dk-hero-anim" aria-label="06 premium projects">
+          <strong>06</strong>
+          <span>{tr("hero.count")}</span>
+          <i className="dk-bars" aria-hidden="true"><b /><b /><b /><b /></i>
         </div>
+        <a href="#work" className="dk-scroll" aria-label={tr("hero.scroll")}>
+          <span className="dk-mouse"><i /></span> {tr("hero.scroll")}
+        </a>
       </section>
 
-      {/* ---------- SHOWCASE ---------- */}
-      <section className="fx-work" id="work">
-        <div className="fx-sec-head reveal">
-          <p className="fx-eyebrow">{tr("work.eyebrow")}</p>
-          <h2>{tr("work.title")}</h2>
-          <p className="fx-sec-sub">{tr("work.sub")}</p>
-        </div>
-        <div className="fx-showcase reveal">
-          <div className="fx-proj-list" role="tablist" aria-label="Projects"
-            onKeyDown={(e) => { if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); setActive((a) => (a + 1) % PROJECTS.length); } if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); setActive((a) => (a - 1 + PROJECTS.length) % PROJECTS.length); } }}>
-            {PROJECTS.map((p, i) => (
-              <button key={p.id} type="button" role="tab" data-demo-url={p.url} aria-selected={i === active} className={i === active ? "on" : ""}
-                onClick={() => setActive(i)} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-                <span className="fx-proj-num">0{i + 1}</span>
-                <span className="fx-proj-meta"><strong>{p.name}</strong><em>{p.cat}</em></span>
-                <span className="fx-proj-bar" style={{ background: p.accent }} />
-              </button>
-            ))}
-            <p className="fx-hint">{tr("work.hint")}</p>
+      {/* ---------- OUR PROJECTS ---------- */}
+      <section className="dk-work" id="work">
+        <div className="dk-work-head reveal">
+          <h2>{tr("work.kicker")}</h2>
+          <span className="dk-work-rule" aria-hidden="true" />
+          <p>{tr("work.note")}</p>
+          <div className="dk-work-arrows">
+            <button type="button" aria-label="Previous project" onClick={() => setActive((a) => (a - 1 + PROJECTS.length) % PROJECTS.length)}>←</button>
+            <button type="button" aria-label="Next project" onClick={() => setActive((a) => (a + 1) % PROJECTS.length)}>→</button>
           </div>
+        </div>
+        <div className="dk-grid reveal">
+          {PROJECTS.map((p, i) => (
+            <article key={p.id} className={`dk-card ${i === active ? "active" : ""}`}>
+              <button type="button" className="dk-card-media" data-demo-url={p.url} onClick={() => openDemo(i)}
+                aria-label={`${p.name} — ${tr("work.view")}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.img} alt={`${p.name} website preview`} loading="lazy" />
+                <span className="dk-card-cat"><b>0{i + 1}</b> / {p.cat}</span>
+                <span className="dk-card-go" aria-hidden="true">→</span>
+              </button>
+              <div className="dk-card-info">
+                <div>
+                  <h3>{p.name}</h3>
+                  <p>{tr(TAGLINES[p.id])}</p>
+                </div>
+                <button type="button" className="dk-card-arrow" data-demo-url={p.url} onClick={() => openDemo(i)} aria-label={`${p.name} — ${tr("work.view")}`}>→</button>
+              </div>
+            </article>
+          ))}
+        </div>
 
-          <div className="fx-stage-wrap" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-            <div className="fx-browser" ref={stageRef} onMouseMove={onTilt} onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
-              style={{ transform: `perspective(1200px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)` }}>
-              <div className="fx-browser-bar">
-                <span className="fx-dots"><i /><i /><i /></span>
-                <span className="fx-url">{project.url.replace("/ATLAS-STUDIO-DEMO-WEBSITES/", "").replace("/index.html", "")} · atlas-studio</span>
-                <span className="fx-live"><span className="fx-dot" />{tr("work.live")}</span>
-              </div>
-              <div className={`fx-preview ${device === "mobile" ? "mobile" : ""}`}>
-                <img src={project.img} alt={`${project.name} website preview`} />
-              </div>
+        {/* Featured live preview of the selected project */}
+        <div className="dk-feature reveal">
+          <div className="dk-browser">
+            <div className="dk-browser-bar">
+              <span className="dk-dots" aria-hidden="true"><i /><i /><i /></span>
+              <span className="dk-url">{project.url.replace("/ATLAS-STUDIO-DEMO-WEBSITES/", "").replace("/index.html", "")} · atlas-studio</span>
+              <span className="dk-live"><i className="dk-pulse" />{tr("work.live")}</span>
             </div>
-            <div className="fx-stage-info">
-              <div>
-                <h3>{project.name}</h3>
-                <p>{project.cat} — {project.blurb[l]}</p>
-              </div>
-              <div className="fx-device" role="group" aria-label="Preview device">
+            <div className={`dk-preview ${device === "mobile" ? "mobile" : ""}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={project.img} alt={`${project.name} website preview`} />
+            </div>
+          </div>
+          <div className="dk-feature-info">
+            <div>
+              <p className="dk-feature-num">0{active + 1} / 06 — {project.cat}</p>
+              <h3>{project.name}</h3>
+              <p>{project.blurb[l]}</p>
+            </div>
+            <div className="dk-feature-actions">
+              <div className="dk-device" role="group" aria-label="Preview device">
                 <button type="button" className={device === "desktop" ? "on" : ""} onClick={() => setDevice("desktop")}>{tr("work.desktop")}</button>
                 <button type="button" className={device === "mobile" ? "on" : ""} onClick={() => setDevice("mobile")}>{tr("work.mobile")}</button>
               </div>
+              <button type="button" className="dk-btn dk-btn-gold" onClick={() => setModal(true)}>{tr("work.open")}</button>
+              <a className="dk-btn dk-btn-ghost" href={project.url} target="_blank" rel="noreferrer">{tr("work.visit")} ↗</a>
             </div>
-            <div className="fx-stage-actions">
-              <button type="button" className="fx-btn fx-btn-dark" onClick={() => setModal(true)}>{tr("work.open")}</button>
-              <a className="fx-btn fx-btn-light" href={project.url} target="_blank" rel="noreferrer">{tr("work.visit")} ↗</a>
-              <span className="fx-count">0{active + 1} / 06</span>
-            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- ABOUT ---------- */}
+      <section className="dk-about" id="about">
+        <div className="reveal">
+          <p className="dk-eyebrow">{tr("about.eyebrow")}</p>
+          <h2>{tr("about.title")}</h2>
+          <p className="dk-about-body">{tr("about.body")}</p>
+          <div className="dk-about-stats">
+            <div><strong>6</strong><span>{tr("about.s1")}</span></div>
+            <div><strong>3</strong><span>{tr("about.s2")}</span></div>
+            <div><strong>50%</strong><span>{tr("about.s3")}</span></div>
           </div>
         </div>
       </section>
 
       {/* ---------- SERVICES ---------- */}
-      <section className="fx-sec" id="services">
-        <div className="fx-sec-head reveal">
-          <p className="fx-eyebrow">{tr("svc.eyebrow")}</p>
+      <section className="dk-sec" id="services">
+        <div className="dk-sec-head reveal">
+          <p className="dk-eyebrow">{tr("svc.eyebrow")}</p>
           <h2>{tr("svc.title")}</h2>
         </div>
-        <div className="fx-grid4 reveal">
+        <div className="dk-grid4 reveal">
           {([["svc.1t", "svc.1d"], ["svc.2t", "svc.2d"], ["svc.3t", "svc.3d"], ["svc.4t", "svc.4d"]] as const).map(([t, d], i) => (
-            <article key={t} className="fx-card"><span className="fx-card-num">0{i + 1}</span><h3>{tr(t)}</h3><p>{tr(d)}</p></article>
+            <article key={t} className="dk-svc"><span className="dk-svc-num">0{i + 1}</span><h3>{tr(t)}</h3><p>{tr(d)}</p></article>
           ))}
         </div>
       </section>
 
       {/* ---------- PROCESS ---------- */}
-      <section className="fx-sec fx-process" id="process">
-        <div className="fx-sec-head reveal">
-          <p className="fx-eyebrow">{tr("proc.eyebrow")}</p>
+      <section className="dk-sec" id="process">
+        <div className="dk-sec-head reveal">
+          <p className="dk-eyebrow">{tr("proc.eyebrow")}</p>
           <h2>{tr("proc.title")}</h2>
         </div>
-        <ol className="fx-steps reveal">
+        <ol className="dk-steps reveal">
           {([["proc.1t", "proc.1d"], ["proc.2t", "proc.2d"], ["proc.3t", "proc.3d"], ["proc.4t", "proc.4d"]] as const).map(([t, d], i) => (
-            <li key={t}><span className="fx-step-num">{i + 1}</span><h3>{tr(t)}</h3><p>{tr(d)}</p></li>
+            <li key={t}><span className="dk-step-num">{i + 1}</span><h3>{tr(t)}</h3><p>{tr(d)}</p></li>
           ))}
         </ol>
       </section>
 
       {/* ---------- PRICING ---------- */}
-      <section className="fx-sec" id="pricing">
-        <div className="fx-sec-head reveal">
-          <p className="fx-eyebrow">{tr("price.eyebrow")}</p>
+      <section className="dk-sec" id="pricing">
+        <div className="dk-sec-head reveal">
+          <p className="dk-eyebrow">{tr("price.eyebrow")}</p>
           <h2>{tr("price.title")}</h2>
-          <p className="fx-sec-sub">{tr("price.sub")}</p>
+          <p className="dk-sec-sub">{tr("price.sub")}</p>
         </div>
-        <div className="fx-plans reveal">
+        <div className="dk-plans reveal">
           {PLANS.map((p) => (
-            <article key={p.key} className={`fx-plan ${p.popular ? "pop" : ""}`}>
-              {p.popular && <span className="fx-pop">{tr("price.popular")}</span>}
+            <article key={p.key} className={`dk-plan ${p.popular ? "pop" : ""}`}>
+              {p.popular && <span className="dk-pop">{tr("price.popular")}</span>}
               <h3>{tr(p.name)}</h3>
-              <p className="fx-price">{p.price} <span>MAD</span></p>
-              <ul>{p.features.map((f) => <li key={f}>✓ {tr(f)}</li>)}</ul>
-              <button type="button" className="fx-btn fx-btn-dark" onClick={() => choosePlan(p.key)}>{tr("price.choose")}</button>
+              <p className="dk-price">{p.price} <span>MAD</span></p>
+              <ul>
+                {p.features.map((f) => (<li key={f}>{tr(f)}</li>))}
+              </ul>
+              <button type="button" className="dk-btn dk-btn-gold dk-plan-btn" onClick={() => choosePlan(p.key)}>{tr("price.choose")}</button>
             </article>
           ))}
         </div>
       </section>
 
-      {/* ---------- CONTACT / ORDER ---------- */}
-      <section className="fx-contact" id="contact">
-        <div className="fx-contact-inner reveal">
+      {/* ---------- CONTACT BANNER + FORM ---------- */}
+      <section className="dk-contact" id="contact">
+        <div className="dk-banner reveal">
+          <div className="dk-banner-arc" aria-hidden="true" />
           <div>
-            <p className="fx-eyebrow">{tr("contact.eyebrow")}</p>
+            <h2>{tr("banner.title")}</h2>
+            <p>{tr("banner.sub")}</p>
+          </div>
+          <button type="button" className="dk-btn dk-btn-gold" onClick={() => document.getElementById("order-form")?.scrollIntoView({ behavior: "smooth" })}>{tr("banner.cta")} →</button>
+        </div>
+        <div className="dk-form-wrap reveal" id="order-form">
+          <div className="dk-form-head">
+            <p className="dk-eyebrow">{tr("contact.eyebrow")}</p>
             <h2>{tr("contact.title")}</h2>
-            <p className="fx-sec-sub">{tr("contact.sub")}</p>
-            <p className="fx-soon">📞 {tr("contact.phone")}<br />✉️ {tr("contact.email")}</p>
+            <p className="dk-sec-sub">{tr("contact.sub")}</p>
+            <p className="dk-contact-lines">{tr("contact.phone")} · {tr("contact.email")}</p>
           </div>
           {result ? (
-            <div className="fx-ok" role="status">
-              <strong>✓ {tr("contact.ok")}</strong>
+            <div className="dk-ok" role="status">
+              <strong>{tr("contact.ok")}</strong>
               <p>{tr("contact.okDetail")}</p>
-              <p className="fx-ok-lines">{result.planName} — {result.price.toLocaleString()} MAD<br />{l === "fr" ? "Acompte" : l === "ar" ? "الدفعة الأولى" : "Deposit"}: {result.deposit.toLocaleString()} MAD<br />Ref: {result.id}</p>
-              <button type="button" className="fx-btn fx-btn-light" onClick={() => setResult(null)}>{l === "fr" ? "Nouvelle demande" : l === "ar" ? "طلب جديد" : "New request"}</button>
+              <p className="dk-ok-detail">{result.planName} — {result.price.toLocaleString()} MAD · {tr("price.sub")} · Ref {result.id}</p>
             </div>
           ) : (
-            <form className="fx-form" onSubmit={submitOrder}>
-              <label>{tr("contact.name")}<input required minLength={2} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
-              <label>{tr("contact.contact")}<input required minLength={5} value={form.contact} onChange={(e) => setForm({ ...form, contact: e.target.value })} /></label>
-              <label>{tr("contact.business")}<input required minLength={2} placeholder={tr("contact.businessPh")} value={form.businessType} onChange={(e) => setForm({ ...form, businessType: e.target.value })} /></label>
+            <form className="dk-form" onSubmit={submitOrder}>
+              <label>{tr("contact.name")}
+                <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Mohammed" />
+              </label>
+              <label>{tr("contact.contact")}
+                <input required value={form.contact} onChange={(e) => setForm({ ...form, contact: e.target.value })} placeholder="+212 6… / name@email.com" />
+              </label>
+              <label>{tr("contact.business")}
+                <input required value={form.businessType} onChange={(e) => setForm({ ...form, businessType: e.target.value })} placeholder={tr("contact.businessPh")} />
+              </label>
               <label>{tr("contact.plan")}
                 <select value={plan} onChange={(e) => setPlan(e.target.value)}>
-                  <option value="starter">{tr("price.starter")} — 1,500 MAD</option>
-                  <option value="business">{tr("price.business")} — 2,900 MAD</option>
-                  <option value="premium">{tr("price.premium")} — 4,900 MAD</option>
+                  <option value="starter">Starter — 1,500 MAD</option>
+                  <option value="business">Business — 2,900 MAD</option>
+                  <option value="premium">Premium — 4,900 MAD</option>
                 </select>
               </label>
-              <label>{tr("contact.message")}<textarea rows={3} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} /></label>
-              {formErr && <p className="fx-err" role="alert">{formErr}</p>}
-              <button type="submit" className="fx-btn fx-btn-dark" disabled={sending}>{sending ? tr("contact.sending") : tr("contact.send")}</button>
+              <label className="dk-full">{tr("contact.message")}
+                <textarea rows={3} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
+              </label>
+              {formErr && <p className="dk-err" role="alert">{formErr}</p>}
+              <button type="submit" className="dk-btn dk-btn-gold dk-full" disabled={sending}>{sending ? tr("contact.sending") : tr("contact.send")}</button>
             </form>
           )}
         </div>
       </section>
 
-      <footer className="fx-footer">
-        <a href="#top" className="fx-brand"><Logo size={26} /><span>ATLAS <em>STUDIO</em></span></a>
-        <p>{tr("footer.tag")}</p>
-        <p className="fx-rights">{tr("footer.rights")}</p>
+      {/* ---------- FOOTER ---------- */}
+      <footer className="dk-footer">
+        <a href="#top" className="dk-brand">
+          <svg width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M3 34 L13 10 L19 24 L25 6 L37 34 H30.5 L25 18 L19 34 H16.5 L13 22 L9.5 34 Z" fill="#d8b98a" />
+            <circle cx="25" cy="5" r="2.6" fill="#d8b98a" />
+          </svg>
+          <span>ATLAS&nbsp;STUDIO</span>
+        </a>
+        <p className="dk-footer-tag">{tr("footer.tag")}</p>
+        <nav className="dk-footer-nav" aria-label="Footer">
+          <a href="#top">{tr("nav.home")}</a>
+          <a href="#work">{tr("nav.work")}</a>
+          <a href="#about">{tr("nav.about")}</a>
+          <a href="#contact">{tr("nav.contact")}</a>
+        </nav>
+        <div className="dk-social">
+          <a href="https://github.com/armor229-ux" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.93c.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.66.41.36.78 1.05.78 2.13v3.16c0 .3.2.67.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z" /></svg>
+          </a>
+          <a href="https://x.com" target="_blank" rel="noreferrer" aria-label="X">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z" /></svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" /></svg>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z" /></svg>
+          </a>
+        </div>
+        <p className="dk-rights">{tr("footer.rights")}</p>
       </footer>
 
-      {/* ---------- LIVE PREVIEW MODAL ---------- */}
+      {/* ---------- DEMO MODAL ---------- */}
       {modal && (
-        <div className="fx-modal" role="dialog" aria-modal="true" aria-label={`${project.name} live preview`} onClick={(e) => { if (e.target === e.currentTarget) setModal(false); }}>
-          <div className={`fx-modal-box ${device}`}>
-            <div className="fx-modal-bar">
-              <strong>{project.name} — {project.cat}</strong>
-              <div className="fx-device" role="group" aria-label="Preview device">
+        <div className="dk-modal" role="dialog" aria-modal="true" aria-label={project.name} onClick={() => setModal(false)}>
+          <div className="dk-modal-box" onClick={(e) => e.stopPropagation()}>
+            <div className="dk-modal-head">
+              <div><strong>{project.name}</strong><span>{project.cat} — {tr("work.live")}</span></div>
+              <div className="dk-device" role="group" aria-label="Preview device">
                 <button type="button" className={device === "desktop" ? "on" : ""} onClick={() => setDevice("desktop")}>{tr("work.desktop")}</button>
                 <button type="button" className={device === "mobile" ? "on" : ""} onClick={() => setDevice("mobile")}>{tr("work.mobile")}</button>
               </div>
-              <a href={project.url} target="_blank" rel="noreferrer" className="fx-modal-open">{tr("work.visit")} ↗</a>
-              <button type="button" className="fx-close" aria-label="Close" onClick={() => setModal(false)}>×</button>
+              <a className="dk-btn dk-btn-gold dk-modal-visit" href={project.url} target="_blank" rel="noreferrer">{tr("work.visit")} ↗</a>
+              <button type="button" className="dk-modal-x" aria-label={tr("modal.close")} onClick={() => setModal(false)}>✕</button>
             </div>
-            <iframe key={project.url} src={project.url} title={`${project.name} live website`} />
+            <div className={`dk-modal-frame ${device === "mobile" ? "mobile" : ""}`}>
+              <iframe title={`${project.name} — live preview`} src={project.url} loading="lazy" />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ---------- SHOWREEL MODAL ---------- */}
+      {reel && (
+        <div className="dk-modal" role="dialog" aria-modal="true" aria-label={tr("reel.title")} onClick={() => setReel(false)}>
+          <div className="dk-modal-box dk-reel-box" onClick={(e) => e.stopPropagation()}>
+            <div className="dk-modal-head">
+              <div><strong>{tr("reel.title")}</strong><span>{tr("reel.sub")}</span></div>
+              <button type="button" className="dk-modal-x" aria-label={tr("modal.close")} onClick={() => setReel(false)}>✕</button>
+            </div>
+            <div className="dk-reel-track">
+              {[...PROJECTS, ...PROJECTS].map((p, i) => (
+                <button key={`${p.id}-${i}`} type="button" className="dk-reel-frame" data-demo-url={p.url}
+                  onClick={() => { setReel(false); openDemo(PROJECTS.findIndex((x) => x.id === p.id)); }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p.img} alt={`${p.name} website preview`} loading="lazy" />
+                  <span>{p.name}</span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       )}
@@ -406,170 +571,216 @@ export default function FlagshipHome() {
 }
 
 const CSS = `
-.fx{--paper:#f7f4ee;--ink:#1c1a17;--muted:#6b655c;--line:#e3ddd2;--accent:#c96f4a;--card:#fffdf9;background:var(--paper);color:var(--ink);font-family:var(--font-body),system-ui,sans-serif;min-height:100vh}
-.fx *{box-sizing:border-box}
-.fx h1,.fx h2,.fx h3{font-family:var(--font-serif),Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.01em}
-.fx a{color:inherit;text-decoration:none}
-.fx button{font-family:inherit;cursor:pointer}
-.fx-eyebrow{font-family:var(--font-mono),monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
-.fx-serif-i{font-style:italic;color:var(--accent)}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.dk{--bg:#050505;--bg2:#0b0b0d;--panel:#101013;--panel2:#141417;--line:rgba(216,185,138,.16);--line2:rgba(243,237,225,.1);--gold:#d8b98a;--gold2:#b9975f;--ivory:#f3ede1;--muted:#a49d8f;--blue:#0e1b2e;background:var(--bg);color:var(--ivory);font-family:var(--font-body),Archivo,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+.dk a{color:inherit;text-decoration:none}
+.dk button{font-family:inherit;cursor:pointer}
+.dk img{display:block}
+.dk h1,.dk h2,.dk h3{font-family:var(--font-body),Archivo,sans-serif;font-weight:600;letter-spacing:-.01em}
+.dk em{font-family:var(--font-serif),Georgia,serif;font-style:italic;font-weight:500}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
 /* nav */
-.fx-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:28px;justify-content:space-between;padding:14px 28px;background:rgba(247,244,238,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.fx-brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;font-size:15px}
-.fx-brand em{font-style:normal;color:var(--accent)}
-.fx-links{display:flex;gap:26px;font-size:14px;font-weight:600}
-.fx-links a{padding:6px 2px;border-bottom:2px solid transparent;transition:border-color .2s}
-.fx-links a:hover{border-color:var(--accent)}
-.fx-nav-right{display:flex;align-items:center;gap:14px}
-.fx-lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
-.fx-lang button{border:0;background:transparent;padding:6px 10px;font-size:11px;font-weight:700;color:var(--muted)}
-.fx-lang button.on{background:var(--ink);color:#fff}
-.fx-cta{background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:700;transition:transform .2s,background .2s}
-.fx-cta:hover{background:var(--accent);transform:translateY(-1px)}
-.fx-burger{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:16px}
-.fx-mmenu{display:none;flex-direction:column;gap:4px;padding:10px 28px 18px;background:var(--paper);border-bottom:1px solid var(--line)}
-.fx-mmenu a{padding:10px 4px;font-weight:600;border-bottom:1px solid var(--line)}
+.dk-nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px clamp(20px,4vw,56px);background:linear-gradient(180deg,rgba(5,5,5,.92),rgba(5,5,5,.75) 70%,transparent);backdrop-filter:blur(10px)}
+.dk-brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.22em;font-size:14px}
+.dk-links{display:flex;gap:34px;font-size:14px;font-weight:500}
+.dk-links a{padding:6px 2px;color:#cfc8ba;position:relative;transition:color .2s}
+.dk-links a:hover,.dk-links a.on{color:var(--ivory)}
+.dk-links a.on::after{content:"";position:absolute;left:50%;bottom:-4px;width:5px;height:5px;border-radius:50%;background:var(--gold);transform:translateX(-50%)}
+.dk-nav-right{display:flex;align-items:center;gap:14px}
+.dk-lang{display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.03)}
+.dk-lang button{border:0;background:transparent;padding:6px 10px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em}
+.dk-lang button.on{background:var(--gold);color:#0a0a0a}
+.dk-talk{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(243,237,225,.28);border-radius:999px;padding:9px 10px 9px 18px;font-size:13px;font-weight:600;transition:border-color .2s,background .2s}
+.dk-talk:hover{border-color:var(--gold);background:rgba(216,185,138,.08)}
+.dk-talk-arrow{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--ivory);color:#0a0a0a;font-size:13px}
+.dk-burger{display:none;border:1px solid var(--line2);background:transparent;color:var(--ivory);border-radius:10px;padding:8px 12px;font-size:16px}
+.dk-mmenu{display:none;flex-direction:column;gap:4px;padding:84px 24px 18px;background:#0a0a0a;border-bottom:1px solid var(--line2);position:fixed;top:0;left:0;right:0;z-index:55}
+.dk-mmenu a{padding:12px 4px;font-weight:600;border-bottom:1px solid var(--line2)}
 /* hero */
-.fx-hero{position:relative;max-width:1180px;margin:0 auto;padding:84px 28px 40px;overflow:hidden}
-.fx-hero-glow{position:absolute;width:520px;height:520px;border-radius:50%;background:#f3e3d3;filter:blur(90px);opacity:.55;top:-120px;right:-80px;pointer-events:none;animation:fxfloat 9s ease-in-out infinite alternate}
-@keyframes fxfloat{from{transform:translateY(0)}to{transform:translateY(26px)}}
-.fx-hero h1{font-size:clamp(44px,7.2vw,88px);margin:18px 0 20px;max-width:900px}
-.fx-hero-sub{font-size:18px;line-height:1.65;color:var(--muted);max-width:640px;margin:0 0 18px}
-.fx-hero-word{font-family:var(--font-mono),monospace;font-size:14px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
-.fx-dot{width:8px;height:8px;border-radius:50%;background:#2e9e5b;display:inline-block;animation:fxpulse 1.6s infinite}
-@keyframes fxpulse{0%,100%{box-shadow:0 0 0 0 rgba(46,158,91,.4)}50%{box-shadow:0 0 0 6px rgba(46,158,91,0)}}
-.fx-word-note{color:var(--muted)}
-.fx-hero-actions{display:flex;gap:12px;margin:26px 0 40px;flex-wrap:wrap}
-.fx-btn{display:inline-block;border-radius:999px;padding:13px 24px;font-size:14px;font-weight:700;border:1px solid var(--ink);transition:transform .2s,background .2s,color .2s}
-.fx-btn:hover{transform:translateY(-2px)}
-.fx-btn-dark{background:var(--ink);color:#fff}
-.fx-btn-dark:hover{background:var(--accent);border-color:var(--accent)}
-.fx-btn-light{background:transparent;color:var(--ink)}
-.fx-btn-light:hover{background:#fff}
-.fx-hero-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:36px}
-.fx-hero-strip button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px;text-align:left;transition:transform .25s,box-shadow .25s,border-color .25s}
-.fx-hero-strip button:hover,.fx-hero-strip button.on{transform:translateY(-4px);box-shadow:0 14px 30px rgba(28,26,23,.12);border-color:var(--accent)}
-.fx-hero-strip img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;display:block}
-.fx-hero-strip span{display:block;font-size:12px;font-weight:700;padding:8px 2px 2px}
-.fx-stats{display:flex;gap:0;border-top:1px solid var(--line);padding-top:24px;flex-wrap:wrap}
-.fx-stats div{flex:1;min-width:160px;padding:0 18px;border-left:1px solid var(--line)}
-.fx-stats div:first-child{border-left:0;padding-left:0}
-.fx-stats strong{display:block;font-family:var(--font-serif),serif;font-size:34px}
-.fx-stats span{font-size:13px;color:var(--muted)}
+.dk-hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:#07070a}
+.dk-hero-bg{position:absolute;inset:0;overflow:hidden}
+.dk-hero-img{width:100%;height:100%;object-fit:cover;object-position:70% center;transition:transform .35s ease-out;will-change:transform}
+.dk-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.96) 0%,rgba(5,5,5,.82) 34%,rgba(5,5,5,.28) 62%,rgba(5,5,5,.05) 100%),linear-gradient(0deg,rgba(5,5,5,.95) 0%,transparent 42%),linear-gradient(180deg,rgba(5,5,5,.55) 0%,transparent 30%)}
+.dk-hero-glow{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(216,185,138,.16),transparent 65%);top:8%;right:-6%;pointer-events:none;transition:transform .5s ease-out}
+.dk-hero-inner{position:relative;z-index:2;max-width:1280px;width:100%;margin:0 auto;padding:140px clamp(20px,4vw,56px) 120px}
+.dk-eyebrow{font-family:var(--font-mono),monospace;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin:0 0 26px}
+.dk-eyebrow-line{display:inline-block;width:64px;height:1px;background:var(--gold);opacity:.7}
+.dk-hero h1{font-size:clamp(44px,6.4vw,84px);line-height:1.04;margin:0 0 26px;max-width:760px;font-weight:500}
+.dk-hero h1 em{color:var(--gold);font-size:1.04em}
+.dk-hero-sub{font-size:clamp(15px,1.6vw,18px);line-height:1.7;color:#d6cfc1;max-width:520px;margin:0 0 34px}
+.dk-hero-actions{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.dk-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:15px 28px;font-size:14px;font-weight:700;border:1px solid transparent;transition:transform .2s,background .2s,color .2s,border-color .2s}
+.dk-btn:hover{transform:translateY(-2px)}
+.dk-btn-gold{background:var(--ivory);color:#0a0a0a}
+.dk-btn-gold:hover{background:var(--gold)}
+.dk-btn-ghost{background:transparent;color:var(--ivory);border-color:rgba(243,237,225,.3)}
+.dk-btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.dk-reel-btn{display:inline-flex;align-items:center;gap:12px;background:transparent;border:0;color:var(--ivory);font-size:14px;font-weight:600}
+.dk-play{width:46px;height:46px;border-radius:50%;border:1px solid rgba(243,237,225,.4);display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding-left:3px;transition:border-color .2s,background .2s}
+.dk-reel-btn:hover .dk-play{border-color:var(--gold);background:rgba(216,185,138,.14)}
+.dk-hero-card{position:absolute;z-index:3;right:clamp(20px,4vw,56px);bottom:64px;display:flex;align-items:center;gap:16px;background:rgba(16,16,19,.55);border:1px solid rgba(243,237,225,.14);border-radius:18px;padding:20px 24px;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.dk-hero-card strong{font-family:var(--font-serif),Georgia,serif;font-size:44px;font-weight:500;line-height:1}
+.dk-hero-card span{font-size:13px;color:#d6cfc1;max-width:110px;line-height:1.4}
+.dk-bars{display:flex;align-items:flex-end;gap:4px;height:26px}
+.dk-bars b{width:4px;background:var(--gold);border-radius:2px;display:block}
+.dk-bars b:nth-child(1){height:10px}.dk-bars b:nth-child(2){height:18px}.dk-bars b:nth-child(3){height:14px}.dk-bars b:nth-child(4){height:24px}
+.dk-scroll{position:absolute;z-index:3;left:clamp(20px,4vw,56px);bottom:26px;display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.dk-mouse{width:20px;height:32px;border:1px solid rgba(243,237,225,.4);border-radius:12px;display:inline-flex;justify-content:center;padding-top:6px}
+.dk-mouse i{width:3px;height:8px;border-radius:3px;background:var(--gold);display:block;animation:dkscroll 1.8s ease-in-out infinite}
+@keyframes dkscroll{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+/* work */
+.dk-work{max-width:1280px;margin:0 auto;padding:96px clamp(20px,4vw,56px) 40px}
+.dk-work-head{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap;margin-bottom:34px}
+.dk-work-head h2{font-size:clamp(30px,3.6vw,44px);margin:0;font-weight:500}
+.dk-work-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);min-width:60px}
+.dk-work-head p{color:var(--muted);font-size:14px;margin:0}
+.dk-work-arrows{display:flex;gap:10px;margin-left:auto}
+.dk-work-arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--ivory);font-size:16px;transition:border-color .2s,background .2s}
+.dk-work-arrows button:hover{border-color:var(--gold);background:rgba(216,185,138,.1)}
+.dk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.dk-card{border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line2);transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.dk-card:hover,.dk-card.active{transform:translateY(-6px);border-color:rgba(216,185,138,.55);box-shadow:0 28px 60px rgba(0,0,0,.55)}
+.dk-card-media{position:relative;display:block;width:100%;padding:0;border:0;background:none;text-align:left;overflow:hidden}
+.dk-card-media img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .6s ease;filter:saturate(.96)}
+.dk-card:hover .dk-card-media img{transform:scale(1.06)}
+.dk-card-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,5,5,.55),transparent 45%)}
+.dk-card-cat{position:absolute;top:16px;left:18px;z-index:2;font-size:12px;letter-spacing:.08em;color:#efe8d8;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.dk-card-cat b{color:var(--gold);font-weight:700}
+.dk-card-go{position:absolute;right:16px;bottom:14px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid rgba(243,237,225,.5);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--ivory);background:rgba(5,5,5,.35);backdrop-filter:blur(6px);transition:background .2s,border-color .2s}
+.dk-card:hover .dk-card-go{background:var(--gold);border-color:var(--gold);color:#0a0a0a}
+.dk-card-info{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px 20px}
+.dk-card-info h3{margin:0 0 5px;font-size:17px;letter-spacing:.04em;text-transform:uppercase}
+.dk-card-info p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.dk-card-arrow{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--ivory);font-size:16px;transition:border-color .2s,background .2s}
+.dk-card-arrow:hover{border-color:var(--gold);background:rgba(216,185,138,.12)}
+/* featured preview */
+.dk-feature{margin-top:26px;border:1px solid var(--line2);border-radius:20px;background:var(--panel);overflow:hidden}
+.dk-browser-bar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line2);background:#0d0d10}
+.dk-dots{display:flex;gap:6px}
+.dk-dots i{width:10px;height:10px;border-radius:50%;background:#3a3a3e;display:block}
+.dk-dots i:first-child{background:#c97b6a}.dk-dots i:nth-child(2){background:#c9a86a}.dk-dots i:nth-child(3){background:#7ba05b}
+.dk-url{flex:1;font-family:var(--font-mono),monospace;font-size:12px;color:var(--muted);background:#17171a;border-radius:8px;padding:6px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-live{font-family:var(--font-mono),monospace;font-size:11px;letter-spacing:.14em;color:#8fce9b;display:flex;align-items:center;gap:7px}
+.dk-pulse{width:8px;height:8px;border-radius:50%;background:#4caf7d;display:inline-block;animation:dkpulse 1.6s infinite}
+@keyframes dkpulse{0%,100%{box-shadow:0 0 0 0 rgba(76,175,125,.45)}50%{box-shadow:0 0 0 6px rgba(76,175,125,0)}}
+.dk-preview{aspect-ratio:16/9;overflow:hidden;background:#000}
+.dk-preview img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.dk-preview.mobile{aspect-ratio:9/14;max-width:400px;margin:0 auto;border-left:1px solid var(--line2);border-right:1px solid var(--line2)}
+.dk-feature-info{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:24px 26px;flex-wrap:wrap}
+.dk-feature-num{font-family:var(--font-mono),monospace;font-size:12px;letter-spacing:.14em;color:var(--gold);margin:0 0 8px}
+.dk-feature-info h3{font-size:26px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.03em}
+.dk-feature-info p{margin:0;color:var(--muted);font-size:14px;line-height:1.6;max-width:540px}
+.dk-feature-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dk-device{display:inline-flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden;background:#0d0d10}
+.dk-device button{border:0;background:transparent;padding:9px 16px;font-size:12px;font-weight:700;color:var(--muted)}
+.dk-device button.on{background:var(--gold);color:#0a0a0a}
 /* sections */
-.fx-sec{max-width:1180px;margin:0 auto;padding:72px 28px}
-.fx-work{max-width:1180px;margin:0 auto;padding:72px 28px}
-.fx-sec-head{max-width:720px;margin-bottom:36px}
-.fx-sec-head h2{font-size:clamp(30px,4.4vw,48px);margin:14px 0 12px}
-.fx-sec-sub{color:var(--muted);font-size:16px;line-height:1.6}
-/* showcase */
-.fx-showcase{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start}
-.fx-proj-list{display:flex;flex-direction:column;gap:6px;position:sticky;top:90px}
-.fx-proj-list>button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:14px;padding:14px;transition:background .2s,border-color .2s}
-.fx-proj-list>button:hover{background:#fff}
-.fx-proj-list>button.on{background:#fff;border-color:var(--line);box-shadow:0 10px 24px rgba(28,26,23,.08)}
-.fx-proj-num{font-family:var(--font-mono),monospace;font-size:12px;color:var(--muted)}
-.fx-proj-meta{flex:1;display:flex;flex-direction:column}
-.fx-proj-meta strong{font-size:16px}
-.fx-proj-meta em{font-style:normal;font-size:12px;color:var(--muted)}
-.fx-proj-bar{width:4px;height:34px;border-radius:4px;opacity:.25}
-.fx-proj-list>button.on .fx-proj-bar{opacity:1}
-.fx-hint{font-size:12px;color:var(--muted);padding:6px 14px}
-.fx-stage-wrap{min-width:0}
-.fx-browser{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(28,26,23,.14);transition:transform .18s ease-out;will-change:transform}
-.fx-browser-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:#fbf9f5}
-.fx-dots{display:flex;gap:6px}
-.fx-dots i{width:10px;height:10px;border-radius:50%;background:#ddd5c7;display:block}
-.fx-dots i:first-child{background:#e8a49a}.fx-dots i:nth-child(2){background:#e8cf9a}.fx-dots i:nth-child(3){background:#a8c8a0}
-.fx-url{flex:1;font-family:var(--font-mono),monospace;font-size:12px;color:var(--muted);background:#f1ede4;border-radius:8px;padding:5px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fx-live{font-family:var(--font-mono),monospace;font-size:11px;letter-spacing:.1em;display:flex;align-items:center;gap:6px;color:#2e7d4f}
-.fx-preview{aspect-ratio:16/10;overflow:hidden;background:#eee}
-.fx-preview img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
-.fx-browser:hover .fx-preview img{transform:scale(1.03)}
-.fx-preview.mobile{aspect-ratio:9/13;max-width:390px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
-.fx-preview.mobile img{object-fit:cover;object-position:top center}
-.fx-stage-info{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:20px;flex-wrap:wrap}
-.fx-stage-info h3{font-size:26px;margin:0 0 6px}
-.fx-stage-info p{margin:0;color:var(--muted);font-size:14px;line-height:1.55;max-width:520px}
-.fx-device{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:#fff;overflow:hidden}
-.fx-device button{border:0;background:transparent;padding:8px 16px;font-size:12px;font-weight:700;color:var(--muted)}
-.fx-device button.on{background:var(--ink);color:#fff}
-.fx-stage-actions{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
-.fx-count{margin-left:auto;font-family:var(--font-mono),monospace;font-size:13px;color:var(--muted)}
-/* cards / steps / plans */
-.fx-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.fx-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .25s,box-shadow .25s}
-.fx-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(28,26,23,.1)}
-.fx-card-num{font-family:var(--font-mono),monospace;font-size:12px;color:var(--accent)}
-.fx-card h3{font-size:22px;margin:12px 0 8px}
-.fx-card p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
-.fx-process{background:#1c1a17;color:#f7f4ee;max-width:none}
-.fx-process .fx-sec-head{max-width:1180px;margin:0 auto 36px;padding:0 28px}
-.fx-process .fx-eyebrow{color:#e8a49a}
-.fx-steps{list-style:none;margin:0 auto;max-width:1180px;padding:0 28px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.fx-steps li{border-top:1px solid #3a372f;padding-top:18px}
-.fx-step-num{font-family:var(--font-serif),serif;font-size:30px;color:#e8a49a}
-.fx-steps h3{font-size:19px;margin:10px 0 8px;color:#fff}
-.fx-steps p{color:#b8b2a6;font-size:14px;line-height:1.6;margin:0}
-.fx-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.fx-plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column}
-.fx-plan.pop{border:2px solid var(--ink);box-shadow:0 20px 44px rgba(28,26,23,.12)}
-.fx-pop{position:absolute;top:-12px;left:24px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 12px}
-.fx-plan h3{font-size:22px;margin:0}
-.fx-price{font-family:var(--font-serif),serif;font-size:40px;margin:14px 0}
-.fx-price span{font-size:15px;font-family:var(--font-body),sans-serif;color:var(--muted)}
-.fx-plan ul{list-style:none;padding:0;margin:0 0 22px;flex:1}
-.fx-plan li{padding:7px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.dk-sec{max-width:1280px;margin:0 auto;padding:88px clamp(20px,4vw,56px)}
+.dk-sec-head{max-width:720px;margin-bottom:38px}
+.dk-sec-head h2{font-size:clamp(30px,4vw,46px);margin:14px 0 0;font-weight:500}
+.dk-sec-sub{color:var(--muted);font-size:16px;line-height:1.65;margin:12px 0 0}
+.dk-about{max-width:1280px;margin:0 auto;padding:88px clamp(20px,4vw,56px);border-top:1px solid var(--line2)}
+.dk-about h2{font-size:clamp(30px,4vw,46px);margin:14px 0 18px;font-weight:500}
+.dk-about-body{color:#cfc8ba;font-size:17px;line-height:1.75;max-width:760px;margin:0 0 34px}
+.dk-about-stats{display:flex;gap:0;border-top:1px solid var(--line2);padding-top:28px;flex-wrap:wrap}
+.dk-about-stats div{flex:1;min-width:180px;padding:0 22px;border-left:1px solid var(--line2)}
+.dk-about-stats div:first-child{border-left:0;padding-left:0}
+.dk-about-stats strong{display:block;font-family:var(--font-serif),Georgia,serif;font-size:38px;font-weight:500;color:var(--gold)}
+.dk-about-stats span{font-size:13px;color:var(--muted);line-height:1.5}
+.dk-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.dk-svc{border:1px solid var(--line2);border-radius:16px;padding:26px 22px;background:var(--panel);transition:border-color .25s,transform .25s}
+.dk-svc:hover{border-color:rgba(216,185,138,.5);transform:translateY(-4px)}
+.dk-svc-num{font-family:var(--font-mono),monospace;font-size:12px;color:var(--gold);letter-spacing:.1em}
+.dk-svc h3{font-size:19px;margin:16px 0 10px}
+.dk-svc p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+.dk-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+.dk-steps li{border-top:1px solid var(--line);padding-top:20px}
+.dk-step-num{display:inline-flex;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);align-items:center;justify-content:center;font-family:var(--font-serif),Georgia,serif;font-size:17px;margin-bottom:16px}
+.dk-steps h3{font-size:17px;margin:0 0 8px}
+.dk-steps p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+.dk-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dk-plan{border:1px solid var(--line2);border-radius:18px;padding:30px 26px;background:var(--panel);position:relative;display:flex;flex-direction:column}
+.dk-plan.pop{border-color:rgba(216,185,138,.6);background:linear-gradient(180deg,rgba(216,185,138,.09),rgba(16,16,19,1) 55%)}
+.dk-pop{position:absolute;top:-13px;left:26px;background:var(--gold);color:#0a0a0a;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:6px 12px}
+.dk-plan h3{font-size:18px;margin:6px 0 10px}
+.dk-price{font-family:var(--font-serif),Georgia,serif;font-size:44px;margin:0 0 20px;color:var(--ivory)}
+.dk-price span{font-size:15px;font-family:var(--font-body),sans-serif;color:var(--muted)}
+.dk-plan ul{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-direction:column;gap:10px;flex:1}
+.dk-plan li{font-size:14px;color:#cfc8ba;padding-left:22px;position:relative;line-height:1.5}
+.dk-plan li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-size:13px}
+.dk-plan-btn{width:100%}
 /* contact */
-.fx-contact{background:#1c1a17;color:#f7f4ee;padding:80px 28px}
-.fx-contact-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px}
-.fx-contact h2{font-size:clamp(30px,4vw,44px);margin:14px 0 12px;color:#fff}
-.fx-contact .fx-sec-sub{color:#b8b2a6}
-.fx-soon{margin-top:28px;font-size:14px;line-height:2;color:#b8b2a6}
-.fx-form{background:#fffdf9;color:var(--ink);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px}
-.fx-form label{font-size:13px;font-weight:700;display:flex;flex-direction:column;gap:6px}
-.fx-form input,.fx-form select,.fx-form textarea{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;font-family:inherit;background:#fff;width:100%}
-.fx-form input:focus,.fx-form select:focus,.fx-form textarea:focus{outline:2px solid var(--accent);border-color:var(--accent)}
-.fx-err{color:#b3261e;font-size:13px;margin:0}
-.fx-ok{background:#fffdf9;color:var(--ink);border-radius:20px;padding:28px}
-.fx-ok strong{font-size:19px}
-.fx-ok-lines{font-family:var(--font-mono),monospace;font-size:13px;line-height:1.9;color:var(--muted)}
+.dk-contact{max-width:1280px;margin:0 auto;padding:40px clamp(20px,4vw,56px) 96px}
+.dk-banner{position:relative;overflow:hidden;border:1px solid var(--line2);border-radius:22px;background:var(--panel2);padding:52px clamp(24px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.dk-banner-arc{position:absolute;left:-140px;bottom:-260px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(216,185,138,.45);box-shadow:0 0 90px rgba(216,185,138,.22),inset 0 0 60px rgba(216,185,138,.12);pointer-events:none}
+.dk-banner h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 10px;font-weight:500;position:relative}
+.dk-banner p{margin:0;color:var(--muted);font-size:15px;position:relative}
+.dk-banner .dk-btn{position:relative}
+.dk-form-wrap{margin-top:56px;display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
+.dk-form-head h2{font-size:clamp(28px,3.4vw,40px);margin:14px 0 12px;font-weight:500}
+.dk-contact-lines{margin-top:22px;font-size:14px;color:var(--muted)}
+.dk-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dk-form label{display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:600;color:#cfc8ba}
+.dk-form input,.dk-form select,.dk-form textarea{background:#0d0d10;border:1px solid var(--line2);border-radius:12px;padding:13px 14px;color:var(--ivory);font-size:14px;font-family:inherit;width:100%;box-sizing:border-box}
+.dk-form input:focus,.dk-form select:focus,.dk-form textarea:focus{outline:none;border-color:var(--gold)}
+.dk-form select option{background:#0d0d10}
+.dk-full{grid-column:1/-1}
+.dk-err{grid-column:1/-1;color:#e8a49a;font-size:13px;margin:0}
+.dk-ok{border:1px solid rgba(216,185,138,.5);border-radius:16px;padding:28px;background:rgba(216,185,138,.07)}
+.dk-ok strong{font-size:18px}
+.dk-ok p{color:var(--muted);line-height:1.6}
+.dk-ok-detail{color:var(--gold) !important;font-family:var(--font-mono),monospace;font-size:13px}
 /* footer */
-.fx-footer{max-width:1180px;margin:0 auto;padding:36px 28px 48px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.fx-footer p{margin:0;color:var(--muted);font-size:14px}
-.fx-rights{margin-left:auto!important;font-size:12px!important}
-/* modal */
-.fx-modal{position:fixed;inset:0;z-index:100;background:rgba(20,18,15,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
-.fx-modal-box{width:min(1180px,100%);height:min(88vh,900px);background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.fx-modal-box.mobile{width:420px}
-.fx-modal-bar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);background:#fbf9f5;flex-wrap:wrap}
-.fx-modal-bar strong{font-size:14px}
-.fx-modal-open{font-size:13px;font-weight:700;color:var(--accent)}
-.fx-close{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:50%;width:34px;height:34px;font-size:20px;line-height:1}
-.fx-modal iframe{flex:1;border:0;width:100%}
-@media (max-width:900px){
-  .fx-links{display:none}
-  .fx-burger{display:block}
-  .fx-mmenu{display:flex}
-  .fx-cta{display:none}
-  .fx-hero{padding-top:56px}
-  .fx-hero-strip{grid-template-columns:repeat(3,1fr)}
-  .fx-showcase{grid-template-columns:1fr}
-  .fx-proj-list{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}
-  .fx-proj-list>button{min-width:220px}
-  .fx-hint{display:none}
-  .fx-grid4,.fx-steps{grid-template-columns:repeat(2,1fr)}
-  .fx-plans{grid-template-columns:1fr}
-  .fx-contact-inner{grid-template-columns:1fr}
-  .fx-stats div{min-width:45%}
+.dk-footer{border-top:1px solid var(--line2);padding:56px clamp(20px,4vw,56px) 40px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.dk-footer-tag{color:var(--muted);font-size:14px;margin:0}
+.dk-footer-nav{display:flex;gap:28px;font-size:14px}
+.dk-footer-nav a{color:#cfc8ba}
+.dk-footer-nav a:hover{color:var(--gold)}
+.dk-social{display:flex;gap:14px;align-items:center}
+.dk-social a{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;color:#cfc8ba;transition:border-color .2s,color .2s}
+.dk-social a:hover{border-color:var(--gold);color:var(--gold)}
+.dk-rights{color:var(--muted);font-size:12px;margin:0}
+/* modals */
+.dk-modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
+.dk-modal-box{width:min(1100px,100%);max-height:92vh;display:flex;flex-direction:column;background:#0d0d10;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.dk-modal-head{display:flex;align-items:center;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.dk-modal-head>div:first-child{display:flex;flex-direction:column;gap:2px;margin-right:auto}
+.dk-modal-head strong{font-size:16px;text-transform:uppercase;letter-spacing:.04em}
+.dk-modal-head span{font-size:12px;color:var(--muted)}
+.dk-modal-visit{padding:10px 18px;font-size:13px}
+.dk-modal-x{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--ivory);font-size:15px}
+.dk-modal-x:hover{border-color:var(--gold);color:var(--gold)}
+.dk-modal-frame{flex:1;min-height:0;background:#000}
+.dk-modal-frame iframe{width:100%;height:100%;min-height:62vh;border:0;display:block;background:#fff}
+.dk-modal-frame.mobile iframe{max-width:400px;margin:0 auto;display:block;border-left:1px solid var(--line2);border-right:1px solid var(--line2)}
+.dk-reel-box{width:min(1000px,100%)}
+.dk-reel-track{display:flex;gap:16px;padding:22px;overflow-x:auto;animation:dkreel 36s linear infinite}
+.dk-reel-track:hover{animation-play-state:paused}
+@keyframes dkreel{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.dk-reel-frame{flex:0 0 300px;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#000;padding:0;text-align:left;transition:border-color .2s}
+.dk-reel-frame:hover{border-color:var(--gold)}
+.dk-reel-frame img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.dk-reel-frame span{display:block;padding:12px 14px;font-size:13px;font-weight:700;color:var(--ivory);background:#0d0d10}
+@media (max-width: 960px){
+  .dk-links{display:none}
+  .dk-burger{display:block}
+  .dk-mmenu{display:flex}
+  .dk-grid{grid-template-columns:repeat(2,1fr)}
+  .dk-grid4,.dk-steps,.dk-plans{grid-template-columns:repeat(2,1fr)}
+  .dk-form-wrap{grid-template-columns:1fr}
+  .dk-hero-card{position:static;margin:-70px clamp(20px,4vw,56px) 0;align-self:flex-start}
+  .dk-hero{flex-direction:column;align-items:flex-start;justify-content:center}
+  .dk-scroll{display:none}
 }
-@media (max-width:560px){
-  .fx-hero-strip{grid-template-columns:repeat(2,1fr)}
-  .fx-grid4,.fx-steps{grid-template-columns:1fr}
-  .fx-nav{padding:12px 16px}
-  .fx-hero,.fx-sec,.fx-work{padding-left:16px;padding-right:16px}
-  .fx-rights{margin-left:0!important}
+@media (max-width: 620px){
+  .dk-grid,.dk-grid4,.dk-steps,.dk-plans{grid-template-columns:1fr}
+  .dk-form{grid-template-columns:1fr}
+  .dk-hero-inner{padding-top:120px}
+  .dk-hero h1{font-size:42px}
+  .dk-talk{display:none}
+  .dk-lang{display:none}
+  .dk-work-arrows{display:none}
+  .dk-feature-info{padding:20px}
+  .dk-modal-frame iframe{min-height:56vh}
 }
 `;
