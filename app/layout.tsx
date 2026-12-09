@@ -33,7 +33,7 @@ const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700
 export const metadata: Metadata = {
   title: "Atlas Studio — Websites that carry weight",
   description:
-    "Atlas Studio is a high-end web design studio in Fès, Morocco. Eleven live demo websites — restaurants, shops, cafés, riads and more — in English, French and Arabic.",
+    "Atlas Studio is a high-end web design studio in Fès, Morocco. Six live demo websites — café, restaurant, hotel, real estate, juice bar and fast food — in English, French and Arabic.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
