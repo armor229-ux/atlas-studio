@@ -59,7 +59,7 @@ export const CSS = `
 /* Dark overlay: strong only where the text sits (left), fading out over the
    photo so the villa stays clearly visible. The old overlay (.96/.84 up to
    34%) hid the left half of the photo. */
-.dk-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.9) 26%,rgba(5,5,5,.45) 40%,rgba(5,5,5,.12) 55%,rgba(5,5,5,.04) 70%,rgba(5,5,5,0) 85%),linear-gradient(0deg,rgba(5,5,5,.35) 0%,rgba(5,5,5,0) 22%),linear-gradient(180deg,rgba(5,5,5,.35) 0%,rgba(5,5,5,0) 24%)}
+.dk-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.9) 26%,rgba(5,5,5,.45) 40%,rgba(5,5,5,.12) 55%,rgba(5,5,5,.04) 70%,rgba(5,5,5,0) 85%),linear-gradient(0deg,rgba(5,5,5,.35) 0%,rgba(5,5,5,0) 22%),linear-gradient(180deg,rgba(5,5,5,.25) 0%,rgba(5,5,5,0) 24%)}
 .dk-hero-glow{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(216,185,138,.16),transparent 65%);top:8%;right:-6%;pointer-events:none;transition:transform .5s ease-out}
 .dk-hero-arc{position:absolute;top:-40px;right:-60px;width:640px;height:420px;pointer-events:none;opacity:.55}
 /* Text block at the TOP of the hero like the reference (eyebrow ~26% down
@@ -218,7 +218,7 @@ export const CSS = `
 /* Broad warm halo filling the banner's left third, like the FIRST
    reference: the reference banner glows warm gold around the arc, not
    just along the thin line. */
-.dk-banner-glow{position:absolute;left:-140px;top:-90px;width:620px;height:380px;background:radial-gradient(ellipse at 40% 50%,rgba(216,185,138,.26),rgba(216,185,138,.11) 40%,rgba(216,185,138,.035) 65%,transparent 80%);pointer-events:none}
+.dk-banner-glow{position:absolute;left:-140px;top:-90px;width:620px;height:380px;background:radial-gradient(ellipse at 40% 50%,rgba(216,185,138,.38),rgba(216,185,138,.16) 40%,rgba(216,185,138,.05) 65%,transparent 80%);pointer-events:none}
 .dk-banner h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 10px;font-weight:500;position:relative}
 .dk-banner p{margin:0;color:var(--muted);font-size:15px;position:relative}
 .dk-banner .dk-btn{position:relative}
