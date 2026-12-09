@@ -31,9 +31,8 @@ const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], 
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Atlas Studio — Websites that carry weight",
-  description:
-    "Atlas Studio is a high-end web design studio in Fès, Morocco. Six live demo websites — café, restaurant, hotel, real estate, juice bar and fast food — in English, French and Arabic.",
+  title: "ATLAS STUDIO — Digital experiences, built with intent",
+  themeColor: "#111827",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
