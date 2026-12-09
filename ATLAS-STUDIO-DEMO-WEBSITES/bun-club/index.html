@@ -1,1 +1,336 @@
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{margin:0;background:#fff0e7;color:#38231e;font-family:Arial}header{padding:23px 7%;display:flex;justify-content:space-between;font-size:10px;letter-spacing:2px}.hero{padding:10vh 8%;min-height:78vh;background:linear-gradient(120deg,#fff0e7 55%,#e47a55 55%)}.tag{font-size:10px;letter-spacing:2px}.hero h1{font-size:clamp(60px,11vw,125px);font-weight:950;line-height:.8;letter-spacing:-7px;margin:28px 0}.hero p{font-size:14px;line-height:1.8;max-width:390px}.btn{display:inline-block;background:#38231e;color:white;padding:15px 23px;margin-top:20px;font-size:10px;letter-spacing:2px}.burger{font-size:52px;margin-top:28px}.foot{padding:26px 8%;background:#38231e;color:#fff0e7;font-size:10px;letter-spacing:2px}</style></head><body><header><b>BUN CLUB</b><span>BURGERS · SIDES · SHAKES</span><span>ORDER ONLINE ↗</span></header><section class="hero"><div class="tag">BIG FLAVOUR. NO BORING BITES.</div><h1>GOOD<br>FOOD.<br>GOOD<br>MOOD.</h1><p>Freshly made burgers, crispy sides and shakes worth coming back for. Your next favourite bite is here.</p><a class="btn" href="#menu">ORDER YOUR FAVOURITE ↗</a><div class="burger">🍔 &nbsp; 🍟</div></section><div class="foot" id="menu">BURGERS · FRIES · SHAKES · MADE FRESH</div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUN CLUB — The Original Burger | Fast Food in Fès, Morocco</title>
+<meta name="description" content="BUN CLUB — The Original Burger. Savory & delicious burgers, tacos, pizza, sandwiches, sides & drinks in Fès, Morocco. Order now, delivery in 30 minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ HEADER / NAV ============ -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a href="#top" class="logo" aria-label="BUN CLUB home">BUN<span>CLUB</span></a>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#menu">Menu</a>
+      <a href="#combos">Combos</a>
+      <a href="#deals">Deals</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Visit Us</a>
+      <button class="btn btn-orange nav-cta" type="button" data-scroll-to="#menu">Order Now</button>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" type="button" id="cartBtn" aria-label="Open your order">
+        🛒 <span class="cart-label">My Order</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="hamburger" type="button" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <p class="hero-eyebrow">★ The Original Burger — Fès, Morocco</p>
+      <h1><span class="h1-line">THE ORIGINAL</span><span class="h1-line">BURGER</span><span class="h1-line h1-orange">SAVORY &amp;</span><span class="h1-line h1-yellow">DELICIOUS</span></h1>
+      <p class="hero-sub">Flame-grilled beef, melted cheese, fresh buns baked every morning. Burgers, tacos, pizza &amp; sandwiches — hot, fast and made to order.</p>
+      <div class="hero-cta">
+        <button class="btn btn-orange btn-lg" type="button" data-scroll-to="#menu">Order Now →</button>
+        <a class="btn btn-ghost btn-lg" href="#menu">See the Menu</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>30 min</strong><span>Delivery</span></div>
+        <div><strong>4.9 ★</strong><span>1,200+ reviews</span></div>
+        <div><strong>15 MAD</strong><span>Delivery · Free over 150</span></div>
+      </div>
+    </div>
+    <div class="hero-media reveal">
+      <div class="hero-badge">🔥 100% HALAL · FRESH DAILY</div>
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1600&q=80" alt="The Original Burger at BUN CLUB — juicy beef burger with melted cheese" fetchpriority="high">
+      <div class="hero-price-tag"><span>From only</span><strong>28 MAD</strong></div>
+    </div>
+  </div>
+  <div class="hero-strip">BURGERS • TACOS • PIZZA • SANDWICHES • FRIES • MILKSHAKES • BUN CLUB •</div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="section menu-section" id="menu">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">Our Menu</p>
+      <h2>EAT BIG. <span>PAY SMALL.</span></h2>
+      <p class="section-sub">Everything is made fresh to order. Pick a category, add what you love, and check out in one minute.</p>
+    </div>
+
+    <div class="tabs reveal" role="tablist" aria-label="Menu categories">
+      <button class="tab active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="tab" type="button" data-filter="burgers" role="tab" aria-selected="false">🍔 Burgers</button>
+      <button class="tab" type="button" data-filter="tacos" role="tab" aria-selected="false">🌮 Tacos</button>
+      <button class="tab" type="button" data-filter="pizza" role="tab" aria-selected="false">🍕 Pizza</button>
+      <button class="tab" type="button" data-filter="sandwiches" role="tab" aria-selected="false">🥪 Sandwiches</button>
+      <button class="tab" type="button" data-filter="sides" role="tab" aria-selected="false">🍟 Sides &amp; Drinks</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+      <!-- BURGERS -->
+      <article class="menu-card reveal" data-category="burgers">
+        <div class="menu-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&q=80" alt="Classic Burger" loading="lazy"><span class="tag tag-best">BEST SELLER</span></div>
+        <div class="menu-body"><h3>Classic Burger</h3><p>Flame-grilled beef, cheddar, lettuce, tomato, house sauce, toasted bun.</p>
+        <div class="menu-foot"><span class="price">35 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="classic-burger" data-name="Classic Burger" data-price="35">Add +</button></div></div>
+      </article>
+      <article class="menu-card reveal" data-category="burgers">
+        <div class="menu-img"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=1200&q=80" alt="Double Cheese Burger" loading="lazy"><span class="tag">DOUBLE</span></div>
+        <div class="menu-body"><h3>Double Cheese Burger</h3><p>Two beef patties, double cheddar, pickles, onions, smoky mayo.</p>
+        <div class="menu-foot"><span class="price">48 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="double-cheese" data-name="Double Cheese Burger" data-price="48">Add +</button></div></div>
+      </article>
+      <article class="menu-card reveal" data-category="burgers">
+        <div class="menu-img"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=1200&q=80" alt="Chicken Burger" loading="lazy"></div>
+        <div class="menu-body"><h3>Chicken Burger</h3><p>Crispy fried chicken, coleslaw, honey mustard, soft potato bun.</p>
+        <div class="menu-foot"><span class="price">38 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="chicken-burger" data-name="Chicken Burger" data-price="38">Add +</button></div></div>
+      </article>
+      <article class="menu-card reveal" data-category="burgers">
+        <div class="menu-img"><img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=1200&q=80" alt="Smoky BBQ Burger with fries" loading="lazy"><span class="tag tag-hot">🔥 SPICY</span></div>
+        <div class="menu-body"><h3>Smoky BBQ Burger</h3><p>Beef patty, BBQ sauce, crispy onions, jalapeños, melted cheese.</p>
+        <div class="menu-foot"><span class="price">52 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="bbq-burger" data-name="Smoky BBQ Burger" data-price="52">Add +</button></div></div>
+      </article>
+      <!-- TACOS -->
+      <article class="menu-card reveal" data-category="tacos">
+        <div class="menu-img"><img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=1200&q=80" alt="Beef Tacos" loading="lazy"></div>
+        <div class="menu-body"><h3>Beef Tacos</h3><p>Seasoned minced beef, cheese sauce, fries inside, algérienne sauce.</p>
+        <div class="menu-foot"><span class="price">32 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="beef-tacos" data-name="Beef Tacos" data-price="32">Add +</button></div></div>
+      </article>
+      <article class="menu-card reveal" data-category="tacos">
+        <div class="menu-img"><img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=1200&q=80" alt="Chicken Tacos" loading="lazy"></div>
+        <div class="menu-body"><h3>Chicken Tacos</h3><p>Grilled chicken, cheese sauce, fries, fresh salad, your choice of sauce.</p>
+        <div class="menu-foot"><span class="price">30 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="chicken-tacos" data-name="Chicken Tacos" data-price="30">Add +</button></div></div>
+      </article>
+      <!-- PIZZA -->
+      <article class="menu-card reveal" data-category="pizza">
+        <div class="menu-img"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&q=80" alt="Margherita Pizza" loading="lazy"></div>
+        <div class="menu-body"><h3>Margherita Pizza</h3><p>Tomato sauce, fresh mozzarella, basil, olive oil, wood-fired crust.</p>
+        <div class="menu-foot"><span class="price">45 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="margherita" data-name="Margherita Pizza" data-price="45">Add +</button></div></div>
+      </article>
+      <article class="menu-card reveal" data-category="pizza">
+        <div class="menu-img"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&q=80" alt="Pepperoni Pizza" loading="lazy"><span class="tag">MOST LOVED</span></div>
+        <div class="menu-body"><h3>Pepperoni Pizza</h3><p>Double pepperoni, mozzarella, tomato sauce, oregano, crispy edges.</p>
+        <div class="menu-foot"><span class="price">55 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="pepperoni" data-name="Pepperoni Pizza" data-price="55">Add +</button></div></div>
+      </article>
+      <!-- SANDWICHES -->
+      <article class="menu-card reveal" data-category="sandwiches">
+        <div class="menu-img"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=1200&q=80" alt="Club Sandwich" loading="lazy"></div>
+        <div class="menu-body"><h3>Club Sandwich</h3><p>Grilled chicken, egg, cheese, tomato, mayo on toasted bread, fries on the side.</p>
+        <div class="menu-foot"><span class="price">28 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="club-sandwich" data-name="Club Sandwich" data-price="28">Add +</button></div></div>
+      </article>
+      <article class="menu-card reveal" data-category="sandwiches">
+        <div class="menu-img"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=1200&q=80" alt="Grilled Chicken Sandwich" loading="lazy"></div>
+        <div class="menu-body"><h3>Grilled Chicken Sandwich</h3><p>Marinated grilled chicken, avocado cream, salad, whole-grain bread.</p>
+        <div class="menu-foot"><span class="price">34 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="grilled-chicken-sandwich" data-name="Grilled Chicken Sandwich" data-price="34">Add +</button></div></div>
+      </article>
+      <!-- SIDES & DRINKS -->
+      <article class="menu-card reveal" data-category="sides">
+        <div class="menu-img"><img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=1200&q=80" alt="French Fries" loading="lazy"></div>
+        <div class="menu-body"><h3>French Fries</h3><p>Golden, crispy, lightly salted. Add cheese sauce for +5 MAD at checkout note.</p>
+        <div class="menu-foot"><span class="price">15 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="fries" data-name="French Fries" data-price="15">Add +</button></div></div>
+      </article>
+      <article class="menu-card reveal" data-category="sides">
+        <div class="menu-img"><img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=1200&q=80" alt="Chicken Wings" loading="lazy"><span class="tag tag-hot">🔥 SPICY</span></div>
+        <div class="menu-body"><h3>Chicken Wings (6 pcs)</h3><p>Crispy wings tossed in BBQ or spicy sauce, with ranch dip.</p>
+        <div class="menu-foot"><span class="price">40 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="wings" data-name="Chicken Wings (6 pcs)" data-price="40">Add +</button></div></div>
+      </article>
+      <article class="menu-card reveal" data-category="sides">
+        <div class="menu-img"><img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=1200&q=80" alt="Milkshake" loading="lazy"></div>
+        <div class="menu-body"><h3>Milkshake</h3><p>Thick vanilla, chocolate or strawberry milkshake, whipped cream on top.</p>
+        <div class="menu-foot"><span class="price">22 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="milkshake" data-name="Milkshake" data-price="22">Add +</button></div></div>
+      </article>
+      <article class="menu-card reveal" data-category="sides">
+        <div class="menu-img"><img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=1200&q=80" alt="Soft Drink" loading="lazy"></div>
+        <div class="menu-body"><h3>Soft Drink</h3><p>Chilled soft drink — Coca-Cola, Fanta, Sprite or water (33 cl).</p>
+        <div class="menu-foot"><span class="price">10 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="soft-drink" data-name="Soft Drink" data-price="10">Add +</button></div></div>
+      </article>
+    </div>
+    <p class="menu-note reveal">All prices in Moroccan Dirham (MAD), taxes included. 100% halal. Ask in-store about allergens.</p>
+  </div>
+</section>
+
+<!-- ============ COMBOS / DEALS ============ -->
+<section class="section combos-section" id="combos">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">Combos &amp; Deals</p>
+      <h2 id="deals">DEALS THAT <span>HIT DIFFERENT.</span></h2>
+      <p class="section-sub">Bundle up and save — every combo comes with fries and a soft drink.</p>
+    </div>
+    <div class="combos-grid">
+      <article class="combo-card reveal">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&q=80" alt="Solo Lunch Deal — burger, fries and drink" loading="lazy">
+        <div class="combo-body"><span class="combo-tag">SOLO · SAVE 13 MAD</span><h3>Solo Lunch Deal</h3><p>Classic Burger + Fries + Soft Drink. The perfect lunch, every day 12h–15h.</p>
+        <div class="combo-foot"><span class="price">49 MAD <s>62 MAD</s></span><button class="btn btn-orange add-btn" type="button" data-id="deal-solo" data-name="Solo Lunch Deal" data-price="49">Add Combo +</button></div></div>
+      </article>
+      <article class="combo-card combo-featured reveal">
+        <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=1200&q=80" alt="Duo Burger Combo — two burgers, fries and drinks" loading="lazy">
+        <div class="combo-body"><span class="combo-tag">MOST POPULAR · SAVE 21 MAD</span><h3>Duo Burger Combo</h3><p>2 × Double Cheese Burgers + Large Fries + 2 Soft Drinks. Made for two.</p>
+        <div class="combo-foot"><span class="price">99 MAD <s>120 MAD</s></span><button class="btn btn-yellow add-btn" type="button" data-id="deal-duo" data-name="Duo Burger Combo" data-price="99">Add Combo +</button></div></div>
+      </article>
+      <article class="combo-card reveal">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&q=80" alt="Family Feast — pizza, burgers, wings and drinks" loading="lazy">
+        <div class="combo-body"><span class="combo-tag">FAMILY · SAVE 36 MAD</span><h3>Family Feast</h3><p>Pepperoni Pizza + 2 Chicken Burgers + Wings + Large Fries + 4 Drinks.</p>
+        <div class="combo-foot"><span class="price">149 MAD <s>185 MAD</s></span><button class="btn btn-orange add-btn" type="button" data-id="deal-family" data-name="Family Feast" data-price="149">Add Combo +</button></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section gallery-section" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">Fresh From The Grill</p>
+      <h2>TASTE IT <span>WITH YOUR EYES.</span></h2>
+    </div>
+    <div class="gallery-grid">
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&q=80" alt="Signature burger" loading="lazy"><figcaption>Signature Burger</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=1200&q=80" alt="Cheesy burger" loading="lazy"><figcaption>Double Cheese</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=1200&q=80" alt="Burger and fries meal" loading="lazy"><figcaption>Burger &amp; Fries</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&q=80" alt="Pizza slice" loading="lazy"><figcaption>Fresh Pizza</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=1200&q=80" alt="Loaded meal" loading="lazy"><figcaption>Loaded Meal</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=1200&q=80" alt="Milkshake" loading="lazy"><figcaption>Milkshakes</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section testimonials-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">What Fès Says</p>
+      <h2>LOVED BY <span>THE CITY.</span></h2>
+    </div>
+    <div class="testi-grid">
+      <blockquote class="testi-card reveal"><div class="stars">★★★★★</div><p>“The Double Cheese is honestly the best burger in Fès. Hot, juicy, and it arrived in 25 minutes.”</p><footer><strong>Youssef A.</strong><span>— Agdal, Fès</span></footer></blockquote>
+      <blockquote class="testi-card reveal"><div class="stars">★★★★★</div><p>“Family Feast every Friday now. The kids fight over the wings and the pizza is always fresh.”</p><footer><strong>Salma B.</strong><span>— Centre-ville, Fès</span></footer></blockquote>
+      <blockquote class="testi-card reveal"><div class="stars">★★★★★</div><p>“Ordered the Solo Lunch Deal at work three times this week. Fast, cheap, and seriously tasty.”</p><footer><strong>Omar K.</strong><span>— Saïss, Fès</span></footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOURS & LOCATION ============ -->
+<section class="section visit-section" id="visit">
+  <div class="container visit-grid">
+    <div class="reveal">
+      <p class="kicker">Hours &amp; Location</p>
+      <h2>COME HUNGRY.<br><span>LEAVE HAPPY.</span></h2>
+      <ul class="visit-list">
+        <li><strong>📍 Address</strong><span>12 Avenue Hassan II, Centre-ville, Fès 30000, Morocco</span></li>
+        <li><strong>🕐 Hours</strong><span>Mon – Sun · 11:00 – 23:00<br>Kitchen closes 22:30 · Delivery until 22:00</span></li>
+        <li><strong>📞 Phone</strong><span><a href="tel:+212535000000">+212 5 35 00 00 00</a> — call to order</span></li>
+        <li><strong>🚚 Delivery</strong><span>15 MAD · Free over 150 MAD · Fès &amp; surroundings</span></li>
+      </ul>
+      <button class="btn btn-orange btn-lg" type="button" data-scroll-to="#menu">Order for Delivery →</button>
+    </div>
+    <div class="visit-map reveal">
+      <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=1200&q=80" alt="BUN CLUB restaurant in Fès" loading="lazy">
+      <div class="visit-map-card"><strong>BUN CLUB — Fès</strong><span>Open now · 11:00 – 23:00</span><a class="btn btn-yellow btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=F%C3%A8s+Morocco" target="_blank" rel="noopener">Get Directions →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="#top" class="logo">BUN<span>CLUB</span></a>
+      <p>The Original Burger — savory &amp; delicious, in the heart of Fès. 100% halal, fresh daily.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href="#menu">Menu</a><a href="#combos">Combos</a><a href="#deals">Deals</a><a href="#gallery">Gallery</a><a href="#visit">Visit Us</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>12 Avenue Hassan II, Fès 30000<br><a href="tel:+212535000000">+212 5 35 00 00 00</a><br><a href="mailto:hello@bunclub.ma">hello@bunclub.ma</a><br>Open daily 11:00 – 23:00</p>
+    </div>
+    <div>
+      <h4>Follow Us</h4>
+      <p>New deals every week.</p>
+      <div class="socials">
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">TikTok</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 BUN CLUB — Fès, Morocco. All rights reserved. Prices in MAD, taxes included.</div>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="overlay" id="overlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Your order" aria-hidden="true">
+  <div class="cart-head">
+    <h3>Your Order 🛒</h3>
+    <button class="close-btn" type="button" id="closeCart" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <p class="cart-empty" id="cartEmpty">Your order is empty.<br>Add something tasty from the menu 👆</p>
+    <ul class="cart-items" id="cartItems"></ul>
+  </div>
+  <div class="cart-foot" id="cartFoot" hidden>
+    <div class="totals">
+      <div><span>Subtotal</span><strong id="subtotalEl">0 MAD</strong></div>
+      <div><span>Delivery</span><strong id="deliveryEl">15 MAD</strong></div>
+      <div class="free-delivery-note" id="freeNote"></div>
+      <div class="total-row"><span>Total</span><strong id="totalEl">0 MAD</strong></div>
+    </div>
+    <button class="btn btn-orange btn-lg btn-block" type="button" id="checkoutBtn">Checkout →</button>
+    <button class="btn btn-ghost btn-block" type="button" id="clearCartBtn">Clear Order</button>
+  </div>
+</aside>
+
+<!-- ============ CHECKOUT MODAL ============ -->
+<div class="modal" id="checkoutModal" aria-hidden="true" role="dialog" aria-labelledby="checkoutTitle">
+  <div class="modal-card">
+    <button class="close-btn modal-close" type="button" id="closeModal" aria-label="Close checkout">✕</button>
+    <div id="checkoutFormWrap">
+      <h3 id="checkoutTitle">Checkout</h3>
+      <p class="modal-sub">Delivery in about 30 minutes. Pay cash on delivery or by card.</p>
+      <p class="order-summary-line">Order total: <strong id="checkoutTotal">0 MAD</strong></p>
+      <form id="checkoutForm" novalidate>
+        <label>Full name *<input type="text" id="custName" placeholder="e.g. Mohamed Gaouzi" autocomplete="name"></label>
+        <p class="field-error" id="errName"></p>
+        <label>Phone *<input type="tel" id="custPhone" placeholder="e.g. 06 12 34 56 78" autocomplete="tel"></label>
+        <p class="field-error" id="errPhone"></p>
+        <label>Delivery address *<input type="text" id="custAddress" placeholder="Street, building, neighbourhood — Fès" autocomplete="street-address"></label>
+        <p class="field-error" id="errAddress"></p>
+        <label>Payment method *
+          <select id="custPayment">
+            <option value="cash">Cash on delivery</option>
+            <option value="card">Card on delivery</option>
+          </select>
+        </label>
+        <label>Notes (optional)<input type="text" id="custNotes" placeholder="No onions, extra sauce…"></label>
+        <button class="btn btn-orange btn-lg btn-block" type="submit">Confirm Order →</button>
+      </form>
+    </div>
+    <div id="checkoutSuccess" hidden>
+      <div class="success-check">✓</div>
+      <h3>Order confirmed!</h3>
+      <p>Thank you, <strong id="successName"></strong>. Your order <strong id="orderNumber"></strong> is on its way — about 30 minutes.</p>
+      <p class="success-detail" id="successDetail"></p>
+      <button class="btn btn-orange btn-lg btn-block" type="button" id="successDone">Back to Menu</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
