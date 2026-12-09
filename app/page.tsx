@@ -1,12 +1,11 @@
-// Atlas Studio home — FLAGSHIP:
-// minimalist, clean, organised, premium. One dark 3D hero (Atlas mark,
-// drag to turn, Gold/Ivory/Midnight finishes) → facts → how it works →
-// the Zina flagship shop in 3D with real product photos → all 11 demos
-// as photo-led flagship cards → plans → footer → basket drawer + toast.
-// The basket is wired to the REAL order system: "Place the order" posts
-// one /api/bookings line per basket item (demo zina, server-computed
-// prices, free delivery over 300 MAD). EN/FR/AR with RTL are kept
-// throughout; the global Navbar/Footer stay hidden on this page.
+// Atlas Studio home — ATLAS / MONOLITH, built from zero (2026-12-09).
+// The old flagship (.pv) and "Ink & Brass" (.aw) designs are deleted.
+// Full-screen hero with the 3D monolith → marquee → selected work
+// (editorial index, large desktop + mobile previews, live demo links)
+// → studio intro → services → process → Zina live shop → plans ledger
+// → CTA → footer. Basket wired to the REAL order system: "Place the
+// order" posts one /api/bookings line per basket item (demo zina,
+// server-computed prices, free delivery over 300 MAD). EN/FR/AR kept.
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -32,8 +31,7 @@ interface CartLine {
 
 const money = (n: number) => `${n.toLocaleString("en-US")} MAD`;
 
-/** Lowest real price in a demo, from its own menu/rooms/listings data.
-    Nothing invented: every demo has priced items in lib/demos.ts. */
+/** Lowest real price in a demo, from its own menu/rooms/listings data. */
 function priceFrom(demo: Demo): number | null {
   const prices = (demo.sections ?? [])
     .flatMap((s) => s.items)
@@ -48,6 +46,26 @@ const HOW_STEPS = [
   { t: "how.3t", d: "how.3d" },
   { t: "how.4t", d: "how.4d" },
 ] as const;
+
+const SERVICES = [
+  { t: "services.1t", d: "services.1d" },
+  { t: "services.2t", d: "services.2d" },
+  { t: "services.3t", d: "services.3d" },
+  { t: "services.4t", d: "services.4d" },
+  { t: "nx.svc.5t", d: "nx.svc.5d" },
+  { t: "nx.svc.6t", d: "nx.svc.6d" },
+] as const;
+
+function Wordmark() {
+  return (
+    <span className="nx-mark" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+        <path d="M3 34 L13 10 L19 24 L25 6 L37 34 H30.5 L25 18 L19 34 H16.5 L13 22 L9.5 34 Z" fill="currentColor" />
+        <circle cx="25" cy="5" r="2.6" fill="#e4572e" />
+      </svg>
+    </span>
+  );
+}
 
 export default function HomePage() {
   const { lang, setLang, tr } = useLang();
@@ -71,17 +89,15 @@ export default function HomePage() {
 
   useEffect(() => setWebgl(hasWebGL()), []);
 
-  /* Award-level motion: reveal sections as they enter the viewport.
-     Respects prefers-reduced-motion via CSS. */
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll(".aw-reveal"));
+    const els = Array.from(document.querySelectorAll(".nx-reveal"));
     if (!("IntersectionObserver" in window)) {
       els.forEach((el) => el.classList.add("in"));
       return;
     }
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("in")),
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+      { threshold: 0.1, rootMargin: "0px 0px -6% 0px" },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -169,20 +185,24 @@ export default function HomePage() {
         : `Add ${money(FREE_OVER - subtotal)} ${tr("pv.shop.more")}`;
 
   return (
-    <div className="pv aw">
+    <div className="nx">
       {/* ======================= TOP BAR ======================= */}
-      <header className="topbar">
-        <span className="wordmark">
-          ATLAS <b>STUDIO</b>
-        </span>
-        <span className="preview-badge">{tr("fs.hero.badge")}</span>
-        <nav className="aw-nav" aria-label="Atlas Studio">
-          <a href="#demos">{tr("nav.demos")}</a>
-          <a href="#how">{tr("nav.how")}</a>
+      <header className="nx-top">
+        <a className="nx-wordmark" href="#top" aria-label="Atlas Studio — home">
+          <Wordmark />
+          <span className="nx-name">
+            <b>ATLAS<i>.</i></b>
+            <span>STUDIO</span>
+          </span>
+        </a>
+        <nav className="nx-nav" aria-label="Atlas Studio">
+          <a href="#work">{tr("nav.demos")}</a>
+          <a href="#studio">{tr("nx.studio.eyebrow")}</a>
+          <a href="#services">{tr("nx.services.eyebrow")}</a>
           <a href="#plans">{tr("nav.prices")}</a>
         </nav>
-        <span className="spacer" />
-        <div className="lang-switch" role="group" aria-label="Language">
+        <span className="nx-spacer" />
+        <div className="nx-lang" role="group" aria-label="Language">
           {LANGS.map((l) => (
             <button
               key={l.code}
@@ -195,58 +215,67 @@ export default function HomePage() {
           ))}
         </div>
         <button
-          className="bar-btn"
+          className="nx-topbtn"
           type="button"
           aria-pressed={simple}
-          aria-label={tr("pv.simple.label")}
+          aria-label={tr("nx.simple.label")}
           onClick={() => {
             const next = !simple;
             setSimple(next);
-            showToast(next ? tr("pv.simple.on") : tr("pv.simple.off"));
+            showToast(next ? tr("nx.simple.on") : tr("nx.simple.off"));
           }}
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M8 21h8M12 18v3" /></svg>
-          <span className="bar-label">{tr("pv.simple.label")}</span>
+          <span className="nx-topbtn-label">{tr("nx.simple.label")}</span>
         </button>
-        <button className="bar-btn" type="button" aria-label={tr("pv.basket.title")} onClick={() => setDrawerOpen(true)}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 7h15l-1.5 9h-12z" /><path d="M6 7L5 3H2" /><circle cx="9" cy="20" r="1.6" /><circle cx="18" cy="20" r="1.6" /></svg>
-          <span className="bar-label">{tr("pv.basket.title")}</span>{" "}
-          <span className="cart-count" key={totalQty}>{totalQty}</span>
+        <button className="nx-topbtn" type="button" aria-label={tr("pv.basket.title")} onClick={() => setDrawerOpen(true)}>
+          <span className="nx-topbtn-label">{tr("pv.basket.title")}</span>{" "}
+          <span className="nx-count" key={totalQty}>{totalQty}</span>
         </button>
+        <a className="nx-topbtn solid" href="#plans">{tr("nx.hero.ctaStart")}</a>
       </header>
 
       {/* ======================= HERO ======================= */}
-      <section className="hero" aria-label="Atlas Studio flagship hero">
-        <div className={`hero-stage${useFallback ? " fb" : ""}`}>
+      <section className="nx-hero" id="top" aria-label="Atlas Studio">
+        <div className="nx-hero-copy">
+          <p className="nx-eyebrow">{tr("nx.hero.eyebrow")}</p>
+          <h1>
+            <span className="nx-line"><span>{tr("nx.hero.l1")}</span></span>
+            <span className="nx-line"><span><em>{tr("nx.hero.l2")}</em></span></span>
+            <span className="nx-line"><span>{tr("nx.hero.l3")}</span></span>
+          </h1>
+          <p className="nx-lede">{tr("nx.hero.sub")}</p>
+          <div className="nx-hero-ctas">
+            <a className="nx-btn" href="#work">
+              {tr("nx.hero.ctaWork")} <span className="nx-arrow" aria-hidden="true">→</span>
+            </a>
+            <a className="nx-btn ghost" href="#plans">{tr("nx.hero.ctaStart")}</a>
+          </div>
+          <div className="nx-hero-meta">
+            <span>{tr("nx.hero.facts")}</span>
+            <span>{tr("nx.hero.scroll")} ↓</span>
+          </div>
+        </div>
+        <div className="nx-stage">
           {!useFallback ? (
-            <PreviewHero3D finish={finish} autoSpin={heroSpin} />
-          ) : null}
-          {useFallback ? (
-            <div className="fallback show">
-              <div className="orb">A</div>
+            <div className="nx-canvas">
+              <PreviewHero3D finish={finish} autoSpin={heroSpin} />
+            </div>
+          ) : (
+            <div className="nx-fallback">
+              <div className="nx-orb">A</div>
               <p>{tr("pv.hero.fallback")}</p>
             </div>
-          ) : null}
-          <div className="hero-copy">
-            <p className="kicker">{tr("fs.hero.kicker")}</p>
-            <h1>
-              {tr("aw.hero.l1")} <em>{tr("aw.hero.l2")}</em>
-            </h1>
-            <p>{tr("fs.hero.sub")}</p>
-            <div className="hero-ctas">
-              <a className="btn btn-gold" href="#demos">{tr("fs.hero.ctaDemos")}</a>
-              <a className="btn btn-ghost" href="#plans">{tr("fs.hero.ctaPlans")}</a>
-            </div>
-          </div>
+          )}
+          <span className="nx-stage-tag">3D — <b>{tr("nx.hero.drag")}</b></span>
           {!useFallback ? (
             <>
-              <div className="hero-controls">
-                <span className="ctl-label">{tr("pv.hero.finish")}</span>
-                <div className="swatch-row" role="group" aria-label={tr("pv.hero.finish")}>
+              <div className="nx-stage-ctl">
+                <span className="nx-ctl-label">{tr("nx.hero.finish")}</span>
+                <div className="nx-swatches" role="group" aria-label={tr("nx.hero.finish")}>
                   {(["gold", "ivory", "midnight"] as const).map((f) => (
                     <button
                       key={f}
-                      className="swatch"
+                      className="nx-swatch"
                       type="button"
                       aria-pressed={finish === f}
                       aria-label={f}
@@ -256,19 +285,15 @@ export default function HomePage() {
                   ))}
                 </div>
                 <button
-                  className="mini-btn"
+                  className="nx-mini"
                   type="button"
                   aria-pressed={heroSpin}
                   onClick={() => setHeroSpin((s) => !s)}
                 >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4" /><path d="M21 3v6h-6" /></svg>
                   {heroSpin ? tr("pv.hero.spinOn") : tr("pv.hero.spinOff")}
                 </button>
               </div>
-              <a className="aw-scroll" href="#manifesto">
-                {tr("aw.hero.scroll")} <span aria-hidden="true">↓</span>
-              </a>
-              <div className="drag-hint">
+              <div className="nx-drag">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 12H3m0 0 3-3M3 12l3 3M16 12h5m0 0-3-3m3 3-3 3" /></svg>
                 {tr("pv.hero.drag")}
               </div>
@@ -278,305 +303,358 @@ export default function HomePage() {
       </section>
 
       {/* Marquee — the eleven trades, one line, endless. */}
-      <div className="aw-marquee" aria-hidden="true">
-        <div className="aw-marquee-track">
-          <span>{tr("aw.marquee")} </span>
-          <span>{tr("aw.marquee")} </span>
+      <div className="nx-marquee" aria-hidden="true">
+        <div className="nx-marquee-track">
+          <span>{tr("nx.marquee")} <b>◆</b> </span>
+          <span>{tr("nx.marquee")} <b>◆</b> </span>
         </div>
       </div>
 
-      {/* Manifesto — one statement, editorial scale. */}
-      <section className="aw-manifesto" id="manifesto" aria-label={tr("aw.manifesto.eyebrow")}>
-        <p className="aw-eyebrow aw-reveal">{tr("aw.manifesto.eyebrow")}</p>
-        <h2 className="aw-reveal">
-          {tr("aw.manifesto.l1")} <em>{tr("aw.manifesto.l2")}</em> {tr("aw.manifesto.l3")}
-        </h2>
-      </section>
-
-      {/* ======================= FACTS ======================= */}
-      <div className="facts aw-reveal" aria-label="Atlas Studio facts">
-        <div className="fact"><span className="n">11</span><span className="t">{tr("pv.facts.1t")}</span></div>
-        <div className="fact"><span className="n">3</span><span className="t">{tr("pv.facts.2t")}</span></div>
-        <div className="fact"><span className="n">1,500 MAD</span><span className="t">{tr("pv.facts.3t")}</span></div>
-        <div className="fact"><span className="n">360°</span><span className="t">{tr("pv.facts.4t")}</span></div>
-      </div>
-
-      {/* ======================= HOW IT WORKS ======================= */}
-      <section className="section fs-how" id="how" aria-label={tr("fs.how.title")}>
-        <div className="section-head aw-reveal">
-          <p className="aw-eyebrow">{tr("aw.how.eyebrow")}</p>
-          <h2>{tr("fs.how.title")}</h2>
-        </div>
-        <ol className="fs-steps">
-          {HOW_STEPS.map((s, i) => (
-            <li key={s.t} className="aw-reveal">
-              <span className="fs-step-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{tr(s.t).replace(/^\d — /, "")}</h3>
-              <p>{tr(s.d)}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* ======================= SHOP ======================= */}
-      <section className="section" id="shop" aria-label="Zina 3D shop">
-        <div className="section-head aw-reveal">
-          <p className="aw-eyebrow">{tr("aw.shop.eyebrow")}</p>
-          <h2>{tr("pv.shop.title")}</h2>
-          <p>{tr("pv.shop.sub")}</p>
-        </div>
-
-        <div className="shop-grid">
-          <div className="viewer-card" ref={viewerRef}>
-            {!useFallback ? <ZinaShop3D productId={product.id} colourHex={colour.hex} /> : null}
-            {useFallback ? (
-              <div className="fallback show">
-                <div className="orb" style={{ background: colour.css }}>
-                  {tr(product.nameKey).charAt(0)}
-                </div>
-                <div className="fname">{tr(product.nameKey)}</div>
-                <p>{tr("pv.shop.simpleNote")}</p>
-              </div>
-            ) : null}
-            {!useFallback ? (
-              <span className="viewer-hint">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 12H3m0 0 3-3M3 12l3 3M16 12h5m0 0-3-3m3 3-3 3" /></svg>
-                {tr("pv.shop.drag")}
-              </span>
-            ) : null}
-            <div className="viewer-price">
-              <span className="pname">{tr(product.nameKey)} — {tr(colour.nameKey)}</span>
-              <span className="pprice">{money(product.price)}</span>
-            </div>
+      {/* ======================= SELECTED WORK ======================= */}
+      <section className="nx-sec" id="work" aria-label={tr("nx.work.eyebrow")}>
+        <div className="nx-wrap">
+          <div className="nx-sec-head nx-reveal">
+            <p className="nx-eyebrow">{tr("nx.work.eyebrow")} — 01–11</p>
+            <h2>{tr("nx.work.title")}</h2>
+            <p>{tr("nx.work.sub")}</p>
           </div>
-
-          <div className="panel">
-            <p className="field-label">{tr("pv.shop.choose")}</p>
-            <div className="product-chips" role="group" aria-label={tr("pv.shop.choose")}>
-              {ZINA_PRODUCTS.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  className="chip"
-                  aria-pressed={p.id === product.id}
-                  onClick={() => selectProduct(p.id)}
-                >
-                  {tr(p.nameKey)}
-                </button>
-              ))}
-            </div>
-
-            <h3>{tr(product.nameKey)}</h3>
-            <p className="pdesc">{tr(product.descKey)}</p>
-            <div className="price-line">
-              <span className="price-big">{money(product.price)}</span>
-              <span className="price-note">{tr("pv.shop.cash")}</span>
-            </div>
-
-            <p className="field-label">{tr("pv.shop.colour")}</p>
-            <div className="colour-row" role="group" aria-label={tr("pv.shop.colour")}>
-              {product.colours.map((c, i) => (
-                <button
-                  key={c.key}
-                  type="button"
-                  className="swatch"
-                  style={{
-                    background: c.css,
-                    borderColor: i === colourIdx ? "var(--gold)" : "var(--line)",
-                    boxShadow: i === colourIdx ? "0 0 0 3px rgba(169,126,31,.4)" : undefined,
-                  }}
-                  aria-pressed={i === colourIdx}
-                  aria-label={tr(c.nameKey)}
-                  onClick={() => selectColour(i)}
-                />
-              ))}
-            </div>
-            <p className="colour-name">
-              {tr("pv.shop.selected")} <span>{tr(colour.nameKey)}</span>
-            </p>
-
-            <div className="buy-row">
-              <div className="qty" aria-label={tr("demo.qty")}>
-                <button type="button" aria-label="One less" onClick={() => setQty((q) => Math.max(1, q - 1))}>−</button>
-                <output>{qty}</output>
-                <button type="button" aria-label="One more" onClick={() => setQty((q) => Math.min(9, q + 1))}>+</button>
-              </div>
-              <button className={`add-btn${added ? " added" : ""}`} type="button" onClick={addToBasket}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 7h15l-1.5 9h-12z" /><path d="M6 7L5 3H2" /><circle cx="9" cy="20" r="1.6" /><circle cx="18" cy="20" r="1.6" /></svg>
-                <span>{added ? tr("pv.shop.added") : tr("pv.shop.add")}</span>
-              </button>
-            </div>
-
-            <div className="ship">
-              <p>{shipMsg}</p>
-              <div className="ship-bar"><div className="ship-fill" style={{ width: `${shipPct}%` }} /></div>
-              <small>{tr("pv.shop.address")}</small>
-            </div>
-          </div>
-        </div>
-
-        {/* Real photos of every Zina product — no icons, no generic shop
-            photo. Each card opens that product in the 3D viewer above. */}
-        <div className="fs-photo-grid" aria-label={tr("fs.shop.realPhotos")}>
-          {ZINA_PRODUCTS.map((p) => (
-            <button
-              key={p.id}
-              type="button"
-              className="fs-photo-card"
-              aria-pressed={p.id === product.id}
-              onClick={() => {
-                selectProduct(p.id);
-                viewerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-              }}
-            >
-              <span className="fs-photo-media">
-                <Image src={p.photo} alt={tr(p.nameKey)} width={600} height={600} />
-              </span>
-              <span className="mn">{tr(p.nameKey)}</span>
-              <span className="mp">{money(p.price)}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      {/* ======================= ALL 11 DEMOS ======================= */}
-      <section className="section" id="demos" aria-label={tr("fs.demos.title")} style={{ paddingTop: 0 }}>
-        <div className="section-head aw-reveal">
-          <p className="aw-eyebrow">{tr("aw.work.eyebrow")}</p>
-          <h2>{tr("fs.demos.title")}</h2>
-          <p>{tr("fs.demos.sub")}</p>
-        </div>
-        <div className="fs-demo-grid">
-          {DEMOS.map((d, di) => {
-            const from = priceFrom(d);
-            return (
-              <Link
-                key={d.slug}
-                href={`/demos/${d.slug}`}
-                className="fs-demo-card aw-reveal"
-                data-tilt
-                onPointerMove={(e) => {
-                  if (!window.matchMedia("(pointer: fine)").matches) return;
-                  const card = e.currentTarget;
-                  const r = card.getBoundingClientRect();
-                  const rx = ((e.clientY - r.top) / r.height - 0.5) * -6;
-                  const ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
-                  card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-                }}
-                onPointerLeave={(e) => {
-                  e.currentTarget.style.transform = "rotateX(0) rotateY(0)";
-                }}
-              >
-                <span className="fs-demo-media">
-                  <Image src={d.image} alt={`${d.name} — ${d.category}`} width={800} height={520} />
-                </span>
-                <span className="fs-demo-body">
-                  <span className="fs-demo-idx" aria-hidden="true">{String(di + 1).padStart(2, "0")}</span>
-                  <span className="fs-demo-cat">{d.category}</span>
-                  <span className="fs-demo-name">{d.name}</span>
-                  <span className="fs-demo-tag">{d.tagline}</span>
-                  <span className="fs-demo-foot">
+          <div>
+            {DEMOS.map((d, di) => {
+              const from = priceFrom(d);
+              return (
+                <Link key={d.slug} href={`/demos/${d.slug}`} className="nx-work-row nx-reveal">
+                  <span className="nx-work-head">
+                    <span className="nx-work-idx">{String(di + 1).padStart(2, "0")}</span>
+                    <span className="nx-work-name">{d.name}</span>
+                    <span className="nx-work-cat">{d.category}</span>
+                    <span className="nx-spacer" style={{ flex: 1 }} />
                     {from !== null ? (
-                      <span className="fs-demo-price">
-                        {tr("fs.demos.from")} <b>{money(from)}</b>
+                      <span className="nx-work-from">
+                        {tr("nx.work.from")} <b>{money(from)}</b>
                       </span>
-                    ) : (
-                      <span />
-                    )}
-                    <span className="fs-demo-open">
-                      {tr("fs.demos.open")} →
+                    ) : null}
+                    <span className="nx-work-arrow" aria-hidden="true">↗</span>
+                  </span>
+                  <span className="nx-work-tag">{d.tagline}</span>
+                  <span className="nx-work-media">
+                    <span className="nx-work-main">
+                      <Image src={d.image} alt={`${d.name} — ${d.category}`} width={1200} height={600} />
+                    </span>
+                    <span className="nx-work-phone" aria-hidden="true">
+                      <Image src={d.image} alt="" width={300} height={533} />
                     </span>
                   </span>
+                  <span className="nx-work-cap">
+                    <span>{tr("nx.work.desktop")}</span>
+                    <span>{tr("nx.work.mobile")}</span>
+                    <span>{tr("nx.work.open")} →</span>
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ======================= STUDIO ======================= */}
+      <section className="nx-sec" id="studio" aria-label={tr("nx.studio.eyebrow")}>
+        <div className="nx-wrap">
+          <div className="nx-studio-grid">
+            <div className="nx-studio-sticky nx-reveal">
+              <p className="nx-eyebrow">{tr("nx.studio.eyebrow")}</p>
+              <h2 className="nx-display" style={{ fontSize: "clamp(2.2rem, 4.6vw, 3.4rem)" }}>{tr("nx.studio.title")}</h2>
+            </div>
+            <div className="nx-studio-copy nx-reveal">
+              <p><b>{tr("nx.studio.p1")}</b></p>
+              <p>{tr("nx.studio.p2")}</p>
+              <div className="nx-studio-stats">
+                <div className="nx-studio-stat"><span className="n">11</span><span className="t">{tr("pv.facts.1t")}</span></div>
+                <div className="nx-studio-stat"><span className="n">3</span><span className="t">{tr("pv.facts.2t")}</span></div>
+                <div className="nx-studio-stat"><span className="n">50%</span><span className="t">{tr("prices.start")}</span></div>
+              </div>
+            </div>
+          </div>
+          <figure className="nx-studio-fig nx-reveal">
+            <span className="nx-media">
+              <Image
+                src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=1600&auto=format&fit=crop"
+                alt="Atlas Studio — Fès, Morocco"
+                width={1600}
+                height={700}
+              />
+            </span>
+            <figcaption>
+              <span>Atlas Studio — Fès, Morocco</span>
+              <span>Design · Build · Launch</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* ======================= SERVICES ======================= */}
+      <section className="nx-sec" id="services" aria-label={tr("nx.services.eyebrow")}>
+        <div className="nx-wrap">
+          <div className="nx-sec-head nx-reveal">
+            <p className="nx-eyebrow">{tr("nx.services.eyebrow")}</p>
+            <h2>{tr("nx.services.title")}</h2>
+            <p>{tr("nx.services.sub")}</p>
+          </div>
+          <div className="nx-rows nx-reveal">
+            {SERVICES.map((s, i) => (
+              <div key={s.t} className="nx-row">
+                <span className="nx-row-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <span className="nx-row-title">{tr(s.t).replace(/^\d — /, "")}</span>
+                <span className="nx-row-desc">{tr(s.d)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ======================= PROCESS ======================= */}
+      <section className="nx-sec" id="how" aria-label={tr("how.title")}>
+        <div className="nx-wrap">
+          <div className="nx-sec-head nx-reveal">
+            <p className="nx-eyebrow">{tr("nx.process.eyebrow")}</p>
+            <h2>{tr("how.title")}</h2>
+          </div>
+          <div className="nx-rows nx-reveal">
+            {HOW_STEPS.map((s, i) => (
+              <div key={s.t} className="nx-row">
+                <span className="nx-row-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <span className="nx-row-title">{tr(s.t).replace(/^\d — /, "")}</span>
+                <span className="nx-row-desc">{tr(s.d)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ======================= FEATURED SHOP — ZINA ======================= */}
+      <section className="nx-sec" id="shop" aria-label={tr("nx.shop.title")}>
+        <div className="nx-wrap">
+          <div className="nx-sec-head nx-reveal">
+            <p className="nx-eyebrow">{tr("nx.shop.eyebrow")}</p>
+            <h2>{tr("nx.shop.title")}</h2>
+            <p>{tr("nx.shop.sub")}</p>
+          </div>
+
+          <div className="nx-shop-grid">
+            <div className="nx-viewer" ref={viewerRef}>
+              {!useFallback ? (
+                <div className="nx-canvas">
+                  <ZinaShop3D productId={product.id} colourHex={colour.hex} />
+                </div>
+              ) : (
+                <div className="nx-fallback">
+                  <div className="nx-orb" style={{ background: colour.css }}>
+                    {tr(product.nameKey).charAt(0)}
+                  </div>
+                  <p>{tr("pv.shop.simpleNote")}</p>
+                </div>
+              )}
+              {!useFallback ? (
+                <span className="nx-viewer-hint">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="14" height="14"><path d="M8 12H3m0 0 3-3M3 12l3 3M16 12h5m0 0-3-3m3 3-3 3" /></svg>
+                  {tr("pv.shop.drag")}
                 </span>
-              </Link>
-            );
-          })}
+              ) : null}
+              <div className="nx-viewer-price">
+                <span className="nx-pname">{tr(product.nameKey)} — {tr(colour.nameKey)}</span>
+                <span className="nx-pprice">{money(product.price)}</span>
+              </div>
+            </div>
+
+            <div className="nx-panel">
+              <p className="nx-field-label">{tr("pv.shop.choose")}</p>
+              <div className="nx-chips" role="group" aria-label={tr("pv.shop.choose")}>
+                {ZINA_PRODUCTS.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    className="nx-chip"
+                    aria-pressed={p.id === product.id}
+                    onClick={() => selectProduct(p.id)}
+                  >
+                    {tr(p.nameKey)}
+                  </button>
+                ))}
+              </div>
+
+              <h3>{tr(product.nameKey)}</h3>
+              <p className="nx-pdesc">{tr(product.descKey)}</p>
+              <div className="nx-price-line">
+                <span className="nx-price-big">{money(product.price)}</span>
+                <span className="nx-price-note">{tr("pv.shop.cash")}</span>
+              </div>
+
+              <p className="nx-field-label">{tr("pv.shop.colour")}</p>
+              <div className="nx-swatch-row" role="group" aria-label={tr("pv.shop.colour")}>
+                {product.colours.map((c, i) => (
+                  <button
+                    key={c.key}
+                    type="button"
+                    className="nx-swatch"
+                    style={{
+                      background: c.css,
+                      borderColor: i === colourIdx ? "var(--nx-brass)" : "var(--nx-line)",
+                      boxShadow: i === colourIdx ? "0 0 0 3px rgba(169,126,31,.4)" : undefined,
+                    }}
+                    aria-pressed={i === colourIdx}
+                    aria-label={tr(c.nameKey)}
+                    onClick={() => selectColour(i)}
+                  />
+                ))}
+              </div>
+              <p className="nx-colour-name">
+                {tr("pv.shop.selected")} <span>{tr(colour.nameKey)}</span>
+              </p>
+
+              <div className="nx-buy-row">
+                <div className="nx-qty" aria-label={tr("demo.qty")}>
+                  <button type="button" aria-label="One less" onClick={() => setQty((q) => Math.max(1, q - 1))}>−</button>
+                  <output>{qty}</output>
+                  <button type="button" aria-label="One more" onClick={() => setQty((q) => Math.min(9, q + 1))}>+</button>
+                </div>
+                <button className={`nx-add${added ? " added" : ""}`} type="button" onClick={addToBasket}>
+                  <span>{added ? tr("pv.shop.added") : tr("pv.shop.add")}</span>
+                </button>
+              </div>
+
+              <div className="nx-ship">
+                <p>{shipMsg}</p>
+                <div className="nx-ship-bar"><div className="nx-ship-fill" style={{ width: `${shipPct}%` }} /></div>
+                <small>{tr("pv.shop.address")}</small>
+              </div>
+            </div>
+          </div>
+
+          <div className="nx-photo-grid" aria-label={tr("pv.shop.title")}>
+            {ZINA_PRODUCTS.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                className="nx-photo-card"
+                aria-pressed={p.id === product.id}
+                onClick={() => {
+                  selectProduct(p.id);
+                  viewerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+                }}
+              >
+                <span className="nx-photo-media">
+                  <Image src={p.photo} alt={tr(p.nameKey)} width={600} height={600} />
+                </span>
+                <span className="nx-mn">{tr(p.nameKey)}</span>
+                <span className="nx-mp">{money(p.price)}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ======================= PLANS ======================= */}
-      <section className="section" id="plans" aria-label={tr("fs.plans.title")} style={{ paddingTop: 0 }}>
-        <div className="section-head aw-reveal">
-          <p className="aw-eyebrow">{tr("aw.plans.eyebrow")}</p>
-          <h2>{tr("fs.plans.title")}</h2>
-          <p>{tr("fs.plans.sub")}</p>
-        </div>
-        <div className="fs-plan-grid">
-          {PLANS.map((p) => (
-            <article key={p.key} className={`fs-plan${p.popular ? " popular" : ""}`}>
-              <h3>{p.popular ? <span className="pop">{tr("prices.popular").toUpperCase()}</span> : null}{p.name}</h3>
-              <p className="fs-plan-price">{money(p.price)}</p>
-              <p className="fs-plan-dep">{money(p.deposit)} {tr("prices.start")}</p>
-              <ul>
-                {p.features.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-              <a className="btn btn-gold" href="#shop">{tr("fs.plans.choose")}</a>
-            </article>
-          ))}
+      <section className="nx-sec" id="plans" aria-label={tr("nx.plans.title")}>
+        <div className="nx-wrap">
+          <div className="nx-sec-head nx-reveal">
+            <p className="nx-eyebrow">{tr("nx.plans.eyebrow")}</p>
+            <h2>{tr("nx.plans.title")}</h2>
+            <p>{tr("nx.plans.sub")}</p>
+          </div>
+          <div className="nx-plans nx-reveal">
+            {PLANS.map((p) => (
+              <div key={p.key} className={`nx-plan-row${p.popular ? " popular" : ""}`}>
+                <div>
+                  <div className="nx-plan-name">
+                    {p.popular ? <span className="nx-pop">{tr("prices.popular").toUpperCase()}</span> : null}
+                    {p.name}
+                  </div>
+                  <p className="nx-plan-feats">{p.features.join(" · ")}</p>
+                </div>
+                <div className="nx-plan-price">{money(p.price)}</div>
+                <div className="nx-plan-dep">
+                  <b>{money(p.deposit)}</b> {tr("prices.start")}
+                </div>
+                <a className="nx-btn brass" href="#shop">{tr("nx.plans.choose")}</a>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="aw-cta" aria-label={tr("aw.cta.title")}>
-        <p className="aw-eyebrow aw-reveal">{tr("aw.manifesto.eyebrow")}</p>
-        <h2 className="aw-reveal">{tr("aw.cta.title")}</h2>
-        <p className="aw-reveal">{tr("aw.cta.sub")}</p>
-        <a className="btn btn-gold aw-reveal" href="#demos">{tr("aw.cta.btn")} →</a>
+      {/* ======================= CTA ======================= */}
+      <section className="nx-cta" aria-label={tr("nx.cta.title")}>
+        <div className="nx-wrap">
+          <p className="nx-eyebrow nx-reveal" style={{ color: "var(--nx-brass2)" }}>{tr("nx.studio.eyebrow")}</p>
+          <h2 className="nx-reveal">{tr("nx.cta.title")}</h2>
+          <p className="nx-reveal">{tr("nx.cta.sub")}</p>
+          <a className="nx-btn brass nx-reveal" href="#work">
+            {tr("nx.cta.btn")} <span className="nx-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
       </section>
 
-      <footer className="pv-footer aw-footer">
-        <div className="aw-foot-word" aria-hidden="true">ATLAS STUDIO</div>
-        <div className="aw-foot-cols">
-          <div>
-            <p className="aw-eyebrow">{tr("aw.manifesto.eyebrow")}</p>
-            <p>{tr("aw.footer.tag")}</p>
+      {/* ======================= FOOTER ======================= */}
+      <footer className="nx-foot">
+        <div className="nx-wrap">
+          <div className="nx-foot-cols">
+            <div>
+              <p className="nx-eyebrow">{tr("nx.studio.eyebrow")}</p>
+              <p>{tr("nx.footer.tag")}</p>
+            </div>
+            <div>
+              <p className="nx-eyebrow">{tr("nx.footer.work")}</p>
+              <p><a href="#work">{tr("nx.work.title")}</a></p>
+              <p><a href="#shop">{tr("nx.shop.title")}</a></p>
+            </div>
+            <div>
+              <p className="nx-eyebrow">{tr("nx.footer.studio")}</p>
+              <p><a href="#studio">{tr("nx.studio.title")}</a></p>
+              <p><a href="#plans">{tr("nx.plans.title")}</a></p>
+            </div>
+            <div>
+              <p className="nx-eyebrow">{tr("nx.footer.contact")}</p>
+              <p>{tr("contact.phone")} — {tr("contact.soon")}</p>
+              <p>{tr("contact.email")} — {tr("contact.soon")}</p>
+            </div>
           </div>
-          <div>
-            <p className="aw-eyebrow">{tr("nav.demos")}</p>
-            <p><a href="#demos">{tr("fs.demos.title")}</a></p>
-            <p><a href="#shop">{tr("pv.shop.title")}</a></p>
-          </div>
-          <div>
-            <p className="aw-eyebrow">{tr("nav.prices")}</p>
-            <p><a href="#plans">{tr("fs.plans.title")}</a></p>
-            <p>{tr("contact.phone")} — {tr("contact.soon")}</p>
-            <p>{tr("contact.email")} — {tr("contact.soon")}</p>
+          <div className="nx-foot-word" aria-hidden="true">ATLAS<i>.</i>STUDIO</div>
+          <div className="nx-foot-note">
+            <span>© 2026 Atlas Studio — Fès, Morocco</span>
+            <span>EN · FR · AR</span>
           </div>
         </div>
-        <p className="aw-foot-note">{tr("footer.note")}</p>
       </footer>
 
       {/* ======================= BASKET DRAWER ======================= */}
-      <div className={`scrim${drawerOpen ? " open" : ""}`} onClick={() => setDrawerOpen(false)} />
-      <aside className={`drawer${drawerOpen ? " open" : ""}`} aria-label={tr("pv.basket.title")} aria-hidden={!drawerOpen}>
-        <div className="drawer-head">
+      <div className={`nx-scrim${drawerOpen ? " open" : ""}`} onClick={() => setDrawerOpen(false)} />
+      <aside className={`nx-drawer${drawerOpen ? " open" : ""}`} aria-label={tr("pv.basket.title")} aria-hidden={!drawerOpen}>
+        <div className="nx-drawer-head">
           <h3>{tr("pv.basket.title")}</h3>
-          <button className="icon-btn" type="button" aria-label="Close basket" onClick={() => setDrawerOpen(false)}>✕</button>
+          <button type="button" aria-label="Close basket" onClick={() => setDrawerOpen(false)}>✕</button>
         </div>
-        <div className="drawer-items">
+        <div className="nx-drawer-items">
           {!cart.length && orderState !== "done" ? (
-            <p className="cart-empty">{tr("pv.basket.empty")}</p>
+            <p>{tr("pv.basket.empty")}</p>
           ) : null}
           {cart.map((line, idx) => {
             const p = ZINA_PRODUCTS.find((x) => x.id === line.pid) ?? ZINA_PRODUCTS[0];
             return (
-              <div key={`${line.pid}-${line.colourHex}`} className="cart-item">
-                <span className="dot" style={{ background: `#${line.colourHex.toString(16).padStart(6, "0")}` }} />
-                <span>
-                  <span className="cn">{tr(p.nameKey)}</span>
+              <div key={`${line.pid}-${line.colourHex}`} className="nx-cart-item">
+                <span className="nx-dot" style={{ background: `#${line.colourHex.toString(16).padStart(6, "0")}` }} />
+                <span style={{ flex: 1 }}>
+                  <span className="nx-cn">{tr(p.nameKey)}</span>
                   <br />
-                  <span className="cc">{line.colourName} · {money(p.price)}</span>
-                  <span className="cq">
+                  <span className="nx-cc">{line.colourName} · {money(p.price)}</span>
+                  <span className="nx-cq">
                     <button type="button" aria-label="One less" onClick={() => setCart((prev) => prev.map((l, i) => (i === idx ? { ...l, qty: Math.max(1, l.qty - 1) } : l)))}>−</button>
                     <output>{line.qty}</output>
                     <button type="button" aria-label="One more" onClick={() => setCart((prev) => prev.map((l, i) => (i === idx ? { ...l, qty: Math.min(9, l.qty + 1) } : l)))}>+</button>
                   </span>
                 </span>
                 <span style={{ textAlign: "right" }}>
-                  <span className="cp">{money(p.price * line.qty)}</span>
+                  <span className="nx-cp">{money(p.price * line.qty)}</span>
                   <br />
-                  <button type="button" className="rm" onClick={() => setCart((prev) => prev.filter((_, i) => i !== idx))}>
+                  <button type="button" className="nx-rm" onClick={() => setCart((prev) => prev.filter((_, i) => i !== idx))}>
                     {tr("pv.basket.remove")}
                   </button>
                 </span>
@@ -584,31 +662,31 @@ export default function HomePage() {
             );
           })}
           {orderState === "done" ? (
-            <p className="cart-empty">{tr("pv.basket.placed")} — {money(orderTotal)}</p>
+            <p>{tr("pv.basket.placed")} — {money(orderTotal)}</p>
           ) : null}
         </div>
-        <div className="drawer-foot">
-          <div className="tot-row"><span>{tr("pv.basket.subtotal")}</span><span>{money(subtotal)}</span></div>
-          <div className="tot-row">
+        <div className="nx-drawer-foot">
+          <div className="nx-tot-row"><span>{tr("pv.basket.subtotal")}</span><span>{money(subtotal)}</span></div>
+          <div className="nx-tot-row">
             <span>{tr("pv.basket.delivery")}</span>
-            <span>{subtotal === 0 ? "—" : free ? <span className="free">{tr("pv.basket.free")}</span> : tr("pv.basket.onOrder")}</span>
+            <span>{subtotal === 0 ? "—" : free ? tr("pv.basket.free") : tr("pv.basket.onOrder")}</span>
           </div>
-          <div className="tot-row grand"><span>{tr("pv.basket.total")}</span><span>{money(subtotal)}</span></div>
+          <div className="nx-tot-row grand"><span>{tr("pv.basket.total")}</span><span>{money(subtotal)}</span></div>
           {cart.length > 0 ? (
             <>
-              <div className="field" style={{ marginTop: 12 }}>
-                <label htmlFor="pv-name">{tr("pv.basket.name")}</label>
-                <input id="pv-name" value={buyerName} onChange={(e) => setBuyerName(e.target.value)} />
+              <div className="nx-field">
+                <label htmlFor="nx-name">{tr("pv.basket.name")}</label>
+                <input id="nx-name" value={buyerName} onChange={(e) => setBuyerName(e.target.value)} />
               </div>
-              <div className="field" style={{ marginTop: 8 }}>
-                <label htmlFor="pv-phone">{tr("pv.basket.phone")}</label>
-                <input id="pv-phone" value={buyerPhone} onChange={(e) => setBuyerPhone(e.target.value)} />
+              <div className="nx-field">
+                <label htmlFor="nx-phone">{tr("pv.basket.phone")}</label>
+                <input id="nx-phone" value={buyerPhone} onChange={(e) => setBuyerPhone(e.target.value)} />
               </div>
-              {orderState === "error" ? <p className="error">{tr("pv.basket.error")}</p> : null}
+              {orderState === "error" ? <p className="nx-error">{tr("pv.basket.error")}</p> : null}
             </>
           ) : null}
           <button
-            className={`checkout-btn${orderState === "done" ? " done" : ""}`}
+            className={`nx-checkout${orderState === "done" ? " done" : ""}`}
             type="button"
             disabled={orderState === "sending"}
             onClick={placeOrder}
@@ -618,7 +696,7 @@ export default function HomePage() {
         </div>
       </aside>
 
-      <div className={`toast${toast ? " show" : ""}`} role="status">
+      <div className={`nx-toast${toast ? " show" : ""}`} role="status">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
         <span>{toast}</span>
       </div>

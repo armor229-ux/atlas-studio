@@ -6,11 +6,13 @@ import { LANGS } from "@/lib/i18n";
 import { useLang } from "./LanguageProvider";
 
 export function Logo({ size = 34 }: { size?: number }) {
+  /* ATLAS / MONOLITH mark — twin peaks of the Atlas mountains, one
+     vermilion apex. New from zero; the old A-with-bar mark is gone. */
   return (
     <span className="logo" aria-hidden="true">
       <svg width={size} height={size} viewBox="0 0 40 40" fill="none">
-        <path d="M20 4 L34 34 H27.5 L20 17 L12.5 34 H6 Z" fill="#111111" />
-        <rect x="13" y="24" width="14" height="3.4" fill="#ff5a3c" />
+        <path d="M3 34 L13 10 L19 24 L25 6 L37 34 H30.5 L25 18 L19 34 H16.5 L13 22 L9.5 34 Z" fill="currentColor" />
+        <circle cx="25" cy="5" r="2.6" fill="#e4572e" />
       </svg>
     </span>
   );
