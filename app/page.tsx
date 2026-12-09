@@ -71,6 +71,22 @@ export default function HomePage() {
 
   useEffect(() => setWebgl(hasWebGL()), []);
 
+  /* Award-level motion: reveal sections as they enter the viewport.
+     Respects prefers-reduced-motion via CSS. */
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll(".aw-reveal"));
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("in"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("in")),
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   const product: ZinaProduct = ZINA_PRODUCTS.find((p) => p.id === productId) ?? ZINA_PRODUCTS[0];
   const colour = product.colours[colourIdx] ?? product.colours[0];
   const useFallback = simple || !webgl;
@@ -153,13 +169,18 @@ export default function HomePage() {
         : `Add ${money(FREE_OVER - subtotal)} ${tr("pv.shop.more")}`;
 
   return (
-    <div className="pv">
+    <div className="pv aw">
       {/* ======================= TOP BAR ======================= */}
       <header className="topbar">
         <span className="wordmark">
           ATLAS <b>STUDIO</b>
         </span>
         <span className="preview-badge">{tr("fs.hero.badge")}</span>
+        <nav className="aw-nav" aria-label="Atlas Studio">
+          <a href="#demos">{tr("nav.demos")}</a>
+          <a href="#how">{tr("nav.how")}</a>
+          <a href="#plans">{tr("nav.prices")}</a>
+        </nav>
         <span className="spacer" />
         <div className="lang-switch" role="group" aria-label="Language">
           {LANGS.map((l) => (
@@ -208,7 +229,9 @@ export default function HomePage() {
           ) : null}
           <div className="hero-copy">
             <p className="kicker">{tr("fs.hero.kicker")}</p>
-            <h1>{tr("fs.hero.title")}</h1>
+            <h1>
+              {tr("aw.hero.l1")} <em>{tr("aw.hero.l2")}</em>
+            </h1>
             <p>{tr("fs.hero.sub")}</p>
             <div className="hero-ctas">
               <a className="btn btn-gold" href="#demos">{tr("fs.hero.ctaDemos")}</a>
@@ -242,6 +265,9 @@ export default function HomePage() {
                   {heroSpin ? tr("pv.hero.spinOn") : tr("pv.hero.spinOff")}
                 </button>
               </div>
+              <a className="aw-scroll" href="#manifesto">
+                {tr("aw.hero.scroll")} <span aria-hidden="true">↓</span>
+              </a>
               <div className="drag-hint">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 12H3m0 0 3-3M3 12l3 3M16 12h5m0 0-3-3m3 3-3 3" /></svg>
                 {tr("pv.hero.drag")}
@@ -251,8 +277,24 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Marquee — the eleven trades, one line, endless. */}
+      <div className="aw-marquee" aria-hidden="true">
+        <div className="aw-marquee-track">
+          <span>{tr("aw.marquee")} </span>
+          <span>{tr("aw.marquee")} </span>
+        </div>
+      </div>
+
+      {/* Manifesto — one statement, editorial scale. */}
+      <section className="aw-manifesto" id="manifesto" aria-label={tr("aw.manifesto.eyebrow")}>
+        <p className="aw-eyebrow aw-reveal">{tr("aw.manifesto.eyebrow")}</p>
+        <h2 className="aw-reveal">
+          {tr("aw.manifesto.l1")} <em>{tr("aw.manifesto.l2")}</em> {tr("aw.manifesto.l3")}
+        </h2>
+      </section>
+
       {/* ======================= FACTS ======================= */}
-      <div className="facts" aria-label="Atlas Studio facts">
+      <div className="facts aw-reveal" aria-label="Atlas Studio facts">
         <div className="fact"><span className="n">11</span><span className="t">{tr("pv.facts.1t")}</span></div>
         <div className="fact"><span className="n">3</span><span className="t">{tr("pv.facts.2t")}</span></div>
         <div className="fact"><span className="n">1,500 MAD</span><span className="t">{tr("pv.facts.3t")}</span></div>
@@ -260,13 +302,14 @@ export default function HomePage() {
       </div>
 
       {/* ======================= HOW IT WORKS ======================= */}
-      <section className="section fs-how" aria-label={tr("fs.how.title")}>
-        <div className="section-head">
+      <section className="section fs-how" id="how" aria-label={tr("fs.how.title")}>
+        <div className="section-head aw-reveal">
+          <p className="aw-eyebrow">{tr("aw.how.eyebrow")}</p>
           <h2>{tr("fs.how.title")}</h2>
         </div>
         <ol className="fs-steps">
           {HOW_STEPS.map((s, i) => (
-            <li key={s.t}>
+            <li key={s.t} className="aw-reveal">
               <span className="fs-step-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               <h3>{tr(s.t).replace(/^\d — /, "")}</h3>
               <p>{tr(s.d)}</p>
@@ -277,8 +320,8 @@ export default function HomePage() {
 
       {/* ======================= SHOP ======================= */}
       <section className="section" id="shop" aria-label="Zina 3D shop">
-        <div className="section-head">
-          <span className="demo-tag">{tr("pv.shop.tag")}</span>
+        <div className="section-head aw-reveal">
+          <p className="aw-eyebrow">{tr("aw.shop.eyebrow")}</p>
           <h2>{tr("pv.shop.title")}</h2>
           <p>{tr("pv.shop.sub")}</p>
         </div>
@@ -398,18 +441,19 @@ export default function HomePage() {
 
       {/* ======================= ALL 11 DEMOS ======================= */}
       <section className="section" id="demos" aria-label={tr("fs.demos.title")} style={{ paddingTop: 0 }}>
-        <div className="section-head">
+        <div className="section-head aw-reveal">
+          <p className="aw-eyebrow">{tr("aw.work.eyebrow")}</p>
           <h2>{tr("fs.demos.title")}</h2>
           <p>{tr("fs.demos.sub")}</p>
         </div>
         <div className="fs-demo-grid">
-          {DEMOS.map((d) => {
+          {DEMOS.map((d, di) => {
             const from = priceFrom(d);
             return (
               <Link
                 key={d.slug}
                 href={`/demos/${d.slug}`}
-                className="fs-demo-card"
+                className="fs-demo-card aw-reveal"
                 data-tilt
                 onPointerMove={(e) => {
                   if (!window.matchMedia("(pointer: fine)").matches) return;
@@ -427,6 +471,7 @@ export default function HomePage() {
                   <Image src={d.image} alt={`${d.name} — ${d.category}`} width={800} height={520} />
                 </span>
                 <span className="fs-demo-body">
+                  <span className="fs-demo-idx" aria-hidden="true">{String(di + 1).padStart(2, "0")}</span>
                   <span className="fs-demo-cat">{d.category}</span>
                   <span className="fs-demo-name">{d.name}</span>
                   <span className="fs-demo-tag">{d.tagline}</span>
@@ -451,15 +496,15 @@ export default function HomePage() {
 
       {/* ======================= PLANS ======================= */}
       <section className="section" id="plans" aria-label={tr("fs.plans.title")} style={{ paddingTop: 0 }}>
-        <div className="section-head">
+        <div className="section-head aw-reveal">
+          <p className="aw-eyebrow">{tr("aw.plans.eyebrow")}</p>
           <h2>{tr("fs.plans.title")}</h2>
           <p>{tr("fs.plans.sub")}</p>
         </div>
         <div className="fs-plan-grid">
           {PLANS.map((p) => (
             <article key={p.key} className={`fs-plan${p.popular ? " popular" : ""}`}>
-              {p.popular ? <span className="pop">{tr("prices.popular").toUpperCase()}</span> : null}
-              <h3>{p.name}</h3>
+              <h3>{p.popular ? <span className="pop">{tr("prices.popular").toUpperCase()}</span> : null}{p.name}</h3>
               <p className="fs-plan-price">{money(p.price)}</p>
               <p className="fs-plan-dep">{money(p.deposit)} {tr("prices.start")}</p>
               <ul>
@@ -473,11 +518,33 @@ export default function HomePage() {
         </div>
       </section>
 
-      <footer className="pv-footer">
-        <span className="fw">ATLAS STUDIO</span>
-        <span>{tr("footer.note")}</span>
-        <span>{tr("contact.phone")} — {tr("contact.soon")}</span>
-        <span>{tr("contact.email")} — {tr("contact.soon")}</span>
+      <section className="aw-cta" aria-label={tr("aw.cta.title")}>
+        <p className="aw-eyebrow aw-reveal">{tr("aw.manifesto.eyebrow")}</p>
+        <h2 className="aw-reveal">{tr("aw.cta.title")}</h2>
+        <p className="aw-reveal">{tr("aw.cta.sub")}</p>
+        <a className="btn btn-gold aw-reveal" href="#demos">{tr("aw.cta.btn")} →</a>
+      </section>
+
+      <footer className="pv-footer aw-footer">
+        <div className="aw-foot-word" aria-hidden="true">ATLAS STUDIO</div>
+        <div className="aw-foot-cols">
+          <div>
+            <p className="aw-eyebrow">{tr("aw.manifesto.eyebrow")}</p>
+            <p>{tr("aw.footer.tag")}</p>
+          </div>
+          <div>
+            <p className="aw-eyebrow">{tr("nav.demos")}</p>
+            <p><a href="#demos">{tr("fs.demos.title")}</a></p>
+            <p><a href="#shop">{tr("pv.shop.title")}</a></p>
+          </div>
+          <div>
+            <p className="aw-eyebrow">{tr("nav.prices")}</p>
+            <p><a href="#plans">{tr("fs.plans.title")}</a></p>
+            <p>{tr("contact.phone")} — {tr("contact.soon")}</p>
+            <p>{tr("contact.email")} — {tr("contact.soon")}</p>
+          </div>
+        </div>
+        <p className="aw-foot-note">{tr("footer.note")}</p>
       </footer>
 
       {/* ======================= BASKET DRAWER ======================= */}

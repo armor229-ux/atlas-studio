@@ -1701,3 +1701,213 @@ footer .foot-grid { display: flex; justify-content: space-between; gap: 32px; fl
   .pv .fs-demo-grid { grid-template-columns: 1fr; }
   .pv .fs-steps { grid-template-columns: 1fr; }
 }
+
+/* ================================================================
+   AWARD-LEVEL REDESIGN — "Atlas Editorial: Ink & Brass"
+   Creative direction (per Mohamed's verbatim master prompt):
+   - Identity: ink #12100c, warm ivory #f7f5f1, brass #b08d3e.
+     Marcellus display + Manrope text + mono eyebrows.
+   - Scale contrast: hero ~6rem, section titles ~3rem, body 1rem.
+   - Whitespace: sections 120px, hairline rules, numbered eyebrows.
+   - Asymmetry: hero copy / 3D stage, demo index with alternating
+     spans, shop viewer tall left / panel right.
+   - Motion: reveal-on-scroll, marquee, slow image zoom, arrow slide.
+     prefers-reduced-motion respected. No generic card-grid look.
+   - Appended, not rewritten: legacy demo CSS below is untouched.
+   ================================================================ */
+.aw { --aw-ink: #12100c; --aw-ivory: #f7f5f1; --aw-brass: #b08d3e; --aw-brass-bright: #c9a227; }
+.aw .aw-eyebrow {
+  font-family: var(--font-mono), "IBM Plex Mono", monospace;
+  font-size: .72rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--gold); margin: 0 0 18px; display: flex; align-items: center; gap: 14px;
+}
+.aw .aw-eyebrow::after { content: ""; flex: 0 0 56px; height: 1px; background: var(--gold); }
+.aw .aw-nav { display: flex; gap: 26px; margin-inline-start: 8px; }
+.aw .aw-nav a {
+  text-decoration: none; font-size: .78rem; font-weight: 800; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink-soft); padding-bottom: 3px;
+  border-bottom: 2px solid transparent; transition: color .2s ease, border-color .2s ease;
+}
+.aw .aw-nav a:hover { color: var(--ink); border-bottom-color: var(--gold); }
+
+/* Hero: full-viewport dark stage, giant editorial title. */
+.aw .hero-stage { height: min(92vh, 780px); min-height: 560px; }
+.aw .hero-copy { max-width: 640px; }
+.aw .hero-copy h1 { font-size: clamp(3.2rem, 8.2vw, 6.4rem); line-height: .98; letter-spacing: -.015em; }
+.aw .hero-copy h1 em { font-style: italic; color: var(--gold-bright); }
+.aw .hero-copy .kicker { font-size: .78rem; letter-spacing: .3em; }
+.aw .hero-copy p:last-of-type { font-size: 1.12rem; max-width: 46ch; }
+.aw .hero-ctas .btn { min-height: 56px; padding: 14px 30px; font-size: 1rem; }
+.aw .hero-ctas .btn-gold { box-shadow: 0 14px 34px rgba(201, 162, 39, .35); }
+.aw .aw-scroll {
+  position: absolute; z-index: 6; left: clamp(16px, 5vw, 56px); bottom: 22px;
+  display: inline-flex; align-items: center; gap: 8px; color: var(--stage-soft);
+  font-size: .72rem; font-weight: 800; letter-spacing: .24em; text-transform: uppercase;
+  text-decoration: none; animation: aw-bob 2.4s ease-in-out infinite;
+}
+.aw .aw-scroll span { color: var(--gold-bright); font-size: 1rem; }
+@keyframes aw-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+/* Marquee. */
+.aw-marquee { background: var(--aw-ink); color: var(--aw-ivory); overflow: hidden; padding: 16px 0; border-top: 1px solid #2a261e; }
+.aw-marquee-track { display: flex; white-space: nowrap; width: max-content; animation: aw-marquee 42s linear infinite; }
+.aw-marquee-track span {
+  font-family: var(--font-marcellus), "Marcellus", serif; font-size: 1.05rem; letter-spacing: .06em;
+  padding-inline-end: 12px;
+}
+.aw-marquee-track span { color: var(--aw-ivory); }
+@keyframes aw-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Manifesto: one statement at editorial scale. */
+.aw-manifesto { max-width: 1240px; margin: 0 auto; padding: clamp(72px, 11vw, 132px) clamp(16px, 5vw, 56px); }
+.aw-manifesto h2 {
+  font-size: clamp(2.4rem, 5.6vw, 4.4rem); line-height: 1.08; letter-spacing: -.015em;
+  max-width: 18ch; margin: 0; font-weight: 400;
+}
+.aw-manifesto h2 em { font-style: italic; color: var(--gold); }
+
+/* Facts: bigger numerals, hairline rhythm. */
+.aw .facts { border-top: 1px solid var(--line); }
+.aw .fact { padding: 26px clamp(14px, 3vw, 28px); }
+.aw .fact .n { font-size: 2.1rem; }
+.aw .fact .t { font-size: .86rem; letter-spacing: .04em; }
+
+/* Sections: larger titles, wider rhythm. */
+.aw .section { padding: clamp(72px, 10vw, 120px) clamp(16px, 5vw, 56px); }
+.aw .section-head { max-width: 720px; margin-bottom: 48px; }
+.aw .section-head h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.06; letter-spacing: -.015em; }
+.aw .section-head p { font-size: 1.06rem; line-height: 1.7; }
+
+/* How it works: editorial rows, not a list. */
+.aw .fs-steps { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--line); }
+.aw .fs-steps li {
+  display: grid; grid-template-columns: 110px 1fr 1.2fr; gap: 24px; align-items: baseline;
+  padding: 30px 0; border-bottom: 1px solid var(--line);
+}
+.aw .fs-steps .fs-step-n { font-family: var(--font-marcellus), "Marcellus", serif; font-size: 2.4rem; color: var(--gold); }
+.aw .fs-steps h3 { font-size: 1.6rem; margin: 0; }
+.aw .fs-steps p { color: var(--ink-soft); font-size: 1.02rem; margin: 0; }
+
+/* Shop: taller stage, editorial panel. */
+.aw .viewer-card { height: 620px; border-radius: 0; }
+.aw .panel { border-radius: 0; border-width: 1px; }
+.aw .panel h3 { font-size: 2rem; }
+.aw .fs-photo-grid { gap: 16px; }
+.aw .fs-photo-card { border-radius: 0; }
+.aw .fs-photo-media img { transition: transform .6s cubic-bezier(.2, .6, .2, 1); }
+.aw .fs-photo-card:hover .fs-photo-media img { transform: scale(1.06); }
+
+/* Demos index: asymmetric editorial grid, numbered, no rounded cards. */
+.aw .fs-demo-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 28px 24px; }
+.aw .fs-demo-card { grid-column: span 4; border-radius: 0; border: none; background: transparent; }
+.aw .fs-demo-card:nth-child(1) { grid-column: span 7; }
+.aw .fs-demo-card:nth-child(2) { grid-column: span 5; }
+.aw .fs-demo-card:nth-child(3) { grid-column: span 5; }
+.aw .fs-demo-card:nth-child(4) { grid-column: span 7; }
+.aw .fs-demo-media { aspect-ratio: 4 / 3; border-radius: 0; }
+.aw .fs-demo-card:nth-child(1) .fs-demo-media,
+.aw .fs-demo-card:nth-child(4) .fs-demo-media { aspect-ratio: 16 / 10; }
+.aw .fs-demo-media img { transition: transform .7s cubic-bezier(.2, .6, .2, 1); }
+.aw .fs-demo-card:hover .fs-demo-media img { transform: scale(1.06); }
+.aw .fs-demo-body { padding: 18px 2px 0; gap: 4px; }
+.aw .fs-demo-idx {
+  font-family: var(--font-mono), "IBM Plex Mono", monospace; font-size: .72rem; font-weight: 500;
+  letter-spacing: .18em; color: var(--gold);
+}
+.aw .fs-demo-name { font-size: 1.9rem; }
+.aw .fs-demo-card:nth-child(1) .fs-demo-name,
+.aw .fs-demo-card:nth-child(4) .fs-demo-name { font-size: 2.4rem; }
+.aw .fs-demo-open { transition: transform .25s ease; }
+.aw .fs-demo-card:hover .fs-demo-open { transform: translateX(4px); color: var(--gold); }
+
+/* Plans: editorial ledger rows, not cards. */
+.aw .fs-plan-grid { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--ink); }
+.aw .fs-plan {
+  border: none; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent;
+  padding: 34px 4px; display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px 32px; align-items: center;
+  box-shadow: none;
+}
+.aw .fs-plan.popular { background: var(--surface); box-shadow: none; }
+.aw .fs-plan .pop { position: static; display: inline-block; margin-inline-end: 12px; vertical-align: middle; }
+.aw .fs-plan h3 { grid-column: 1 / 3; grid-row: 1; }
+.aw .fs-plan h3 { font-size: 1.9rem; }
+.aw .fs-plan-price { font-size: 2.6rem; grid-column: 3; grid-row: 1; text-align: right; }
+.aw .fs-plan-dep { grid-column: 3; grid-row: 2; text-align: right; }
+.aw .fs-plan ul { grid-column: 1 / 3; grid-row: 2; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.aw .fs-plan ul li::before { content: "— "; color: var(--gold); }
+.aw .fs-plan .btn { grid-column: 3; grid-row: 3; margin-top: 12px; justify-self: end; }
+
+/* Big CTA: dark, giant, one action. */
+.aw-cta {
+  background: var(--aw-ink); color: var(--aw-ivory); text-align: center;
+  padding: clamp(80px, 12vw, 150px) clamp(16px, 5vw, 56px);
+}
+.aw-cta .aw-eyebrow { justify-content: center; color: var(--gold-bright); }
+.aw-cta .aw-eyebrow::after { display: none; }
+.aw-cta h2 {
+  font-family: var(--font-marcellus), "Marcellus", serif; font-weight: 400;
+  font-size: clamp(2.8rem, 7vw, 5.4rem); line-height: 1.02; letter-spacing: -.015em; margin: 0 0 18px;
+}
+.aw-cta p { color: #b9b09c; font-size: 1.1rem; max-width: 56ch; margin: 0 auto 32px; }
+.aw-cta .btn { min-height: 56px; padding: 14px 32px; font-size: 1rem; }
+
+/* Footer: giant wordmark + columns. */
+.aw-footer { display: block; padding: 64px clamp(16px, 5vw, 56px) 40px; background: var(--aw-ink); color: var(--aw-ivory); border-top: 1px solid #2a261e; }
+.aw-foot-word {
+  font-family: var(--font-marcellus), "Marcellus", serif; font-weight: 400;
+  font-size: clamp(3rem, 10.5vw, 9.5rem); line-height: .95; letter-spacing: .02em;
+  color: var(--aw-ivory); border-bottom: 1px solid #2a261e; padding-bottom: 36px; margin-bottom: 40px;
+  white-space: nowrap; overflow: hidden;
+}
+.aw-foot-cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+.aw-foot-cols .aw-eyebrow { color: var(--gold-bright); margin-bottom: 12px; }
+.aw-foot-cols .aw-eyebrow::after { display: none; }
+.aw-foot-cols p { color: #b9b09c; font-size: .95rem; margin: 0 0 8px; }
+.aw-foot-cols a { color: var(--aw-ivory); text-decoration: none; }
+.aw-foot-cols a:hover { color: var(--gold-bright); }
+.aw-foot-note { margin-top: 48px; color: #8a8271; font-size: .85rem; }
+
+/* Reveal-on-scroll motion. */
+.aw-reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2, .6, .2, 1), transform .8s cubic-bezier(.2, .6, .2, 1); }
+.aw-reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .aw-reveal { opacity: 1; transform: none; transition: none; }
+  .aw-marquee-track { animation: none; }
+  .aw .aw-scroll { animation: none; }
+}
+
+/* ---- Same design language on the demos (Zina + Dar in this step):
+   larger editorial hero type, gold hairline rules under section
+   headings, refined booking panel, slower image zoom. ---- */
+.aw-demo .demo-hero-content h1 { letter-spacing: -.02em; }
+.aw-demo .demo-hero-kicker { letter-spacing: .22em; }
+.aw-demo .menu-section > h2 { padding-bottom: 14px; border-bottom: 1px solid var(--d-line); }
+.aw-demo .menu-section > h2::after { display: none; }
+.aw-demo .demo-book-box { box-shadow: 0 22px 48px rgba(0, 0, 0, .14); }
+.aw-demo .gallery img { transition: transform .6s cubic-bezier(.2, .6, .2, 1); }
+.aw-demo.model-furniro .zara-media img { transition: transform .6s cubic-bezier(.2, .6, .2, 1); }
+.aw-demo.model-furniro .zara-card:hover .zara-media img { transform: scale(1.05); }
+.aw-demo.model-bistrofeast .tv-sig__title { letter-spacing: -.035em; }
+.aw-demo.model-bistrofeast .tv-dish__line strong { letter-spacing: -.01em; }
+
+@media (max-width: 900px) {
+  .aw .aw-nav { display: none; }
+  .aw .hero-stage { height: min(88vh, 720px); }
+  .aw .fs-steps li { grid-template-columns: 64px 1fr; gap: 8px 18px; }
+  .aw .fs-steps li p { grid-column: 2; }
+  .aw .fs-demo-card, .aw .fs-demo-card:nth-child(1), .aw .fs-demo-card:nth-child(2),
+  .aw .fs-demo-card:nth-child(3), .aw .fs-demo-card:nth-child(4) { grid-column: span 6; }
+  .aw .fs-plan { grid-template-columns: 1fr auto; }
+  .aw .fs-plan-price, .aw .fs-plan-dep { grid-column: 2; }
+  .aw .fs-plan ul { grid-column: 1 / -1; grid-row: 3; }
+  .aw .fs-plan .btn { grid-column: 1 / -1; grid-row: 4; justify-self: stretch; }
+  .aw-foot-cols { grid-template-columns: 1fr; }
+  .aw .viewer-card { height: 480px; }
+}
+@media (max-width: 560px) {
+  .aw .fs-demo-card, .aw .fs-demo-card:nth-child(1), .aw .fs-demo-card:nth-child(2),
+  .aw .fs-demo-card:nth-child(3), .aw .fs-demo-card:nth-child(4) { grid-column: span 12; }
+  .aw .fs-steps li { grid-template-columns: 1fr; }
+  .aw .fs-steps li p { grid-column: 1; }
+  .aw .aw-scroll { display: none; }
+}

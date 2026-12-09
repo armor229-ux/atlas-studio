@@ -1170,7 +1170,7 @@ export default function DemoClient({ demo }: { demo: Demo }) {
   return (
     <div
       id="top"
-      className={`demo-page demo-site model-${theme.model} theme-${demo.slug} hero-${theme.hero} sec-${theme.sections} gal-${theme.gallery} btn-${theme.button}${theme.headUpper ? " head-upper" : ""}`}
+      className={`demo-page demo-site aw-demo model-${theme.model} theme-${demo.slug} hero-${theme.hero} sec-${theme.sections} gal-${theme.gallery} btn-${theme.button}${theme.headUpper ? " head-upper" : ""}`}
       style={vars}
     >
       {/* Ateiler Shop: sticky announcement bar above the nav — the
