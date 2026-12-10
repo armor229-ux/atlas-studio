@@ -398,7 +398,12 @@ function applyLang(lang) {
     if (val !== undefined) el.setAttribute('aria-label', val);
   });
 
-  document.querySelectorAll('.lang-btn').forEach(function (btn) {
+  var langToggle = document.getElementById('langToggle');
+  if (langToggle) {
+    var langCode = langToggle.querySelector('.lang-code');
+    if (langCode) langCode.textContent = lang.toUpperCase();
+  }
+  document.querySelectorAll('.lang-option').forEach(function (btn) {
     var active = btn.getAttribute('data-lang') === lang;
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-pressed', active ? 'true' : 'false');
@@ -410,10 +415,31 @@ function applyLang(lang) {
   renderCart();
 }
 
-document.querySelectorAll('.lang-btn').forEach(function (btn) {
+/* ---------- Language dropdown (toggle + outside click + Escape) ---------- */
+var langSwitch = document.getElementById('langSwitch');
+var langToggle = document.getElementById('langToggle');
+function closeLangMenu() {
+  if (!langSwitch) return;
+  langSwitch.classList.remove('open');
+  if (langToggle) langToggle.setAttribute('aria-expanded', 'false');
+}
+if (langToggle) {
+  langToggle.addEventListener('click', function () {
+    var open = langSwitch.classList.toggle('open');
+    langToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+}
+document.querySelectorAll('.lang-option').forEach(function (btn) {
   btn.addEventListener('click', function () {
     applyLang(btn.getAttribute('data-lang'));
+    closeLangMenu();
   });
+});
+document.addEventListener('click', function (e) {
+  if (langSwitch && !langSwitch.contains(e.target)) closeLangMenu();
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') closeLangMenu();
 });
 
 /* ---------- Menu rendering + tabs ---------- */

@@ -636,7 +636,12 @@ function applyLang(lang) {
     if (val !== undefined) el.setAttribute("placeholder", val);
   });
 
-  document.querySelectorAll(".lang-btn").forEach(function (btn) {
+  const langToggle = document.getElementById("langToggle");
+  if (langToggle) {
+    const langCode = langToggle.querySelector(".lang-code");
+    if (langCode) langCode.textContent = lang.toUpperCase();
+  }
+  document.querySelectorAll(".lang-option").forEach(function (btn) {
     const active = btn.getAttribute("data-lang") === lang;
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-pressed", active ? "true" : "false");
@@ -668,10 +673,31 @@ function applyLang(lang) {
   }
 }
 
-document.querySelectorAll(".lang-btn").forEach(function (btn) {
+/* ---------- Language dropdown (toggle + outside click + Escape) ---------- */
+const langSwitch = document.getElementById("langSwitch");
+const langToggle = document.getElementById("langToggle");
+function closeLangMenu() {
+  if (!langSwitch) return;
+  langSwitch.classList.remove("open");
+  if (langToggle) langToggle.setAttribute("aria-expanded", "false");
+}
+if (langToggle) {
+  langToggle.addEventListener("click", function () {
+    const open = langSwitch.classList.toggle("open");
+    langToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+}
+document.querySelectorAll(".lang-option").forEach(function (btn) {
   btn.addEventListener("click", function () {
     applyLang(btn.getAttribute("data-lang"));
+    closeLangMenu();
   });
+});
+document.addEventListener("click", function (e) {
+  if (langSwitch && !langSwitch.contains(e.target)) closeLangMenu();
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") closeLangMenu();
 });
 
 /* ---------- State ---------- */

@@ -27,10 +27,13 @@
   <nav class="nav container">
     <a href="#top" class="logo">FORMA <span>ESTATES</span></a>
     <div class="nav-right">
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
-        <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">AR</button>
+      <div class="lang-switch" id="langSwitch">
+        <button type="button" class="lang-btn lang-toggle" id="langToggle" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span class="lang-code">EN</span><span class="lang-chevron" aria-hidden="true">▾</span></button>
+        <div class="lang-menu" id="langMenu" role="menu" aria-label="Language">
+          <button type="button" class="lang-option active" data-lang="en" role="menuitem" aria-pressed="true">English <span class="lang-check" aria-hidden="true">✓</span></button>
+          <button type="button" class="lang-option" data-lang="fr" role="menuitem" aria-pressed="false">Français <span class="lang-check" aria-hidden="true">✓</span></button>
+          <button type="button" class="lang-option" data-lang="ar" role="menuitem" aria-pressed="false" lang="ar">العربية <span class="lang-check" aria-hidden="true">✓</span></button>
+        </div>
       </div>
       <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
         <span></span><span></span><span></span>

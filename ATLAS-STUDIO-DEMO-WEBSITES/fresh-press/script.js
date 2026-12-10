@@ -495,11 +495,13 @@
       if (val !== undefined) el.setAttribute('aria-label', val);
     });
 
-    $all('.lang-btn').forEach(function (btn) {
-      var active = btn.getAttribute('data-lang') === lang;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    $all('.lang-option').forEach(function (opt) {
+      var active = opt.getAttribute('data-lang') === lang;
+      opt.classList.toggle('active', active);
+      opt.setAttribute('aria-checked', active ? 'true' : 'false');
     });
+    var langCode = $('#langToggle .lang-code');
+    if (langCode) langCode.textContent = lang.toUpperCase();
 
     // Reset transient "Added" button states to the new language.
     $all('.btn-add').forEach(function (btn) {
@@ -511,10 +513,34 @@
     renderCart();
   }
 
-  $all('.lang-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      applyLang(btn.getAttribute('data-lang'));
+  /* ---------- Language dropdown ---------- */
+  var langSwitch = $('#langSwitch');
+  var langToggle = $('#langToggle');
+  function closeLangMenu(refocus) {
+    if (!langSwitch) return;
+    var wasOpen = langSwitch.classList.contains('open');
+    langSwitch.classList.remove('open');
+    langToggle.setAttribute('aria-expanded', 'false');
+    if (refocus && wasOpen) langToggle.focus();
+  }
+  if (langToggle) {
+    langToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = langSwitch.classList.toggle('open');
+      langToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+  }
+  $all('.lang-option').forEach(function (opt) {
+    opt.addEventListener('click', function () {
+      applyLang(opt.getAttribute('data-lang'));
+      closeLangMenu(false);
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (langSwitch && !langSwitch.contains(e.target)) closeLangMenu(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeLangMenu(true);
   });
 
   /* ---------- Sticky header shadow ---------- */

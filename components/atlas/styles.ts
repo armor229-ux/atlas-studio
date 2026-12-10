@@ -24,11 +24,21 @@ export const CSS = `
 .dk-links a.on{color:var(--ivory)}
 .dk-nav-dot{position:absolute;bottom:-4px;width:5px;height:5px;border-radius:50%;background:var(--gold);transform:translateX(-50%);transition:left .38s cubic-bezier(.22,1,.36,1),opacity .25s;pointer-events:none}
 .dk-nav-right{display:flex;align-items:center;gap:14px;justify-self:end}
-.dk-lang{display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.03)}
-.dk-lang button{border:0;background:transparent;padding:6px 10px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em;transition:color .2s,background .2s}
-.dk-lang button:hover{color:var(--gold)}
-.dk-lang button.on{background:var(--ivory);color:#0a0a0a}
-.dk-lang button.on:hover{background:var(--gold);color:#0a0a0a}
+/* Single compact language dropdown (replaces the old EN/FR/AR pills and
+   the burger-menu language row): one button in the navbar on every
+   screen size, menu anchored to the button's inline end so it mirrors
+   correctly in RTL and never overflows the viewport. */
+.dk-lang-drop{position:relative}
+.dk-lang-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.03);padding:6px 10px;font-size:11px;font-weight:700;color:var(--ivory);letter-spacing:.05em;transition:color .2s,border-color .2s,background .2s;white-space:nowrap}
+.dk-lang-btn:hover{color:var(--gold);border-color:rgba(216,185,138,.45)}
+.dk-lang-chev{font-size:9px;line-height:1;color:var(--gold);transition:transform .16s ease}
+.dk-lang-drop.open .dk-lang-chev{transform:rotate(180deg)}
+.dk-lang-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:168px;max-width:calc(100vw - 32px);margin:0;padding:6px;list-style:none;background:#101013;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.55);z-index:70;animation:dkLangIn .16s ease}
+@keyframes dkLangIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.dk-lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;background:transparent;padding:10px 12px;border-radius:9px;font-size:13px;font-weight:600;line-height:1.35;color:#cfc8ba;text-align:start;transition:background .15s,color .15s}
+.dk-lang-menu button:hover{background:rgba(216,185,138,.1);color:var(--ivory)}
+.dk-lang-menu button.on{color:var(--gold);background:rgba(216,185,138,.12)}
+.dk-lang-check{color:var(--gold);font-size:12px}
 .dk-talk{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(243,237,225,.28);border-radius:999px;padding:9px 10px 9px 18px;font-size:13px;font-weight:600;transition:border-color .2s,background .2s;white-space:nowrap}
 .dk-talk:hover{border-color:var(--gold);background:rgba(216,185,138,.08)}
 .dk-talk-arrow{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--ivory);color:#0a0a0a;font-size:13px}
@@ -306,7 +316,11 @@ export const CSS = `
   .dk-hero-photo{width:100%;height:auto}
   .dk-hero-card{left:57%;top:65%;width:38%;height:25%}
   .dk-talk{display:none}
-  .dk-lang{display:none}
+  /* Phones: keep the open language menu compact so that in RTL it
+     clears the hero "06" card (menu anchored to the button's inline
+     end would otherwise overlap the card's top-left corner in AR). */
+  .dk-lang-menu{min-width:144px}
+  .dk-lang-menu button{padding:9px 12px}
   .dk-work-arrows{display:none}
   .dk-modal-frame iframe{min-height:56vh}
   .dk-hero-arc{display:none}
@@ -382,9 +396,6 @@ html[lang="fr"] .dk-hero{height:auto;min-height:clamp(500px,39vw,640px)}
 [dir="rtl"] .dk-story-count{right:auto;left:16px}
 [dir="rtl"] .dk-modal-head>div:first-child{margin-right:0;margin-left:auto}
 
-/* 7. Mobile menu language row — the desktop .dk-lang pill is hidden
-   below 620px, so the burger menu carries the switcher on phones. */
-.dk-mmenu-lang{display:flex;gap:8px;padding:18px 4px 4px}
-.dk-mmenu-lang button{flex:1;border:1px solid var(--line2);border-radius:999px;background:transparent;color:var(--muted);padding:10px 0;font-size:12px;font-weight:700;letter-spacing:.05em}
-.dk-mmenu-lang button.on{background:var(--ivory);color:#0a0a0a}
+/* 7. (removed) The old burger-menu language row is gone: the single
+   .dk-lang-drop button in the navbar is visible on phones too. */
 `;

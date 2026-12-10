@@ -26,10 +26,13 @@
       <a href="#visit" data-i18n="nav.visit">Visit</a>
     </nav>
     <div class="nav-actions">
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" class="lang-btn active" data-lang="en">EN</button>
-        <button type="button" class="lang-btn" data-lang="fr">FR</button>
-        <button type="button" class="lang-btn" data-lang="ar">AR</button>
+      <div class="lang-switch" id="langSwitch">
+        <button type="button" class="lang-btn" id="langToggle" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span class="lang-code" id="langCode">EN</span><span class="lang-chev" aria-hidden="true">&#9662;</span></button>
+        <ul class="lang-menu" id="langMenu" role="menu" aria-label="Language">
+          <li><button type="button" class="lang-option active" data-lang="en" role="menuitem">English <span class="lang-check" aria-hidden="true">&#10003;</span></button></li>
+          <li><button type="button" class="lang-option" data-lang="fr" role="menuitem">Fran&ccedil;ais <span class="lang-check" aria-hidden="true">&#10003;</span></button></li>
+          <li><button type="button" class="lang-option" data-lang="ar" role="menuitem">العربية <span class="lang-check" aria-hidden="true">&#10003;</span></button></li>
+        </ul>
       </div>
       <button class="cart-btn" id="cartOpenBtn" type="button" aria-label="Open your order">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l-1.2 12.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>

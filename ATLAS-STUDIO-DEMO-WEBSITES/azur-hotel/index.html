@@ -17,10 +17,13 @@
   <nav class="nav container">
     <a href="#top" class="logo" aria-label="Azur Hotel — home">AZUR<span>HOTEL</span></a>
     <div class="nav-right">
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
-        <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">AR</button>
+      <div class="lang-switch" id="langSwitch">
+        <button type="button" class="lang-btn" id="langToggle" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span class="lang-code" id="langCode">EN</span><span class="lang-chev" aria-hidden="true">&#9662;</span></button>
+        <ul class="lang-menu" id="langMenu" role="menu" aria-label="Language">
+          <li><button type="button" class="lang-option active" data-lang="en" role="menuitem">English <span class="lang-check" aria-hidden="true">&#10003;</span></button></li>
+          <li><button type="button" class="lang-option" data-lang="fr" role="menuitem">Fran&ccedil;ais <span class="lang-check" aria-hidden="true">&#10003;</span></button></li>
+          <li><button type="button" class="lang-option" data-lang="ar" role="menuitem">العربية <span class="lang-check" aria-hidden="true">&#10003;</span></button></li>
+        </ul>
       </div>
       <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>

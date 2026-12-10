@@ -327,14 +327,22 @@ h2 span{color:var(--orange)}
   html{scroll-behavior:auto}
 }
 
-/* ---------- Language switcher (trilingual EN/FR/AR) ---------- */
-.lang-switch{display:flex;gap:4px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px;flex:none}
+/* ---------- Language switcher (trilingual EN/FR/AR dropdown) ---------- */
 /* The rotating badge is English brand text: keep it LTR or its circular
    text collapses in RTL (Chrome lays textPath glyphs backwards). */
 .hero-sticker{direction:ltr}
-.lang-btn{background:transparent;border:0;color:#dce8f5;font-weight:800;font-size:.78rem;padding:5px 9px;border-radius:999px;line-height:1}
-.lang-btn:hover{color:#fff}
-.lang-btn.active{background:var(--orange);color:#fff}
+.lang-switch{position:relative;flex:none}
+.lang-btn{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 12px;color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.06em;line-height:1;cursor:pointer;font-family:inherit;transition:background .2s ease}
+.lang-btn:hover{background:rgba(255,255,255,.22)}
+.lang-chevron{font-size:.65rem;line-height:1;transition:transform .16s ease}
+.lang-switch.open .lang-chevron{transform:rotate(180deg)}
+.lang-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:150px;padding:4px;background:#16213a;border:1px solid rgba(255,255,255,.25);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.45);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .16s ease,transform .16s ease;z-index:120}
+.lang-switch.open .lang-menu{opacity:1;transform:translateY(0);pointer-events:auto}
+.lang-option{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;background:transparent;cursor:pointer;padding:9px 12px;border-radius:8px;font-family:inherit;font-size:.9rem;font-weight:700;color:#dce8f5;text-align:start}
+.lang-option:hover{background:rgba(255,255,255,.1);color:#fff}
+.lang-option.active{background:var(--orange);color:#fff}
+.lang-option .lang-check{opacity:0;font-weight:800}
+.lang-option.active .lang-check{opacity:1}
 
 /* ---------- Arabic typography ---------- */
 html[lang="ar"] body{font-family:'Noto Sans Arabic','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.9}

@@ -422,11 +422,11 @@
       if (val !== undefined) el.setAttribute("placeholder", val);
     });
 
-    document.querySelectorAll(".lang-btn").forEach(function (btn) {
-      var active = btn.getAttribute("data-lang") === lang;
-      btn.classList.toggle("active", active);
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    document.querySelectorAll(".lang-option").forEach(function (btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
     });
+    var langCode = document.getElementById("langCode");
+    if (langCode) langCode.textContent = lang.toUpperCase();
 
     var guests = document.getElementById("guests");
     var roomType = document.getElementById("roomType");
@@ -440,10 +440,32 @@
     updateSummary();
   }
 
-  document.querySelectorAll(".lang-btn").forEach(function (btn) {
+  /* ---------- Language dropdown ---------- */
+  var langSwitch = document.getElementById("langSwitch");
+  var langToggle = document.getElementById("langToggle");
+  function closeLangMenu() {
+    if (!langSwitch) return;
+    langSwitch.classList.remove("open");
+    if (langToggle) langToggle.setAttribute("aria-expanded", "false");
+  }
+  if (langToggle && langSwitch) {
+    langToggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = langSwitch.classList.toggle("open");
+      langToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+  document.querySelectorAll(".lang-option").forEach(function (btn) {
     btn.addEventListener("click", function () {
       applyLang(btn.getAttribute("data-lang"));
+      closeLangMenu();
     });
+  });
+  document.addEventListener("click", function (e) {
+    if (langSwitch && !langSwitch.contains(e.target)) closeLangMenu();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeLangMenu();
   });
 
   /* ---------- Mobile hamburger menu ---------- */

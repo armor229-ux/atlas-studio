@@ -21,6 +21,31 @@ export default function Header({ inHero = false }: { inHero?: boolean }) {
   const { lang, setLang } = useLang();
   const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
   const [menu, setMenu] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
+  const langDropRef = useRef<HTMLDivElement>(null);
+
+  /* Close the language dropdown on outside click / Escape. */
+  useEffect(() => {
+    if (!langOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (langDropRef.current && !langDropRef.current.contains(e.target as Node)) setLangOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLangOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [langOpen]);
+
+  const LANGS = [
+    { code: "en" as Lang, name: "English" },
+    { code: "fr" as Lang, name: "Français" },
+    { code: "ar" as Lang, name: "العربية" },
+  ];
   const [stuck, setStuck] = useState(false);
   const [active, setActive] = useState(0);
   const [hover, setHover] = useState<number | null>(null);
@@ -98,17 +123,46 @@ export default function Header({ inHero = false }: { inHero?: boolean }) {
           />
         </nav>
         <div className="dk-nav-right">
-          <div className="dk-lang" role="group" aria-label="Language">
-            {(["en", "fr", "ar"] as Lang[]).map((code) => (
-              <button key={code} type="button" className={l === code ? "on" : ""} onClick={() => setLang(code)}>
-                {code.toUpperCase()}
-              </button>
-            ))}
+          <div className={`dk-lang-drop${langOpen ? " open" : ""}`} ref={langDropRef}>
+            <button
+              className="dk-lang-btn"
+              type="button"
+              aria-haspopup="true"
+              aria-expanded={langOpen}
+              aria-label="Language"
+              onClick={() => setLangOpen((o) => !o)}
+            >
+              {l.toUpperCase()}
+              <span className="dk-lang-chev" aria-hidden="true">▾</span>
+            </button>
+            {langOpen && (
+              <ul className="dk-lang-menu" role="menu" aria-label="Language">
+                {LANGS.map((it) => (
+                  <li key={it.code}>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      data-lang={it.code}
+                      className={l === it.code ? "on" : ""}
+                      onClick={() => {
+                        setLang(it.code);
+                        setLangOpen(false);
+                      }}
+                    >
+                      <span>{it.name}</span>
+                      {l === it.code && (
+                        <span className="dk-lang-check" aria-hidden="true">✓</span>
+                      )}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
           <a href="#contact" className="dk-talk">
             {tr(l, "nav.talk")} <span className="dk-talk-arrow">{l === "ar" ? "←" : "→"}</span>
           </a>
-          <button className="dk-burger" type="button" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
+          <button className="dk-burger" type="button" aria-label="Menu" aria-expanded={menu} onClick={() => { setMenu(!menu); setLangOpen(false); }}>
             ☰
           </button>
         </div>
@@ -119,24 +173,6 @@ export default function Header({ inHero = false }: { inHero?: boolean }) {
           <a href="#work" onClick={() => setMenu(false)}>{tr(l, "nav.work")}</a>
           <a href="#about" onClick={() => setMenu(false)}>{tr(l, "nav.about")}</a>
           <a href="#contact" onClick={() => setMenu(false)}>{tr(l, "nav.contact")}</a>
-          {/* Language switcher on phones: the desktop .dk-lang pill is
-              hidden below 620px, so without this a phone visitor could
-              never switch language (or switch back). */}
-          <div className="dk-mmenu-lang" role="group" aria-label="Language">
-            {(["en", "fr", "ar"] as Lang[]).map((code) => (
-              <button
-                key={code}
-                type="button"
-                className={l === code ? "on" : ""}
-                onClick={() => {
-                  setLang(code);
-                  setMenu(false);
-                }}
-              >
-                {code.toUpperCase()}
-              </button>
-            ))}
-          </div>
         </div>
       )}
     </>

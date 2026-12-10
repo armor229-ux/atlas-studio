@@ -26,10 +26,13 @@
       <button class="btn btn-orange nav-cta" type="button" data-scroll-to="#menu" data-i18n="order_now">Order Now</button>
     </nav>
     <div class="header-actions">
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
-        <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">AR</button>
+      <div class="lang-switch" id="langSwitch">
+        <button type="button" class="lang-btn" id="langToggle" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span class="lang-code">EN</span><span class="lang-chevron" aria-hidden="true">▾</span></button>
+        <div class="lang-menu" id="langMenu" role="menu" aria-label="Language">
+          <button type="button" class="lang-option active" data-lang="en" role="menuitemradio" aria-checked="true"><span class="lang-name">English</span><span class="lang-check" aria-hidden="true">✓</span></button>
+          <button type="button" class="lang-option" data-lang="fr" role="menuitemradio" aria-checked="false"><span class="lang-name">Français</span><span class="lang-check" aria-hidden="true">✓</span></button>
+          <button type="button" class="lang-option" data-lang="ar" role="menuitemradio" aria-checked="false"><span class="lang-name">العربية</span><span class="lang-check" aria-hidden="true">✓</span></button>
+        </div>
       </div>
       <button class="cart-btn" type="button" id="cartBtn" aria-label="Open your order" data-i18n-aria="aria_cart">
         <span class="cart-icon" aria-hidden="true">🛒</span> <span class="cart-label" data-i18n="cart_btn_label">My Order</span>

@@ -423,9 +423,11 @@
     document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
       el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph')));
     });
-    document.querySelectorAll('.lang-btn').forEach(function (b) {
+    document.querySelectorAll('.lang-option').forEach(function (b) {
       b.classList.toggle('active', b.dataset.lang === lang);
     });
+    var langCode = document.getElementById('langCode');
+    if (langCode) langCode.textContent = lang.toUpperCase();
     try { localStorage.setItem('maison-table-lang', lang); } catch (e) { /* ignore */ }
     renderMenu();
     renderSignature();
@@ -433,8 +435,29 @@
     renderCart();
   }
 
-  document.querySelectorAll('.lang-btn').forEach(function (b) {
-    b.addEventListener('click', function () { applyLang(b.dataset.lang); });
+  /* ================= LANGUAGE DROPDOWN ================= */
+  var langSwitch = document.getElementById('langSwitch');
+  var langToggle = document.getElementById('langToggle');
+  function closeLangMenu() {
+    if (!langSwitch) return;
+    langSwitch.classList.remove('open');
+    if (langToggle) langToggle.setAttribute('aria-expanded', 'false');
+  }
+  if (langToggle && langSwitch) {
+    langToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = langSwitch.classList.toggle('open');
+      langToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('.lang-option').forEach(function (b) {
+    b.addEventListener('click', function () { applyLang(b.dataset.lang); closeLangMenu(); });
+  });
+  document.addEventListener('click', function (e) {
+    if (langSwitch && !langSwitch.contains(e.target)) closeLangMenu();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeLangMenu();
   });
 
   /* ================= MENU RENDER ================= */
