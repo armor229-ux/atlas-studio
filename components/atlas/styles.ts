@@ -12,12 +12,17 @@ export const CSS = `
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
 /* nav — logo left, links truly centered, actions right */
-.dk-nav{position:fixed;top:0;left:0;right:0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:18px clamp(20px,4vw,56px);background:linear-gradient(180deg,rgba(5,5,5,.92),rgba(5,5,5,.75) 70%,transparent);backdrop-filter:blur(10px)}
+.dk-nav{position:fixed;top:0;left:0;right:0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:14px clamp(20px,5vw,64px);background:linear-gradient(180deg,rgba(5,5,5,.92),rgba(5,5,5,.75) 70%,transparent);backdrop-filter:blur(10px)}
 /* navbar inside the hero, overlaying the hero image like the reference */
 .dk-nav.dk-nav-hero{position:absolute;background:transparent;backdrop-filter:none}
 .dk-nav.dk-nav-stuck{position:fixed;background:linear-gradient(180deg,rgba(5,5,5,.94),rgba(5,5,5,.82) 70%,transparent);backdrop-filter:blur(10px)}
 .dk-brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.22em;font-size:14px;justify-self:start}
 .dk-brand-img{height:34px;width:auto;display:block}
+/* Nav logo only (the footer logo keeps 34px): the FIRST reference shows
+   the header logo at ~164x32px, but the 34px render is only ~107x21px
+   visible — the logo is ~35% too small and 10px too far left. 46px
+   restores the reference size (~147x32px visible) and position. */
+.dk-nav .dk-brand-img{height:46px}
 .dk-links{display:flex;gap:36px;font-size:14px;font-weight:500;justify-self:center;position:relative}
 .dk-links a{padding:6px 2px;color:#cfc8ba;position:relative;transition:color .2s}
 .dk-links a:hover{color:var(--gold)}
@@ -56,7 +61,7 @@ export const CSS = `
    geometry, lit ground floor, golden arc. No black band below the photo.
    Only the left edge fades into the black, like the reference. */
 .dk-hero-photo{position:absolute;top:0;right:0;height:100%;aspect-ratio:584/431;width:auto;transition:transform .35s ease-out;will-change:transform}
-.dk-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%);mask-image:linear-gradient(90deg,transparent 0,#000 7%)}
+.dk-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%);mask-image:linear-gradient(90deg,transparent 0,#000 12%)}
 /* Golden arc overlay: the photograph's own arc is dim (JPEG crop) and its
    lower sweep is cut where the photo crop ends, while the FIRST reference
    shows a bright arc sweeping from the top edge down over the tree.
@@ -67,21 +72,41 @@ export const CSS = `
    parallax. The mask stays on the <img> only, so the arc is never faded. */
 .dk-hero-arc-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 /* Dark overlay: strong only where the text sits (left), fading out over the
-   photo so the villa stays clearly visible. The old overlay (.96/.84 up to
-   34%) hid the left half of the photo. */
-.dk-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.9) 26%,rgba(5,5,5,.45) 40%,rgba(5,5,5,.12) 55%,rgba(5,5,5,.04) 70%,rgba(5,5,5,0) 85%),linear-gradient(0deg,rgba(5,5,5,.35) 0%,rgba(5,5,5,0) 22%),linear-gradient(180deg,rgba(5,5,5,.25) 0%,rgba(5,5,5,0) 24%)}
+   photo so the villa stays clearly visible. Measured live vs the FIRST
+   reference: the text zone already matches (mean 43 vs 44), but the lit
+   ground-floor windows were 27% too dark (45 vs 62) — the old bottom
+   fade (.35) and mid gradient (.45 @40%) hid the villa. Both are cut
+   back; the left text zone is untouched so the headline stays readable. */
+.dk-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.9) 26%,rgba(5,5,5,.30) 40%,rgba(5,5,5,.06) 55%,rgba(5,5,5,.02) 70%,rgba(5,5,5,0) 85%),linear-gradient(0deg,rgba(5,5,5,.12) 0%,rgba(5,5,5,0) 22%),linear-gradient(180deg,rgba(5,5,5,.25) 0%,rgba(5,5,5,0) 24%)}
 .dk-hero-glow{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(216,185,138,.16),transparent 65%);top:8%;right:-6%;pointer-events:none;transition:transform .5s ease-out}
 .dk-hero-arc{position:absolute;top:-40px;right:-60px;width:640px;height:420px;pointer-events:none;opacity:.55}
-/* Text block at the TOP of the hero like the reference (eyebrow ~26% down
-   the band, headline right below it), not vertically centered: padding-top
-   is 25.8% of the hero height, matching the reference proportions. */
-.dk-hero-inner{position:relative;z-index:2;max-width:1280px;width:100%;margin:0 auto;padding:calc(min(max(500px,39vw),640px)*.258) clamp(20px,4vw,56px) 48px}
+/* Text block at the TOP of the hero like the reference. Measured: the live
+   eyebrow and headline glyphs both sat 9px too low (eyebrow 135 vs 126,
+   headline 173 vs 164), so padding-top is 24.0% of the hero height, not
+   25.8%. Content starts at the reference's 69px left margin (was 51px).
+   Margins retuned to the reference's vertical rhythm: headline->subtitle
+   gap was 32px (ref 16px), subtitle->buttons was 29px (ref 44px). */
+.dk-hero-inner{position:relative;z-index:2;max-width:1280px;width:100%;margin:0 auto;padding:calc(min(max(500px,39vw),640px)*.24) clamp(20px,5.4vw,69px) 48px}
 .dk-eyebrow{font-family:var(--font-mono),monospace;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin:0 0 14px}
 .dk-eyebrow-line{display:inline-block;width:64px;height:1px;background:var(--gold);opacity:.7}
-.dk-hero h1{font-size:clamp(38px,4.3vw,58px);line-height:1.14;margin:0 0 14px;max-width:660px;font-weight:500}
+.dk-hero h1{font-size:clamp(38px,4.3vw,58px);line-height:1.14;margin:0 0 4px;max-width:660px;font-weight:500}
+/* EN is the reference language: measured live vs the FIRST reference, the
+   headline is ~22% too small (cap height 37 vs 45px, line widths 359 vs
+   439px, 397 vs 483px, ~550 vs 688px — all ratios 1.22-1.25). 67px
+   restores the reference size; line-height 1.06 keeps the 3 lines +
+   subtitle + buttons inside the 500px band; max-width 690px lets the
+   third line ("move brands forward.", 678px) stay on one line as in the
+   reference. FR/AR keep the base size — their longer headlines would
+   wrap to an extra line at 67px and there is no FR/AR reference. */
+html[lang="en"] .dk-hero h1{font-size:clamp(38px,5.2vw,67px);line-height:1.06;max-width:690px}
 .dk-hero h1 em{color:var(--gold);font-size:1.05em}
-.dk-hero-sub{font-size:clamp(15px,1.6vw,18px);line-height:1.7;color:#d6cfc1;max-width:520px;margin:0 0 20px}
+.dk-hero-sub{font-size:clamp(15px,1.6vw,18px);line-height:1.7;color:#d6cfc1;max-width:520px;margin:0 0 24px}
 .dk-hero-actions{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+/* Hero buttons only (the shared .dk-btn is used elsewhere): the FIRST
+   reference's gold pill is 43px tall, the live one 54px; the play circle
+   is ~40px, live 46px. */
+.dk-hero-actions .dk-btn{padding:12px 28px}
+.dk-hero-actions .dk-play{width:42px;height:42px}
 .dk-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:15px 28px;font-size:14px;font-weight:700;border:1px solid transparent;transition:transform .2s,background .2s,color .2s,border-color .2s}
 .dk-btn:hover{transform:translateY(-2px)}
 .dk-btn.dk-btn-gold{background:var(--ivory);color:#0a0a0a}
@@ -91,14 +116,24 @@ export const CSS = `
 .dk-reel-btn{display:inline-flex;align-items:center;gap:12px;background:transparent;border:0;color:var(--ivory);font-size:14px;font-weight:600}
 .dk-play{width:46px;height:46px;border-radius:50%;border:1px solid rgba(243,237,225,.4);display:inline-flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s}
 .dk-reel-btn:hover .dk-play{border-color:var(--gold);background:rgba(216,185,138,.14)}
-/* "06 Premium Projects" card — positioned in % inside the photo panel so it
-   sits exactly over the card baked into the reference screenshot at any size,
-   hiding it. Baked card is at 59–94% x, 67–88% y of the photo; the live card
-   covers 57–95% x, 65–90% y. Near-opaque so the baked text cannot show
-   through the glass. */
-.dk-hero-card{position:absolute;z-index:3;left:57%;top:65%;width:38%;height:25%;display:flex;align-items:center;gap:14px;background:rgba(13,13,16,.94);border:1px solid rgba(243,237,225,.14);border-radius:14px;padding:16px 18px;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
-.dk-hero-card strong{font-family:var(--font-serif),Georgia,serif;font-size:44px;font-weight:500;line-height:1}
-.dk-hero-card span{font-size:13px;color:#d6cfc1;max-width:110px;line-height:1.4}
+/* "06 Premium Projects" card — TRANSPARENT glass, like the FIRST reference.
+   The card baked into the photograph is itself a translucent dark-glass
+   card (x 59.9-92.5%, y 63.8-87.0% of the photo; "06" at 65.1-74.3% x,
+   73.8-83.8% y). The live card sits EXACTLY over it (same % box) with a
+   light glass fill (rgba .22) + blur, so the villa's blinds stay visible
+   through it and the baked text underneath is blurred into a soft shadow
+   instead of showing doubled. The old near-opaque fill (.94) hid the
+   villa and was 27% too dark in the windows zone. Content is bottom
+   aligned with padding tuned so the live "06" lands on the baked "06":
+   padding-left 4.1% puts the "06" at the baked x, padding-bottom 11px
+   puts the digit bottoms on the baked bottoms. */
+.dk-hero-card{position:absolute;z-index:3;left:60%;top:64%;width:32.5%;height:23%;display:flex;align-items:flex-end;gap:5px;background:rgba(12,11,10,.22);border:1px solid rgba(243,237,225,.18);border-radius:14px;padding:0 6px 11px 3.25%;backdrop-filter:blur(12px);box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.dk-hero-card strong{font-family:var(--font-serif),Georgia,serif;font-size:60px;font-weight:500;line-height:1}
+.dk-hero-card span{font-size:10.5px;color:#d6cfc1;max-width:88px;line-height:1.4}
+/* Bars are 3px here (not 4px): the label is 87px wide at 10.5px, so the
+   row only fits one line with slimmer bars. */
+.dk-hero-card .dk-bars{gap:3px}
+.dk-hero-card .dk-bars b{width:3px}
 .dk-bars{display:flex;align-items:flex-end;gap:4px;height:26px}
 .dk-bars b{width:4px;background:var(--gold);border-radius:2px;display:block}
 .dk-bars b:nth-child(1){height:10px}.dk-bars b:nth-child(2){height:18px}.dk-bars b:nth-child(3){height:14px}.dk-bars b:nth-child(4){height:24px}
@@ -292,10 +327,11 @@ export const CSS = `
   .dk-form-wrap{grid-template-columns:1fr}
   .dk-story-grid{grid-template-columns:1fr;gap:28px}
   .dk-story-visual{position:relative}
-  .dk-hero-card{left:55%;top:62%;width:42%;height:30%;padding:10px 12px;gap:10px}
-  .dk-hero-card strong{font-size:28px}
-  .dk-hero-card span{font-size:11px;max-width:84px}
-  .dk-bars{display:none}
+  /* Tablet: the photo is the same 677px wide as desktop (hero height is
+     clamped at 500px), so the card keeps the desktop % box over the baked
+     card; the "06" drops to 52px for a little slack. Bars stay visible. */
+  .dk-hero-card{left:60%;top:64%;width:32.5%;height:23%}
+  .dk-hero-card strong{font-size:52px}
   .dk-hero{display:block}
   .dk-scroll{display:none}
   .dk-footer-row{grid-template-columns:1fr;justify-items:center;gap:16px}
@@ -307,6 +343,9 @@ export const CSS = `
   .dk-hero-inner{padding-top:40svh;padding-bottom:64px}
   .dk-hero{justify-content:flex-start;height:auto;min-height:100svh}
   .dk-hero h1{font-size:42px}
+  /* EN desktop rule (67px) has higher specificity than the 42px rule
+     above, so it must be restated here for phones. */
+  html[lang="en"] .dk-hero h1{font-size:42px;line-height:1.14}
   /* Photo keeps its true aspect ratio on phones too, so the baked "06"
      card stays at 59–94% x, 67–88% y of the panel — the live card below
      covers it exactly. Text starts below the photo (40svh padding).
@@ -314,7 +353,10 @@ export const CSS = `
      both width and height set the aspect-ratio would be ignored and the
      photo stretched. */
   .dk-hero-photo{width:100%;height:auto}
-  .dk-hero-card{left:57%;top:65%;width:38%;height:25%}
+  .dk-hero-card{left:60%;top:64%;width:32.5%;height:23%;padding:0 6px 6px 4.1%;gap:6px}
+  .dk-hero-card strong{font-size:30px}
+  .dk-hero-card span{font-size:10.5px;max-width:62px}
+  .dk-hero-card .dk-bars{display:none}
   .dk-talk{display:none}
   /* Phones: keep the open language menu compact so that in RTL it
      clears the hero "06" card (menu anchored to the button's inline
@@ -361,16 +403,33 @@ html[lang="fr"] .dk-hero{height:auto;min-height:clamp(500px,39vw,640px)}
    mirrored. The "06" card lives inside the photo panel, so it stays
    exactly over the baked-in card. */
 [dir="rtl"] .dk-hero-photo{right:auto;left:0}
-[dir="rtl"] .dk-hero-img{-webkit-mask-image:linear-gradient(270deg,transparent 0,#000 7%);mask-image:linear-gradient(270deg,transparent 0,#000 7%)}
-[dir="rtl"] .dk-hero-shade{background:linear-gradient(270deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.9) 26%,rgba(5,5,5,.45) 40%,rgba(5,5,5,.12) 55%,rgba(5,5,5,.04) 70%,rgba(5,5,5,0) 85%),linear-gradient(0deg,rgba(5,5,5,.35) 0%,rgba(5,5,5,0) 22%),linear-gradient(180deg,rgba(5,5,5,.25) 0%,rgba(5,5,5,0) 24%)}
+[dir="rtl"] .dk-hero-img{-webkit-mask-image:linear-gradient(270deg,transparent 0,#000 12%);mask-image:linear-gradient(270deg,transparent 0,#000 12%)}
+[dir="rtl"] .dk-hero-shade{background:linear-gradient(270deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.9) 26%,rgba(5,5,5,.30) 40%,rgba(5,5,5,.06) 55%,rgba(5,5,5,.02) 70%,rgba(5,5,5,0) 85%),linear-gradient(0deg,rgba(5,5,5,.12) 0%,rgba(5,5,5,0) 22%),linear-gradient(180deg,rgba(5,5,5,.25) 0%,rgba(5,5,5,0) 24%)}
 [dir="rtl"] .dk-hero-glow{right:auto;left:-6%}
+/* RTL card content stays LTR (number left, label, bars right) like the
+   card baked into the photograph: in RTL the flex row would mirror and
+   the live "06" would sit ~55px away from the baked "06", showing the
+   baked English text doubled through the transparent glass. */
+[dir="rtl"] .dk-hero-card{direction:ltr}
 /* 3b. On phones the photo sits on top and the text below, so the
    desktop side-to-side shade gradient is wrong in RTL: it darkens the
    right side of the photo, where the "06" card sits, until the card
    text is nearly unreadable (measured max brightness 92 vs 233 in EN
    mobile). On mobile RTL keep only the vertical fades. EN mobile is
    untouched. */
-@media (max-width:620px){[dir="rtl"] .dk-hero-shade{background:linear-gradient(0deg,rgba(5,5,5,.35) 0%,rgba(5,5,5,0) 22%),linear-gradient(180deg,rgba(5,5,5,.25) 0%,rgba(5,5,5,0) 24%)}}
+@media (max-width:620px){[dir="rtl"] .dk-hero-shade{background:linear-gradient(0deg,rgba(5,5,5,.12) 0%,rgba(5,5,5,0) 22%),linear-gradient(180deg,rgba(5,5,5,.25) 0%,rgba(5,5,5,0) 24%)}}
+
+/* RTL tablet: the live card MUST NOT cover the Arabic headline or CTA
+   buttons. At 621-1120px the right-aligned Arabic text block reaches
+   into the card zone (measured: buttons' left edge x~337-656 vs the
+   card's right edge x~643-657, and the card sits behind the buttons —
+   the "06" is invisible). The card cannot move (it must stay over the
+   baked card) and cannot sit above the buttons (it would cover them),
+   so the live card is hidden in this range and the card baked into the
+   photograph — the reference's own card — shows instead. Desktop AR
+   (>1120px) and mobile AR (photo on top, text below) keep the live
+   translated card. */
+@media (min-width:621px) and (max-width:1120px){[dir="rtl"] .dk-hero-card{display:none}}
 
 /* 4. RTL mirrors for the decorative arcs and glows (left <-> right). */
 [dir="rtl"] .dk-work-arc{left:auto;right:-950px}
