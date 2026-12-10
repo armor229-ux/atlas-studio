@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
 import ProjectCard from "./ProjectCard";
 import { PROJECTS, tr, type Lang } from "./data";
+import { IMG_PLACEHOLDER, loadProjectImages, useProjectImages } from "./lazyImages";
 
 export default function ProjectGallery({
   reel,
@@ -18,6 +19,16 @@ export default function ProjectGallery({
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
   const [modal, setModal] = useState(false);
   const project = PROJECTS[active];
+  const sectionRef = useRef<HTMLElement | null>(null);
+  /* Screenshots load (dynamic import, once) when this section nears the
+   * viewport — they are not in First Load JS. */
+  const images = useProjectImages(sectionRef);
+
+  /* The showreel needs the small shots even if the user opens it from the
+   * hero without scrolling to the gallery first. */
+  useEffect(() => {
+    if (reel) loadProjectImages();
+  }, [reel]);
 
   /* Scroll reveals for this section */
   useEffect(() => {
@@ -65,7 +76,7 @@ export default function ProjectGallery({
 
   return (
     <>
-      <section className="dk-work" id="work">
+      <section className="dk-work" id="work" ref={sectionRef}>
         <span className="dk-work-arc" aria-hidden="true" />
         <span className="dk-work-glow" aria-hidden="true" />
         <div className="dk-work-head reveal">
@@ -91,7 +102,7 @@ export default function ProjectGallery({
         </div>
         <div className="dk-grid reveal">
           {PROJECTS.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} active={i === active} lang={l} onOpen={openDemo} />
+            <ProjectCard key={p.id} project={p} index={i} active={i === active} lang={l} onOpen={openDemo} img={images?.[p.id]?.img} />
           ))}
         </div>
       </section>
@@ -155,7 +166,7 @@ export default function ProjectGallery({
                   }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.shot} alt={`${p.name} website preview`} loading="lazy" />
+                  <img src={images?.[p.id]?.shot ?? IMG_PLACEHOLDER} alt={`${p.name} website preview`} loading="lazy" />
                   <span>{p.name}</span>
                 </button>
               ))}

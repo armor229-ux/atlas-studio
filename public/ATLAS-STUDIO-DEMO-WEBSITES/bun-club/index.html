@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,7 @@
 <meta name="description" content="BUN CLUB — The Original Burger. Savory & delicious burgers, tacos, pizza, sandwiches, sides & shakes in Fès, Morocco. Order now, delivery in 30 minutes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,21 +16,26 @@
 <!-- ============ HEADER / NAV ============ -->
 <header class="site-header" id="top">
   <div class="container header-inner">
-    <a href="#top" class="logo" aria-label="BUN CLUB home"><span class="logo-bun">BUN</span><span class="logo-club">CLUB</span></a>
+    <a href="#top" class="logo" aria-label="BUN CLUB home" data-i18n-aria="aria_home"><span class="logo-bun">BUN</span><span class="logo-club">CLUB</span></a>
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-      <a href="#about">Why Us</a>
-      <a href="#menu">Menu</a>
-      <a href="#combos">Combos</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#visit">Visit Us</a>
-      <button class="btn btn-orange nav-cta" type="button" data-scroll-to="#menu">Order Now</button>
+      <a href="#about" data-i18n="nav_why">Why Us</a>
+      <a href="#menu" data-i18n="nav_menu">Menu</a>
+      <a href="#combos" data-i18n="nav_combos">Combos</a>
+      <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+      <a href="#visit" data-i18n="nav_visit">Visit Us</a>
+      <button class="btn btn-orange nav-cta" type="button" data-scroll-to="#menu" data-i18n="order_now">Order Now</button>
     </nav>
     <div class="header-actions">
-      <button class="cart-btn" type="button" id="cartBtn" aria-label="Open your order">
-        <span class="cart-icon" aria-hidden="true">🛒</span> <span class="cart-label">My Order</span>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+        <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">AR</button>
+      </div>
+      <button class="cart-btn" type="button" id="cartBtn" aria-label="Open your order" data-i18n-aria="aria_cart">
+        <span class="cart-icon" aria-hidden="true">🛒</span> <span class="cart-label" data-i18n="cart_btn_label">My Order</span>
         <span class="cart-count" id="cartCount">0</span>
       </button>
-      <button class="hamburger" type="button" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <button class="hamburger" type="button" id="hamburger" aria-label="Open menu" aria-expanded="false" data-i18n-aria="aria_menu_open">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -42,22 +47,22 @@
   <div class="hero-ghost" aria-hidden="true">BURGER</div>
   <div class="container hero-grid">
     <div class="hero-copy reveal">
-      <p class="hero-eyebrow"><span class="eyebrow-dot"></span> The Original Burger — Fès, Morocco</p>
+      <p class="hero-eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="hero_eyebrow">The Original Burger — Fès, Morocco</span></p>
       <h1>
-        <span class="h1-line">THE ORIGINAL</span>
-        <span class="h1-line">BURGER</span>
-        <span class="h1-line h1-orange">SAVORY &amp;</span>
-        <span class="h1-line h1-outline">DELICIOUS</span>
+        <span class="h1-line" data-i18n="hero_l1">THE ORIGINAL</span>
+        <span class="h1-line" data-i18n="hero_l2">BURGER</span>
+        <span class="h1-line h1-orange" data-i18n="hero_l3">SAVORY &amp;</span>
+        <span class="h1-line h1-outline" data-i18n="hero_l4">DELICIOUS</span>
       </h1>
-      <p class="hero-sub">Flame-grilled beef, melted cheese, buns baked fresh every morning. Burgers, tacos, pizza &amp; sandwiches — hot, fast and made to order.</p>
+      <p class="hero-sub" data-i18n="hero_sub">Flame-grilled beef, melted cheese, buns baked fresh every morning. Burgers, tacos, pizza &amp; sandwiches — hot, fast and made to order.</p>
       <div class="hero-cta">
-        <button class="btn btn-orange btn-lg" type="button" data-scroll-to="#menu">Order Now →</button>
-        <a class="btn btn-ghost btn-lg" href="#menu">See the Menu</a>
+        <button class="btn btn-orange btn-lg" type="button" data-scroll-to="#menu" data-i18n="order_now_arrow">Order Now →</button>
+        <a class="btn btn-ghost btn-lg" href="#menu" data-i18n="hero_cta_menu">See the Menu</a>
       </div>
       <div class="hero-stats">
-        <div><strong>30 min</strong><span>Delivery</span></div>
-        <div><strong>4.9 ★</strong><span>1,200+ reviews</span></div>
-        <div><strong>15 MAD</strong><span>Delivery · Free over 150</span></div>
+        <div><strong data-i18n="hero_stat1_v">30 min</strong><span data-i18n="hero_stat1_l">Delivery</span></div>
+        <div><strong data-i18n="hero_stat2_v">4.9 ★</strong><span data-i18n="hero_stat2_l">1,200+ reviews</span></div>
+        <div><strong data-i18n="hero_stat3_v">15 MAD</strong><span data-i18n="hero_stat3_l">Delivery · Free over 150</span></div>
       </div>
     </div>
     <div class="hero-media reveal">
@@ -71,12 +76,12 @@
         </svg>
         <span class="sticker-center">🔥</span>
       </div>
-      <div class="hero-price-tag"><span>From only</span><strong>28 MAD</strong></div>
-      <div class="hero-chip hero-chip-1">🍔 Double Cheese · 48 MAD</div>
-      <div class="hero-chip hero-chip-2">⭐ 4.9 — Best in Fès</div>
+      <div class="hero-price-tag"><span data-i18n="hero_from">From only</span><strong dir="ltr">28 MAD</strong></div>
+      <div class="hero-chip hero-chip-1">🍔 <span data-i18n="chip_double">Double Cheese</span> · <span dir="ltr">48 MAD</span></div>
+      <div class="hero-chip hero-chip-2">⭐ <span data-i18n="chip_best">4.9 — Best in Fès</span></div>
     </div>
   </div>
-  <div class="hero-strip" aria-hidden="true"><span>BURGERS • TACOS • PIZZA • SANDWICHES • FRIES • MILKSHAKES • BUN CLUB • SAVORY &amp; DELICIOUS •&nbsp;</span><span>BURGERS • TACOS • PIZZA • SANDWICHES • FRIES • MILKSHAKES • BUN CLUB • SAVORY &amp; DELICIOUS •&nbsp;</span></div>
+  <div class="hero-strip" aria-hidden="true"><span data-i18n="hero_strip">BURGERS • TACOS • PIZZA • SANDWICHES • FRIES • MILKSHAKES • BUN CLUB • SAVORY &amp; DELICIOUS •&nbsp;</span><span data-i18n="hero_strip">BURGERS • TACOS • PIZZA • SANDWICHES • FRIES • MILKSHAKES • BUN CLUB • SAVORY &amp; DELICIOUS •&nbsp;</span></div>
 </section>
 
 <!-- ============ ABOUT / WHY US ============ -->
@@ -84,17 +89,17 @@
   <div class="container about-grid">
     <div class="about-media reveal">
       <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=1200&q=80" alt="Burger and fries meal at BUN CLUB" loading="lazy">
-      <div class="about-badge"><strong>Since 2019</strong><span>Serving Fès</span></div>
+      <div class="about-badge"><strong data-i18n="about_badge_t">Since 2019</strong><span data-i18n="about_badge_s">Serving Fès</span></div>
     </div>
     <div class="about-copy reveal">
-      <p class="kicker">Why BUN CLUB</p>
-      <h2>NOT JUST FAST FOOD.<br><span>REAL FOOD, FAST.</span></h2>
-      <p class="about-text">We started BUN CLUB with one idea: a burger should taste like it was made for you, not pulled off a shelf. Every patty is flame-grilled to order, every bun is baked in the morning, and every sauce is made in our own kitchen.</p>
+      <p class="kicker" data-i18n="about_kicker">Why BUN CLUB</p>
+      <h2 data-i18n-html="about_h2">NOT JUST FAST FOOD.<br><span>REAL FOOD, FAST.</span></h2>
+      <p class="about-text" data-i18n="about_text">We started BUN CLUB with one idea: a burger should taste like it was made for you, not pulled off a shelf. Every patty is flame-grilled to order, every bun is baked in the morning, and every sauce is made in our own kitchen.</p>
       <ul class="about-list">
-        <li><span class="about-num">01</span><div><strong>Flame-grilled, never frozen</strong><p>100% halal beef and chicken, grilled when you order — never reheated.</p></div></li>
-        <li><span class="about-num">02</span><div><strong>Buns baked every morning</strong><p>Soft, golden, toasted on the grill right before your burger is built.</p></div></li>
-        <li><span class="about-num">03</span><div><strong>30-minute delivery</strong><p>Hot at your door across Fès — or your money back on the delivery fee.</p></div></li>
-        <li><span class="about-num">04</span><div><strong>Honest prices</strong><p>Big portions from 28 MAD. No small print, no surprises at checkout.</p></div></li>
+        <li><span class="about-num">01</span><div><strong data-i18n="about_1_t">Flame-grilled, never frozen</strong><p data-i18n="about_1_d">100% halal beef and chicken, grilled when you order — never reheated.</p></div></li>
+        <li><span class="about-num">02</span><div><strong data-i18n="about_2_t">Buns baked every morning</strong><p data-i18n="about_2_d">Soft, golden, toasted on the grill right before your burger is built.</p></div></li>
+        <li><span class="about-num">03</span><div><strong data-i18n="about_3_t">30-minute delivery</strong><p data-i18n="about_3_d">Hot at your door across Fès — or your money back on the delivery fee.</p></div></li>
+        <li><span class="about-num">04</span><div><strong data-i18n="about_4_t">Honest prices</strong><p data-i18n="about_4_d">Big portions from 28 MAD. No small print, no surprises at checkout.</p></div></li>
       </ul>
     </div>
   </div>
@@ -104,100 +109,100 @@
 <section class="section menu-section" id="menu">
   <div class="container">
     <div class="section-head reveal">
-      <p class="kicker">Our Menu</p>
-      <h2>EAT BIG. <span>PAY SMALL.</span></h2>
-      <p class="section-sub">Everything is made fresh to order. Pick a category, add what you love, and check out in one minute.</p>
+      <p class="kicker" data-i18n="menu_kicker">Our Menu</p>
+      <h2 data-i18n-html="menu_h2">EAT BIG. <span>PAY SMALL.</span></h2>
+      <p class="section-sub" data-i18n="menu_sub">Everything is made fresh to order. Pick a category, add what you love, and check out in one minute.</p>
     </div>
 
-    <div class="tabs reveal" role="tablist" aria-label="Menu categories">
-      <button class="tab active" type="button" data-filter="all" role="tab" aria-selected="true">All <span class="tab-count">14</span></button>
-      <button class="tab" type="button" data-filter="burgers" role="tab" aria-selected="false">🍔 Burgers <span class="tab-count">4</span></button>
-      <button class="tab" type="button" data-filter="tacos" role="tab" aria-selected="false">🌮 Tacos <span class="tab-count">2</span></button>
-      <button class="tab" type="button" data-filter="pizza" role="tab" aria-selected="false">🍕 Pizza <span class="tab-count">2</span></button>
-      <button class="tab" type="button" data-filter="sandwiches" role="tab" aria-selected="false">🥪 Sandwiches <span class="tab-count">2</span></button>
-      <button class="tab" type="button" data-filter="sides" role="tab" aria-selected="false">🍟 Sides <span class="tab-count">2</span></button>
-      <button class="tab" type="button" data-filter="shakes" role="tab" aria-selected="false">🥤 Shakes &amp; Drinks <span class="tab-count">2</span></button>
+    <div class="tabs reveal" role="tablist" aria-label="Menu categories" data-i18n-aria="aria_tabs">
+      <button class="tab active" type="button" data-filter="all" role="tab" aria-selected="true"><span data-i18n="tab_all">All</span> <span class="tab-count">14</span></button>
+      <button class="tab" type="button" data-filter="burgers" role="tab" aria-selected="false">🍔 <span data-i18n="tab_burgers">Burgers</span> <span class="tab-count">4</span></button>
+      <button class="tab" type="button" data-filter="tacos" role="tab" aria-selected="false">🌮 <span data-i18n="tab_tacos">Tacos</span> <span class="tab-count">2</span></button>
+      <button class="tab" type="button" data-filter="pizza" role="tab" aria-selected="false">🍕 <span data-i18n="tab_pizza">Pizza</span> <span class="tab-count">2</span></button>
+      <button class="tab" type="button" data-filter="sandwiches" role="tab" aria-selected="false">🥪 <span data-i18n="tab_sandwiches">Sandwiches</span> <span class="tab-count">2</span></button>
+      <button class="tab" type="button" data-filter="sides" role="tab" aria-selected="false">🍟 <span data-i18n="tab_sides">Sides</span> <span class="tab-count">2</span></button>
+      <button class="tab" type="button" data-filter="shakes" role="tab" aria-selected="false">🥤 <span data-i18n="tab_shakes">Shakes &amp; Drinks</span> <span class="tab-count">2</span></button>
     </div>
 
     <div class="menu-grid" id="menuGrid">
       <!-- BURGERS -->
       <article class="menu-card reveal" data-category="burgers">
-        <div class="menu-img"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=1200&q=80" alt="Classic Burger" loading="lazy"><span class="tag tag-best">BEST SELLER</span></div>
-        <div class="menu-body"><h3>Classic Burger</h3><p>Flame-grilled beef, cheddar, lettuce, tomato, house sauce, toasted bun.</p>
-        <div class="menu-foot"><span class="price">35 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="classic-burger" data-name="Classic Burger" data-price="35">Add +</button></div></div>
+        <div class="menu-img"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=1200&q=80" alt="Classic Burger" loading="lazy"><span class="tag tag-best" data-i18n="tag_best">BEST SELLER</span></div>
+        <div class="menu-body"><h3 data-i18n="item_classic">Classic Burger</h3><p data-i18n="item_classic_d">Flame-grilled beef, cheddar, lettuce, tomato, house sauce, toasted bun.</p>
+        <div class="menu-foot"><span class="price">35 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="classic-burger" data-name="Classic Burger" data-name-key="item_classic" data-price="35" data-i18n="add">Add +</button></div></div>
       </article>
       <article class="menu-card reveal" data-category="burgers">
-        <div class="menu-img"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=1200&q=80" alt="Double Cheese Burger" loading="lazy"><span class="tag">DOUBLE</span></div>
-        <div class="menu-body"><h3>Double Cheese Burger</h3><p>Two beef patties, double cheddar, pickles, onions, smoky mayo.</p>
-        <div class="menu-foot"><span class="price">48 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="double-cheese" data-name="Double Cheese Burger" data-price="48">Add +</button></div></div>
+        <div class="menu-img"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=1200&q=80" alt="Double Cheese Burger" loading="lazy"><span class="tag" data-i18n="tag_double">DOUBLE</span></div>
+        <div class="menu-body"><h3 data-i18n="item_double">Double Cheese Burger</h3><p data-i18n="item_double_d">Two beef patties, double cheddar, pickles, onions, smoky mayo.</p>
+        <div class="menu-foot"><span class="price">48 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="double-cheese" data-name="Double Cheese Burger" data-name-key="item_double" data-price="48" data-i18n="add">Add +</button></div></div>
       </article>
       <article class="menu-card reveal" data-category="burgers">
         <div class="menu-img"><img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=1200&q=80" alt="Chicken Burger" loading="lazy"></div>
-        <div class="menu-body"><h3>Chicken Burger</h3><p>Crispy fried chicken, coleslaw, honey mustard, soft potato bun.</p>
-        <div class="menu-foot"><span class="price">38 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="chicken-burger" data-name="Chicken Burger" data-price="38">Add +</button></div></div>
+        <div class="menu-body"><h3 data-i18n="item_chicken">Chicken Burger</h3><p data-i18n="item_chicken_d">Crispy fried chicken, coleslaw, honey mustard, soft potato bun.</p>
+        <div class="menu-foot"><span class="price">38 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="chicken-burger" data-name="Chicken Burger" data-name-key="item_chicken" data-price="38" data-i18n="add">Add +</button></div></div>
       </article>
       <article class="menu-card reveal" data-category="burgers">
-        <div class="menu-img"><img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=1200&q=80" alt="Smoky BBQ Burger" loading="lazy"><span class="tag tag-hot">🔥 SPICY</span></div>
-        <div class="menu-body"><h3>Smoky BBQ Burger</h3><p>Beef patty, BBQ sauce, crispy onions, jalapeños, melted cheese.</p>
-        <div class="menu-foot"><span class="price">52 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="bbq-burger" data-name="Smoky BBQ Burger" data-price="52">Add +</button></div></div>
+        <div class="menu-img"><img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=1200&q=80" alt="Smoky BBQ Burger" loading="lazy"><span class="tag tag-hot" data-i18n="tag_spicy">🔥 SPICY</span></div>
+        <div class="menu-body"><h3 data-i18n="item_bbq">Smoky BBQ Burger</h3><p data-i18n="item_bbq_d">Beef patty, BBQ sauce, crispy onions, jalapeños, melted cheese.</p>
+        <div class="menu-foot"><span class="price">52 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="bbq-burger" data-name="Smoky BBQ Burger" data-name-key="item_bbq" data-price="52" data-i18n="add">Add +</button></div></div>
       </article>
       <!-- TACOS -->
       <article class="menu-card reveal" data-category="tacos">
         <div class="menu-img"><img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=1200&q=80" alt="Beef Tacos" loading="lazy"></div>
-        <div class="menu-body"><h3>Beef Tacos</h3><p>Seasoned minced beef, cheese sauce, fries inside, algérienne sauce.</p>
-        <div class="menu-foot"><span class="price">32 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="beef-tacos" data-name="Beef Tacos" data-price="32">Add +</button></div></div>
+        <div class="menu-body"><h3 data-i18n="item_beef_tacos">Beef Tacos</h3><p data-i18n="item_beef_tacos_d">Seasoned minced beef, cheese sauce, fries inside, algérienne sauce.</p>
+        <div class="menu-foot"><span class="price">32 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="beef-tacos" data-name="Beef Tacos" data-name-key="item_beef_tacos" data-price="32" data-i18n="add">Add +</button></div></div>
       </article>
       <article class="menu-card reveal" data-category="tacos">
         <div class="menu-img"><img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=1200&q=80" alt="Chicken Tacos" loading="lazy"></div>
-        <div class="menu-body"><h3>Chicken Tacos</h3><p>Grilled chicken, cheese sauce, fries, fresh salad, your choice of sauce.</p>
-        <div class="menu-foot"><span class="price">30 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="chicken-tacos" data-name="Chicken Tacos" data-price="30">Add +</button></div></div>
+        <div class="menu-body"><h3 data-i18n="item_chicken_tacos">Chicken Tacos</h3><p data-i18n="item_chicken_tacos_d">Grilled chicken, cheese sauce, fries, fresh salad, your choice of sauce.</p>
+        <div class="menu-foot"><span class="price">30 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="chicken-tacos" data-name="Chicken Tacos" data-name-key="item_chicken_tacos" data-price="30" data-i18n="add">Add +</button></div></div>
       </article>
       <!-- PIZZA -->
       <article class="menu-card reveal" data-category="pizza">
         <div class="menu-img"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=1200&q=80" alt="Margherita Pizza" loading="lazy"></div>
-        <div class="menu-body"><h3>Margherita Pizza</h3><p>Tomato sauce, fresh mozzarella, basil, olive oil, wood-fired crust.</p>
-        <div class="menu-foot"><span class="price">45 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="margherita" data-name="Margherita Pizza" data-price="45">Add +</button></div></div>
+        <div class="menu-body"><h3 data-i18n="item_margherita">Margherita Pizza</h3><p data-i18n="item_margherita_d">Tomato sauce, fresh mozzarella, basil, olive oil, wood-fired crust.</p>
+        <div class="menu-foot"><span class="price">45 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="margherita" data-name="Margherita Pizza" data-name-key="item_margherita" data-price="45" data-i18n="add">Add +</button></div></div>
       </article>
       <article class="menu-card reveal" data-category="pizza">
-        <div class="menu-img"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&q=80" alt="Pepperoni Pizza" loading="lazy"><span class="tag">MOST LOVED</span></div>
-        <div class="menu-body"><h3>Pepperoni Pizza</h3><p>Double pepperoni, mozzarella, tomato sauce, oregano, crispy edges.</p>
-        <div class="menu-foot"><span class="price">55 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="pepperoni" data-name="Pepperoni Pizza" data-price="55">Add +</button></div></div>
+        <div class="menu-img"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&q=80" alt="Pepperoni Pizza" loading="lazy"><span class="tag" data-i18n="tag_loved">MOST LOVED</span></div>
+        <div class="menu-body"><h3 data-i18n="item_pepperoni">Pepperoni Pizza</h3><p data-i18n="item_pepperoni_d">Double pepperoni, mozzarella, tomato sauce, oregano, crispy edges.</p>
+        <div class="menu-foot"><span class="price">55 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="pepperoni" data-name="Pepperoni Pizza" data-name-key="item_pepperoni" data-price="55" data-i18n="add">Add +</button></div></div>
       </article>
       <!-- SANDWICHES -->
       <article class="menu-card reveal" data-category="sandwiches">
         <div class="menu-img"><img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=1200&q=80" alt="Club Sandwich" loading="lazy"></div>
-        <div class="menu-body"><h3>Club Sandwich</h3><p>Grilled chicken, egg, cheese, tomato, mayo on toasted bread, fries on the side.</p>
-        <div class="menu-foot"><span class="price">28 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="club-sandwich" data-name="Club Sandwich" data-price="28">Add +</button></div></div>
+        <div class="menu-body"><h3 data-i18n="item_club">Club Sandwich</h3><p data-i18n="item_club_d">Grilled chicken, egg, cheese, tomato, mayo on toasted bread, fries on the side.</p>
+        <div class="menu-foot"><span class="price">28 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="club-sandwich" data-name="Club Sandwich" data-name-key="item_club" data-price="28" data-i18n="add">Add +</button></div></div>
       </article>
       <article class="menu-card reveal" data-category="sandwiches">
         <div class="menu-img"><img src="https://images.unsplash.com/photo-1550507992-eb63ffee0847?w=1200&q=80" alt="Grilled Chicken Sandwich" loading="lazy"></div>
-        <div class="menu-body"><h3>Grilled Chicken Sandwich</h3><p>Marinated grilled chicken, avocado cream, salad, whole-grain bread.</p>
-        <div class="menu-foot"><span class="price">34 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="grilled-chicken-sandwich" data-name="Grilled Chicken Sandwich" data-price="34">Add +</button></div></div>
+        <div class="menu-body"><h3 data-i18n="item_grilled">Grilled Chicken Sandwich</h3><p data-i18n="item_grilled_d">Marinated grilled chicken, avocado cream, salad, whole-grain bread.</p>
+        <div class="menu-foot"><span class="price">34 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="grilled-chicken-sandwich" data-name="Grilled Chicken Sandwich" data-name-key="item_grilled" data-price="34" data-i18n="add">Add +</button></div></div>
       </article>
       <!-- SIDES -->
       <article class="menu-card reveal" data-category="sides">
         <div class="menu-img"><img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?w=1200&q=80" alt="French Fries" loading="lazy"></div>
-        <div class="menu-body"><h3>French Fries</h3><p>Golden, crispy, lightly salted. Add cheese sauce for +5 MAD at checkout note.</p>
-        <div class="menu-foot"><span class="price">15 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="fries" data-name="French Fries" data-price="15">Add +</button></div></div>
+        <div class="menu-body"><h3 data-i18n="item_fries">French Fries</h3><p data-i18n="item_fries_d">Golden, crispy, lightly salted. Add cheese sauce for +5 MAD at checkout note.</p>
+        <div class="menu-foot"><span class="price">15 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="fries" data-name="French Fries" data-name-key="item_fries" data-price="15" data-i18n="add">Add +</button></div></div>
       </article>
       <article class="menu-card reveal" data-category="sides">
-        <div class="menu-img"><img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=1200&q=80" alt="Chicken Wings" loading="lazy"><span class="tag tag-hot">🔥 SPICY</span></div>
-        <div class="menu-body"><h3>Chicken Wings (6 pcs)</h3><p>Crispy wings tossed in BBQ or spicy sauce, with ranch dip.</p>
-        <div class="menu-foot"><span class="price">40 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="wings" data-name="Chicken Wings (6 pcs)" data-price="40">Add +</button></div></div>
+        <div class="menu-img"><img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=1200&q=80" alt="Chicken Wings" loading="lazy"><span class="tag tag-hot" data-i18n="tag_spicy">🔥 SPICY</span></div>
+        <div class="menu-body"><h3 data-i18n="item_wings">Chicken Wings (6 pcs)</h3><p data-i18n="item_wings_d">Crispy wings tossed in BBQ or spicy sauce, with ranch dip.</p>
+        <div class="menu-foot"><span class="price">40 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="wings" data-name="Chicken Wings (6 pcs)" data-name-key="item_wings" data-price="40" data-i18n="add">Add +</button></div></div>
       </article>
       <!-- SHAKES & DRINKS -->
       <article class="menu-card reveal" data-category="shakes">
         <div class="menu-img"><img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=1200&q=80" alt="Milkshake" loading="lazy"></div>
-        <div class="menu-body"><h3>Milkshake</h3><p>Thick vanilla, chocolate or strawberry milkshake, whipped cream on top.</p>
-        <div class="menu-foot"><span class="price">22 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="milkshake" data-name="Milkshake" data-price="22">Add +</button></div></div>
+        <div class="menu-body"><h3 data-i18n="item_shake">Milkshake</h3><p data-i18n="item_shake_d">Thick vanilla, chocolate or strawberry milkshake, whipped cream on top.</p>
+        <div class="menu-foot"><span class="price">22 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="milkshake" data-name="Milkshake" data-name-key="item_shake" data-price="22" data-i18n="add">Add +</button></div></div>
       </article>
       <article class="menu-card reveal" data-category="shakes">
         <div class="menu-img"><img src="https://images.unsplash.com/photo-1554866585-cd94860890b7?w=1200&q=80" alt="Soft Drink" loading="lazy"></div>
-        <div class="menu-body"><h3>Soft Drink</h3><p>Chilled soft drink — Coca-Cola, Fanta, Sprite or water (33 cl).</p>
-        <div class="menu-foot"><span class="price">10 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="soft-drink" data-name="Soft Drink" data-price="10">Add +</button></div></div>
+        <div class="menu-body"><h3 data-i18n="item_drink">Soft Drink</h3><p data-i18n="item_drink_d">Chilled soft drink — Coca-Cola, Fanta, Sprite or water (33 cl).</p>
+        <div class="menu-foot"><span class="price">10 MAD</span><button class="btn btn-orange btn-sm add-btn" type="button" data-id="soft-drink" data-name="Soft Drink" data-name-key="item_drink" data-price="10" data-i18n="add">Add +</button></div></div>
       </article>
     </div>
-    <p class="menu-note reveal">All prices in Moroccan Dirham (MAD), taxes included. 100% halal. Ask in-store about allergens.</p>
+    <p class="menu-note reveal" data-i18n="menu_note">All prices in Moroccan Dirham (MAD), taxes included. 100% halal. Ask in-store about allergens.</p>
   </div>
 </section>
 
@@ -205,32 +210,32 @@
 <section class="section combos-section" id="combos">
   <div class="container">
     <div class="section-head reveal">
-      <p class="kicker">Combos &amp; Deals</p>
-      <h2 id="deals">DEALS THAT <span>HIT DIFFERENT.</span></h2>
-      <p class="section-sub">Bundle up and save — every combo comes with fries and a soft drink.</p>
+      <p class="kicker" data-i18n="combos_kicker">Combos &amp; Deals</p>
+      <h2 id="deals" data-i18n-html="combos_h2">DEALS THAT <span>HIT DIFFERENT.</span></h2>
+      <p class="section-sub" data-i18n="combos_sub">Bundle up and save — every combo comes with fries and a soft drink.</p>
     </div>
     <div class="combos-grid">
       <article class="combo-card reveal">
         <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&q=80" alt="Solo Lunch Deal — burger, fries and drink" loading="lazy">
-        <div class="combo-body"><span class="combo-tag">SOLO · SAVE 13 MAD</span><h3>Solo Lunch Deal</h3><p>Classic Burger + Fries + Soft Drink. The perfect lunch, every day 12h–15h.</p>
+        <div class="combo-body"><span class="combo-tag" data-i18n="combo_solo_tag">SOLO · SAVE 13 MAD</span><h3 data-i18n="combo_solo">Solo Lunch Deal</h3><p data-i18n="combo_solo_d">Classic Burger + Fries + Soft Drink. The perfect lunch, every day 12h–15h.</p>
         <div class="combo-divider" aria-hidden="true"></div>
-        <div class="combo-foot"><span class="price">49 MAD <s>62 MAD</s></span><button class="btn btn-orange add-btn" type="button" data-id="deal-solo" data-name="Solo Lunch Deal" data-price="49">Add Combo +</button></div></div>
+        <div class="combo-foot"><span class="price">49 MAD <s>62 MAD</s></span><button class="btn btn-orange add-btn" type="button" data-id="deal-solo" data-name="Solo Lunch Deal" data-name-key="combo_solo" data-price="49" data-i18n="add_combo">Add Combo +</button></div></div>
       </article>
       <article class="combo-card combo-featured reveal">
-        <span class="combo-ribbon">MOST POPULAR</span>
+        <span class="combo-ribbon" data-i18n="combo_ribbon">MOST POPULAR</span>
         <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=1200&q=80" alt="Duo Burger Combo — two burgers, fries and drinks" loading="lazy">
-        <div class="combo-body"><span class="combo-tag">DUO · SAVE 21 MAD</span><h3>Duo Burger Combo</h3><p>2 × Double Cheese Burgers + Large Fries + 2 Soft Drinks. Made for two.</p>
+        <div class="combo-body"><span class="combo-tag" data-i18n="combo_duo_tag">DUO · SAVE 21 MAD</span><h3 data-i18n="combo_duo">Duo Burger Combo</h3><p data-i18n="combo_duo_d">2 × Double Cheese Burgers + Large Fries + 2 Soft Drinks. Made for two.</p>
         <div class="combo-divider" aria-hidden="true"></div>
-        <div class="combo-foot"><span class="price">99 MAD <s>120 MAD</s></span><button class="btn btn-navy add-btn" type="button" data-id="deal-duo" data-name="Duo Burger Combo" data-price="99">Add Combo +</button></div></div>
+        <div class="combo-foot"><span class="price">99 MAD <s>120 MAD</s></span><button class="btn btn-navy add-btn" type="button" data-id="deal-duo" data-name="Duo Burger Combo" data-name-key="combo_duo" data-price="99" data-i18n="add_combo">Add Combo +</button></div></div>
       </article>
       <article class="combo-card reveal">
         <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&q=80" alt="Family Feast — pizza, burgers, wings and drinks" loading="lazy">
-        <div class="combo-body"><span class="combo-tag">FAMILY · SAVE 36 MAD</span><h3>Family Feast</h3><p>Pepperoni Pizza + 2 Chicken Burgers + Wings + Large Fries + 4 Drinks.</p>
+        <div class="combo-body"><span class="combo-tag" data-i18n="combo_family_tag">FAMILY · SAVE 36 MAD</span><h3 data-i18n="combo_family">Family Feast</h3><p data-i18n="combo_family_d">Pepperoni Pizza + 2 Chicken Burgers + Wings + Large Fries + 4 Drinks.</p>
         <div class="combo-divider" aria-hidden="true"></div>
-        <div class="combo-foot"><span class="price">149 MAD <s>185 MAD</s></span><button class="btn btn-orange add-btn" type="button" data-id="deal-family" data-name="Family Feast" data-price="149">Add Combo +</button></div></div>
+        <div class="combo-foot"><span class="price">149 MAD <s>185 MAD</s></span><button class="btn btn-orange add-btn" type="button" data-id="deal-family" data-name="Family Feast" data-name-key="combo_family" data-price="149" data-i18n="add_combo">Add Combo +</button></div></div>
       </article>
     </div>
-    <p class="combos-note reveal">Combos are available for dine-in, takeaway and delivery. One combo per order? No — stack as many as you like.</p>
+    <p class="combos-note reveal" data-i18n="combos_note">Combos are available for dine-in, takeaway and delivery. One combo per order? No — stack as many as you like.</p>
   </div>
 </section>
 
@@ -238,19 +243,19 @@
 <section class="section gallery-section" id="gallery">
   <div class="container">
     <div class="section-head reveal">
-      <p class="kicker">Fresh From The Grill</p>
-      <h2>TASTE IT <span>WITH YOUR EYES.</span></h2>
-      <p class="section-sub">Tap any photo to see it bigger.</p>
+      <p class="kicker" data-i18n="gal_kicker">Fresh From The Grill</p>
+      <h2 data-i18n-html="gal_h2">TASTE IT <span>WITH YOUR EYES.</span></h2>
+      <p class="section-sub" data-i18n="gal_sub">Tap any photo to see it bigger.</p>
     </div>
     <div class="gallery-grid">
-      <figure class="reveal gallery-tall"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&q=80" alt="Signature burger" loading="lazy"><figcaption>Signature Burger</figcaption></figure>
-      <figure class="reveal"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=1200&q=80" alt="Cheesy burger" loading="lazy"><figcaption>Double Cheese</figcaption></figure>
-      <figure class="reveal"><img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=1200&q=80" alt="Burger and fries meal" loading="lazy"><figcaption>Burger &amp; Fries</figcaption></figure>
-      <figure class="reveal"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&q=80" alt="Pizza" loading="lazy"><figcaption>Fresh Pizza</figcaption></figure>
-      <figure class="reveal"><img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=1200&q=80" alt="Loaded meal" loading="lazy"><figcaption>Loaded Meal</figcaption></figure>
-      <figure class="reveal"><img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=1200&q=80" alt="Milkshake" loading="lazy"><figcaption>Milkshakes</figcaption></figure>
-      <figure class="reveal"><img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=1200&q=80" alt="Tacos" loading="lazy"><figcaption>Tacos Night</figcaption></figure>
-      <figure class="reveal"><img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=1200&q=80" alt="Smoky BBQ burger" loading="lazy"><figcaption>Smoky BBQ</figcaption></figure>
+      <figure class="reveal gallery-tall"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&q=80" alt="Signature burger" loading="lazy"><figcaption data-i18n="gal_cap1">Signature Burger</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=1200&q=80" alt="Cheesy burger" loading="lazy"><figcaption data-i18n="gal_cap2">Double Cheese</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=1200&q=80" alt="Burger and fries meal" loading="lazy"><figcaption data-i18n="gal_cap3">Burger &amp; Fries</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&q=80" alt="Pizza" loading="lazy"><figcaption data-i18n="gal_cap4">Fresh Pizza</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=1200&q=80" alt="Loaded meal" loading="lazy"><figcaption data-i18n="gal_cap5">Loaded Meal</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=1200&q=80" alt="Milkshake" loading="lazy"><figcaption data-i18n="gal_cap6">Milkshakes</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=1200&q=80" alt="Tacos" loading="lazy"><figcaption data-i18n="gal_cap7">Tacos Night</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=1200&q=80" alt="Smoky BBQ burger" loading="lazy"><figcaption data-i18n="gal_cap8">Smoky BBQ</figcaption></figure>
     </div>
   </div>
 </section>
@@ -259,13 +264,13 @@
 <section class="section testimonials-section">
   <div class="container">
     <div class="section-head reveal">
-      <p class="kicker">What Fès Says</p>
-      <h2>LOVED BY <span>THE CITY.</span></h2>
+      <p class="kicker" data-i18n="testi_kicker">What Fès Says</p>
+      <h2 data-i18n-html="testi_h2">LOVED BY <span>THE CITY.</span></h2>
     </div>
     <div class="testi-grid">
-      <blockquote class="testi-card reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“The Double Cheese is honestly the best burger in Fès. Hot, juicy, and it arrived in 25 minutes.”</p><footer><strong>Youssef A.</strong><span>— Agdal, Fès</span></footer></blockquote>
-      <blockquote class="testi-card reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Family Feast every Friday now. The kids fight over the wings and the pizza is always fresh.”</p><footer><strong>Salma B.</strong><span>— Centre-ville, Fès</span></footer></blockquote>
-      <blockquote class="testi-card reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Ordered the Solo Lunch Deal at work three times this week. Fast, cheap, and seriously tasty.”</p><footer><strong>Omar K.</strong><span>— Saïss, Fès</span></footer></blockquote>
+      <blockquote class="testi-card reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p data-i18n="testi1_q">“The Double Cheese is honestly the best burger in Fès. Hot, juicy, and it arrived in 25 minutes.”</p><footer><strong>Youssef A.</strong><span data-i18n="testi1_m">— Agdal, Fès</span></footer></blockquote>
+      <blockquote class="testi-card reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p data-i18n="testi2_q">“Family Feast every Friday now. The kids fight over the wings and the pizza is always fresh.”</p><footer><strong>Salma B.</strong><span data-i18n="testi2_m">— Centre-ville, Fès</span></footer></blockquote>
+      <blockquote class="testi-card reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p data-i18n="testi3_q">“Ordered the Solo Lunch Deal at work three times this week. Fast, cheap, and seriously tasty.”</p><footer><strong>Omar K.</strong><span data-i18n="testi3_m">— Saïss, Fès</span></footer></blockquote>
     </div>
   </div>
 </section>
@@ -274,20 +279,20 @@
 <section class="section visit-section" id="visit">
   <div class="container visit-grid">
     <div class="reveal">
-      <p class="kicker">Hours &amp; Location</p>
-      <h2>COME HUNGRY.<br><span>LEAVE HAPPY.</span></h2>
+      <p class="kicker" data-i18n="visit_kicker">Hours &amp; Location</p>
+      <h2 data-i18n-html="visit_h2">COME HUNGRY.<br><span>LEAVE HAPPY.</span></h2>
       <ul class="visit-list">
-        <li><strong>📍 Address</strong><span>12 Avenue Hassan II, Centre-ville, Fès 30000, Morocco</span></li>
-        <li><strong>🕐 Hours</strong><span>Mon – Sun · 11:00 – 23:00<br>Kitchen closes 22:30 · Delivery until 22:00</span></li>
-        <li><strong>📞 Phone</strong><span><a href="tel:+212535000000">+212 5 35 00 00 00</a> — call to order</span></li>
-        <li><strong>📧 Email</strong><span><a href="mailto:hello@bunclub.ma">hello@bunclub.ma</a></span></li>
-        <li><strong>🚚 Delivery</strong><span>15 MAD · Free over 150 MAD · Fès &amp; surroundings</span></li>
+        <li><strong>📍 <span data-i18n="visit_addr_l">Address</span></strong><span>12 Avenue Hassan II, Centre-ville, Fès 30000, Morocco</span></li>
+        <li><strong>🕐 <span data-i18n="visit_hours_l">Hours</span></strong><span data-i18n-html="visit_hours_v">Mon – Sun · 11:00 – 23:00<br>Kitchen closes 22:30 · Delivery until 22:00</span></li>
+        <li><strong>📞 <span data-i18n="visit_phone_l">Phone</span></strong><span><a href="tel:+212535000000">+212 5 35 00 00 00</a> <span data-i18n="visit_phone_s">— call to order</span></span></li>
+        <li><strong>📧 <span data-i18n="visit_email_l">Email</span></strong><span><a href="mailto:hello@bunclub.ma">hello@bunclub.ma</a></span></li>
+        <li><strong>🚚 <span data-i18n="visit_delivery_l">Delivery</span></strong><span data-i18n="visit_delivery_v">15 MAD · Free over 150 MAD · Fès &amp; surroundings</span></li>
       </ul>
-      <button class="btn btn-orange btn-lg" type="button" data-scroll-to="#menu">Order for Delivery →</button>
+      <button class="btn btn-orange btn-lg" type="button" data-scroll-to="#menu" data-i18n="visit_cta">Order for Delivery →</button>
     </div>
     <div class="visit-map reveal">
       <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=1200&q=80" alt="BUN CLUB restaurant food in Fès" loading="lazy">
-      <div class="visit-map-card"><strong>BUN CLUB — Fès</strong><span>Open now · 11:00 – 23:00</span><a class="btn btn-orange btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=F%C3%A8s+Morocco" target="_blank" rel="noopener">Get Directions →</a></div>
+      <div class="visit-map-card"><strong data-i18n="visit_map_t">BUN CLUB — Fès</strong><span data-i18n="visit_map_s">Open now · 11:00 – 23:00</span><a class="btn btn-orange btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=F%C3%A8s+Morocco" target="_blank" rel="noopener" data-i18n="visit_maps">Get Directions →</a></div>
     </div>
   </div>
 </section>
@@ -297,19 +302,19 @@
   <div class="container footer-grid">
     <div>
       <a href="#top" class="logo"><span class="logo-bun">BUN</span><span class="logo-club">CLUB</span></a>
-      <p>The Original Burger — savory &amp; delicious, in the heart of Fès. 100% halal, fresh daily.</p>
+      <p data-i18n="foot_tagline">The Original Burger — savory &amp; delicious, in the heart of Fès. 100% halal, fresh daily.</p>
     </div>
     <div>
-      <h4>Explore</h4>
-      <a href="#about">Why Us</a><a href="#menu">Menu</a><a href="#combos">Combos</a><a href="#gallery">Gallery</a><a href="#visit">Visit Us</a>
+      <h4 data-i18n="foot_explore_h">Explore</h4>
+      <a href="#about" data-i18n="nav_why">Why Us</a><a href="#menu" data-i18n="nav_menu">Menu</a><a href="#combos" data-i18n="nav_combos">Combos</a><a href="#gallery" data-i18n="nav_gallery">Gallery</a><a href="#visit" data-i18n="nav_visit">Visit Us</a>
     </div>
     <div>
-      <h4>Contact</h4>
-      <p>12 Avenue Hassan II, Fès 30000<br><a href="tel:+212535000000">+212 5 35 00 00 00</a><br><a href="mailto:hello@bunclub.ma">hello@bunclub.ma</a><br>Open daily 11:00 – 23:00</p>
+      <h4 data-i18n="foot_contact_h">Contact</h4>
+      <p>12 Avenue Hassan II, Fès 30000<br><a href="tel:+212535000000">+212 5 35 00 00 00</a><br><a href="mailto:hello@bunclub.ma">hello@bunclub.ma</a><br><span data-i18n="foot_hours">Open daily 11:00 – 23:00</span></p>
     </div>
     <div>
-      <h4>Follow Us</h4>
-      <p>New deals every week.</p>
+      <h4 data-i18n="foot_follow_h">Follow Us</h4>
+      <p data-i18n="foot_follow_p">New deals every week.</p>
       <div class="socials">
         <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
         <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
@@ -317,70 +322,70 @@
       </div>
     </div>
   </div>
-  <div class="footer-bottom">© 2026 BUN CLUB — Fès, Morocco. All rights reserved. Prices in MAD, taxes included.</div>
+  <div class="footer-bottom" data-i18n="foot_bottom">© 2026 BUN CLUB — Fès, Morocco. All rights reserved. Prices in MAD, taxes included.</div>
 </footer>
 
 <!-- ============ CART DRAWER ============ -->
 <div class="overlay" id="overlay"></div>
-<aside class="cart-drawer" id="cartDrawer" aria-label="Your order" aria-hidden="true">
+<aside class="cart-drawer" id="cartDrawer" aria-label="Your order" aria-hidden="true" data-i18n-aria="aria_order">
   <div class="cart-head">
-    <h3>Your Order 🛒</h3>
-    <button class="close-btn" type="button" id="closeCart" aria-label="Close cart">✕</button>
+    <h3 data-i18n="cart_title">Your Order 🛒</h3>
+    <button class="close-btn" type="button" id="closeCart" aria-label="Close cart" data-i18n-aria="aria_close_cart">✕</button>
   </div>
   <div class="cart-body" id="cartBody">
-    <p class="cart-empty" id="cartEmpty">Your order is empty.<br>Add something tasty from the menu 👆</p>
+    <p class="cart-empty" id="cartEmpty" data-i18n-html="cart_empty">Your order is empty.<br>Add something tasty from the menu 👆</p>
     <ul class="cart-items" id="cartItems"></ul>
   </div>
   <div class="cart-foot" id="cartFoot" hidden>
     <div class="totals">
-      <div><span>Subtotal</span><strong id="subtotalEl">0 MAD</strong></div>
-      <div><span>Delivery</span><strong id="deliveryEl">15 MAD</strong></div>
+      <div><span data-i18n="cart_subtotal">Subtotal</span><strong id="subtotalEl">0 MAD</strong></div>
+      <div><span data-i18n="cart_delivery">Delivery</span><strong id="deliveryEl">15 MAD</strong></div>
       <div class="free-delivery-note" id="freeNote"></div>
-      <div class="total-row"><span>Total</span><strong id="totalEl">0 MAD</strong></div>
+      <div class="total-row"><span data-i18n="cart_total">Total</span><strong id="totalEl">0 MAD</strong></div>
     </div>
-    <button class="btn btn-orange btn-lg btn-block" type="button" id="checkoutBtn">Checkout →</button>
-    <button class="btn btn-ghost btn-block" type="button" id="clearCartBtn">Clear Order</button>
+    <button class="btn btn-orange btn-lg btn-block" type="button" id="checkoutBtn" data-i18n="cart_checkout">Checkout →</button>
+    <button class="btn btn-ghost btn-block" type="button" id="clearCartBtn" data-i18n="cart_clear">Clear Order</button>
   </div>
 </aside>
 
 <!-- ============ CHECKOUT MODAL ============ -->
 <div class="modal" id="checkoutModal" aria-hidden="true" role="dialog" aria-labelledby="checkoutTitle">
   <div class="modal-card">
-    <button class="close-btn modal-close" type="button" id="closeModal" aria-label="Close checkout">✕</button>
+    <button class="close-btn modal-close" type="button" id="closeModal" aria-label="Close checkout" data-i18n-aria="aria_close_checkout">✕</button>
     <div id="checkoutFormWrap">
-      <h3 id="checkoutTitle">Checkout</h3>
-      <p class="modal-sub">Delivery in about 30 minutes. Pay cash on delivery or by card.</p>
-      <p class="order-summary-line">Order total: <strong id="checkoutTotal">0 MAD</strong></p>
+      <h3 id="checkoutTitle" data-i18n="co_title">Checkout</h3>
+      <p class="modal-sub" data-i18n="co_sub">Delivery in about 30 minutes. Pay cash on delivery or by card.</p>
+      <p class="order-summary-line"><span data-i18n="co_total_label">Order total:</span> <strong id="checkoutTotal">0 MAD</strong></p>
       <form id="checkoutForm" novalidate>
-        <label>Full name *<input type="text" id="custName" placeholder="e.g. Mohamed Gaouzi" autocomplete="name"></label>
+        <label><span data-i18n="f_name">Full name *</span><input type="text" id="custName" placeholder="e.g. Mohamed Gaouzi" data-i18n-ph="f_name_ph" autocomplete="name"></label>
         <p class="field-error" id="errName"></p>
-        <label>Phone *<input type="tel" id="custPhone" placeholder="e.g. 06 12 34 56 78" autocomplete="tel"></label>
+        <label><span data-i18n="f_phone">Phone *</span><input type="tel" id="custPhone" placeholder="e.g. 06 12 34 56 78" data-i18n-ph="f_phone_ph" autocomplete="tel"></label>
         <p class="field-error" id="errPhone"></p>
-        <label>Delivery address *<input type="text" id="custAddress" placeholder="Street, building, neighbourhood — Fès" autocomplete="street-address"></label>
+        <label><span data-i18n="f_address">Delivery address *</span><input type="text" id="custAddress" placeholder="Street, building, neighbourhood — Fès" data-i18n-ph="f_address_ph" autocomplete="street-address"></label>
         <p class="field-error" id="errAddress"></p>
-        <label>Payment method *
+        <label><span data-i18n="f_payment">Payment method *</span>
           <select id="custPayment">
-            <option value="cash">Cash on delivery</option>
-            <option value="card">Card on delivery</option>
+            <option value="cash" data-i18n="pay_cash">Cash on delivery</option>
+            <option value="card" data-i18n="pay_card">Card on delivery</option>
           </select>
         </label>
-        <label>Notes (optional)<input type="text" id="custNotes" placeholder="No onions, extra sauce…"></label>
-        <button class="btn btn-orange btn-lg btn-block" type="submit">Confirm Order →</button>
+        <label><span data-i18n="f_notes">Notes (optional)</span><input type="text" id="custNotes" placeholder="No onions, extra sauce…" data-i18n-ph="f_notes_ph"></label>
+        <button class="btn btn-orange btn-lg btn-block" type="submit" data-i18n="f_submit">Confirm Order →</button>
       </form>
     </div>
     <div id="checkoutSuccess" hidden>
       <div class="success-check">✓</div>
-      <h3>Order confirmed!</h3>
-      <p>Thank you, <strong id="successName"></strong>. Your order <strong id="orderNumber"></strong> is on its way — about 30 minutes.</p>
+      <h3 data-i18n="suc_title">Order confirmed!</h3>
+      <p><span data-i18n="suc_p1">Thank you,</span> <strong id="successName"></strong><span data-i18n="suc_p2">. Your order</span> <strong id="orderNumber"></strong> <span data-i18n="suc_p3">is on its way — about 30 minutes.</span></p>
       <p class="success-detail" id="successDetail"></p>
-      <button class="btn btn-orange btn-lg btn-block" type="button" id="successDone">Back to Menu</button>
+      <button class="btn btn-orange btn-lg btn-block" type="button" id="successDone" data-i18n="suc_done">Back to Menu</button>
     </div>
   </div>
 </div>
 
 <!-- ============ GALLERY LIGHTBOX ============ -->
-<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photo viewer">
-  <button class="close-btn lightbox-close" type="button" id="closeLightbox" aria-label="Close photo">✕</button>
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photo viewer" data-i18n-aria="aria_lightbox">
+  <button class="close-btn lightbox-close" type="button" id="closeLightbox" aria-label="Close photo" data-i18n-aria="aria_close_photo">✕</button>
   <img id="lightboxImg" src="" alt="">
   <p id="lightboxCaption"></p>
 </div>

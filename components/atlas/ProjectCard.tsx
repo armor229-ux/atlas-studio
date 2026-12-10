@@ -2,13 +2,13 @@
 
 import { TAGLINES, tr, type Lang } from "./data";
 
+import { IMG_PLACEHOLDER } from "./lazyImages";
+
 export type Project = {
   id: string;
   name: string;
   cat: Record<Lang, string>;
   url: string;
-  img: string;
-  shot: string;
   pos: string;
   accent: string;
   blurb: Record<Lang, string>;
@@ -23,12 +23,16 @@ export default function ProjectCard({
   active,
   lang,
   onOpen,
+  img,
 }: {
   project: Project;
   index: number;
   active: boolean;
   lang: Lang;
   onOpen: (i: number) => void;
+  /** Screenshot data URI once the lazy chunk has loaded; until then the
+   *  transparent placeholder keeps the aspect-ratio box (no layout shift). */
+  img?: string;
 }) {
   return (
     <article className={`dk-card ${active ? "active" : ""}`}>
@@ -40,7 +44,7 @@ export default function ProjectCard({
         aria-label={`${project.name} — ${tr(lang, "work.view")}`}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={project.img} alt={`${project.name} website preview`} loading="lazy" style={{ objectPosition: project.pos }} />
+        <img src={img ?? IMG_PLACEHOLDER} alt={`${project.name} website preview`} loading="lazy" style={{ objectPosition: project.pos }} />
         <span className="dk-card-cat">
           <b>0{index + 1}</b> / {project.cat[lang]}
         </span>

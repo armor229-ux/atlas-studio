@@ -80,7 +80,7 @@ section { padding: 88px 0; }
 .main-nav { display: flex; gap: 30px; }
 .main-nav a {
   font-weight: 500; font-size: 15px; letter-spacing: .03em; color: var(--espresso);
-  position: relative; padding: 4px 0;
+  position: relative; padding: 4px 0; white-space: nowrap;
 }
 .main-nav a::after {
   content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 0;
@@ -89,6 +89,48 @@ section { padding: 88px 0; }
 .main-nav a:hover { color: var(--caramel-deep); }
 .main-nav a:hover::after { width: 100%; }
 .header-actions { display: flex; align-items: center; gap: 12px; }
+/* ---------- Language switcher (Azur pattern) ---------- */
+.lang-switch { display: flex; gap: 4px; background: rgba(53, 38, 31, .08); border: 1px solid var(--beige-deep); border-radius: 999px; padding: 3px; }
+.lang-btn {
+  border: 0; background: transparent; cursor: pointer; padding: 5px 11px; border-radius: 999px;
+  font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .08em;
+  color: var(--espresso); opacity: .7; transition: background .2s ease, color .2s ease, opacity .2s ease;
+}
+.lang-btn:hover { opacity: 1; }
+.lang-btn.active { background: var(--espresso); color: var(--cream); opacity: 1; }
+/* ---------- Arabic typography ---------- */
+html[lang="ar"] body {
+  font-family: "Noto Sans Arabic", "Jost", system-ui, sans-serif;
+  line-height: 1.9;
+}
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] h4,
+html[lang="ar"] .logo, html[lang="ar"] .hero-card-title, html[lang="ar"] .menu-price,
+html[lang="ar"] .signature-price, html[lang="ar"] .stat strong,
+html[lang="ar"] .craft-steps strong, html[lang="ar"] .marquee-track span,
+html[lang="ar"] .gallery-grid figcaption {
+  font-family: "Noto Sans Arabic", "Jost", sans-serif;
+  letter-spacing: 0 !important;
+}
+html[lang="ar"] .hero-eyebrow, html[lang="ar"] .section-eyebrow, html[lang="ar"] .btn,
+html[lang="ar"] .hero-card-label, html[lang="ar"] .menu-cat, html[lang="ar"] .open-badge {
+  letter-spacing: .02em !important;
+}
+/* ---------- RTL mirroring ---------- */
+html[dir="rtl"] .marquee { direction: ltr; } /* keep the scroll animation identical */
+html[dir="rtl"] .cart-drawer {
+  left: 0; right: auto; transform: translateX(-102%);
+  box-shadow: 10px 0 36px rgba(0, 0, 0, .28);
+}
+html[dir="rtl"] .cart-drawer.open { transform: translateX(0); }
+html[dir="rtl"] .hours-table td:last-child { text-align: left; }
+html[dir="rtl"] .cart-item-total { text-align: left; }
+html[dir="rtl"] .review-card::before { inset-inline-end: auto; inset-inline-start: 22px; }
+/* Latin prices, times, codes and phone numbers must keep LTR order inside RTL */
+html[dir="rtl"] .hero-card-price, html[dir="rtl"] .signature-price strong,
+html[dir="rtl"] .stat strong, html[dir="rtl"] .hours-table td:last-child,
+html[dir="rtl"] #successOrderNo, html[dir="rtl"] a[href^="tel:"] {
+  direction: ltr; unicode-bidi: isolate;
+}
 .open-badge {
   font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
   padding: 7px 12px; border-radius: 999px; white-space: nowrap;
@@ -98,12 +140,12 @@ section { padding: 88px 0; }
 .cart-btn {
   background: var(--espresso); color: var(--cream); border: none; border-radius: 999px;
   padding: 11px 20px; font-family: var(--sans); font-weight: 600; font-size: 14px;
-  letter-spacing: .03em; cursor: pointer; transition: background .25s, transform .25s;
+  letter-spacing: .03em; cursor: pointer; transition: background .25s, transform .25s; white-space: nowrap;
 }
 .cart-btn:hover { background: var(--caramel-deep); transform: translateY(-1px); }
 .cart-count {
   background: var(--caramel); color: #fff; border-radius: 999px;
-  padding: 1px 8px; margin-left: 4px; font-size: 13px;
+  padding: 1px 8px; margin-inline-start: 4px; font-size: 13px;
 }
 .hamburger {
   display: none; background: none; border: none; font-size: 26px; line-height: 1;
@@ -124,7 +166,7 @@ section { padding: 88px 0; }
 .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
 .hero-stats { display: flex; gap: 0; border-top: 1px solid var(--beige-deep); padding-top: 24px; max-width: 520px; }
 .stat { flex: 1; padding-right: 16px; }
-.stat + .stat { border-left: 1px solid var(--beige-deep); padding-left: 20px; }
+.stat + .stat { border-inline-start: 1px solid var(--beige-deep); padding-inline-start: 20px; }
 .stat strong { display: block; font-family: var(--serif); font-size: 30px; color: var(--espresso); line-height: 1.1; }
 .stat-unit { font-size: 18px; }
 .stat span { font-size: 13px; color: var(--muted); letter-spacing: .02em; }
@@ -136,7 +178,7 @@ section { padding: 88px 0; }
 .arch-frame img { width: 100%; height: 560px; object-fit: cover; transition: transform 1.2s ease; }
 .hero-visual:hover .arch-frame img { transform: scale(1.04); }
 .hero-card {
-  position: absolute; left: -28px; bottom: 36px;
+  position: absolute; inset-inline-start: -28px; bottom: 36px;
   background: var(--white); border: 1px solid var(--beige); border-radius: var(--radius);
   box-shadow: var(--shadow); padding: 20px 22px; max-width: 230px;
 }
@@ -205,7 +247,7 @@ section { padding: 88px 0; }
 .menu-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .menu-card:hover .menu-photo img { transform: scale(1.07); }
 .menu-cat {
-  position: absolute; top: 12px; left: 12px; background: rgba(244, 238, 229, .94);
+  position: absolute; top: 12px; inset-inline-start: 12px; background: rgba(244, 238, 229, .94);
   color: var(--espresso); font-size: 11.5px; font-weight: 600; letter-spacing: .1em;
   text-transform: uppercase; padding: 5px 11px; border-radius: 999px;
 }
@@ -246,7 +288,7 @@ section { padding: 88px 0; }
 }
 .review-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .review-card::before {
-  content: '“'; position: absolute; top: 6px; right: 22px;
+  content: '“'; position: absolute; top: 6px; inset-inline-end: 22px;
   font-family: var(--serif); font-size: 90px; line-height: 1; color: var(--beige);
 }
 .stars { color: var(--caramel); letter-spacing: 3px; margin-bottom: 14px; font-size: 17px; }
@@ -333,7 +375,7 @@ section { padding: 88px 0; }
   transition: border-color .2s, background .2s;
 }
 .type-pill:has(input:checked) { border-color: var(--espresso); background: var(--white); }
-.type-pill input { accent-color: var(--espresso); margin-right: 5px; }
+.type-pill input { accent-color: var(--espresso); margin-inline-end: 5px; }
 .checkout-form label { display: block; font-size: 13px; font-weight: 600; color: var(--espresso); margin-bottom: 13px; }
 .checkout-form .optional { font-weight: 400; color: var(--muted); }
 .checkout-form input[type="text"], .checkout-form input[type="tel"] {
@@ -372,10 +414,15 @@ section { padding: 88px 0; }
 }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1280px) {
+  .main-nav { gap: 20px; }
+  .main-nav a { font-size: 14px; }
+  .open-badge { padding: 7px 9px; }
+}
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; gap: 48px; }
   .hero-visual { max-width: 560px; }
-  .hero-card { left: 12px; }
+  .hero-card { inset-inline-start: 12px; }
   .arch-frame img { height: 480px; }
   .about-grid, .visit-grid, .signature-grid { grid-template-columns: 1fr; gap: 40px; }
   .signature-grid { direction: ltr; }
@@ -390,6 +437,7 @@ section { padding: 88px 0; }
   .open-badge { display: none; }
 }
 @media (max-width: 768px) {
+  .lang-btn { padding: 5px 8px; font-size: 11px; }
   .hamburger { display: block; }
   .main-nav {
     display: none; position: absolute; top: 76px; left: 0; right: 0;
@@ -402,6 +450,12 @@ section { padding: 88px 0; }
   .cart-btn { padding: 10px 15px; }
 }
 @media (max-width: 600px) {
+  .logo { font-size: 22px; }
+  .header-inner { gap: 6px; }
+  .site-header .container { padding: 0 10px; }
+  .cart-btn { padding: 9px 9px; font-size: 12px; }
+  .lang-btn { padding: 4px 6px; font-size: 11px; }
+  .hamburger { padding: 2px; font-size: 22px; }
   section { padding: 60px 0; }
   .hero { padding-top: 36px; }
   .hero-sub { font-size: 17px; }
@@ -413,5 +467,5 @@ section { padding: 88px 0; }
   .footer-grid { grid-template-columns: 1fr; }
   .hero-stats { flex-wrap: wrap; gap: 16px 0; }
   .stat { flex: 1 1 40%; }
-  .stat + .stat { padding-left: 0; border-left: none; }
+  .stat + .stat { padding-inline-start: 0; border-inline-start: none; }
 }

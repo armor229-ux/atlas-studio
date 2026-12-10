@@ -104,14 +104,14 @@ h1, h2, h3, .logo {
 
 .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; }
 .nav-links a {
-  text-decoration: none; font-weight: 800; font-size: 0.98rem;
+  text-decoration: none; font-weight: 800; font-size: 0.98rem; white-space: nowrap;
   padding: 9px 14px; border-radius: 999px;
   transition: background 0.2s ease, color 0.2s ease;
 }
 .nav-links a:hover, .nav-links a.active { background: var(--yellow); color: var(--brown); }
 
 .cart-btn {
-  display: inline-flex; align-items: center; gap: 8px;
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
   background: var(--brown); color: var(--cream);
   border: none; border-radius: 999px; padding: 11px 18px;
   font-weight: 900; font-size: 0.95rem;
@@ -608,3 +608,51 @@ h1, h2, h3, .logo {
   .hero-photo-frame img { height: 300px; }
   .about-photo img { height: 300px; }
 }
+
+/* ---------- Language switcher (EN/FR/AR) ---------- */
+.lang-switch {
+  display: flex; gap: 4px; flex-shrink: 0;
+  background: rgba(85, 53, 33, 0.08); border: 1px solid rgba(85, 53, 33, 0.15);
+  border-radius: 999px; padding: 3px;
+}
+.lang-btn {
+  border: 0; background: transparent; cursor: pointer; line-height: 1.2;
+  padding: 5px 11px; border-radius: 999px;
+  font-family: inherit; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em;
+  color: var(--brown); opacity: 0.7;
+  transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+.lang-btn:hover { opacity: 1; }
+.lang-btn.active {
+  background: linear-gradient(135deg, var(--yellow), var(--orange));
+  color: var(--brown); opacity: 1;
+}
+
+/* ---------- Arabic typography ---------- */
+html[lang="ar"] body {
+  font-family: "Noto Sans Arabic", "Nunito", system-ui, sans-serif;
+  line-height: 1.9;
+}
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3,
+html[lang="ar"] .logo, html[lang="ar"] .price, html[lang="ar"] .btn,
+html[lang="ar"] .hero-stats strong, html[lang="ar"] .cart-total strong {
+  font-family: "Noto Sans Arabic", "Baloo 2", "Nunito", system-ui, sans-serif;
+}
+html[lang="ar"] .section-kicker { letter-spacing: 0.04em; }
+
+/* ---------- RTL mirroring (layout only; no visual redesign) ---------- */
+html[dir="rtl"] .menu-tag { left: auto; right: 14px; }
+html[dir="rtl"] .hero-sun { right: auto; left: -120px; }
+html[dir="rtl"] .blob-1 { left: auto; right: -60px; }
+html[dir="rtl"] .blob-2 { right: auto; left: 38%; }
+html[dir="rtl"] .sticker-1 { left: auto; right: -24px; }
+html[dir="rtl"] .sticker-2 { right: auto; left: -14px; }
+html[dir="rtl"] .hero-mini-card { left: auto; right: -30px; }
+html[dir="rtl"] .about-badge { right: auto; left: -16px; }
+html[dir="rtl"] .cart-drawer {
+  right: auto; left: 0;
+  transform: translateX(-105%);
+  box-shadow: 16px 0 44px rgba(46, 29, 16, 0.3);
+}
+html[dir="rtl"] .cart-drawer.open { transform: translateX(0); }
+html[dir="rtl"] .lightbox-close { right: auto; left: 20px; }

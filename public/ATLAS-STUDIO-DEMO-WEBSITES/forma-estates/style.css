@@ -627,3 +627,70 @@ h1 em, h2 em { font-style: italic; color: var(--sky-dark); }
   .modal-body { padding: 22px 18px 24px; }
   .lightbox-nav { display: none; }
 }
+
+/* ---------- Trilingual (EN/FR/AR) — same pattern as Azur Hotel ---------- */
+.nav-right { display: flex; align-items: center; gap: 14px; }
+.lang-switch {
+  display: flex; gap: 4px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 999px; padding: 3px;
+}
+.lang-btn {
+  border: 0; background: transparent; cursor: pointer; padding: 5px 11px; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
+  color: var(--navy); opacity: 0.7; transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+.lang-btn:hover { opacity: 1; }
+.lang-btn.active { background: var(--navy); color: var(--white); opacity: 1; }
+
+/* Arabic typography */
+html[lang="ar"] body {
+  font-family: "Noto Sans Arabic", "Inter", system-ui, sans-serif;
+  line-height: 1.9;
+}
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] h4,
+html[lang="ar"] .logo, html[lang="ar"] .hero-stats strong, html[lang="ar"] .card-price,
+html[lang="ar"] .featured-price, html[lang="ar"] .modal-price, html[lang="ar"] .step-num,
+html[lang="ar"] .featured-specs strong, html[lang="ar"] .sell-stats strong,
+html[lang="ar"] .about-badge strong, html[lang="ar"] .contact-card strong {
+  font-family: "Noto Sans Arabic", "Inter", sans-serif;
+  letter-spacing: 0 !important;
+}
+html[lang="ar"] .eyebrow, html[lang="ar"] .hero-eyebrow, html[lang="ar"] .btn {
+  letter-spacing: 0.02em !important;
+}
+
+/* RTL mirroring */
+.arr { font-style: normal; }
+html[dir="rtl"] .arr { display: inline-block; transform: scaleX(-1); }
+html[dir="rtl"] .topbar-right { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .featured-tag { left: auto; right: 20px; }
+html[dir="rtl"] .card-status { left: auto; right: 14px; }
+html[dir="rtl"] .card-type { right: auto; left: 14px; }
+html[dir="rtl"] .about-img-small { right: auto; left: -14px; }
+html[dir="rtl"] .about-badge { left: auto; right: 20px; }
+html[dir="rtl"] .contact-card { left: auto; right: 20px; }
+html[dir="rtl"] .gallery-item span { left: auto; right: 14px; }
+html[dir="rtl"] .modal-close { right: auto; left: 12px; }
+html[dir="rtl"] .lightbox-close { right: auto; left: 20px; }
+html[dir="rtl"] .lightbox-prev { left: auto; right: 20px; }
+html[dir="rtl"] .lightbox-next { right: auto; left: 20px; }
+html[dir="rtl"] .lightbox-prev, html[dir="rtl"] .lightbox-next { transform: translateY(-50%) scaleX(-1); }
+html[dir="rtl"] .search-field { border-right: none; border-left: 1px solid var(--line); }
+html[dir="rtl"] .search-field:last-of-type { border-left: none; }
+
+.logo { white-space: nowrap; }
+
+/* Long FR/AR button labels must wrap instead of forcing tracks wider than the viewport */
+@media (max-width: 1024px) {
+  .featured-wrap > *, .about-wrap > *, .contact-wrap > *, .sell-wrap > * { min-width: 0; }
+}
+@media (max-width: 768px) {
+  .btn { white-space: normal; line-height: 1.45; }
+  .search-btn { white-space: normal; }
+  /* Added lang switcher crowds the 390px nav: keep the logo on one line */
+  .logo { font-size: 1.15rem; }
+  .lang-btn { padding: 5px 8px; }
+  .nav-right { gap: 8px; }
+  .nav { gap: 10px; }
+  html[dir="rtl"] .search-field { border-left: none; }
+}

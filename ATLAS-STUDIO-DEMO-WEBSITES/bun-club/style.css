@@ -326,3 +326,58 @@ h2 span{color:var(--orange)}
   .hero-strip span,.sticker-svg{animation:none}
   html{scroll-behavior:auto}
 }
+
+/* ---------- Language switcher (trilingual EN/FR/AR) ---------- */
+.lang-switch{display:flex;gap:4px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px;flex:none}
+/* The rotating badge is English brand text: keep it LTR or its circular
+   text collapses in RTL (Chrome lays textPath glyphs backwards). */
+.hero-sticker{direction:ltr}
+.lang-btn{background:transparent;border:0;color:#dce8f5;font-weight:800;font-size:.78rem;padding:5px 9px;border-radius:999px;line-height:1}
+.lang-btn:hover{color:#fff}
+.lang-btn.active{background:var(--orange);color:#fff}
+
+/* ---------- Arabic typography ---------- */
+html[lang="ar"] body{font-family:'Noto Sans Arabic','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.9}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .logo,
+html[lang="ar"] .price,html[lang="ar"] .hero-stats strong,html[lang="ar"] .about-num,
+html[lang="ar"] .combo-ribbon,html[lang="ar"] .hero-price-tag strong,html[lang="ar"] .about-badge strong,
+html[lang="ar"] .cart-item-total{font-family:'Noto Sans Arabic','Inter',sans-serif;letter-spacing:0!important}
+html[lang="ar"] .kicker,html[lang="ar"] .btn,html[lang="ar"] .hero-eyebrow{letter-spacing:.02em!important}
+
+/* ---------- RTL mirroring ---------- */
+html[dir="rtl"] .arr{display:inline-block;transform:scaleX(-1)}
+html[dir="rtl"] .logo-club{margin-left:0;margin-right:6px}
+html[dir="rtl"] .cart-count{right:auto;left:-6px}
+html[dir="rtl"] .main-nav a::after{left:auto;right:0}
+html[dir="rtl"] .hero-stats div{border-left:0;border-right:3px solid var(--orange);padding-left:0;padding-right:14px}
+html[dir="rtl"] .hero-sticker{left:auto;right:-22px}
+html[dir="rtl"] .hero-price-tag{right:auto;left:14px}
+html[dir="rtl"] .hero-chip-1{left:auto;right:-16px}
+html[dir="rtl"] .hero-chip-2{right:auto;left:-8px}
+html[dir="rtl"] .about-badge{left:auto;right:20px}
+html[dir="rtl"] .tag{left:auto;right:12px}
+html[dir="rtl"] .combo-ribbon{right:auto;left:-34px;transform:rotate(-38deg)}
+html[dir="rtl"] .combos-section::before{right:auto;left:-30px;transform:rotate(-8deg)}
+html[dir="rtl"] .visit-map-card{left:auto;right:18px}
+html[dir="rtl"] .modal-close{right:auto;left:14px}
+html[dir="rtl"] .lightbox-close{right:auto;left:18px}
+html[dir="rtl"] .cart-drawer{right:auto;left:0;transform:translateX(-105%);box-shadow:16px 0 40px rgba(0,0,0,.3)}
+html[dir="rtl"] .cart-drawer.open{transform:translateX(0)}
+html[dir="rtl"] .cart-item-total{text-align:left}
+html[dir="rtl"] .free-delivery-note{text-align:left}
+html[dir="rtl"] .tab-count{margin-left:0;margin-right:4px}
+/* Keep Latin-digit MAD prices reading "28 MAD" (not "MAD 28") in RTL. */
+html[dir="rtl"] .price{direction:ltr;unicode-bidi:isolate}
+
+/* ---------- Header fit on small screens (lang switcher + cart + hamburger) ---------- */
+@media (max-width:768px){
+  .header-inner{gap:10px}
+  .header-actions{gap:8px}
+  .cart-btn{padding:10px 12px}
+}
+@media (max-width:560px){
+  .logo{font-size:1.35rem}
+  .lang-btn{padding:5px 7px;font-size:.72rem}
+  html[dir="rtl"] .hero-sticker{left:auto;right:-6px}
+  html[dir="rtl"] .hero-chip-1{left:auto;right:4px}
+}

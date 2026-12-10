@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,7 @@
 <meta name="description" content="Amara Café — modern coffee, mint tea, fresh breakfast and pastries in Fès, Morocco. Order online, free delivery over 150 MAD.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,19 +17,24 @@
   <div class="container header-inner">
     <a href="#home" class="logo">Amara <span>Café</span></a>
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-      <a href="#home">Home</a>
-      <a href="#about">Our Craft</a>
-      <a href="#menu">Menu</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#visit">Visit Us</a>
+      <a href="#home" data-i18n="nav_home">Home</a>
+      <a href="#about" data-i18n="nav_craft">Our Craft</a>
+      <a href="#menu" data-i18n="nav_menu">Menu</a>
+      <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+      <a href="#reviews" data-i18n="nav_reviews">Reviews</a>
+      <a href="#visit" data-i18n="nav_visit">Visit Us</a>
     </nav>
     <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+        <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">AR</button>
+      </div>
       <span class="open-badge" id="openBadge" title="Opening hours">Open now</span>
-      <button class="cart-btn" id="cartOpenBtn" aria-label="Open your order">
-        Order <span class="cart-count" id="cartCount">0</span>
+      <button class="cart-btn" id="cartOpenBtn" aria-label="Open your order" data-i18n-aria="aria_cart">
+        <span data-i18n="cart_btn">Order</span> <span class="cart-count" id="cartCount">0</span>
       </button>
-      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">☰</button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" data-i18n-aria="aria_menu" aria-expanded="false">☰</button>
     </div>
   </div>
 </header>
@@ -39,17 +44,17 @@
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy reveal">
-        <p class="hero-eyebrow"><span class="rule"></span> Fès · Morocco — Est. 2021</p>
-        <h1>Modern<br><em>Coffee.</em></h1>
-        <p class="hero-sub">Slow mornings, honest beans, and a warm table waiting for you — right in the heart of Fès.</p>
+        <p class="hero-eyebrow"><span class="rule"></span> <span data-i18n="hero_eyebrow">Fès · Morocco — Est. 2021</span></p>
+        <h1 data-i18n-html="hero_title">Modern<br><em>Coffee.</em></h1>
+        <p class="hero-sub" data-i18n="hero_sub">Slow mornings, honest beans, and a warm table waiting for you — right in the heart of Fès.</p>
         <div class="hero-buttons">
-          <a href="#menu" class="btn btn-primary">See the Menu →</a>
-          <a href="#visit" class="btn btn-outline">Find Us</a>
+          <a href="#menu" class="btn btn-primary" data-i18n="hero_cta_menu">See the Menu →</a>
+          <a href="#visit" class="btn btn-outline" data-i18n="hero_cta_find">Find Us</a>
         </div>
         <div class="hero-stats">
-          <div class="stat"><strong>12</strong><span>menu favourites</span></div>
-          <div class="stat"><strong>7:00</strong><span>open every morning</span></div>
-          <div class="stat"><strong>150<span class="stat-unit"> MAD</span></strong><span>free delivery over</span></div>
+          <div class="stat"><strong>12</strong><span data-i18n="stat1">menu favourites</span></div>
+          <div class="stat"><strong>7:00</strong><span data-i18n="stat2">open every morning</span></div>
+          <div class="stat"><strong>150<span class="stat-unit"> MAD</span></strong><span data-i18n="stat3">free delivery over</span></div>
         </div>
       </div>
       <div class="hero-visual reveal">
@@ -57,10 +62,10 @@
           <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1400&q=80" alt="Freshly brewed coffee at Amara Café">
         </div>
         <div class="hero-card">
-          <p class="hero-card-label">Today's signature</p>
+          <p class="hero-card-label" data-i18n="hero_card_label">Today's signature</p>
           <p class="hero-card-title">Nouss-Nouss</p>
           <p class="hero-card-price">16 MAD</p>
-          <button class="btn btn-primary btn-small" id="heroAddBtn" type="button">Add to order</button>
+          <button class="btn btn-primary btn-small" id="heroAddBtn" type="button" data-i18n="hero_add">Add to order</button>
         </div>
       </div>
     </div>
@@ -69,8 +74,8 @@
   <!-- MARQUEE -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>Freshly roasted beans</span><i>✦</i><span>Baked at dawn</span><i>✦</i><span>Mint tea, poured high</span><i>✦</i><span>Free delivery over 150 MAD</span><i>✦</i>
-      <span>Freshly roasted beans</span><i>✦</i><span>Baked at dawn</span><i>✦</i><span>Mint tea, poured high</span><i>✦</i><span>Free delivery over 150 MAD</span><i>✦</i>
+      <span data-i18n="marq1">Freshly roasted beans</span><i>✦</i><span data-i18n="marq2">Baked at dawn</span><i>✦</i><span data-i18n="marq3">Mint tea, poured high</span><i>✦</i><span data-i18n="marq4">Free delivery over 150 MAD</span><i>✦</i>
+      <span data-i18n="marq1">Freshly roasted beans</span><i>✦</i><span data-i18n="marq2">Baked at dawn</span><i>✦</i><span data-i18n="marq3">Mint tea, poured high</span><i>✦</i><span data-i18n="marq4">Free delivery over 150 MAD</span><i>✦</i>
     </div>
   </div>
 
@@ -79,19 +84,19 @@
     <div class="container about-grid">
       <div class="about-img-wrap reveal">
         <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&q=80" alt="Inside Amara Café">
-        <p class="about-caption">Our room on Avenue Hassan II — natural light, warm wood, quiet corners.</p>
+        <p class="about-caption" data-i18n="about_caption">Our room on Avenue Hassan II — natural light, warm wood, quiet corners.</p>
       </div>
       <div class="about-text reveal">
-        <p class="section-eyebrow"><span class="rule"></span> Our Craft</p>
-        <h2>A little café with <em>a big heart.</em></h2>
-        <p>Amara started with one simple idea: a place in Fès where good coffee and good company meet. No rush, no noise — just warm light, honest food, and baristas who remember your order.</p>
-        <p>From our signature nouss-nouss to mint tea poured the Moroccan way, everything on the menu is made to be shared, slowly, with the people you love.</p>
+        <p class="section-eyebrow"><span class="rule"></span> <span data-i18n="about_eyebrow">Our Craft</span></p>
+        <h2 data-i18n-html="about_h2">A little café with <em>a big heart.</em></h2>
+        <p data-i18n="about_p1">Amara started with one simple idea: a place in Fès where good coffee and good company meet. No rush, no noise — just warm light, honest food, and baristas who remember your order.</p>
+        <p data-i18n="about_p2">From our signature nouss-nouss to mint tea poured the Moroccan way, everything on the menu is made to be shared, slowly, with the people you love.</p>
         <ol class="craft-steps">
-          <li><strong>01 — Roasted weekly</strong><span>Single-origin beans, roasted in small batches in Fès.</span></li>
-          <li><strong>02 — Baked at dawn</strong><span>Croissants, msemen and cakes, warm from our own oven.</span></li>
-          <li><strong>03 — Poured with care</strong><span>Every cup finished by hand, every time.</span></li>
+          <li><strong data-i18n="step1_t">01 — Roasted weekly</strong><span data-i18n="step1_d">Single-origin beans, roasted in small batches in Fès.</span></li>
+          <li><strong data-i18n="step2_t">02 — Baked at dawn</strong><span data-i18n="step2_d">Croissants, msemen and cakes, warm from our own oven.</span></li>
+          <li><strong data-i18n="step3_t">03 — Poured with care</strong><span data-i18n="step3_d">Every cup finished by hand, every time.</span></li>
         </ol>
-        <a href="#menu" class="btn btn-primary">Explore the Menu</a>
+        <a href="#menu" class="btn btn-primary" data-i18n="about_cta">Explore the Menu</a>
       </div>
     </div>
   </section>
@@ -100,11 +105,11 @@
   <section class="signature">
     <div class="container signature-grid">
       <div class="signature-text reveal">
-        <p class="section-eyebrow"><span class="rule"></span> The Signature</p>
-        <h2>The cup Fès <em>comes back for.</em></h2>
-        <p>Our nouss-nouss is half espresso, half silky hot milk — the Moroccan classic, done the Amara way: double shot, milk steamed to a soft shine, served in a warm cup with a small piece of today's cake on the side.</p>
-        <p class="signature-price">Nouss-Nouss — <strong>16 MAD</strong></p>
-        <button class="btn btn-outline-dark" id="signatureAddBtn" type="button">Add Nouss-Nouss to my order</button>
+        <p class="section-eyebrow"><span class="rule"></span> <span data-i18n="sig_eyebrow">The Signature</span></p>
+        <h2 data-i18n-html="sig_h2">The cup Fès <em>comes back for.</em></h2>
+        <p data-i18n="sig_p">Our nouss-nouss is half espresso, half silky hot milk — the Moroccan classic, done the Amara way: double shot, milk steamed to a soft shine, served in a warm cup with a small piece of today's cake on the side.</p>
+        <p class="signature-price" data-i18n-html="sig_price">Nouss-Nouss — <strong>16 MAD</strong></p>
+        <button class="btn btn-outline-dark" id="signatureAddBtn" type="button" data-i18n="sig_add">Add Nouss-Nouss to my order</button>
       </div>
       <div class="signature-img reveal">
         <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=1200&q=80" alt="Latte art at Amara Café">
@@ -116,16 +121,16 @@
   <section class="menu-section" id="menu">
     <div class="container">
       <div class="section-head reveal">
-        <p class="section-eyebrow"><span class="rule"></span> Our Menu <span class="rule"></span></p>
-        <h2>Something for <em>every craving.</em></h2>
-        <p>Tap a category, add your favourites, and check out in seconds. Prices in Moroccan dirhams (MAD), tax included.</p>
+        <p class="section-eyebrow"><span class="rule"></span> <span data-i18n="menu_eyebrow">Our Menu</span> <span class="rule"></span></p>
+        <h2 data-i18n-html="menu_h2">Something for <em>every craving.</em></h2>
+        <p data-i18n="menu_sub">Tap a category, add your favourites, and check out in seconds. Prices in Moroccan dirhams (MAD), tax included.</p>
       </div>
       <div class="tabs reveal" role="tablist" aria-label="Menu categories">
-        <button class="tab active" data-category="all" role="tab" aria-selected="true">All</button>
-        <button class="tab" data-category="coffee" role="tab" aria-selected="false">Coffee</button>
-        <button class="tab" data-category="tea" role="tab" aria-selected="false">Tea &amp; Juices</button>
-        <button class="tab" data-category="breakfast" role="tab" aria-selected="false">Breakfast</button>
-        <button class="tab" data-category="pastries" role="tab" aria-selected="false">Pastries</button>
+        <button class="tab active" data-category="all" role="tab" aria-selected="true" data-i18n="tab_all">All</button>
+        <button class="tab" data-category="coffee" role="tab" aria-selected="false" data-i18n="tab_coffee">Coffee</button>
+        <button class="tab" data-category="tea" role="tab" aria-selected="false" data-i18n="tab_tea">Tea &amp; Juices</button>
+        <button class="tab" data-category="breakfast" role="tab" aria-selected="false" data-i18n="tab_breakfast">Breakfast</button>
+        <button class="tab" data-category="pastries" role="tab" aria-selected="false" data-i18n="tab_pastries">Pastries</button>
       </div>
       <div class="menu-grid" id="menuGrid"></div>
       <noscript>
@@ -144,7 +149,7 @@
           <article class="menu-card"><div class="menu-body"><h3>Cake</h3><p class="menu-desc">Cake of the day — ask your server for today’s flavour.</p><div class="menu-foot"><span class="menu-price">25 MAD</span></div></div></article>
         </div>
       </noscript>
-      <p class="menu-note">Delivery 15 MAD · Free delivery on orders over 150 MAD · Pickup is always free. Ask our baristas about today's special — it changes every morning.</p>
+      <p class="menu-note" data-i18n="menu_note">Delivery 15 MAD · Free delivery on orders over 150 MAD · Pickup is always free. Ask our baristas about today's special — it changes every morning.</p>
     </div>
   </section>
 
@@ -152,16 +157,16 @@
   <section class="gallery-section" id="gallery">
     <div class="container">
       <div class="section-head reveal">
-        <p class="section-eyebrow"><span class="rule"></span> Gallery <span class="rule"></span></p>
-        <h2>Life at <em>Amara.</em></h2>
+        <p class="section-eyebrow"><span class="rule"></span> <span data-i18n="gal_eyebrow">Gallery</span> <span class="rule"></span></p>
+        <h2 data-i18n-html="gal_h2">Life at <em>Amara.</em></h2>
       </div>
       <div class="gallery-grid">
-        <figure class="reveal g-tall"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1200&q=80" alt="Barista pouring coffee"><figcaption>The morning pour</figcaption></figure>
-        <figure class="reveal"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1200&q=80" alt="Friends enjoying coffee together"><figcaption>Good company</figcaption></figure>
-        <figure class="reveal"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1200&q=80" alt="Cozy café interior"><figcaption>The quiet corner</figcaption></figure>
-        <figure class="reveal"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1200&q=80" alt="Coffee and pastry on the counter"><figcaption>Coffee &amp; pastry</figcaption></figure>
-        <figure class="reveal"><img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=1200&q=80" alt="Café terrace with seating"><figcaption>The terrace</figcaption></figure>
-        <figure class="reveal g-wide"><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=1400&q=80" alt="Coffee and notebook on a wooden table"><figcaption>Slow mornings, warm light</figcaption></figure>
+        <figure class="reveal g-tall"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1200&q=80" alt="Barista pouring coffee"><figcaption data-i18n="gal_cap1">The morning pour</figcaption></figure>
+        <figure class="reveal"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1200&q=80" alt="Friends enjoying coffee together"><figcaption data-i18n="gal_cap2">Good company</figcaption></figure>
+        <figure class="reveal"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1200&q=80" alt="Cozy café interior"><figcaption data-i18n="gal_cap3">The quiet corner</figcaption></figure>
+        <figure class="reveal"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1200&q=80" alt="Coffee and pastry on the counter"><figcaption data-i18n="gal_cap4">Coffee &amp; pastry</figcaption></figure>
+        <figure class="reveal"><img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=1200&q=80" alt="Café terrace with seating"><figcaption data-i18n="gal_cap5">The terrace</figcaption></figure>
+        <figure class="reveal g-wide"><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=1400&q=80" alt="Coffee and notebook on a wooden table"><figcaption data-i18n="gal_cap6">Slow mornings, warm light</figcaption></figure>
       </div>
     </div>
   </section>
@@ -170,24 +175,24 @@
   <section class="reviews" id="reviews">
     <div class="container">
       <div class="section-head reveal">
-        <p class="section-eyebrow"><span class="rule"></span> What People Say <span class="rule"></span></p>
-        <h2>Loved by <em>Fès.</em></h2>
+        <p class="section-eyebrow"><span class="rule"></span> <span data-i18n="rev_eyebrow">What People Say</span> <span class="rule"></span></p>
+        <h2 data-i18n-html="rev_h2">Loved by <em>Fès.</em></h2>
       </div>
       <div class="reviews-grid">
         <blockquote class="review-card reveal">
           <p class="stars">★★★★★</p>
-          <p>"The best cappuccino in Fès, honestly. Quiet, warm, and the croissants are still warm at 9am. My morning office."</p>
-          <footer>— Salma B. <span>· Fès</span></footer>
+          <p data-i18n="rev1_q">"The best cappuccino in Fès, honestly. Quiet, warm, and the croissants are still warm at 9am. My morning office."</p>
+          <footer><span data-i18n="rev1_name">— Salma B.</span> <span data-i18n="rev1_loc">· Fès</span></footer>
         </blockquote>
         <blockquote class="review-card reveal">
           <p class="stars">★★★★★</p>
-          <p>"I ordered breakfast for the whole family — msemen, orange juice, mint tea. Delivered hot in 25 minutes. Perfect."</p>
-          <footer>— Youssef E. <span>· Fès</span></footer>
+          <p data-i18n="rev2_q">"I ordered breakfast for the whole family — msemen, orange juice, mint tea. Delivered hot in 25 minutes. Perfect."</p>
+          <footer><span data-i18n="rev2_name">— Youssef E.</span> <span data-i18n="rev2_loc">· Fès</span></footer>
         </blockquote>
         <blockquote class="review-card reveal">
           <p class="stars">★★★★★</p>
-          <p>"A beautiful little café. The avocado smoothie is my favourite, and the staff always remember my name."</p>
-          <footer>— Claire M. <span>· Visiting from France</span></footer>
+          <p data-i18n="rev3_q">"A beautiful little café. The avocado smoothie is my favourite, and the staff always remember my name."</p>
+          <footer><span data-i18n="rev3_name">— Claire M.</span> <span data-i18n="rev3_loc">· Visiting from France</span></footer>
         </blockquote>
       </div>
     </div>
@@ -197,16 +202,16 @@
   <section class="visit" id="visit">
     <div class="container visit-grid">
       <div class="visit-info reveal">
-        <p class="section-eyebrow"><span class="rule"></span> Hours &amp; Location</p>
-        <h2>Come say <em>hello.</em></h2>
+        <p class="section-eyebrow"><span class="rule"></span> <span data-i18n="visit_eyebrow">Hours &amp; Location</span></p>
+        <h2 data-i18n-html="visit_h2">Come say <em>hello.</em></h2>
         <p class="today-line" id="todayLine"></p>
         <table class="hours-table">
-          <tr><td>Monday – Friday</td><td>7:00 – 22:00</td></tr>
-          <tr><td>Saturday</td><td>8:00 – 23:00</td></tr>
-          <tr><td>Sunday</td><td>8:00 – 21:00</td></tr>
+          <tr><td data-i18n="hours_monfri">Monday – Friday</td><td>7:00 – 22:00</td></tr>
+          <tr><td data-i18n="hours_sat">Saturday</td><td>8:00 – 23:00</td></tr>
+          <tr><td data-i18n="hours_sun">Sunday</td><td>8:00 – 21:00</td></tr>
         </table>
         <p class="visit-address">📍 Avenue Hassan II, Fès, Morocco<br>📞 <a href="tel:+212535000000">+212 535 00 00 00</a><br>✉️ <a href="mailto:hello@amaracafe.ma">hello@amaracafe.ma</a></p>
-        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=F%C3%A8s+Morocco" target="_blank" rel="noopener">Open in Google Maps</a>
+        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=F%C3%A8s+Morocco" target="_blank" rel="noopener" data-i18n="visit_maps">Open in Google Maps</a>
       </div>
       <div class="visit-img reveal">
         <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=1200&q=80" alt="Amara Café terrace seating">
@@ -217,9 +222,9 @@
   <!-- CONTACT CTA -->
   <section class="cta-band">
     <div class="container reveal">
-      <h2>Hungry? Thirsty? <em>We are open.</em></h2>
-      <p>Order online now or walk in — the coffee is already brewing.</p>
-      <a href="#menu" class="btn btn-light">Order Now</a>
+      <h2 data-i18n-html="cta_h2">Hungry? Thirsty? <em>We are open.</em></h2>
+      <p data-i18n="cta_p">Order online now or walk in — the coffee is already brewing.</p>
+      <a href="#menu" class="btn btn-light" data-i18n="cta_btn">Order Now</a>
     </div>
   </section>
 </main>
@@ -228,56 +233,56 @@
   <div class="container footer-grid">
     <div>
       <a href="#home" class="logo">Amara <span>Café</span></a>
-      <p>Modern coffee, honest food, and a warm table in the heart of Fès.</p>
+      <p data-i18n="foot_tagline">Modern coffee, honest food, and a warm table in the heart of Fès.</p>
     </div>
     <div>
-      <h4>Explore</h4>
-      <a href="#about">Our Craft</a>
-      <a href="#menu">Menu</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#reviews">Reviews</a>
+      <h4 data-i18n="foot_explore">Explore</h4>
+      <a href="#about" data-i18n="nav_craft">Our Craft</a>
+      <a href="#menu" data-i18n="nav_menu">Menu</a>
+      <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+      <a href="#reviews" data-i18n="nav_reviews">Reviews</a>
     </div>
     <div>
-      <h4>Visit</h4>
-      <p>Avenue Hassan II<br>Fès, Morocco<br>Mon–Fri 7–22 · Sat 8–23 · Sun 8–21</p>
+      <h4 data-i18n="foot_visit">Visit</h4>
+      <p data-i18n-html="foot_visit_p">Avenue Hassan II<br>Fès, Morocco<br>Mon–Fri 7–22 · Sat 8–23 · Sun 8–21</p>
     </div>
     <div>
-      <h4>Contact</h4>
+      <h4 data-i18n="foot_contact">Contact</h4>
       <p><a href="tel:+212535000000">+212 535 00 00 00</a><br><a href="mailto:hello@amaracafe.ma">hello@amaracafe.ma</a></p>
-      <button class="btn btn-outline btn-small" id="footerOrderBtn" type="button">Order Online</button>
+      <button class="btn btn-outline btn-small" id="footerOrderBtn" type="button" data-i18n="foot_order">Order Online</button>
     </div>
   </div>
-  <div class="footer-bottom">© 2026 Amara Café, Fès — All rights reserved.</div>
+  <div class="footer-bottom" data-i18n="foot_rights">© 2026 Amara Café, Fès — All rights reserved.</div>
 </footer>
 
 <!-- CART DRAWER -->
 <div class="drawer-overlay" id="drawerOverlay"></div>
 <aside class="cart-drawer" id="cartDrawer" aria-label="Your order">
   <div class="drawer-head">
-    <h3>Your Order</h3>
-    <button class="drawer-close" id="cartCloseBtn" aria-label="Close order">✕</button>
+    <h3 data-i18n="drawer_title">Your Order</h3>
+    <button class="drawer-close" id="cartCloseBtn" aria-label="Close order" data-i18n-aria="aria_close">✕</button>
   </div>
   <div class="delivery-note" id="deliveryNote">Free delivery on orders over 150 MAD.</div>
   <div class="cart-items" id="cartItems"></div>
   <div class="cart-summary" id="cartSummary"></div>
 
   <form class="checkout-form" id="checkoutForm" novalidate>
-    <h4>Delivery Details</h4>
+    <h4 data-i18n="form_title">Delivery Details</h4>
     <div class="order-type" role="radiogroup" aria-label="Order type">
-      <label class="type-pill"><input type="radio" name="orderType" value="delivery" checked> Delivery · 15 MAD</label>
-      <label class="type-pill"><input type="radio" name="orderType" value="pickup"> Pickup · Free</label>
+      <label class="type-pill"><input type="radio" name="orderType" value="delivery" checked> <span data-i18n="type_delivery">Delivery · 15 MAD</span></label>
+      <label class="type-pill"><input type="radio" name="orderType" value="pickup"> <span data-i18n="type_pickup">Pickup · Free</span></label>
     </div>
-    <label>Full name
-      <input type="text" id="custName" placeholder="e.g. Mohamed Gaouzi" autocomplete="name">
+    <label><span data-i18n="f_name">Full name</span>
+      <input type="text" id="custName" placeholder="e.g. Mohamed Gaouzi" data-i18n-ph="f_name_ph" autocomplete="name">
     </label>
-    <label>Phone
-      <input type="tel" id="custPhone" placeholder="e.g. 06 12 34 56 78" autocomplete="tel">
+    <label><span data-i18n="f_phone">Phone</span>
+      <input type="tel" id="custPhone" placeholder="e.g. 06 12 34 56 78" data-i18n-ph="f_phone_ph" autocomplete="tel">
     </label>
-    <label id="addressLabel">Delivery address
-      <input type="text" id="custAddress" placeholder="Street, neighbourhood, Fès" autocomplete="street-address">
+    <label id="addressLabel"><span id="addressLabelText" data-i18n="f_address">Delivery address</span>
+      <input type="text" id="custAddress" placeholder="Street, neighbourhood, Fès" data-i18n-ph="f_address_ph" autocomplete="street-address">
     </label>
-    <label>Note for the café <span class="optional">(optional)</span>
-      <input type="text" id="custNote" placeholder="e.g. No sugar, please">
+    <label><span data-i18n="f_note">Note for the café</span> <span class="optional" data-i18n="f_optional">(optional)</span>
+      <input type="text" id="custNote" placeholder="e.g. No sugar, please" data-i18n-ph="f_note_ph">
     </label>
     <p class="form-error" id="formError" role="alert"></p>
     <button type="submit" class="btn btn-primary btn-full" id="placeOrderBtn">Place Order</button>
@@ -285,12 +290,12 @@
 
   <div class="order-success" id="orderSuccess" hidden>
     <div class="success-icon">✓</div>
-    <h4>Thank you, <span id="successName"></span>!</h4>
-    <p>Your order <strong id="successOrderNo"></strong> is confirmed.<br>
-    Total: <strong id="successTotal"></strong><br>
-    We will call you at <strong id="successPhone"></strong> to confirm, and deliver to:<br>
+    <h4><span data-i18n="suc_title">Thank you,</span> <span id="successName"></span>!</h4>
+    <p><span data-i18n="suc_p1">Your order</span> <strong id="successOrderNo"></strong> <span data-i18n="suc_p2">is confirmed.</span><br>
+    <span data-i18n="suc_total_l">Total:</span> <strong id="successTotal"></strong><br>
+    <span data-i18n="suc_call">We will call you at</span> <strong id="successPhone"></strong> <span data-i18n="suc_call2">to confirm, and deliver to:</span><br>
     <strong id="successAddress"></strong></p>
-    <button class="btn btn-primary btn-full" id="newOrderBtn" type="button">Start a New Order</button>
+    <button class="btn btn-primary btn-full" id="newOrderBtn" type="button" data-i18n="suc_new">Start a New Order</button>
   </div>
 </aside>
 
