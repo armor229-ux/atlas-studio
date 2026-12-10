@@ -468,6 +468,8 @@ html[dir="rtl"] .lb-next { transform: scaleX(-1); }
 }
 @media (max-width: 960px) {
   .resort-grid, .dining-grid, .booking-grid, .location-grid { grid-template-columns: 1fr; gap: 44px; }
+  /* Let 1-col grid children shrink below their min-content (long FR button labels) instead of stretching the track past the viewport */
+  .room-row > *, .booking-grid > * { min-width: 0; }
   .room-row { grid-template-columns: 1fr; }
   .room-row:nth-child(even) .room-media { order: 0; }
   .room-media, .room-media img { min-height: 300px; height: 300px; }
@@ -483,6 +485,8 @@ html[dir="rtl"] .lb-next { transform: scaleX(-1); }
 }
 @media (max-width: 768px) {
   .section { padding: 72px 0; }
+  /* Long FR button labels (e.g. booking submit 443px) must wrap on small screens instead of forcing their grid/flex track wider than the viewport */
+  .btn { white-space: normal; line-height: 1.45; }
   .hamburger { display: block; }
   .nav-links {
     display: none; position: absolute; top: var(--header-h); inset-inline: 0;

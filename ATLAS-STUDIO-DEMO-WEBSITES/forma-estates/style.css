@@ -622,6 +622,7 @@ h1 em, h2 em { font-style: italic; color: var(--sky-dark); }
   .form-row { grid-template-columns: 1fr; }
   .contact-details { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .footer-grid > * { min-width: 0; }
   .modal > img { height: 220px; }
   .modal-body { padding: 22px 18px 24px; }
   .lightbox-nav { display: none; }

@@ -333,6 +333,8 @@ html[lang="ar"] .footer-badge{font-family:'Noto Sans Arabic',serif;font-style:no
 }
 @media (max-width:900px){
   .story-grid,.res-grid,.visit-grid,.chef-grid{grid-template-columns:1fr;gap:56px}
+  /* Let 1-col grid children shrink below their min-content (long FR button labels) instead of stretching the track past the viewport */
+  .story-grid>*,.res-grid>*{min-width:0}
   .story-img-small{left:12px;bottom:-28px}
   .sig-grid,.testi-grid,.tasting-grid{grid-template-columns:1fr 1fr}
   .footer-grid{grid-template-columns:1fr 1fr}
@@ -341,6 +343,8 @@ html[lang="ar"] .footer-badge{font-family:'Noto Sans Arabic',serif;font-style:no
 }
 @media (max-width:768px){
   .section{padding:68px 0}
+  /* Long FR button labels (e.g. tasting button 442px) must wrap on small screens instead of forcing their grid track wider than the viewport */
+  .btn{white-space:normal;line-height:1.5}
   .nav-links{position:fixed;top:74px;left:0;right:0;background:rgba(247,242,234,.98);flex-direction:column;align-items:center;padding:28px 0;gap:22px;border-bottom:1px solid var(--line);display:none}
   .nav-links.open{display:flex}
   .hamburger{display:flex}
@@ -370,11 +374,11 @@ html[lang="ar"] .footer-badge{font-family:'Noto Sans Arabic',serif;font-style:no
   .cart-btn span[data-i18n="nav.order"]{display:none}
 }
 @media (max-width:480px){
-  .nav-inner{padding:0 10px;gap:6px}
-  .brand{font-size:.92rem;letter-spacing:.06em;gap:6px}
+  .nav-inner{padding:0 8px;gap:4px}
+  .brand{font-size:.88rem;letter-spacing:.03em;gap:6px}
   .brand-mark{width:26px;height:26px;font-size:.8rem}
-  .lang-btn{padding:6px 7px}
-  .cart-btn{padding:7px 8px}
+  .lang-btn{padding:6px 6px}
+  .cart-btn{padding:7px 7px}
   .nav-actions{gap:6px}
-  .hamburger{padding:6px}
+  .hamburger{padding:4px}
 }
