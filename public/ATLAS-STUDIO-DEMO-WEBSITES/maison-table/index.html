@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MAISON TABLE — Modern French Dining in Fès | 50th Anniversary</title>
 <meta name="description" content="Maison Table — Modern French dining with a timeless soul in Fès, Morocco. Elegant plates, warm light, and flavors that linger. Celebrating our 50th Anniversary.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231f3d2b'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23f7f2ea' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Jost:wght@300;400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,20 +16,26 @@
 <!-- ============ NAV ============ -->
 <header class="nav" id="top">
   <div class="nav-inner">
-    <a href="#top" class="brand"><span class="brand-mark">M</span>MAISON <span>TABLE</span></a>
+    <a href="#top" class="brand"><span class="brand-mark">M</span><span class="brand-name">MAISON TABLE</span></a>
     <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-      <a href="#about">Heritage</a>
-      <a href="#tasting">Tasting</a>
-      <a href="#menu">À la carte</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#contact">Visit</a>
+      <a href="#story" data-i18n="nav.story">Our Story</a>
+      <a href="#signature" data-i18n="nav.signature">Signature</a>
+      <a href="#menu" data-i18n="nav.menu">Menu</a>
+      <a href="#tasting" data-i18n="nav.tasting">Tasting</a>
+      <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+      <a href="#visit" data-i18n="nav.visit">Visit</a>
     </nav>
     <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="ar">AR</button>
+      </div>
       <button class="cart-btn" id="cartOpenBtn" type="button" aria-label="Open your order">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l-1.2 12.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
-        Order <span class="cart-count" id="cartCount">0</span>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l-1.2 12.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <span data-i18n="nav.order">Order</span> <span class="cart-count" id="cartCount">0</span>
       </button>
-      <a href="#reservations" class="btn btn-gold btn-sm nav-book">Book a Table</a>
+      <a href="#reservations" class="btn btn-green btn-sm nav-book" data-i18n="nav.book">Book a Table</a>
       <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -36,91 +43,99 @@
   </div>
 </header>
 
-<!-- ============ HERO ============ -->
+<!-- ============ HERO (split: text left, arched photo right) ============ -->
 <section class="hero">
-  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=80')"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-frame" aria-hidden="true"></div>
-  <div class="hero-content reveal">
-    <p class="hero-eyebrow">Fès &middot; Morocco &middot; Est. 1976</p>
-    <div class="anniversary-badge">
-      <span class="badge-laurel" aria-hidden="true">&#10086;</span>
-      <span class="badge-num">50</span>
-      <span class="badge-text">th<br>Anniversary</span>
-      <span class="badge-laurel" aria-hidden="true">&#10087;</span>
+  <div class="container hero-grid">
+    <div class="hero-text reveal">
+      <p class="hero-eyebrow"><span class="rule"></span><span data-i18n="hero.eyebrow">Fès &middot; Morocco &middot; Est. 1976</span></p>
+      <div class="anniversary-badge">
+        <span class="badge-num">50</span>
+        <span class="badge-text" data-i18n-html="hero.badge">th Anniversary<br>1976 – 2026</span>
+      </div>
+      <h1 data-i18n-html="hero.h1">Modern French dining<br>with a <em>timeless soul</em></h1>
+      <p class="hero-sub" data-i18n="hero.sub">Elegant plates, warm light, and flavors that linger.</p>
+      <div class="hero-cta">
+        <a href="#reservations" class="btn btn-green"><span data-i18n="hero.cta1">Reserve a Table</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a href="#menu" class="btn btn-line" data-i18n="hero.cta2">Explore the Menu</a>
+      </div>
+      <p class="hero-meta" data-i18n="hero.meta">Open daily &middot; 12:00 – 23:00 &middot; Old Medina, Fès</p>
+      <ul class="hero-stats">
+        <li><strong>50</strong><span data-i18n="hero.stat1">years of dining</span></li>
+        <li><strong>15</strong><span data-i18n="hero.stat2">dishes, à la carte</span></li>
+        <li><strong>7</strong><span data-i18n="hero.stat3">courses, tasting</span></li>
+      </ul>
     </div>
-    <h1>Modern French dining<br>with a <em>timeless soul</em></h1>
-    <p class="hero-sub">Elegant plates, warm light, and flavors that linger.</p>
-    <div class="hero-cta">
-      <a href="#reservations" class="btn btn-gold">Reserve a Table</a>
-      <a href="#menu" class="btn btn-outline">Explore the Menu</a>
+    <div class="hero-media reveal">
+      <div class="arch">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80" alt="Fine dining plate at Maison Table" fetchpriority="high">
+      </div>
+      <div class="hero-card">
+        <p class="hero-card-eyebrow" data-i18n="hero.cardEyebrow">Chef&rsquo;s Tasting Menu</p>
+        <p class="hero-card-title" data-i18n="hero.cardTitle">Seven courses, one story</p>
+        <p class="hero-card-price">280 MAD <span data-i18n="hero.cardPer">per guest</span></p>
+        <a href="#tasting" class="hero-card-link"><span data-i18n="hero.cardLink">Discover</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <p class="hero-stamp" aria-hidden="true">EST. 1976 &middot; FÈS &middot;</p>
     </div>
-    <p class="hero-hours">Open daily &middot; 12:00 &ndash; 23:00 &middot; Old Medina, Fès</p>
   </div>
-  <a class="scroll-hint" href="#about" aria-label="Scroll down">&#8964;</a>
 </section>
 
-<!-- ============ GOLD RIBBON ============ -->
+<!-- ============ GREEN RIBBON ============ -->
 <div class="ribbon" aria-hidden="true">
-  <span>Est. 1976</span><i>&#10022;</i><span>French Technique</span><i>&#10022;</i><span>Moroccan Soul</span><i>&#10022;</i><span>Candlelit Evenings</span><i>&#10022;</i><span>Fifty Years at the Table</span><i>&#10022;</i>
+  <span data-i18n="ribbon.1">Est. 1976</span><i>&#10022;</i><span data-i18n="ribbon.2">French Technique</span><i>&#10022;</i><span data-i18n="ribbon.3">Moroccan Soul</span><i>&#10022;</i><span data-i18n="ribbon.4">Candlelit Evenings</span><i>&#10022;</i><span data-i18n="ribbon.5">Fifty Years at the Table</span><i>&#10022;</i>
 </div>
 
-<!-- ============ ABOUT / HERITAGE ============ -->
-<section class="section about" id="about">
-  <div class="container about-grid">
-    <div class="about-imgs reveal">
-      <img class="about-img-main" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80" alt="Warm candlelit dining room at Maison Table" loading="lazy">
-      <img class="about-img-small" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800&q=80" alt="Elegant table setting at Maison Table" loading="lazy">
-      <div class="about-frame"><p>Est. 1976</p><span>Fifty years at the table</span></div>
+<!-- ============ STORY / HERITAGE ============ -->
+<section class="section story" id="story">
+  <div class="container story-grid">
+    <div class="story-imgs reveal">
+      <img class="story-img-main" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80" alt="Warm candlelit dining room at Maison Table" loading="lazy">
+      <img class="story-img-small" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800&q=80" alt="Elegant table setting at Maison Table" loading="lazy">
+      <div class="story-frame"><p>Est. 1976</p><span data-i18n="story.frame">Fifty years at the table</span></div>
     </div>
-    <div class="about-text reveal">
-      <p class="eyebrow">Our Heritage</p>
-      <h2>A table set for <em>fifty years</em></h2>
-      <p>Founded in 1976 in the heart of the old medina, Maison Table began as a small family dining room with six tables, a wood-fired oven and one belief: that a meal should be remembered long after the plates are cleared.</p>
-      <p>Today, our kitchen pairs classic French technique with the spices and soul of Morocco — saffron, preserved lemon, ras el-hanout — served under warm candlelight in a room that has welcomed three generations of guests.</p>
-      <ul class="about-points">
-        <li><strong>50</strong><span>years of dining</span></li>
-        <li><strong>15</strong><span>dishes, à la carte</span></li>
-        <li><strong>7</strong><span>courses, tasting</span></li>
-      </ul>
-      <a href="#tasting" class="btn btn-burgundy">Discover the Tasting Menu</a>
+    <div class="story-text reveal">
+      <p class="eyebrow"><span class="rule"></span><span data-i18n="story.eyebrow">Our Heritage</span></p>
+      <h2 data-i18n-html="story.h2">A table set for <em>fifty years</em></h2>
+      <p data-i18n="story.p1">Founded in 1976 in the heart of the old medina, Maison Table began as a small family dining room with six tables, a wood-fired oven and one belief: that a meal should be remembered long after the plates are cleared.</p>
+      <p data-i18n="story.p2">Today, our kitchen pairs classic French technique with the spices and soul of Morocco — saffron, preserved lemon, ras el-hanout — served under warm candlelight in a room that has welcomed three generations of guests.</p>
+      <a href="#tasting" class="btn btn-green"><span data-i18n="story.cta">Discover the Tasting Menu</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
     </div>
   </div>
   <div class="container timeline reveal">
-    <div class="timeline-item"><span class="timeline-year">1976</span><h3>The First Table</h3><p>Six tables in the old medina. A wood-fired oven, a family recipe book, and a room full of candlelight.</p></div>
-    <div class="timeline-item"><span class="timeline-year">1994</span><h3>Pastilla, Perfected</h3><p>Our chicken pastilla becomes the dish Fès talks about — flaky warqa, saffron, almonds and cinnamon.</p></div>
-    <div class="timeline-item"><span class="timeline-year">2010</span><h3>A New Generation</h3><p>The founder&rsquo;s daughter takes the kitchen, bringing French training home to Moroccan spice.</p></div>
-    <div class="timeline-item"><span class="timeline-year">2026</span><h3>Fifty Years</h3><p>Our golden anniversary. The same room, the same candlelight — and a table waiting for you.</p></div>
+    <div class="timeline-item"><span class="timeline-year">1976</span><h3 data-i18n="tl1t">The First Table</h3><p data-i18n="tl1p">Six tables in the old medina. A wood-fired oven, a family recipe book, and a room full of candlelight.</p></div>
+    <div class="timeline-item"><span class="timeline-year">1994</span><h3 data-i18n="tl2t">Pastilla, Perfected</h3><p data-i18n="tl2p">Our chicken pastilla becomes the dish Fès talks about — flaky warqa, saffron, almonds and cinnamon.</p></div>
+    <div class="timeline-item"><span class="timeline-year">2010</span><h3 data-i18n="tl3t">A New Generation</h3><p data-i18n="tl3p">The founder&rsquo;s daughter takes the kitchen, bringing French training home to Moroccan spice.</p></div>
+    <div class="timeline-item"><span class="timeline-year">2026</span><h3 data-i18n="tl4t">Fifty Years</h3><p data-i18n="tl4p">Our golden anniversary. The same room, the same candlelight — and a table waiting for you.</p></div>
   </div>
 </section>
 
-<!-- ============ TASTING ============ -->
-<section class="section tasting" id="tasting">
+<!-- ============ CHEF ============ -->
+<section class="section chef" id="chef">
+  <div class="container chef-grid">
+    <div class="chef-img reveal">
+      <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&q=80" alt="Chef Amina El Fassi at work in the kitchen" loading="lazy">
+      <div class="chef-tag"><p data-i18n="chef.tagName">Chef Amina El Fassi</p><span data-i18n="chef.tagRole">Second generation</span></div>
+    </div>
+    <div class="chef-text reveal">
+      <p class="eyebrow eyebrow-light"><span class="rule"></span><span data-i18n="chef.eyebrow">From the Kitchen</span></p>
+      <h2 data-i18n-html="chef.h2">The chef&rsquo;s <em>hand</em>, the house&rsquo;s heart</h2>
+      <p data-i18n="chef.p1">Chef Amina El Fassi trained in Paris and came home to Fès with a French brigade&rsquo;s discipline and her grandmother&rsquo;s spice drawer. Every plate leaves her pass the same way: tasted, checked, and finished by hand.</p>
+      <p data-i18n="chef.p2">She cooks the way the house has always cooked — slowly, generously, and with saffron in the air.</p>
+      <blockquote data-i18n="chef.quote">&ldquo;A plate should arrive like a letter from the kitchen — warm, personal, and worth keeping.&rdquo;</blockquote>
+      <p class="quote-by">— <span data-i18n="chef.by">Chef Amina El Fassi</span>, <span data-i18n="chef.role">Second Generation, Maison Table</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIGNATURE DISHES ============ -->
+<section class="section signature" id="signature">
   <div class="container">
     <div class="section-head reveal">
-      <p class="eyebrow">The Tasting Experience</p>
-      <h2>Seven courses, <em>one story</em></h2>
-      <p class="section-sub">Our chef&rsquo;s journey through France and Morocco — served for the whole table.</p>
+      <p class="eyebrow"><span data-i18n="sig.eyebrow">Signature Dishes</span></p>
+      <h2 data-i18n-html="sig.h2">The plates Fès <em>asks for</em></h2>
+      <p class="section-sub" data-i18n="sig.sub">Three dishes that have carried the house for fifty years — order them straight from here.</p>
     </div>
-    <div class="tasting-grid">
-      <article class="tasting-card reveal">
-        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&q=80" alt="Elegant plated starter" loading="lazy">
-        <div class="tasting-body"><span class="course">Course I &ndash; III</span><h3>The Beginning</h3><p>Harira &amp; dates, zaalouk, and golden briouates — Morocco on the first plate.</p></div>
-      </article>
-      <article class="tasting-card reveal">
-        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&q=80" alt="Slow-cooked lamb dish" loading="lazy">
-        <div class="tasting-body"><span class="course">Course IV &ndash; V</span><h3>The Heart</h3><p>Pastilla, lamb tagine and grilled sea bass — the soul of the house, course after course.</p></div>
-      </article>
-      <article class="tasting-card reveal">
-        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=1200&q=80" alt="Refined dessert course" loading="lazy">
-        <div class="tasting-body"><span class="course">Course VI &ndash; VII</span><h3>The Finale</h3><p>Crème brûlée, chocolate fondant and a Moroccan cheese board to close the evening.</p></div>
-      </article>
-    </div>
-    <div class="tasting-price reveal">
-      <p>Tasting menu &mdash; <strong>280 MAD</strong> per guest &nbsp;&middot;&nbsp; Wine pairing +120 MAD</p>
-      <button class="btn btn-gold" type="button" data-add="Tasting Menu (7 courses)" data-price="280">Add Tasting Menu — 280 MAD</button>
-      <p class="tasting-note">Served for the whole table &middot; Please tell us about allergies when booking</p>
-    </div>
+    <div class="sig-grid" id="sigGrid"></div>
   </div>
 </section>
 
@@ -128,113 +143,52 @@
 <section class="section menu" id="menu">
   <div class="container">
     <div class="section-head reveal">
-      <p class="eyebrow">À la Carte</p>
-      <h2>The <em>menu</em></h2>
-      <p class="section-sub">Fifteen dishes, from 35 to 140 MAD. Choose your dishes and add them to your order.</p>
+      <p class="eyebrow"><span data-i18n="menu.eyebrow">À la Carte</span></p>
+      <h2 data-i18n-html="menu.h2">The <em>menu</em></h2>
+      <p class="section-sub" data-i18n="menu.sub">Fifteen dishes, from 35 to 140 MAD. Choose your dishes and add them to your order.</p>
     </div>
     <div class="tabs reveal" role="tablist" aria-label="Menu categories">
-      <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="starters">Starters</button>
-      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="mains">Mains</button>
-      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="desserts">Desserts</button>
-      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="drinks">Drinks</button>
+      <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="starters" data-i18n="tab.starters">Starters</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="mains" data-i18n="tab.mains">Mains</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="desserts" data-i18n="tab.desserts">Desserts</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="drinks" data-i18n="tab.drinks">Drinks</button>
     </div>
-
-    <div class="menu-panel active" id="panel-starters">
-      <article class="dish reveal">
-        <img class="dish-photo" src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&q=80" alt="Harira soup" loading="lazy">
-        <div class="dish-info"><h3>Harira &amp; Dates</h3><p>Slow-simmered tomato, lentil &amp; herb soup, served with Medjool dates and warm bread.</p></div>
-        <div class="dish-side"><span class="price">35 MAD</span><button class="btn btn-add" type="button" data-add="Harira &amp; Dates" data-price="35">Add to order</button></div>
-      </article>
-      <article class="dish reveal">
-        <img class="dish-photo" src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&q=80" alt="Zaalouk" loading="lazy">
-        <div class="dish-info"><h3>Zaalouk</h3><p>Smoky roasted aubergine &amp; tomato, cumin, garlic and olive oil, with grilled bread.</p></div>
-        <div class="dish-side"><span class="price">40 MAD</span><button class="btn btn-add" type="button" data-add="Zaalouk" data-price="40">Add to order</button></div>
-      </article>
-      <article class="dish reveal">
-        <img class="dish-photo" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80" alt="Briouates" loading="lazy">
-        <div class="dish-info"><h3>Briouates</h3><p>Crisp golden parcels of spiced chicken &amp; almonds, dusted with cinnamon and icing sugar.</p></div>
-        <div class="dish-side"><span class="price">45 MAD</span><button class="btn btn-add" type="button" data-add="Briouates" data-price="45">Add to order</button></div>
-      </article>
-    </div>
-
-    <div class="menu-panel" id="panel-mains">
-      <article class="dish reveal">
-        <img class="dish-photo" src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&q=80" alt="Chicken pastilla" loading="lazy">
-        <div class="dish-info"><h3>Pastilla — Chicken</h3><p>Flaky warqa pastry, saffron chicken, almonds and cinnamon. Our signature since 1976.</p></div>
-        <div class="dish-side"><span class="price">85 MAD</span><button class="btn btn-add" type="button" data-add="Pastilla — Chicken" data-price="85">Add to order</button></div>
-      </article>
-      <article class="dish reveal">
-        <img class="dish-photo" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=80" alt="Lamb tagine" loading="lazy">
-        <div class="dish-info"><h3>Tagine — Lamb</h3><p>Slow-braised lamb with prunes, almonds and caramelised onion, cooked in clay.</p></div>
-        <div class="dish-side"><span class="price">110 MAD</span><button class="btn btn-add" type="button" data-add="Tagine — Lamb" data-price="110">Add to order</button></div>
-      </article>
-      <article class="dish reveal">
-        <img class="dish-photo" src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=400&q=80" alt="Couscous" loading="lazy">
-        <div class="dish-info"><h3>Couscous</h3><p>Fine hand-rolled semolina, seven vegetables, chickpeas and your choice of chicken or lamb.</p></div>
-        <div class="dish-side"><span class="price">90 MAD</span><button class="btn btn-add" type="button" data-add="Couscous" data-price="90">Add to order</button></div>
-      </article>
-      <article class="dish reveal">
-        <img class="dish-photo" src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&q=80" alt="Grilled sea bass" loading="lazy">
-        <div class="dish-info"><h3>Grilled Sea Bass</h3><p>Char-grilled sea bass, chermoula, preserved lemon and saffron potatoes.</p></div>
-        <div class="dish-side"><span class="price">140 MAD</span><button class="btn btn-add" type="button" data-add="Grilled Sea Bass" data-price="140">Add to order</button></div>
-      </article>
-      <article class="dish reveal">
-        <img class="dish-photo" src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=400&q=80" alt="Chicken tagine" loading="lazy">
-        <div class="dish-info"><h3>Chicken Tagine</h3><p>Free-range chicken, preserved lemon, green olives and ginger, with saffron couscous.</p></div>
-        <div class="dish-side"><span class="price">95 MAD</span><button class="btn btn-add" type="button" data-add="Chicken Tagine" data-price="95">Add to order</button></div>
-      </article>
-    </div>
-
-    <div class="menu-panel" id="panel-desserts">
-      <article class="dish reveal">
-        <img class="dish-photo" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&q=80" alt="Crème brûlée" loading="lazy">
-        <div class="dish-info"><h3>Crème Brûlée</h3><p>Vanilla bean custard with a crackling caramel top, orange-blossom cream.</p></div>
-        <div class="dish-side"><span class="price">45 MAD</span><button class="btn btn-add" type="button" data-add="Crème Brûlée" data-price="45">Add to order</button></div>
-      </article>
-      <article class="dish reveal">
-        <img class="dish-photo" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80" alt="Chocolate fondant" loading="lazy">
-        <div class="dish-info"><h3>Chocolate Fondant</h3><p>Dark chocolate fondant, molten centre, salted caramel and vanilla ice cream.</p></div>
-        <div class="dish-side"><span class="price">50 MAD</span><button class="btn btn-add" type="button" data-add="Chocolate Fondant" data-price="50">Add to order</button></div>
-      </article>
-      <article class="dish reveal">
-        <img class="dish-photo" src="https://images.unsplash.com/photo-1452195100486-9cc805987862?w=400&q=80" alt="Cheese board" loading="lazy">
-        <div class="dish-info"><h3>Cheese Board</h3><p>French &amp; Moroccan cheeses, fig jam, honey, walnuts and toasted bread.</p></div>
-        <div class="dish-side"><span class="price">60 MAD</span><button class="btn btn-add" type="button" data-add="Cheese Board" data-price="60">Add to order</button></div>
-      </article>
-    </div>
-
-    <div class="menu-panel" id="panel-drinks">
-      <article class="dish reveal">
-        <img class="dish-photo" src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=400&q=80" alt="Mint tea" loading="lazy">
-        <div class="dish-info"><h3>Mint Tea &amp; Pastries</h3><p>Traditional Moroccan mint tea poured high, with a selection of house pastries.</p></div>
-        <div class="dish-side"><span class="price">35 MAD</span><button class="btn btn-add" type="button" data-add="Mint Tea &amp; Pastries" data-price="35">Add to order</button></div>
-      </article>
-      <article class="dish reveal">
-        <img class="dish-photo" src="https://images.unsplash.com/photo-1437418747212-8d9709afab22?w=400&q=80" alt="Orange blossom lemonade" loading="lazy">
-        <div class="dish-info"><h3>Orange Blossom Lemonade</h3><p>Fresh lemon, orange blossom water and mint, served over ice.</p></div>
-        <div class="dish-side"><span class="price">35 MAD</span><button class="btn btn-add" type="button" data-add="Orange Blossom Lemonade" data-price="35">Add to order</button></div>
-      </article>
-      <article class="dish reveal">
-        <img class="dish-photo" src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?w=400&q=80" alt="Avocado smoothie" loading="lazy">
-        <div class="dish-info"><h3>Avocado Smoothie</h3><p>Avocado, almond milk, honey and orange blossom — thick, creamy, lightly sweet.</p></div>
-        <div class="dish-side"><span class="price">40 MAD</span><button class="btn btn-add" type="button" data-add="Avocado Smoothie" data-price="40">Add to order</button></div>
-      </article>
-      <article class="dish reveal">
-        <img class="dish-photo" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80" alt="Spiced coffee" loading="lazy">
-        <div class="dish-info"><h3>Spiced Coffee</h3><p>Espresso with cinnamon, cardamom and a touch of condensed milk.</p></div>
-        <div class="dish-side"><span class="price">35 MAD</span><button class="btn btn-add" type="button" data-add="Spiced Coffee" data-price="35">Add to order</button></div>
-      </article>
-    </div>
-    <p class="menu-foot reveal">All prices in Moroccan dirhams (MAD), service 10% added at checkout. &middot; Vegetarian options available on request.</p>
+    <div class="menu-panel active" id="panel-starters"></div>
+    <div class="menu-panel" id="panel-mains"></div>
+    <div class="menu-panel" id="panel-desserts"></div>
+    <div class="menu-panel" id="panel-drinks"></div>
+    <p class="menu-foot reveal" data-i18n="menu.foot">All prices in Moroccan dirhams (MAD), service 10% added at checkout. &middot; Vegetarian options available on request.</p>
   </div>
 </section>
 
-<!-- ============ CHEF'S NOTE ============ -->
-<section class="chefs-note">
-  <div class="container reveal">
-    <p class="quote-mark" aria-hidden="true">&ldquo;</p>
-    <blockquote>A plate should arrive like a letter from the kitchen —<br>warm, personal, and worth keeping.</blockquote>
-    <p class="quote-by">— Chef Amina El Fassi, <span>Second Generation, Maison Table</span></p>
+<!-- ============ TASTING ============ -->
+<section class="section tasting" id="tasting">
+  <div class="tasting-bg" style="background-image:url('https://images.unsplash.com/photo-1600891964092-4316c288032e?w=1800&q=80')"></div>
+  <div class="container tasting-inner">
+    <div class="section-head reveal">
+      <p class="eyebrow eyebrow-light"><span data-i18n="tast.eyebrow">The Tasting Experience</span></p>
+      <h2 data-i18n-html="tast.h2">Seven courses, <em>one story</em></h2>
+      <p class="section-sub" data-i18n="tast.sub">Our chef&rsquo;s journey through France and Morocco — served for the whole table.</p>
+    </div>
+    <div class="tasting-grid">
+      <article class="tasting-card reveal">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&q=80" alt="Elegant plated starter" loading="lazy">
+        <div class="tasting-body"><span class="course" data-i18n="tast.c1k">Course I – III</span><h3 data-i18n="tast.c1t">The Beginning</h3><p data-i18n="tast.c1p">Harira &amp; dates, zaalouk, and golden briouates — Morocco on the first plate.</p></div>
+      </article>
+      <article class="tasting-card reveal">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&q=80" alt="Slow-cooked lamb dish" loading="lazy">
+        <div class="tasting-body"><span class="course" data-i18n="tast.c2k">Course IV – V</span><h3 data-i18n="tast.c2t">The Heart</h3><p data-i18n="tast.c2p">Pastilla, lamb tagine and grilled sea bass — the soul of the house, course after course.</p></div>
+      </article>
+      <article class="tasting-card reveal">
+        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=1200&q=80" alt="Refined dessert course" loading="lazy">
+        <div class="tasting-body"><span class="course" data-i18n="tast.c3k">Course VI – VII</span><h3 data-i18n="tast.c3t">The Finale</h3><p data-i18n="tast.c3p">Crème brûlée, chocolate fondant and a Moroccan cheese board to close the evening.</p></div>
+      </article>
+    </div>
+    <div class="tasting-price reveal">
+      <p data-i18n-html="tast.price">Tasting menu &mdash; <strong>280 MAD</strong> per guest &nbsp;&middot;&nbsp; Wine pairing +120 MAD</p>
+      <button class="btn btn-gold" type="button" data-add="tasting" data-price="280" data-i18n="tast.add">Add Tasting Menu — 280 MAD</button>
+      <p class="tasting-note" data-i18n="tast.note">Served for the whole table &middot; Please tell us about allergies when booking</p>
+    </div>
   </div>
 </section>
 
@@ -242,22 +196,22 @@
 <section class="section reservations" id="reservations">
   <div class="container res-grid">
     <div class="res-info reveal">
-      <p class="eyebrow">Reservations</p>
-      <h2>Book your <em>table</em></h2>
-      <p>Tables for up to 8 guests can be booked online. For larger parties or private dining, call us directly.</p>
+      <p class="eyebrow"><span class="rule"></span><span data-i18n="res.eyebrow">Reservations</span></p>
+      <h2 data-i18n-html="res.h2">Book your <em>table</em></h2>
+      <p data-i18n="res.p">Tables for up to 8 guests can be booked online. For larger parties or private dining, call us directly.</p>
       <ul class="res-list">
-        <li><strong>Phone</strong><span><a href="tel:+212535000000">+212 5 35 00 00 00</a></span></li>
-        <li><strong>Hours</strong><span>Mon – Sun, 12:00 – 23:00</span></li>
-        <li><strong>Address</strong><span>Old Medina, Fès, Morocco</span></li>
-        <li><strong>Private dining</strong><span>Up to 20 guests, by request</span></li>
+        <li><strong data-i18n="res.phone">Phone</strong><span><a href="tel:+212535000000">+212 5 35 00 00 00</a></span></li>
+        <li><strong data-i18n="res.hours">Hours</strong><span data-i18n="res.hoursV">Mon – Sun, 12:00 – 23:00</span></li>
+        <li><strong data-i18n="res.address">Address</strong><span data-i18n="res.addressV">Old Medina, Fès, Morocco</span></li>
+        <li><strong data-i18n="res.private">Private dining</strong><span data-i18n="res.privateV">Up to 20 guests, by request</span></li>
       </ul>
     </div>
     <form class="res-form reveal" id="resForm" novalidate>
       <div class="form-row">
-        <label>Date<input type="date" id="resDate" required></label>
-        <label>Time
+        <label><span data-i18n="res.date">Date</span><input type="date" id="resDate" required></label>
+        <label><span data-i18n="res.time">Time</span>
           <select id="resTime" required>
-            <option value="">Choose a time</option>
+            <option value="" data-i18n="res.timePh">Choose a time</option>
             <option>12:00</option><option>13:00</option><option>14:00</option>
             <option>18:00</option><option>19:00</option><option>20:00</option>
             <option>21:00</option><option>22:00</option>
@@ -265,30 +219,30 @@
         </label>
       </div>
       <div class="form-row">
-        <label>Guests
+        <label><span data-i18n="res.guests">Guests</span>
           <select id="resGuests" required>
-            <option value="">How many?</option>
+            <option value="" data-i18n="res.guestsPh">How many?</option>
             <option>1</option><option>2</option><option>3</option><option>4</option>
             <option>5</option><option>6</option><option>7</option><option>8</option>
           </select>
         </label>
-        <label>Occasion (optional)
+        <label><span data-i18n="res.occasion">Occasion (optional)</span>
           <select id="resOccasion">
-            <option value="">None</option>
-            <option>Birthday</option><option>Anniversary</option>
-            <option>Business dinner</option><option>Romantic dinner</option>
+            <option value="" data-i18n="res.occNone">None</option>
+            <option data-i18n="res.occB">Birthday</option><option data-i18n="res.occA">Anniversary</option>
+            <option data-i18n="res.occBus">Business dinner</option><option data-i18n="res.occRom">Romantic dinner</option>
           </select>
         </label>
       </div>
-      <label>Full name<input type="text" id="resName" placeholder="Your full name" required></label>
-      <label>Phone<input type="tel" id="resPhone" placeholder="+212 6 XX XX XX XX" required></label>
-      <label>Special requests (optional)<textarea id="resNotes" rows="3" placeholder="Allergies, seating preferences, celebrations…"></textarea></label>
+      <label><span data-i18n="res.name">Full name</span><input type="text" id="resName" data-i18n-ph="res.namePh" placeholder="Your full name" required></label>
+      <label><span data-i18n="res.phoneL">Phone</span><input type="tel" id="resPhone" placeholder="+212 6 XX XX XX XX" required></label>
+      <label><span data-i18n="res.notes">Special requests (optional)</span><textarea id="resNotes" rows="3" data-i18n-ph="res.notesPh" placeholder="Allergies, seating preferences, celebrations…"></textarea></label>
       <p class="form-error" id="resError" role="alert" hidden></p>
-      <button class="btn btn-gold btn-block" type="submit">Confirm Reservation</button>
+      <button class="btn btn-green btn-block" type="submit" data-i18n="res.submit">Confirm Reservation</button>
       <div class="form-success" id="resSuccess" hidden>
-        <h3>Merci — your table is reserved.</h3>
+        <h3 data-i18n="res.successH">Thank you — your table is reserved.</h3>
         <p id="resSuccessText"></p>
-        <p>We will call you to confirm. We look forward to welcoming you to Maison Table.</p>
+        <p data-i18n="res.successP">We will call you to confirm. We look forward to welcoming you to Maison Table.</p>
       </div>
     </form>
   </div>
@@ -298,20 +252,11 @@
 <section class="section gallery" id="gallery">
   <div class="container">
     <div class="section-head reveal">
-      <p class="eyebrow">Gallery</p>
-      <h2>Moments at <em>Maison Table</em></h2>
-      <p class="section-sub">Candlelight, saffron, and plates worth remembering.</p>
+      <p class="eyebrow"><span data-i18n="gal.eyebrow">Gallery</span></p>
+      <h2 data-i18n-html="gal.h2">Moments at <em>Maison Table</em></h2>
+      <p class="section-sub" data-i18n="gal.sub">Candlelight, saffron, and plates worth remembering.</p>
     </div>
-    <div class="gallery-grid">
-      <figure class="reveal"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1200&q=80" alt="Restaurant interior" loading="lazy"><figcaption>The dining room</figcaption></figure>
-      <figure class="reveal"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=80" alt="Restaurant bar and dining area" loading="lazy"><figcaption>Evenings at the bar</figcaption></figure>
-      <figure class="reveal"><img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=1200&q=80" alt="Set table with wine glasses" loading="lazy"><figcaption>A table, set</figcaption></figure>
-      <figure class="reveal"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1200&q=80" alt="Elegant table setting" loading="lazy"><figcaption>Candlelit detail</figcaption></figure>
-      <figure class="reveal"><img src="https://images.unsplash.com/photo-1592861956120-e524fc739696?w=1200&q=80" alt="Dining table in the restaurant" loading="lazy"><figcaption>Your table awaits</figcaption></figure>
-      <figure class="reveal"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1200&q=80" alt="Elegant plated starter" loading="lazy"><figcaption>From the kitchen</figcaption></figure>
-      <figure class="reveal"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=1200&q=80" alt="Dessert" loading="lazy"><figcaption>Sweet endings</figcaption></figure>
-      <figure class="reveal"><img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=1200&q=80" alt="Drinks at the bar" loading="lazy"><figcaption>Golden hour</figcaption></figure>
-    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
   </div>
 </section>
 
@@ -319,23 +264,23 @@
 <section class="section testimonials">
   <div class="container">
     <div class="section-head reveal">
-      <p class="eyebrow">What Guests Say</p>
-      <h2>Loved in <em>Fès</em> — and beyond</h2>
+      <p class="eyebrow"><span data-i18n="test.eyebrow">What Guests Say</span></p>
+      <h2 data-i18n-html="test.h2">Loved in <em>Fès</em> — and beyond</h2>
     </div>
     <div class="testi-grid">
       <blockquote class="reveal">
         <p class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-        <p>&ldquo;The pastilla alone is worth the trip to Fès. Candlelight, saffron in the air, and a room that feels like 1976 in the best possible way.&rdquo;</p>
+        <p data-i18n="t1q">&ldquo;The pastilla alone is worth the trip to Fès. Candlelight, saffron in the air, and a room that feels like 1976 in the best possible way.&rdquo;</p>
         <footer><strong>Salma B.</strong><span>Casablanca</span></footer>
       </blockquote>
       <blockquote class="reveal">
         <p class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-        <p>&ldquo;Our anniversary dinner at Maison Table was flawless — the lamb tagine, the tasting menu, the staff remembering our names. Fifty years well earned.&rdquo;</p>
+        <p data-i18n="t2q">&ldquo;Our anniversary dinner at Maison Table was flawless — the lamb tagine, the tasting menu, the staff remembering our names. Fifty years well earned.&rdquo;</p>
         <footer><strong>Julien &amp; Marie</strong><span>Paris, France</span></footer>
       </blockquote>
       <blockquote class="reveal">
         <p class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-        <p>&ldquo;Elegant without being stiff. The grilled sea bass with chermoula was the best fish I ate in Morocco, and the crème brûlée finished it perfectly.&rdquo;</p>
+        <p data-i18n="t3q">&ldquo;Elegant without being stiff. The grilled sea bass with chermoula was the best fish I ate in Morocco, and the crème brûlée finished it perfectly.&rdquo;</p>
         <footer><strong>Omar E.</strong><span>Rabat</span></footer>
       </blockquote>
     </div>
@@ -343,23 +288,23 @@
 </section>
 
 <!-- ============ HOURS & LOCATION ============ -->
-<section class="section contact" id="contact">
-  <div class="container contact-grid">
+<section class="section visit" id="visit">
+  <div class="container visit-grid">
     <div class="reveal">
-      <p class="eyebrow">Hours &amp; Location</p>
-      <h2>Find us in the <em>old medina</em></h2>
+      <p class="eyebrow"><span class="rule"></span><span data-i18n="vis.eyebrow">Hours &amp; Location</span></p>
+      <h2 data-i18n-html="vis.h2">Find us in the <em>old medina</em></h2>
       <dl class="hours">
-        <div><dt>Monday – Sunday</dt><dd>12:00 – 23:00</dd></div>
-        <div><dt>Kitchen closes</dt><dd>22:30</dd></div>
-        <div><dt>Address</dt><dd>Old Medina, Fès, Morocco</dd></div>
-        <div><dt>Phone</dt><dd><a href="tel:+212535000000">+212 5 35 00 00 00</a></dd></div>
+        <div><dt data-i18n="vis.days">Monday – Sunday</dt><dd>12:00 – 23:00</dd></div>
+        <div><dt data-i18n="vis.kitchen">Kitchen closes</dt><dd>22:30</dd></div>
+        <div><dt data-i18n="vis.address">Address</dt><dd data-i18n="vis.addressV">Old Medina, Fès, Morocco</dd></div>
+        <div><dt data-i18n="vis.phone">Phone</dt><dd><a href="tel:+212535000000">+212 5 35 00 00 00</a></dd></div>
       </dl>
-      <a href="#reservations" class="btn btn-gold">Reserve a Table</a>
-      <a href="#menu" class="btn btn-outline">Order from the Menu</a>
+      <a href="#reservations" class="btn btn-green" data-i18n="vis.cta1">Reserve a Table</a>
+      <a href="#menu" class="btn btn-line" data-i18n="vis.cta2">Order from the Menu</a>
     </div>
     <div class="map-card reveal">
       <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=80" alt="Dining room at Maison Table, Fès" loading="lazy">
-      <p><strong>Maison Table</strong> — Old Medina, Fès, Morocco<br>Open daily 12:00 – 23:00</p>
+      <p><strong>MAISON TABLE</strong> — <span data-i18n="vis.card">Old Medina, Fès, Morocco · Open daily 12:00 – 23:00</span></p>
     </div>
   </div>
 </section>
@@ -368,60 +313,70 @@
 <footer class="footer">
   <div class="container footer-grid">
     <div>
-      <a href="#top" class="brand"><span class="brand-mark">M</span>MAISON <span>TABLE</span></a>
-      <p>Modern French dining with a timeless soul.<br>Est. 1976 — celebrating 50 years in Fès.</p>
-      <p class="footer-badge">50th Anniversary &middot; 1976 – 2026</p>
+      <a href="#top" class="brand"><span class="brand-mark">M</span><span class="brand-name">MAISON TABLE</span></a>
+      <p data-i18n-html="foot.tag">Modern French dining with a timeless soul.<br>Est. 1976 — celebrating 50 years in Fès.</p>
+      <p class="footer-badge" data-i18n="foot.badge">50th Anniversary &middot; 1976 – 2026</p>
     </div>
     <div>
-      <h4>Explore</h4>
-      <a href="#about">Heritage</a><a href="#tasting">Tasting</a>
-      <a href="#menu">À la carte</a><a href="#reservations">Reservations</a>
-      <a href="#gallery">Gallery</a>
+      <h4 data-i18n="foot.explore">Explore</h4>
+      <a href="#story" data-i18n="nav.story">Our Story</a><a href="#tasting" data-i18n="nav.tasting">Tasting</a>
+      <a href="#menu" data-i18n="nav.menu">Menu</a><a href="#reservations" data-i18n="nav.book">Book a Table</a>
+      <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
     </div>
     <div>
-      <h4>Visit</h4>
-      <p>Old Medina, Fès, Morocco<br>Mon – Sun, 12:00 – 23:00<br><a href="tel:+212535000000">+212 5 35 00 00 00</a></p>
+      <h4 data-i18n="foot.visit">Visit</h4>
+      <p><span data-i18n="vis.addressV">Old Medina, Fès, Morocco</span><br><span data-i18n="res.hoursV">Mon – Sun, 12:00 – 23:00</span><br><a href="tel:+212535000000">+212 5 35 00 00 00</a></p>
     </div>
   </div>
-  <p class="footer-bottom">&copy; 2026 Maison Table, Fès. All rights reserved. &middot; 50th Anniversary</p>
+  <p class="footer-bottom" data-i18n="foot.bottom">&copy; 2026 Maison Table, Fès. All rights reserved. &middot; 50th Anniversary</p>
 </footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image">&times;</button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous image">&#8249;</button>
+  <img id="lightboxImg" src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1200&q=80" alt="">
+  <p id="lightboxCap"></p>
+  <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Next image">&#8250;</button>
+</div>
 
 <!-- ============ CART DRAWER ============ -->
 <div class="drawer-overlay" id="drawerOverlay" hidden></div>
 <aside class="cart-drawer" id="cartDrawer" aria-label="Your order" aria-hidden="true">
   <div class="drawer-head">
-    <h3>Your Order</h3>
+    <h3 data-i18n="cart.title">Your Order</h3>
     <button class="drawer-close" id="cartCloseBtn" type="button" aria-label="Close order">&times;</button>
   </div>
   <div class="drawer-body">
-    <p class="drawer-empty" id="cartEmpty">Your order is empty.<br>Add a dish from the menu to begin.</p>
+    <p class="drawer-empty" id="cartEmpty" data-i18n-html="cart.empty">Your order is empty.<br>Add a dish from the menu to begin.</p>
     <ul class="cart-items" id="cartItems"></ul>
 
     <div class="drawer-foot" id="cartFoot" hidden>
-      <div class="cart-row"><span>Subtotal</span><strong id="cartSubtotal">0 MAD</strong></div>
-      <div class="cart-row"><span>Service (10%)</span><strong id="cartService">0 MAD</strong></div>
-      <div class="cart-row total"><span>Total</span><strong id="cartTotal">0 MAD</strong></div>
+      <div class="cart-row"><span data-i18n="cart.subtotal">Subtotal</span><strong id="cartSubtotal">0 MAD</strong></div>
+      <div class="cart-row"><span data-i18n="cart.service">Service (10%)</span><strong id="cartService">0 MAD</strong></div>
+      <div class="cart-row" id="deliveryRow" hidden><span data-i18n="cart.delivery">Delivery in Fès</span><strong id="cartDelivery">20 MAD</strong></div>
+      <div class="cart-row total"><span data-i18n="cart.total">Total</span><strong id="cartTotal">0 MAD</strong></div>
 
       <form class="checkout-form" id="checkoutForm" novalidate>
-        <p class="checkout-title">Checkout</p>
-        <label>Your name<input type="text" id="coName" placeholder="Full name" required></label>
-        <label>Phone<input type="tel" id="coPhone" placeholder="+212 6 XX XX XX XX" required></label>
+        <p class="checkout-title" data-i18n="cart.checkout">Checkout</p>
+        <label><span data-i18n="cart.name">Your name</span><input type="text" id="coName" data-i18n-ph="cart.namePh" placeholder="Full name" required></label>
+        <label><span data-i18n="cart.phone">Phone</span><input type="tel" id="coPhone" placeholder="+212 6 XX XX XX XX" required></label>
         <div class="fulfil">
-          <label class="radio"><input type="radio" name="fulfil" value="Pickup" checked> Pickup at the restaurant</label>
-          <label class="radio"><input type="radio" name="fulfil" value="Delivery"> Delivery in Fès (+20 MAD)</label>
+          <label class="radio"><input type="radio" name="fulfil" value="Pickup" checked> <span data-i18n="cart.pickup">Pickup at the restaurant</span></label>
+          <label class="radio"><input type="radio" name="fulfil" value="Delivery"> <span data-i18n="cart.deliveryOpt">Delivery in Fès (+20 MAD)</span></label>
         </div>
-        <label id="coAddressWrap" hidden>Delivery address<input type="text" id="coAddress" placeholder="Street, neighbourhood, Fès"></label>
-        <label>Notes (optional)<textarea id="coNotes" rows="2" placeholder="Allergies, cutlery, timing…"></textarea></label>
+        <label id="coAddressWrap" hidden><span data-i18n="cart.address">Delivery address</span><input type="text" id="coAddress" data-i18n-ph="cart.addressPh" placeholder="Street, neighbourhood, Fès"></label>
+        <label><span data-i18n="cart.notes">Notes (optional)</span><textarea id="coNotes" rows="2" data-i18n-ph="cart.notesPh" placeholder="Allergies, cutlery, timing…"></textarea></label>
         <p class="form-error" id="coError" role="alert" hidden></p>
-        <button class="btn btn-gold btn-block" type="submit">Place Order</button>
-        <button class="btn btn-outline-dark btn-block" id="clearCartBtn" type="button">Clear Order</button>
+        <button class="btn btn-green btn-block" type="submit" data-i18n="cart.submit">Place Order</button>
+        <button class="btn btn-line-dark btn-block" id="clearCartBtn" type="button" data-i18n="cart.clear">Clear Order</button>
       </form>
 
       <div class="order-success" id="orderSuccess" hidden>
-        <h3>Merci — your order is confirmed.</h3>
+        <h3 data-i18n="cart.successH">Thank you — your order is confirmed.</h3>
         <p id="orderSuccessText"></p>
-        <p>Pay at the restaurant, or call <a href="tel:+212535000000">+212 5 35 00 00 00</a> with your order number.</p>
-        <button class="btn btn-gold btn-block" id="orderDoneBtn" type="button">Done</button>
+        <p data-i18n-html="cart.successP">Pay at the restaurant, or call <a href="tel:+212535000000">+212 5 35 00 00 00</a> with your order number.</p>
+        <button class="btn btn-green btn-block" id="orderDoneBtn" type="button" data-i18n="cart.done">Done</button>
       </div>
     </div>
   </div>
