@@ -255,20 +255,49 @@ html[lang="en"] .dk-hero h1{font-size:clamp(38px,5.23vw,67px);line-height:.97;ma
 .dk-work-arrows{display:flex;gap:10px;margin-left:auto}
 .dk-work-arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--ivory);font-size:16px;transition:border-color .2s,background .2s}
 .dk-work-arrows button:hover{border-color:var(--gold);background:rgba(216,185,138,.1)}
-.dk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.dk-card{position:relative;border-radius:16px;overflow:hidden;background:var(--panel);border:1px solid var(--line2);transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
-.dk-card:hover,.dk-card.active{transform:translateY(-6px);border-color:rgba(216,185,138,.55);box-shadow:0 28px 60px rgba(0,0,0,.55)}
-.dk-card-media{position:relative;display:block;width:100%;padding:0;border:0;background:none;text-align:left;overflow:hidden;cursor:pointer}
-.dk-card-media img{width:100%;aspect-ratio:16/9.5;object-fit:cover;object-position:top center;transition:transform .6s ease;filter:saturate(.96)}
-.dk-card:hover .dk-card-media img{transform:scale(1.06)}
-.dk-card-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,5,5,.78) 0%,rgba(5,5,5,.18) 46%,rgba(5,5,5,.12) 70%,rgba(5,5,5,.28) 100%)}
-.dk-card-cat{position:absolute;top:16px;left:18px;z-index:2;font-size:12px;letter-spacing:.08em;color:#efe8d8;text-shadow:0 1px 8px rgba(0,0,0,.65)}
-.dk-card-cat b{color:var(--gold);font-weight:700}
-.dk-card-text{position:absolute;left:18px;right:70px;bottom:16px;z-index:2}
-.dk-card-text h3{margin:0 0 5px;font-size:17px;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.7)}
-.dk-card-text p{margin:0;color:#ddd5c5;font-size:13.5px;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.7)}
-.dk-card-go{position:absolute;right:16px;bottom:16px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid rgba(243,237,225,.55);display:flex;align-items:center;justify-content:center;color:var(--ivory);background:rgba(5,5,5,.35);backdrop-filter:blur(6px);transition:background .2s,border-color .2s,transform .2s}
-.dk-card:hover .dk-card-go{background:var(--gold);border-color:var(--gold);color:#0a0a0a;transform:rotate(-45deg)}
+.dk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 22px}
+/* ---- 3D showroom: each project is a floating browser mockup ---- */
+/* The stage sets the perspective; the mockup itself rotates on pointer
+   position (CSS vars --rx/--ry, set from JS, mouse only). The float
+   animation lives on a separate wrapper so it never fights the tilt.
+   Chrome bar + screen sit on different translateZ planes for real
+   depth; the floor shadow and the faded reflection sell the float. */
+.dk-show{position:relative}
+.dk-show-stage{position:relative;perspective:1300px;perspective-origin:50% 28%}
+.dk-show-float{animation:dkfloat 7s ease-in-out infinite;animation-delay:calc(var(--i,0)*-1.3s)}
+/* The float pauses the moment the user reaches for a mockup — a moving
+   click target is bad UX (and it lets the tilt settle under the cursor). */
+.dk-show:hover .dk-show-float,.dk-show:focus-within .dk-show-float{animation-play-state:paused}
+@keyframes dkfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.dk-browser{position:relative;display:block;width:100%;padding:0;border:1px solid rgba(243,237,225,.14);border-radius:14px;background:#0b0b0e;cursor:pointer;overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .18s ease-out,border-color .3s ease,box-shadow .3s ease;box-shadow:0 24px 50px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.5);will-change:transform}
+.dk-show.active .dk-browser{border-color:rgba(216,185,138,.65);box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 1px rgba(216,185,138,.25),0 0 42px rgba(216,185,138,.14)}
+.dk-browser-bar{display:flex;align-items:center;gap:10px;padding:9px 12px;background:linear-gradient(180deg,#1b1b1f,#121215);border-bottom:1px solid rgba(243,237,225,.08);transform:translateZ(28px)}
+.dk-browser-dots{display:flex;gap:6px;flex:0 0 auto}
+.dk-browser-dots i{width:9px;height:9px;border-radius:50%;background:#3a3a40}
+.dk-browser-dots i:first-child{background:#e0655a}
+.dk-browser-dots i:nth-child(2){background:#e8b93e}
+.dk-browser-dots i:nth-child(3){background:#5ec46a}
+.dk-browser-url{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-size:11px;letter-spacing:.02em;color:#8f887a;background:rgba(255,255,255,.05);border:1px solid rgba(243,237,225,.07);border-radius:999px;padding:4px 12px}
+.dk-browser-live{flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--gold)}
+.dk-browser-screen{position:relative;display:block;overflow:hidden;transform:translateZ(14px)}
+.dk-browser-screen img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;filter:saturate(.96)}
+.dk-browser-sheen{position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.13) 46%,rgba(255,255,255,.04) 56%,transparent 70%);pointer-events:none}
+.dk-show-shadow{position:absolute;left:50%;bottom:2px;width:66%;height:24px;transform:translateX(calc(-50% + var(--shx,0px)));background:radial-gradient(ellipse at center,rgba(0,0,0,.8),transparent 70%);filter:blur(7px);pointer-events:none;z-index:0}
+.dk-show-reflect{display:block;height:56px;overflow:hidden;margin-top:3px;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.4),transparent 85%);mask-image:linear-gradient(180deg,rgba(0,0,0,.4),transparent 85%);opacity:.55;pointer-events:none}
+.dk-show-reflect img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;transform:scaleY(-1);filter:saturate(.9)}
+.dk-show-cap{padding:16px 4px 0}
+.dk-show-cat{font-size:12px;letter-spacing:.08em;color:#efe8d8}
+.dk-show-cat b{color:var(--gold);font-weight:700}
+.dk-show-cap-row{display:flex;align-items:flex-end;gap:14px;margin-top:9px}
+.dk-show-open{flex:1;min-width:0;padding:0;border:0;background:none;text-align:start;color:inherit}
+.dk-show-open h3{margin:0;font-size:19px;letter-spacing:.04em;text-transform:uppercase}
+.dk-show-open p{margin:5px 0 0;color:#cfc8ba;font-size:13.5px;line-height:1.5}
+.dk-show-go{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid rgba(243,237,225,.55);display:flex;align-items:center;justify-content:center;color:var(--ivory);background:rgba(5,5,5,.35);backdrop-filter:blur(6px);font-size:16px;transition:background .2s,border-color .2s,transform .2s}
+@media (hover:hover){
+  .dk-browser:hover{border-color:rgba(216,185,138,.55)}
+  .dk-show:hover .dk-show-go{background:var(--gold);border-color:var(--gold);color:#0a0a0a;transform:rotate(-45deg)}
+  .dk-show:hover .dk-show-open h3{color:var(--gold)}
+}
 /* story — "Every brand has a story." scroll-driven, minimal */
 .dk-story{max-width:1280px;margin:0 auto;padding:96px clamp(20px,4vw,56px);border-top:1px solid var(--line2)}
 .dk-story-inner{max-width:1280px;margin:0 auto}
@@ -384,6 +413,7 @@ html[lang="en"] .dk-hero h1{font-size:clamp(38px,5.23vw,67px);line-height:.97;ma
 .dk-modal-frame{flex:1;min-height:0;background:#000}
 .dk-modal-frame iframe{width:100%;height:100%;min-height:62vh;border:0;display:block;background:#fff}
 .dk-modal-frame.mobile iframe{max-width:400px;margin:0 auto;display:block;border-left:1px solid var(--line2);border-right:1px solid var(--line2)}
+.dk-modal-frame.tablet iframe{max-width:820px;margin:0 auto;display:block;border-left:1px solid var(--line2);border-right:1px solid var(--line2)}
 .dk-device{display:inline-flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden;background:#0d0d10}
 .dk-device button{border:0;background:transparent;padding:9px 16px;font-size:12px;font-weight:700;color:var(--muted)}
 .dk-device button.on{background:var(--gold);color:#0a0a0a}
@@ -560,11 +590,10 @@ html[lang="ar"] .dk-hero{height:clamp(500px,39.06vw,640px)}
 [dir="rtl"] .dk-banner-arc2{left:auto;right:-210px}
 [dir="rtl"] .dk-banner-glow{left:auto;right:-140px}
 
-/* 5. RTL mirrors for card overlays: category + name bottom-right,
-   circular arrow bottom-left, like the EN layout mirrored. */
-[dir="rtl"] .dk-card-cat{left:auto;right:18px}
-[dir="rtl"] .dk-card-text{left:70px;right:18px}
-[dir="rtl"] .dk-card-go{right:auto;left:16px}
+/* 5. RTL mirrors for the showroom caption: the circular arrow sits at
+   the inline end, and its hover turn mirrors too. */
+[dir="rtl"] .dk-show-go{transform:none}
+@media (hover:hover){[dir="rtl"] .dk-show:hover .dk-show-go{transform:rotate(45deg)}}
 
 /* 6. RTL separators and markers that are physical in EN. */
 [dir="rtl"] .dk-work-rule{background:linear-gradient(270deg,var(--line),transparent)}
@@ -579,4 +608,23 @@ html[lang="ar"] .dk-hero{height:clamp(500px,39.06vw,640px)}
 
 /* 7. (removed) The old burger-menu language row is gone: the single
    .dk-lang-drop button in the navbar is visible on phones too. */
+
+/* 8. Reduced motion — the showroom is still fully usable, just still:
+   no float, no tilt transition, no reel scroll, no reveal slide. */
+@media (prefers-reduced-motion: reduce){
+  .dk-show-float{animation:none}
+  .dk-browser{transition:border-color .3s ease,box-shadow .3s ease}
+  .dk-reel-track{animation:none}
+  .reveal{transition:none}
+  .dk-show:hover .dk-show-go{transform:none}
+}
+
+/* 9. Phones: the showroom stacks to one column (see the 620px block);
+   the reflection stays short so the page keeps its rhythm. */
+@media (max-width:620px){
+  .dk-show-stage{perspective:900px}
+  .dk-show-reflect{height:40px}
+  .dk-show-cap{padding-top:12px}
+  .dk-browser-url{font-size:10px}
+}
 `;

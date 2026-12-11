@@ -16,7 +16,7 @@ export default function ProjectGallery({
   const { lang } = useLang();
   const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
   const [active, setActive] = useState(0);
-  const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
+  const [device, setDevice] = useState<"desktop" | "tablet" | "mobile">("desktop");
   const [modal, setModal] = useState(false);
   const project = PROJECTS[active];
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -122,6 +122,9 @@ export default function ProjectGallery({
                 <button type="button" className={device === "desktop" ? "on" : ""} onClick={() => setDevice("desktop")}>
                   {tr(l, "work.desktop")}
                 </button>
+                <button type="button" className={device === "tablet" ? "on" : ""} onClick={() => setDevice("tablet")}>
+                  {tr(l, "work.tablet")}
+                </button>
                 <button type="button" className={device === "mobile" ? "on" : ""} onClick={() => setDevice("mobile")}>
                   {tr(l, "work.mobile")}
                 </button>
@@ -133,7 +136,7 @@ export default function ProjectGallery({
                 ✕
               </button>
             </div>
-            <div className={`dk-modal-frame ${device === "mobile" ? "mobile" : ""}`}>
+            <div className={`dk-modal-frame ${device}`}>
               <iframe title={`${project.name} — live preview`} src={project.url} loading="lazy" />
             </div>
           </div>

@@ -39,6 +39,7 @@ export const T: Record<string, Record<Lang, string>> = {
   "work.open": { en: "Open live preview", fr: "Ouvrir l'aperçu en direct", ar: "افتح المعاينة المباشرة" },
   "work.visit": { en: "Visit full site", fr: "Visiter le site complet", ar: "زر الموقع الكامل" },
   "work.desktop": { en: "Desktop", fr: "Ordinateur", ar: "حاسوب" },
+  "work.tablet": { en: "Tablet", fr: "Tablette", ar: "لوحي" },
   "work.mobile": { en: "Mobile", fr: "Mobile", ar: "هاتف" },
   "work.live": { en: "LIVE", fr: "EN DIRECT", ar: "مباشر" },
   "work.hint": { en: "Use ↑ ↓ keys to browse projects", fr: "Utilisez les flèches ↑ ↓ pour parcourir", ar: "استخدم الأسهم ↑ ↓ للتصفح" },
