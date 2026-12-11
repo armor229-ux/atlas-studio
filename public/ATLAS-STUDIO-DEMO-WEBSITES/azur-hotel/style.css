@@ -302,6 +302,7 @@ html[lang="ar"] .eyebrow, html[lang="ar"] .btn, html[lang="ar"] .hero-kicker {
 .room-size {
   font-family: var(--font-ui); font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase;
   color: var(--gold-deep); font-weight: 600; margin-bottom: 0.4rem;
+  direction:ltr; unicode-bidi:isolate; /* "52 m²" must never flip to "m² 52" in RTL */
 }
 .room-info h3 { font-size: clamp(1.7rem, 2.6vw, 2.15rem); margin-bottom: 0.6rem; }
 .room-desc { color: var(--muted); margin-bottom: 1.1rem; }

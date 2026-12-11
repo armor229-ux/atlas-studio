@@ -267,7 +267,7 @@ var I18N = {
     cart_empty: 'طلبك فارغ.<br>أضف شيئًا لذيذًا من القائمة!',
     each: 'للقطعة',
     form_title: 'تفاصيل التوصيل',
-    type_delivery: 'توصيل · 15 MAD', type_pickup: 'استلام · مجاني',
+    type_delivery: 'توصيل · \u206615 MAD\u2069', type_pickup: 'استلام · مجاني',
     f_name: 'الاسم الكامل', f_name_ph: 'مثال: محمد الغوزي',
     f_phone: 'الهاتف', f_phone_ph: 'مثال: 06 12 34 56 78',
     f_address: 'عنوان التوصيل', f_address_ph: 'الشارع، الحي، فاس',

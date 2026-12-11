@@ -369,7 +369,7 @@
       'cart.title': 'طلبك', 'cart.empty': 'طلبك فارغ.<br>أضف طبقاً من القائمة للبدء.',
       'cart.subtotal': 'المجموع الفرعي', 'cart.service': 'الخدمة (10%)', 'cart.delivery': 'التوصيل في فاس',
       'cart.total': 'المجموع', 'cart.checkout': 'الدفع', 'cart.name': 'اسمك', 'cart.namePh': 'الاسم الكامل',
-      'cart.phone': 'الهاتف', 'cart.pickup': 'الاستلام من المطعم', 'cart.deliveryOpt': 'التوصيل في فاس (+20 MAD)',
+      'cart.phone': 'الهاتف', 'cart.pickup': 'الاستلام من المطعم', 'cart.deliveryOpt': 'التوصيل في فاس \u2066(+20 MAD)\u2069',
       'cart.address': 'عنوان التوصيل', 'cart.addressPh': 'الشارع، الحي، فاس',
       'cart.notes': 'ملاحظات (اختياري)', 'cart.notesPh': 'حساسية، أدوات مائدة، توقيت…',
       'cart.submit': 'تأكيد الطلب', 'cart.clear': 'إفراغ الطلب',

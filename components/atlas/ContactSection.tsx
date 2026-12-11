@@ -56,7 +56,10 @@ export default function ContactSection() {
               {p.popular && <span className="dk-pop">{tr(l, "price.popular")}</span>}
               <h3>{tr(l, p.name)}</h3>
               <p className="dk-price">
-                {p.price} <span>MAD</span>
+                {/* bdi isolates "1,500 MAD" as one LTR run inside the RTL card: amount
+                    always before MAD, while the line stays right-aligned like the rest
+                    of the Arabic card. No-op in EN/FR (LTR content in LTR context). */}
+                <bdi dir="ltr">{p.price} <span>MAD</span></bdi>
               </p>
               <ul>
                 {p.features.map((f) => (
