@@ -287,7 +287,7 @@
       book_eyebrow: "احجز إقامتك", book_h2: "احجز<br>قطعة من الزرقة",
       book_p: "اختر تواريخك وغرفتك — وسيتحدّث سعرك فورًا، بما في ذلك ضريبة المدينة. لا يتم خصم أي مبلغ الآن؛ نؤكد كل حجز عبر البريد الإلكتروني خلال 24 ساعة.",
       book_li1: "إلغاء مجاني حتى 7 أيام قبل الوصول",
-      book_li2: "الوصول من 15:00 · المغادرة حتى 11:00",
+      book_li2: "الوصول من <span dir=\"ltr\">15:00</span> · المغادرة حتى <span dir=\"ltr\">11:00</span>",
       book_li3: "ضريبة المدينة: 20 درهمًا / للشخص / لليلة",
       book_contact_pre: "تفضّل التحدث؟ اتصل على", book_contact_or: "أو راسلنا على",
       f_checkin: "الوصول", f_checkout: "المغادرة", f_guests: "الضيوف", f_room: "نوع الغرفة",
@@ -302,9 +302,9 @@
       suc_total: "المجموع", suc_ref: "مرجع الحجز:", suc_again: "قم بحجز آخر",
       din_eyebrow: "المطعم", din_h2: "ثالاسا — عشاء<br>فوق الماء",
       din_p: "يقدّم مطعمنا على الشرفة أشهر أطباق بحر إيجه بلمسة عصرية: أخطبوط مشوي، وكفتيدس الطماطم، وسمك طازج، ونبيذ سانتوريني يُسكب مع غروب الشمس.",
-      din_b1: "الفطور", din_b1_s: "07:30 – 11:30 · بوفيه على الشرفة",
-      din_b2: "الغداء", din_b2_s: "12:30 – 16:00 · أطباق إيجي خفيفة",
-      din_b3: "العشاء", din_b3_s: "19:00 – 23:00 · مطعم ثالاسا",
+      din_b1: "الفطور", din_b1_s: "<span dir=\"ltr\">07:30 – 11:30</span> · بوفيه على الشرفة",
+      din_b2: "الغداء", din_b2_s: "<span dir=\"ltr\">12:30 – 16:00</span> · أطباق إيجي خفيفة",
+      din_b3: "العشاء", din_b3_s: "<span dir=\"ltr\">19:00 – 23:00</span> · مطعم ثالاسا",
       din_cta: "احجز طاولة مع إقامتك",
       exp_eyebrow: "التجارب", exp_h2: "أيام من البحر والضوء",
       exp_sub: "ثلاث طرق لتعيش الجزيرة — جميعها قابلة للحجز في الاستقبال.",
@@ -337,7 +337,7 @@
       foot_tagline: "والبحرُ في عينيك.<br>ملاذ مشرق في بحر إيجه، في سانتوريني.<br>اعثر على أفقك الخاص.",
       foot_loc_h: "الموقع", foot_contact_h: "اتصل بنا", foot_explore_h: "اكتشف",
       foot_rights: "© 2026 فندق أزور، سانتوريني. جميع الحقوق محفوظة.",
-      foot_times: "الوصول 15:00 · المغادرة 11:00",
+      foot_times: "الوصول <span dir=\"ltr\">15:00</span> · المغادرة <span dir=\"ltr\">11:00</span>",
       err_past: "لا يمكن أن يكون تاريخ الوصول في الماضي. يرجى اختيار اليوم أو تاريخ لاحق.",
       err_order: "يجب أن يكون تاريخ المغادرة بعد تاريخ الوصول. يرجى اختيار تاريخ مغادرة لاحق.",
       err_dates: "يرجى اختيار تاريخي الوصول والمغادرة.",
@@ -554,7 +554,7 @@
   }
 
   function formatMAD(n) {
-    return n.toLocaleString("en-US") + " MAD";
+    return "\u2066" + n.toLocaleString("en-US") + " MAD" + "\u2069"; /* LRI/PDI keep "N MAD" ordered inside RTL text */
   }
 
   var today = new Date();
@@ -733,7 +733,7 @@
     document.getElementById("successName").textContent = name.split(" ")[0];
     document.getElementById("successEmail").textContent = email;
     document.getElementById("successRoom").textContent = roomName(roomType.value);
-    document.getElementById("successDates").textContent = formatDateLong(start) + " → " + formatDateLong(end);
+    document.getElementById("successDates").textContent = formatDateLong(start) + (currentLang === "ar" ? " ← " : " → ") + formatDateLong(end);
     document.getElementById("successGuests").textContent = guestLabel(parseInt(guests.value, 10));
     document.getElementById("successNights").textContent = nightLabel(calc.nights);
     document.getElementById("successTotal").textContent = formatMAD(calc.total) + " (incl. " + formatMAD(calc.tax) + " " + t("tax_word") + ")";

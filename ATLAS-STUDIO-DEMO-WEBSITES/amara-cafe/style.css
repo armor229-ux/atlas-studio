@@ -153,7 +153,7 @@ html[dir="rtl"] .review-card::before { inset-inline-end: auto; inset-inline-star
 /* Latin prices, times, codes and phone numbers must keep LTR order inside RTL */
 html[dir="rtl"] .hero-card-price, html[dir="rtl"] .signature-price strong,
 html[dir="rtl"] .stat strong, html[dir="rtl"] .hours-table td:last-child,
-html[dir="rtl"] #successOrderNo, html[dir="rtl"] a[href^="tel:"] {
+html[dir="rtl"] #successOrderNo, html[dir="rtl"] #successPhone, html[dir="rtl"] a[href^="tel:"] {
   direction: ltr; unicode-bidi: isolate;
 }
 .open-badge {

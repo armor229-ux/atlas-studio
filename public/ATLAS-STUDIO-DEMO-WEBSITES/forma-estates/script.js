@@ -241,7 +241,9 @@ const I18N = {
     enq_submit: "Send Enquiry", enq_success: "✓ Thank you! Your enquiry has been sent. Our team will contact you shortly.",
     enq_default: "Hello, I am interested in the {title} ({location}). I would like to arrange a viewing.",
     spec_beds: "Bedrooms", spec_baths: "Bathrooms", spec_area: "Living area",
+    spec_bed: "Bedroom", spec_bath: "Bathroom",
     card_beds: "Beds", card_baths: "Baths", card_view: "View details",
+    card_bed: "Bed", card_bath: "Bath", sell_stat_45: "45 days",
     status_sale: "For Sale", status_rent: "For Rent", per_month: "/ month",
     results_one: "1 home found", results_many: "{n} homes found", results_zero: "0 homes found",
     err_name: "Please enter your full name.", err_email: "Please enter a valid email address.",
@@ -367,7 +369,9 @@ const I18N = {
     enq_submit: "Envoyer ma demande", enq_success: "✓ Merci ! Votre demande a bien été envoyée. Notre équipe vous contactera très vite.",
     enq_default: "Bonjour, le {title} ({location}) m'intéresse. Je souhaite organiser une visite.",
     spec_beds: "Chambres", spec_baths: "Salles de bain", spec_area: "Surface habitable",
+    spec_bed: "Chambre", spec_bath: "Salle de bain",
     card_beds: "Chambres", card_baths: "Salles de bain", card_view: "Voir les détails",
+    card_bed: "Chambre", card_bath: "Salle de bain", sell_stat_45: "45 jours",
     status_sale: "À vendre", status_rent: "À louer", per_month: "/ mois",
     results_one: "1 logement trouvé", results_many: "{n} logements trouvés", results_zero: "0 logement trouvé",
     err_name: "Veuillez saisir votre nom complet.", err_email: "Veuillez saisir une adresse e-mail valide.",
@@ -402,7 +406,7 @@ const I18N = {
   },
   ar: {
     title: "فورما إستيتس — اعثر على منزلك المثالي بكل ثقة",
-    topbar_hours: "الاثنين–السبت · 9:00 – 19:00 · فاس · الدار البيضاء · الرباط · مراكش",
+    topbar_hours: "الاثنين–السبت · \u20669:00 – 19:00\u2069 · فاس · الدار البيضاء · الرباط · مراكش",
     nav_buy: "شراء", nav_rent: "استئجار", nav_featured: "المميز", nav_sell: "بيع",
     nav_about: "من نحن", nav_contact: "اتصل بنا", nav_browse: "تصفح المنازل",
     hero_eyebrow: "عقارات · المغرب — فاس · الدار البيضاء · الرباط · مراكش",
@@ -411,8 +415,8 @@ const I18N = {
     search_intent: "تبحث عن", search_location: "الموقع", search_type: "نوع العقار", search_price: "أقصى سعر",
     opt_buy_or_rent: "شراء أو استئجار", opt_buy: "شراء", opt_rent: "استئجار",
     opt_all_locations: "جميع المواقع", opt_all_types: "جميع الأنواع", opt_any_price: "أي سعر",
-    up_to_1m: "حتى 1,000,000 MAD", up_to_2m: "حتى 2,000,000 MAD",
-    up_to_3m: "حتى 3,000,000 MAD", up_to_6m: "حتى 6,000,000 MAD",
+    up_to_1m: "حتى \u20661,000,000 MAD\u2069", up_to_2m: "حتى \u20662,000,000 MAD\u2069",
+    up_to_3m: "حتى \u20663,000,000 MAD\u2069", up_to_6m: "حتى \u20666,000,000 MAD\u2069",
     search_btn: "ابحث عن منزل",
     stat_homes: "منازل مُباعة", stat_happy: "عملاء سعداء", stat_expertise: "خبرة محلية", stat_cities: "مدن مغطاة",
     hero_stat_yrs: "12 سنة",
@@ -423,7 +427,7 @@ const I18N = {
     feat_view: "عرض التفاصيل الكاملة", feat_book: "احجز معاينة",
     feat_note: "تم التحقق منه من فريقنا · تم فحص الملكية · صور ملتقطة في الموقع",
     list_eyebrow: "إعلانات مميزة", list_h2: "منازل تبدو <em>لك</em>",
-    list_sub: "كل عقار تتم زيارته والتحقق منه وتصويره من فريقنا — لا مفاجآت يوم المعاينة. الأسعار حقيقية ومنشورة، من 620,000 MAD إلى 5,600,000 MAD.",
+    list_sub: "كل عقار تتم زيارته والتحقق منه وتصويره من فريقنا — لا مفاجآت يوم المعاينة. الأسعار حقيقية ومنشورة، من \u2066620,000 MAD\u2069 إلى \u20665,600,000 MAD\u2069.",
     pill_all: "جميع المنازل", pill_sale: "للبيع", pill_rent: "للإيجار",
     filter_ph: "ابحث حسب المدينة أو المنزل…",
     sort_featured: "ترتيب: المميز", sort_low: "السعر: من الأقل إلى الأعلى", sort_high: "السعر: من الأعلى إلى الأقل",
@@ -477,7 +481,7 @@ const I18N = {
     contact_eyebrow: "زورونا", contact_h2: "تعال وتحدث عن <em>المنازل</em> مع فنجان قهوة",
     contact_p: "يقع مكتبنا في فاس في المدينة الجديدة، على بُعد خمس دقائق من محطة القطار. تفضل أن تبدأ بالهاتف أو البريد الإلكتروني؟ نرد خلال يوم عمل واحد.",
     addr_h: "العنوان", phone_h: "الهاتف", email_h: "البريد الإلكتروني", hours_h: "أوقات العمل",
-    hours_text: "الاثنين–السبت · 9:00 – 19:00 · الأحد مغلق",
+    hours_text: "الاثنين–السبت · \u20669:00 – 19:00\u2069 · الأحد مغلق",
     cb_h3: "اطلب معاودة الاتصال", cb_name: "الاسم الكامل *", cb_phone: "الهاتف *",
     cb_submit: "اتصل بي", cb_success: "✓ شكرًا لك! سنتصل بك خلال يوم عمل واحد.",
     foot_tagline: "اعثر على منزلك المثالي بكل ثقة. عقارات بوتيك في جميع أنحاء المغرب — فيلات ورياضات وشقق وبنتهاوس.",
@@ -493,7 +497,9 @@ const I18N = {
     enq_submit: "أرسل الاستفسار", enq_success: "✓ شكرًا لك! تم إرسال استفسارك. سيتصل بك فريقنا قريبًا.",
     enq_default: "مرحبًا، أنا مهتم بـ {title} ({location}). أود ترتيب معاينة.",
     spec_beds: "غرف نوم", spec_baths: "حمّامات", spec_area: "مساحة المعيشة",
+    spec_bed: "غرفة نوم", spec_bath: "حمّام",
     card_beds: "غرف نوم", card_baths: "حمّامات", card_view: "عرض التفاصيل",
+    card_bed: "غرفة نوم", card_bath: "حمّام", sell_stat_45: "45 يومًا",
     status_sale: "للبيع", status_rent: "للإيجار", per_month: "/ شهريًا",
     results_one: "تم العثور على منزل واحد", results_many: "تم العثور على {n} منازل", results_zero: "لم يتم العثور على أي منزل",
     err_name: "يرجى إدخال اسمك الكامل.", err_email: "يرجى إدخال بريد إلكتروني صحيح.",
@@ -669,7 +675,7 @@ function applyLang(lang) {
   if (!lightbox.classList.contains("hidden")) {
     const item = galleryItems[lightboxIndex];
     document.getElementById("lightbox-caption").textContent =
-      item.querySelector("span").textContent + "  ·  " + (lightboxIndex + 1) + " / " + galleryItems.length;
+      item.querySelector("span").textContent + "  ·  " + money((lightboxIndex + 1) + " / " + galleryItems.length);
   }
 }
 
@@ -715,9 +721,14 @@ const grid = $("#listings-grid");
 const countEl = $("#results-count");
 const noResultsEl = $("#no-results");
 
+/* LRI/PDI isolates keep a Latin "N MAD" / "N m²" / "N / M" token together
+   inside RTL text (Amara uses the same pattern). Invisible in EN/FR. */
+function money(s) { return "\u2066" + s + "\u2069"; }
+function countWord(n, one, many) { return n === 1 ? one : many; }
+
 function formatPrice(p) {
-  if (p.status === "rent") return p.priceLabel.replace(" / month", " <small>" + t("per_month") + "</small>");
-  return p.priceLabel;
+  if (p.status === "rent") return money(p.priceLabel.replace(" / month", "")) + " <small>" + t("per_month") + "</small>";
+  return money(p.priceLabel);
 }
 
 function statusLabel(p) {
@@ -757,9 +768,9 @@ function cardHTML(p) {
       <h3 class="card-title">${propTitle(p)}</h3>
       <p class="card-location">📍 ${propLoc(p)}</p>
       <div class="card-specs">
-        <span>🛏 ${p.beds} ${t("card_beds")}</span>
-        <span>🛁 ${p.baths} ${t("card_baths")}</span>
-        <span>▦ ${p.area} m²</span>
+        <span>🛏 ${p.beds} ${countWord(p.beds, t("card_bed"), t("card_beds"))}</span>
+        <span>🛁 ${p.baths} ${countWord(p.baths, t("card_bath"), t("card_baths"))}</span>
+        <span>▦ ${money(p.area + " m²")}</span>
       </div>
       <button type="button" class="btn btn-outline view-details" data-id="${p.id}">${t("card_view")}</button>
     </div>
@@ -843,11 +854,11 @@ function fillModal(p) {
   statusEl.classList.toggle("rent", p.status === "rent");
   $("#modal-title").textContent = propTitle(p);
   $("#modal-location").textContent = "📍 " + propLoc(p);
-  $("#modal-price").textContent = p.priceLabel;
+  $("#modal-price").textContent = money(p.priceLabel);
   $("#modal-specs").innerHTML =
-    "<span>🛏 " + p.beds + " " + t("spec_beds") + "</span>" +
-    "<span>🛁 " + p.baths + " " + t("spec_baths") + "</span>" +
-    "<span>▦ " + p.area + " m² " + t("spec_area") + "</span>" +
+    "<span>🛏 " + p.beds + " " + countWord(p.beds, t("spec_bed"), t("spec_beds")) + "</span>" +
+    "<span>🛁 " + p.baths + " " + countWord(p.baths, t("spec_bath"), t("spec_baths")) + "</span>" +
+    "<span>▦ " + money(p.area + " m²") + " " + t("spec_area") + "</span>" +
     "<span>🏠 " + typeName(p.type) + "</span>";
   $("#modal-desc").textContent = propDesc(p);
 }
@@ -919,7 +930,7 @@ function showLightbox(i) {
   $("#lightbox-img").src = item.dataset.full;
   $("#lightbox-img").alt = item.querySelector("img").alt;
   $("#lightbox-caption").textContent = item.querySelector("span").textContent +
-    "  ·  " + (lightboxIndex + 1) + " / " + galleryItems.length;
+    "  ·  " + money((lightboxIndex + 1) + " / " + galleryItems.length);
   lightbox.classList.remove("hidden");
   document.body.style.overflow = "hidden";
 }

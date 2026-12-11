@@ -671,3 +671,15 @@ html[dir="rtl"] .cart-drawer {
 }
 html[dir="rtl"] .cart-drawer.open { transform: translateX(0); }
 html[dir="rtl"] .lightbox-close { right: auto; left: 20px; }
+
+/* ---------- RTL (Arabic) bidi fixes ---------- */
+/* Keep Latin price / time / phone tokens reading left-to-right inside RTL
+   text, so "20 MAD" never paints as "MAD 20" and "+212 600 000 000" never
+   scrambles. Scoped to RTL only; EN/FR are unaffected. */
+html[dir="rtl"] .menu-card .price,
+html[dir="rtl"] .hero-stats strong,
+html[dir="rtl"] .hours-list strong,
+html[dir="rtl"] a[href^="tel:"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}

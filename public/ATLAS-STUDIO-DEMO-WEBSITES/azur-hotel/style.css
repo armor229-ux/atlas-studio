@@ -50,6 +50,10 @@ h2 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); margin-bottom: 0.7rem; letter-spac
 .section { padding: 104px 0; scroll-margin-top: calc(var(--header-h) + 12px); }
 .arr { font-style: normal; }
 html[dir="rtl"] .arr { display: inline-block; transform: scaleX(-1); }
+/* Keep phone numbers reading "+30 22860 31400" (not "31400 22860 30+") in RTL. */
+html[dir="rtl"] a[href^="tel:"] { direction: ltr; unicode-bidi: isolate; }
+/* Keep the gallery counter reading "1 / 7" (not "7 / 1") in RTL. */
+html[dir="rtl"] #lbCounter { direction: ltr; unicode-bidi: isolate; }
 
 /* Arabic typography */
 html[lang="ar"] body {

@@ -37,6 +37,12 @@ h1 em,h2 em{font-style:italic;color:var(--brass-3);font-weight:500}
 .arrow{display:inline-block;transition:transform .25s}
 a:hover .arrow,.btn:hover .arrow{transform:translateX(4px)}
 [dir="rtl"] .arrow{transform:scaleX(-1)}
+/* Keep phone numbers reading "+212 5 35 00 00 00" (not "00 00 00 35 5 212+") in RTL. */
+html[dir="rtl"] a[href^="tel:"]{direction:ltr;unicode-bidi:isolate}
+/* Keep "N MAD" prices reading "35 MAD" (not "MAD 35") in RTL. */
+html[dir="rtl"] .price,html[dir="rtl"] .sig-price,html[dir="rtl"] .hero-card-price{direction:ltr;unicode-bidi:isolate}
+html[dir="rtl"] #cartSubtotal,html[dir="rtl"] #cartService,html[dir="rtl"] #cartDelivery,html[dir="rtl"] #cartTotal{direction:ltr;unicode-bidi:isolate}
+html[dir="rtl"] [data-i18n-html="tast.price"] strong{direction:ltr;unicode-bidi:isolate}
 [dir="rtl"] a:hover .arrow,[dir="rtl"] .btn:hover .arrow{transform:scaleX(-1) translateX(4px)}
 
 /* ---------- Buttons ---------- */

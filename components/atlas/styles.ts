@@ -603,6 +603,12 @@ html[lang="ar"] .dk-hero{height:clamp(500px,39.06vw,640px)}
 [dir="rtl"] .dk-partner:first-child{border-right:0}
 [dir="rtl"] .dk-plan li{padding-left:0;padding-right:22px}
 [dir="rtl"] .dk-plan li::before{left:auto;right:0}
+/* 6b. The "Most popular" badge is physical-left (left:26px) in EN; in
+   RTL it must sit at the inline-start corner (top-right) like the rest
+   of the card content. Verified AR desktop 2026-12-11: badge at x477
+   (top-left of the middle card) while the plan name/price are
+   right-aligned. EN/FR untouched (rule is [dir="rtl"] only). */
+[dir="rtl"] .dk-pop{left:auto;right:26px}
 [dir="rtl"] .dk-story-count{right:auto;left:16px}
 [dir="rtl"] .dk-modal-head>div:first-child{margin-right:0;margin-left:auto}
 

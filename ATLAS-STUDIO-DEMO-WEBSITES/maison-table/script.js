@@ -298,11 +298,11 @@
       'meta.title': 'MAISON TABLE — مطبخ فرنسي عصري في فاس | الذكرى الخمسون',
       'nav.story': 'قصتنا', 'nav.signature': 'أطباقنا المميزة', 'nav.menu': 'القائمة', 'nav.tasting': 'قائمة التذوق',
       'nav.gallery': 'المعرض', 'nav.visit': 'زيارتنا', 'nav.order': 'اطلب', 'nav.book': 'احجز طاولة',
-      'hero.eyebrow': 'فاس · المغرب · منذ 1976', 'hero.badge': 'الذكرى الخمسون<br>1976 – 2026',
+      'hero.eyebrow': 'فاس · المغرب · منذ 1976', 'hero.badge': 'الذكرى الخمسون<br>\u20661976 – 2026\u2069',
       'hero.h1': 'مطبخ فرنسي عصري<br>بروح <em>خالدة</em>',
       'hero.sub': 'أطباق أنيقة، وضوء دافئ، ونكهات تبقى في الذاكرة.',
       'hero.cta1': 'احجز طاولة', 'hero.cta2': 'اكتشف القائمة',
-      'hero.meta': 'مفتوح يومياً · 12:00 – 23:00 · المدينة القديمة، فاس',
+      'hero.meta': 'مفتوح يومياً · \u206612:00 – 23:00\u2069 · المدينة القديمة، فاس',
       'hero.stat1': 'سنة من الضيافة', 'hero.stat2': 'طبقاً في القائمة', 'hero.stat3': 'أطباق في التذوق',
       'hero.cardEyebrow': 'قائمة تذوق الشيف', 'hero.cardTitle': 'سبعة أطباق، قصة واحدة',
       'hero.cardPer': 'للضيف', 'hero.cardLink': 'اكتشف',
@@ -335,12 +335,12 @@
       'tast.c1k': 'الأطباق I – III', 'tast.c1t': 'البداية', 'tast.c1p': 'حريرة وتمر، وزعلوك، وبريوات ذهبية — المغرب في الطبق الأول.',
       'tast.c2k': 'الأطباق IV – V', 'tast.c2t': 'القلب', 'tast.c2p': 'بسطيلة وطاجين لحم الضأن وسمك القاروص المشوي — روح الدار، طبقاً بعد طبق.',
       'tast.c3k': 'الأطباق VI – VII', 'tast.c3t': 'الخاتمة', 'tast.c3p': 'كريم بروليه وفوندان الشوكولاتة ولوحة أجبان مغربية لختام الأمسية.',
-      'tast.price': 'قائمة التذوق — <strong>280 MAD</strong> للضيف &nbsp;·&nbsp; مرافقة النبيذ +120 MAD',
-      'tast.add': 'أضف قائمة التذوق — 280 MAD',
+      'tast.price': 'قائمة التذوق — <strong>280 MAD</strong> للضيف &nbsp;·&nbsp; مرافقة النبيذ <span dir="ltr">+120 MAD</span>',
+      'tast.add': 'أضف قائمة التذوق — \u2066280 MAD\u2069',
       'tast.note': 'تُقدَّم للطاولة كاملة · يُرجى إخبارنا عن أي حساسية عند الحجز',
       'res.eyebrow': 'الحجوزات', 'res.h2': 'احجز <em>طاولتك</em>',
       'res.p': 'يمكن حجز طاولات حتى 8 ضيوف عبر الإنترنت. للمجموعات الأكبر أو العشاء الخاص، اتصل بنا مباشرة.',
-      'res.phone': 'الهاتف', 'res.hours': 'الأوقات', 'res.hoursV': 'الاثنين – الأحد، 12:00 – 23:00',
+      'res.phone': 'الهاتف', 'res.hours': 'الأوقات', 'res.hoursV': 'الاثنين – الأحد، \u206612:00 – 23:00\u2069',
       'res.address': 'العنوان', 'res.addressV': 'المدينة القديمة، فاس، المغرب',
       'res.private': 'عشاء خاص', 'res.privateV': 'حتى 20 ضيفاً، عند الطلب',
       'res.date': 'التاريخ', 'res.time': 'الوقت', 'res.timePh': 'اختر الوقت',
@@ -361,9 +361,9 @@
       'vis.days': 'الاثنين – الأحد', 'vis.kitchen': 'إغلاق المطبخ', 'vis.address': 'العنوان',
       'vis.addressV': 'المدينة القديمة، فاس، المغرب', 'vis.phone': 'الهاتف',
       'vis.cta1': 'احجز طاولة', 'vis.cta2': 'اطلب من القائمة',
-      'vis.card': 'المدينة القديمة، فاس، المغرب · مفتوح يومياً 12:00 – 23:00',
+      'vis.card': 'المدينة القديمة، فاس، المغرب · مفتوح يومياً \u206612:00 – 23:00\u2069',
       'foot.tag': 'مطبخ فرنسي عصري بروح خالدة.<br>منذ 1976 — نحتفل بخمسين عاماً في فاس.',
-      'foot.badge': 'الذكرى الخمسون · 1976 – 2026',
+      'foot.badge': 'الذكرى الخمسون · \u20661976 – 2026\u2069',
       'foot.explore': 'استكشف', 'foot.visit': 'زيارتنا',
       'foot.bottom': '© 2026 ميزون تابل، فاس. جميع الحقوق محفوظة. · الذكرى الخمسون',
       'cart.title': 'طلبك', 'cart.empty': 'طلبك فارغ.<br>أضف طبقاً من القائمة للبدء.',
@@ -695,7 +695,7 @@
       nm.className = 'ci-name'; nm.textContent = dishName(d);
       var pr = document.createElement('div');
       pr.className = 'ci-price';
-      pr.textContent = d.price + ' MAD ' + t('cart.each') + ' · ' + (d.price * qty) + ' MAD';
+      pr.textContent = '\u2066' + d.price + ' MAD' + '\u2069' + ' ' + t('cart.each') + ' · ' + '\u2066' + (d.price * qty) + ' MAD' + '\u2069';
       info.appendChild(nm); info.appendChild(pr);
       var qtyBox = document.createElement('div');
       qtyBox.className = 'qty';
@@ -788,7 +788,7 @@
       ? t('js.deliveryTo').replace('{addr}', address)
       : t('js.pickup');
     document.getElementById('orderSuccessText').textContent =
-      'Order ' + orderNo + ' · ' + tt.count + ' ' + unit + ' · ' + tt.total + ' MAD · ' +
+      'Order ' + orderNo + ' · ' + tt.count + ' ' + unit + ' · ' + '\u2066' + tt.total + ' MAD' + '\u2069' + ' · ' +
       fulfil + ' ' + t('js.underName').replace('{name}', name) +
       (notes ? ' ' + t('js.notesLabel').replace('{notes}', notes) : '');
     checkoutForm.hidden = true;

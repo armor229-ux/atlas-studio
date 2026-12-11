@@ -34,6 +34,7 @@
       hero_stat2_v: '4.9 ★', hero_stat2_l: '1,200+ reviews',
       hero_stat3_v: '15 MAD', hero_stat3_l: 'Delivery · Free over 150',
       hero_strip: 'BURGERS • TACOS • PIZZA • SANDWICHES • FRIES • MILKSHAKES • BUN CLUB • SAVORY & DELICIOUS • ',
+      sticker_text: '100% HALAL • FRESH DAILY • BUN CLUB • ',
       hero_from: 'From only',
       chip_double: 'Double Cheese', chip_best: '4.9 — Best in Fès',
       about_kicker: 'Why BUN CLUB',
@@ -177,6 +178,7 @@
       hero_stat2_v: '4,9 ★', hero_stat2_l: '1 200+ avis',
       hero_stat3_v: '15 MAD', hero_stat3_l: 'Livraison · Gratuite dès 150',
       hero_strip: 'BURGERS • TACOS • PIZZAS • SANDWICHS • FRITES • MILKSHAKES • BUN CLUB • SAVOUREUX & DÉLICIEUX • ',
+      sticker_text: '100% HALAL • FRESH DAILY • BUN CLUB • ',
       hero_from: 'À partir de',
       chip_double: 'Double Cheese', chip_best: '4,9 — Le meilleur de Fès',
       about_kicker: 'Pourquoi BUN CLUB',
@@ -320,6 +322,7 @@
       hero_stat2_v: '4.9 ★', hero_stat2_l: 'أكثر من 1,200 تقييم',
       hero_stat3_v: '15 درهم', hero_stat3_l: 'التوصيل · مجاني فوق 150',
       hero_strip: 'برغر • تاكوس • بيتزا • سندويشات • بطاطس • ميلك شيك • بَن كلوب • لذيذ وشهي • ',
+      sticker_text: 'حلال 100٪ • طازج يوميًا • بَن كلوب • ',
       hero_from: 'ابتداءً من',
       chip_double: 'دبل تشيز', chip_best: '4.9 — الأفضل في فاس',
       about_kicker: 'لماذا بَن كلوب',
@@ -401,17 +404,17 @@
       visit_h2: 'تعالَ جائعًا.<br><span>وغادر سعيدًا.</span>',
       visit_addr_l: 'العنوان',
       visit_hours_l: 'الأوقات',
-      visit_hours_v: 'الاثنين – الأحد · 11:00 – 23:00<br>المطبخ يغلق 22:30 · التوصيل حتى 22:00',
+      visit_hours_v: 'الاثنين – الأحد · <span dir="ltr">11:00 – 23:00</span><br>المطبخ يغلق <span dir="ltr">22:30</span> · التوصيل حتى <span dir="ltr">22:00</span>',
       visit_phone_l: 'الهاتف', visit_phone_s: '— اتصل للطلب',
       visit_email_l: 'البريد الإلكتروني', visit_delivery_l: 'التوصيل',
       visit_delivery_v: '15 درهمًا · مجاني فوق 150 درهمًا · فاس وما حولها',
       visit_cta: 'اطلب للتوصيل ←',
-      visit_map_t: 'بَن كلوب — فاس', visit_map_s: 'مفتوح الآن · 11:00 – 23:00',
+      visit_map_t: 'بَن كلوب — فاس', visit_map_s: 'مفتوح الآن · <span dir="ltr">11:00 – 23:00</span>',
       visit_maps: 'احصل على الاتجاهات ←',
       foot_tagline: 'البرغر الأصلي — لذيذ وشهي، في قلب فاس. حلال 100٪، طازج كل يوم.',
       foot_explore_h: 'اكتشف', foot_contact_h: 'اتصل بنا', foot_follow_h: 'تابعنا',
       foot_follow_p: 'عروض جديدة كل أسبوع.',
-      foot_hours: 'مفتوح يوميًا 11:00 – 23:00',
+      foot_hours: 'مفتوح يوميًا <span dir="ltr">11:00 – 23:00</span>',
       foot_bottom: '© 2026 بَن كلوب — فاس، المغرب. جميع الحقوق محفوظة. الأسعار بالدرهم، شاملة الضرائب.',
       cart_title: 'طلبك 🛒',
       cart_empty: 'طلبك فارغ.<br>أضف شيئًا لذيذًا من القائمة 👆',
@@ -787,7 +790,7 @@
       .replace('{pay}', payment === 'cash' ? t('pay_cash') : t('pay_card'))
       .replace('{addr}', address)
       .replace('{note}', notes ? t('suc_note_pre') + notes : '')
-      .replace('{phone}', phone);
+      .replace('{phone}', '\u2066' + phone + '\u2069');
     formWrap.hidden = true;
     successWrap.hidden = false;
     cart = {};

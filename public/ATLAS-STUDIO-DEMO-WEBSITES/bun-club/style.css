@@ -376,6 +376,10 @@ html[dir="rtl"] .free-delivery-note{text-align:left}
 html[dir="rtl"] .tab-count{margin-left:0;margin-right:4px}
 /* Keep Latin-digit MAD prices reading "28 MAD" (not "MAD 28") in RTL. */
 html[dir="rtl"] .price{direction:ltr;unicode-bidi:isolate}
+/* Keep phone numbers reading "+212 5 35 00 00 00" (not "00 00 00 35 5 212+") in RTL. */
+html[dir="rtl"] a[href^="tel:"]{direction:ltr;unicode-bidi:isolate}
+/* Keep Latin reviewer names reading "Youssef A." (not ".Youssef A") in RTL. */
+html[dir="rtl"] .testi-card footer strong{direction:ltr;unicode-bidi:isolate}
 
 /* ---------- Header fit on small screens (lang switcher + cart + hamburger) ---------- */
 @media (max-width:768px){

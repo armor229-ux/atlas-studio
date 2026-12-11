@@ -27,6 +27,7 @@
       hero_stat1: "fresh recipes", hero_stat2: "added sugar", hero_stat3: "delivery in Fès",
       hero_sticker1: "🥤 Pressed today<br><strong>from 15 MAD</strong>",
       hero_sticker2: "★ 4.9 · 320 reviews",
+      marquee: "ORANGE 🍊 MANGO 🥭 AVOCADO 🥑 BERRY 🍓 DETOX 🥒 WATERMELON 🍉 LEMON MINT 🍋\u00A0",
       hero_mini_sub: "20 MAD · best seller",
       about_kicker: "Our Story",
       about_h2: "Pressed at sunrise,<br>poured by noon.",
@@ -166,6 +167,7 @@
       hero_stat1: "recettes fraîches", hero_stat2: "sucre ajouté", hero_stat3: "livraison à Fès",
       hero_sticker1: "🥤 Pressé aujourd'hui<br><strong>à partir de 15 MAD</strong>",
       hero_sticker2: "★ 4,9 · 320 avis",
+      marquee: "ORANGE 🍊 MANGO 🥭 AVOCADO 🥑 BERRY 🍓 DETOX 🥒 WATERMELON 🍉 LEMON MINT 🍋\u00A0",
       hero_mini_sub: "20 MAD · meilleure vente",
       about_kicker: "Notre histoire",
       about_h2: "Pressé au lever du soleil,<br>servi avant midi.",
@@ -301,11 +303,12 @@
       hero_eyebrow: "طازج 100%  •  معصور على البارد  •  فاس",
       hero_title: "الانتعاش في <span class=\"h1-sip\">كل رشفة</span>",
       hero_sub: "عصائر وسموذي وأوعية تُعصر طازجة كل صباح — بدون سكر مضاف، بدون اختصارات، فقط فواكه حقيقية من سوق فاس.",
-      hero_cta_menu: "شاهد القائمة ←", hero_cta_order: "اطلب الآن — ابتداءً من 15 MAD",
+      hero_cta_menu: "شاهد القائمة ←", hero_cta_order: "اطلب الآن — ابتداءً من \u206615 MAD\u2069",
       hero_stat1: "وصفة طازجة", hero_stat2: "سكر مضاف", hero_stat3: "توصيل في فاس",
-      hero_sticker1: "🥤 معصور اليوم<br><strong>ابتداءً من 15 MAD</strong>",
-      hero_sticker2: "★ 4.9 · 320 تقييمًا",
-      hero_mini_sub: "20 MAD · الأكثر مبيعًا",
+      hero_sticker1: "🥤 معصور اليوم<br><strong>ابتداءً من \u206615 MAD\u2069</strong>",
+      hero_sticker2: "★ \u20664.9 · 320\u2069 تقييمًا",
+      marquee: "برتقال 🍊 مانجو 🥭 أفوكادو 🥑 توت 🍓 ديتوكس 🥒 بطيخ 🍉 ليمون ونعناع 🍋\u00A0",
+      hero_mini_sub: "\u206620 MAD\u2069 · الأكثر مبيعًا",
       about_kicker: "قصتنا",
       about_h2: "يُعصر عند الشروق،<br>ويُقدَّم قبل الظهر.",
       about_p1: "بدأ فريش بريس بآلة عصر بارد واحدة وفكرة بسيطة: فاس تستحق عصيرًا بطعم الفاكهة التي جاء منها. كل صباح نشتري البرتقال والمانجو والأفوكادو والتوت طازجة من السوق، نعصرها ببطء، ونقدّمها في اليوم نفسه.",
@@ -362,7 +365,7 @@
       item_cupcake_name: "كب كيك",
       item_cupcake_desc: "كب كيك فانيليا طري مع فواكه طازجة فوقه.",
       item_cupcake_tag: "حلوى لذيذة",
-      menu_note: "🚚 التوصيل 15 MAD — <strong>مجاني فوق 150 MAD</strong>. الاستلام مجاني دائمًا.",
+      menu_note: "🚚 التوصيل \u206615 MAD\u2069 — <strong>مجاني فوق \u2066150 MAD\u2069</strong>. الاستلام مجاني دائمًا.",
       gal_kicker: "المعرض", gal_h2: "طازج من المعصرة",
       gal_sub: "معصور ومصبوب ومصوَّر — بدون فلاتر. المس أي صورة لرؤيتها كبيرة.",
       gal_cap1: "عصير المانجو", gal_cap2: "أكواب عصير طازجة",
@@ -396,7 +399,7 @@
       cart_subtotal: "المجموع الفرعي", cart_delivery: "التوصيل", cart_total: "المجموع",
       checkout_h3: "إتمام الطلب",
       co_name: "الاسم", co_phone: "الهاتف", co_method: "توصيل أم استلام؟",
-      method_delivery: "🚚 توصيل — 15 MAD <em>(مجاني فوق 150 MAD)</em>",
+      method_delivery: "🚚 توصيل — \u206615 MAD\u2069 <em>(مجاني فوق \u2066150 MAD\u2069)</em>",
       method_pickup: "🛍️ استلام — مجاني، شارع الحسن الثاني، فاس",
       co_address: "العنوان", co_note: "ملاحظة (اختياري)",
       co_submit: "تأكيد الطلب ←",
@@ -410,14 +413,14 @@
       open_now: "● مفتوح الآن — تعال وسلّم علينا!",
       closed_now: "● مغلق حاليًا — يفتح الساعة {h}:00.",
       add_btn: "أضف +", added_btn: "تمت الإضافة ✓",
-      cart_each: "{p} MAD للواحد — {t} MAD",
+      cart_each: "\u2066{p} MAD\u2069 للواحد — \u2066{t} MAD\u2069",
       free: "مجاني",
       free_unlocked: "🎉 حصلت على التوصيل المجاني!",
-      free_add_more: "أضف {n} MAD أخرى للحصول على التوصيل المجاني.",
+      free_add_more: "أضف \u2066{n} MAD\u2069 أخرى للحصول على التوصيل المجاني.",
       pickup_no_fee: "تم اختيار الاستلام — بدون رسوم توصيل.",
       err_empty: "طلبك فارغ — أضف شيئًا من القائمة أولًا.",
       err_name: "يرجى إدخال اسمك الكامل.",
-      err_phone: "يرجى إدخال رقم هاتف صحيح، مثال: 06 12 34 56 78.",
+      err_phone: "يرجى إدخال رقم هاتف صحيح، مثال: \u206606 12 34 56 78\u2069.",
       err_address: "يرجى إدخال عنوان التوصيل في فاس.",
       toast_added: "✓ تمت إضافة {name} إلى طلبك",
       toast_cleared: "تم مسح الطلب",
@@ -447,6 +450,10 @@
     }
     return val;
   }
+
+  /* LRI/PDI isolates keep a Latin "N MAD" token together inside RTL text
+     (same pattern as Amara's money()). Invisible in EN/FR. */
+  function money(s) { return '\u2066' + s + '\u2069'; }
 
   function itemName(id, fallback) {
     var key = 'item_' + id.replace(/-/g, '_') + '_name';
@@ -695,9 +702,9 @@
       cartItemsEl.appendChild(li);
     });
 
-    $('#cartSubtotal').textContent = tot.subtotal + ' MAD';
-    $('#cartDelivery').textContent = tot.delivery === 0 ? t('free') : tot.delivery + ' MAD';
-    $('#cartTotal').textContent = tot.total + ' MAD';
+    $('#cartSubtotal').textContent = money(tot.subtotal + ' MAD');
+    $('#cartDelivery').textContent = tot.delivery === 0 ? t('free') : money(tot.delivery + ' MAD');
+    $('#cartTotal').textContent = money(tot.total + ' MAD');
 
     var note = $('#freeDeliveryNote');
     var bar = $('#deliveryProgressBar');
@@ -787,7 +794,7 @@
     $('#successName').textContent = name;
     $('#successOrderId').textContent = orderId;
     $('#successDetail').textContent =
-      itemWord(tot.count) + ' — ' + tot.total + ' MAD ' + t('suc_total_word') + ', ' +
+      itemWord(tot.count) + ' — ' + money(tot.total + ' MAD') + ' ' + t('suc_total_word') + ', ' +
       (method === 'delivery' ? t('suc_delivered_to', { a: address }) : t('suc_pickup_at')) +
       '. ' + t('suc_call_phone', { phone: phone }) +
       (note ? ' ' + t('suc_note', { note: note }) : '');
