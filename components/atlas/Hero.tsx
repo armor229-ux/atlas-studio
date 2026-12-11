@@ -63,8 +63,10 @@ export default function Hero({ onReel }: { onReel: () => void }) {
             <path d="M 169,-10 Q 112,55 64,120 L 12,180" fill="none" stroke="#d8b98a" strokeWidth="2" opacity="1" strokeLinecap="round" />
           </svg>
           <div className="dk-hero-card dk-hero-anim" aria-label="06 premium projects">
-            <strong>06</strong>
-            <span>{tr(l, "hero.count")}</span>
+            <div className="dk-hero-card-text">
+              <strong>06</strong>
+              <span>{tr(l, "hero.count")}</span>
+            </div>
             <i className="dk-bars" aria-hidden="true">
               <b />
               <b />

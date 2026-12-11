@@ -147,40 +147,68 @@ html[lang="en"] .dk-hero h1{font-size:clamp(38px,5.23vw,67px);line-height:.97;ma
 .dk-play{width:46px;height:46px;border-radius:50%;border:1px solid rgba(243,237,225,.4);display:inline-flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s}
 .dk-reel-btn:hover .dk-play{border-color:var(--gold);background:rgba(216,185,138,.14)}
 /* "06 Premium Projects" card — TRANSPARENT glass, like the FIRST reference.
-   The card baked into the photograph is itself a translucent dark-glass
-   card. Measured fresh 2026-12-11 from the FIRST reference (the previous
-   round's 63.8-87.0% was measured from the live render, not the
-   reference, which is why the baked card peeked out below the live
-   one): in the reference the baked card is x985-1185, y334-486 and its
-   "06" is x1030-1105, y382-425. The displayed photo is the reference
-   crop x650-1234, y70-501 (584x431) shown at 677x500, so reference
-   points map to live points as live_x = 603 + (ref_x-650) x 1.159,
-   live_y = (ref_y-70) x 1.160. That puts the baked card at live
-   x991-1223, y306-483, i.e. x 57.3-91.6%, y 61.2-96.6% of the photo,
-   and the baked "06" at x1043-1130, y362-412 (87x50px). The live card
-   sits EXACTLY over it (same % box) with a light glass fill
-   (rgba .22) + blur, so the villa's blinds stay visible through it
-   and the baked text underneath is blurred into a soft shadow
-   instead of showing doubled. The old near-opaque fill (.94) hid the
-   villa and was 27% too dark in the windows zone. Content is bottom
-   aligned with padding tuned so the live "06" lands on the baked
-   "06": padding-left 7.7% puts the "06" at the baked x, padding-
-   bottom 61px puts the digit bottoms on the baked bottoms (the
-   baked "06" is 50px tall, so the digits are 70px, not 60px, and
-   the card is 177px tall with 61px of empty glass below the digits,
-   exactly as in the reference). The label sits 25px above the
-   digits' baseline (margin-bottom 25px), as in the reference, and
-   the gold bars stay bottom-aligned with the digits. */
-.dk-hero-card{position:absolute;z-index:3;left:57.3%;top:61.2%;width:34.3%;height:35.4%;display:flex;align-items:flex-end;gap:5px;background:rgba(12,11,10,.22);border:1px solid rgba(243,237,225,.18);border-radius:14px;padding:0 6px 61px 7.7%;backdrop-filter:blur(12px);box-shadow:0 10px 28px rgba(0,0,0,.28)}
-.dk-hero-card strong{font-family:var(--font-serif),Georgia,serif;font-size:70px;font-weight:500;line-height:1}
-.dk-hero-card span{font-size:10.5px;color:#d6cfc1;max-width:88px;line-height:1.4;margin-bottom:25px}
-/* Bars are 3px here (not 4px): the label is 87px wide at 10.5px, so the
-   row only fits one line with slimmer bars. Bars sit 8px above the
-   digits' baseline: measured, the live bars ended 9px below the "06"
-   bottom (420 vs 411) while the baked bars end flush with the baked
-   digits (412 vs 412). */
-.dk-hero-card .dk-bars{gap:3px;margin-bottom:8px}
-.dk-hero-card .dk-bars b{width:3px}
+   CORRECTED MEASUREMENT (2026-12-11, re-measured from the reference with
+   edge detection + an annotated grid — the previous round's x985-1185 /
+   y334-486 was WRONG: it mistook the photo's own ceiling line (~y337)
+   and dark-band edge (~y479) for the card's edges). The baked card's
+   glass border lines are unambiguous spikes: top edge y356 (row-diff
+   23.1 vs 1.4 control), bottom edge y451 (29.7 vs 2.6), right edge
+   x1182, left edge x1006 (confirmed on the annotated crop: all four
+   lines sit exactly on the visible glass edges). So the baked card is
+   x1006-1182, y356-451 (176x95px) in the reference.
+   The displayed photo is the reference crop x650-1234, y70-501
+   (584x431) shown at 677x500, so reference points map to live points
+   as live_x = 603 + (ref_x-650) x 1.159, live_y = (ref_y-70) x 1.160.
+   That puts the baked card at live x1016-1220, y332-442, i.e. x
+   61.0-91.1%, y 66.4-88.4% of the photo — the live card sits EXACTLY
+   over it (same % box) with a light glass fill (rgba .22) + blur, so
+   the villa's blinds stay visible through it and the baked text
+   underneath is blurred into a soft shadow instead of showing doubled.
+   Content, measured the same way (annotated grid + bright-pixel ink
+   scan): the "06" digits' ink is x1031-1066, y382-405 (36x24px) and
+   the label "Premium Projects" is x1030-1130, y405-427 on ONE line
+   below the digits; the 4 gold bars are x1148-1175, y395-428,
+   bottom-aligned with the label baseline. Mapped live (1280px):
+   digits ink 40x27px — the live Fraunces digits render a little
+   wider than the reference's narrower serif (56px box vs 40px baked
+   ink), which is fine: the wider live digits fully cover the baked
+   ones, and the serif itself is shared with the headline so it is
+   NOT changed; label 14px, one line, directly under the digits;
+   bars 3px wide, heights 14/23/19/38px, right inset 9px, bottom
+   inset 27px; corner radius 16px.
+   SCALING: the card's inner sizes use container query units (cqh/cqw)
+   off the card itself (container-type:size), with the 1280px px value
+   as a fallback first — so the digits/label/bars track the card
+   exactly in every language and viewport (FR's taller hero and AR
+   tablet's 660px hero scale the card, and the content follows), with
+   no per-language px overrides. CAREFUL: cqh/cqw resolve against the
+   card's CONTENT box, not its border box — at 1280px that is 163x81px
+   (204px wide minus 30px left + 9px right padding + 2px border;
+   110px tall minus 27px bottom padding + 2px border), so every %
+   below is computed on 81px height / 163px width (e.g. digits
+   44px = 54.3cqh). % padding resolves against the photo width
+   (4.4% = 30px left, 4% = 27px bottom, 1.3% = 9px right at 1280px);
+   border-radius % is of the card itself (7.8% of width, 14.5% of
+   height = 16px). The digits' line box (44px) is taller than the
+   glyph (31px) by 13px of dead descender space, so the label
+   carries margin-top -10px to sit on the digits' baseline grid.
+   Measured live 2026-12-11 (ink, px from the card top): digits
+   30-57 (baked 30-57), label 60-77 (baked 57-82), bars 44-82
+   (baked 45-83) — all on the baked positions. The digits' ink sits
+   ~5px below its line-box top (Fraunces ascent), so the text column
+   carries margin-bottom 5px to lift the digits/label onto the baked
+   ink; the bars are a separate flex item and stay on the
+   padding-bottom line. */
+.dk-hero-card{position:absolute;z-index:3;left:61%;top:66.4%;width:30.1%;height:22%;container-type:size;display:flex;align-items:flex-end;justify-content:space-between;background:rgba(12,11,10,.22);border:1px solid rgba(243,237,225,.18);border-radius:7.8%/14.5%;padding:0 1.3% 4% 4.4%;backdrop-filter:blur(12px);box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.dk-hero-card-text{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:5px;margin-bottom:6.2cqh}
+.dk-hero-card strong{font-family:var(--font-serif),Georgia,serif;font-size:44px;font-size:54.3cqh;font-weight:500;line-height:1}
+.dk-hero-card span{font-size:14px;font-size:17.3cqh;color:#d6cfc1;line-height:1.3;white-space:nowrap;margin-top:-10px;margin-top:-12.4cqh}
+.dk-hero-card .dk-bars{height:38px;height:46.9cqh;gap:3px;gap:1.8cqw}
+.dk-hero-card .dk-bars b{width:3px;width:1.8cqw}
+.dk-hero-card .dk-bars b:nth-child(1){height:14px;height:17.3cqh}
+.dk-hero-card .dk-bars b:nth-child(2){height:23px;height:28.4cqh}
+.dk-hero-card .dk-bars b:nth-child(3){height:19px;height:23.5cqh}
+.dk-hero-card .dk-bars b:nth-child(4){height:38px;height:46.9cqh}
 .dk-bars{display:flex;align-items:flex-end;gap:4px;height:26px}
 .dk-bars b{width:4px;background:var(--gold);border-radius:2px;display:block}
 .dk-bars b:nth-child(1){height:10px}.dk-bars b:nth-child(2){height:18px}.dk-bars b:nth-child(3){height:14px}.dk-bars b:nth-child(4){height:24px}
@@ -214,11 +242,9 @@ html[lang="en"] .dk-hero h1{font-size:clamp(38px,5.23vw,67px);line-height:.97;ma
   .dk-hero-actions .dk-btn{padding:max(12px,.94vw) max(28px,2.19vw);font-size:max(14px,1.09vw)}
   .dk-hero-actions .dk-play{width:max(42px,3.28vw);height:max(42px,3.28vw)}
   .dk-reel-btn{gap:max(12px,.94vw);font-size:max(14px,1.09vw)}
-  .dk-hero-card strong{font-size:max(70px,5.47vw)}
-  .dk-hero-card span{font-size:max(10.5px,.82vw);max-width:88px;margin-bottom:max(25px,1.95vw)}
-  .dk-hero-card{padding:0 max(6px,.47vw) max(61px,4.77vw) 7.7%;border-radius:max(14px,1.09vw)}
-  .dk-hero-card .dk-bars{gap:max(3px,.23vw);margin-bottom:max(8px,.63vw)}
-  .dk-hero-card .dk-bars b{width:max(3px,.23vw)}
+  /* The "06" card needs no vw rules here: its inner sizes are cqh/cqw
+     off the card itself, so they track the card (and the photo) at
+     every width, in every language. */
   .dk-bars{height:max(26px,2.03vw);gap:max(4px,.31vw)}
   .dk-bars b{width:max(4px,.31vw)}
   .dk-bars b:nth-child(1){height:max(10px,.78vw)}.dk-bars b:nth-child(2){height:max(18px,1.41vw)}.dk-bars b:nth-child(3){height:max(14px,1.09vw)}.dk-bars b:nth-child(4){height:max(24px,1.88vw)}
@@ -437,10 +463,8 @@ html[lang="en"] .dk-hero h1{font-size:clamp(38px,5.23vw,67px);line-height:.97;ma
   .dk-story-visual{position:relative}
   /* Tablet: the photo is the same 677px wide as desktop (hero height is
      clamped at 500px), so the card keeps the desktop % box over the baked
-     card; the "06" stays 70px like desktop (the old 52px was 25% smaller
-     than the baked digits). Bars stay visible. */
-  .dk-hero-card{left:57.3%;top:61.2%;width:34.3%;height:35.4%}
-  .dk-hero-card strong{font-size:70px}
+     card; its content scales with the card itself (cqh/cqw), so no
+     tablet overrides are needed. Bars stay visible. */
   .dk-hero{display:block}
   .dk-scroll{display:none}
   .dk-footer-row{grid-template-columns:1fr;justify-items:center;gap:16px}
@@ -461,17 +485,16 @@ html[lang="en"] .dk-hero h1{font-size:clamp(38px,5.23vw,67px);line-height:.97;ma
      above, so it must be restated here for phones. */
   html[lang="en"] .dk-hero h1{font-size:42px;line-height:1.14}
   /* Photo keeps its true aspect ratio on phones too, so the baked "06"
-     card stays at 57-92% x, 61-97% y of the panel — the live card below
+     card stays at 61-91% x, 66-88% y of the panel — the live card below
      covers it exactly (same % box as desktop). Text starts below the
      photo (40svh padding). height:auto is required: the base rule sets
      height:100%, and with both width and height set the aspect-ratio
-     would be ignored and the photo stretched. The baked "06" is 29px
-     tall at phone scale, so the digits are 40px (not 30px), and
-     padding-bottom 34px puts their bottoms on the baked bottoms. */
+     would be ignored and the photo stretched. The card content scales
+     with the card itself (cqh/cqw); only the label gets a readability
+     bump (10px instead of the scaled 8px) and the bars stay hidden,
+     as before. */
   .dk-hero-photo{width:100%;height:auto}
-  .dk-hero-card{left:57.3%;top:61.2%;width:34.3%;height:35.4%;padding:0 6px 34px 7.7%;gap:6px}
-  .dk-hero-card strong{font-size:40px}
-  .dk-hero-card span{font-size:10.5px;max-width:62px;margin-bottom:10px}
+  .dk-hero-card span{font-size:10px}
   .dk-hero-card .dk-bars{display:none}
   .dk-talk{display:none}
   /* Phones: keep the open language menu compact so that in RTL it
@@ -548,29 +571,22 @@ html[lang="ar"] .dk-hero{height:clamp(500px,39.06vw,640px)}
 
 /* RTL tablet: the live card must stay VISIBLE (never hidden) and must
    not cover Arabic text. Measured 2026-12-11: at 621-1030px the
-   right-aligned Arabic buttons reach into the card zone (the play
-   button's left edge is x309-640 vs the card's right edge x626, and
-   the pill overlaps too), so at hero 500px the card would sit behind
-   the buttons; above ~1050px the buttons clear the card at hero
-   500px. Fix for 621-1060px: grow the hero to 660px — the card's top
-   (64% = 422px) then clears the buttons (bottom at most ~417px) —
-   and anchor the photo to the RIGHT, so the card, still at its exact
-   % box over the baked card, stays fully inside the viewport (with
-   the photo anchored left, the 894px-wide photo would push the card
-   partly off-screen below ~867px). Card bottom 574px = 87% of the
-   hero, the reference proportion. The text block does not move: the
-   inner padding-top stays 120px (the base calc is already 120px in
-   this range). Do NOT hide the card at any width in any language. */
+   right-aligned Arabic buttons reach into the card zone, so at hero
+   500px the card would sit behind the buttons; above ~1050px the
+   buttons clear the card at hero 500px. Fix for 621-1060px: grow the
+   hero to 660px — the card's top (66.4% = 438px) then clears the
+   buttons (bottom at most ~417px) — and anchor the photo to the RIGHT,
+   so the card, still at its exact % box over the baked card, stays
+   fully inside the viewport (with the photo anchored left, the
+   894px-wide photo would push the card partly off-screen below
+   ~867px). The card's inner sizes scale with the card itself
+   (cqh/cqw), so no digit/padding overrides are needed here. The text
+   block does not move: the inner padding-top stays 120px (the base
+   calc is already 120px in this range). Do NOT hide the card at any
+   width in any language. */
 @media (min-width:621px) and (max-width:1060px){
   html[lang="ar"] .dk-hero{height:660px}
   [dir="rtl"] .dk-hero-photo{left:auto;right:0}
-  /* AR tablet photo is 894x660 (1.53x the 677x500 desktop photo), so the
-     baked "06" is 65px tall here, not 50px: digits 91px, padding-bottom
-     82px puts their bottoms on the baked bottoms, label lifted 32px.
-     Card top 61.2% = 404px still clears the buttons (bottom <=387px). */
-  [dir="rtl"] .dk-hero-card strong{font-size:91px}
-  [dir="rtl"] .dk-hero-card{padding-bottom:82px}
-  [dir="rtl"] .dk-hero-card span{margin-bottom:32px}
   /* The RTL shade is dark on the RIGHT, and at tablet widths the card
      sits in its dark zone (measured: the live "06" peaked at 164
      brightness instead of 228 — the shade was dimming the card's own
@@ -579,7 +595,7 @@ html[lang="ar"] .dk-hero{height:clamp(500px,39.06vw,640px)}
      above the shade (z-index 2) so they are never dimmed; only the
      card's text is. Fade the shade out below 50% of the hero height
      — the headline ends at 43% so it keeps its darkened backdrop,
-     while the card (top 61%, digits from 72%) sits in the clear zone. */
+     while the card (top 66.4%, digits from ~72%) sits in the clear zone. */
   [dir="rtl"] .dk-hero-shade{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 50%,transparent 65%);mask-image:linear-gradient(180deg,#000 0,#000 50%,transparent 65%)}
 }
 
