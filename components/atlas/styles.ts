@@ -12,16 +12,28 @@ export const CSS = `
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
 /* nav — logo left, links truly centered, actions right */
-.dk-nav{position:fixed;top:0;left:0;right:0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:14px clamp(20px,5vw,64px);background:linear-gradient(180deg,rgba(5,5,5,.92),rgba(5,5,5,.75) 70%,transparent);backdrop-filter:blur(10px)}
+.dk-nav{position:fixed;top:0;left:0;right:0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:.77vw 5vw 1.09vw 4.55vw;background:linear-gradient(180deg,rgba(5,5,5,.92),rgba(5,5,5,.75) 70%,transparent);backdrop-filter:blur(10px)}
 /* navbar inside the hero, overlaying the hero image like the reference */
 .dk-nav.dk-nav-hero{position:absolute;background:transparent;backdrop-filter:none}
 .dk-nav.dk-nav-stuck{position:fixed;background:linear-gradient(180deg,rgba(5,5,5,.94),rgba(5,5,5,.82) 70%,transparent);backdrop-filter:blur(10px)}
 .dk-brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.22em;font-size:14px;justify-self:start}
 .dk-brand-img{height:34px;width:auto;display:block}
-/* Nav logo only (the footer logo keeps 34px): the FIRST reference shows
-   the header logo at ~164x32px, but the 34px render is only ~107x21px
-   visible — the logo is ~35% too small and 10px too far left. 46px
-   restores the reference size (~147x32px visible) and position. */
+/* Nav logo only (the footer logo keeps 34px): measured from the FIRST
+   reference, the visible logo glyphs are 160x31px at 1234px wide, i.e.
+   the img is 46px tall at 1280px but its glyphs are only ~143x27px
+   (transparent padding inside the PNG crop). 53px (4.14vw on desktop)
+   restores the glyphs to ~162x31px. The glyphs sit ~12px inside the
+   img's left edge, so the nav's left padding is 4.55vw (58px at 1280)
+   to land the glyphs at x72 like the reference; in RTL the same
+   transparent padding sits on the viewport side, so the img is
+   translated right by 2.02x its height (see the desktop block below)
+   to land the glyphs at the mirrored reference position. Top padding
+   is 0.77vw, not a fixed 9px: measured, the logo glyphs sat 3px
+   (1440), 5px (1600) and 8px (1920) too high, because the glyph
+   offset inside the PNG scales with the img height (0.28x) while a
+   fixed 9px top padding does not; 0.77vw = 9.9px at 1280px and
+   14.8px at 1920px, landing the glyphs within 1px of the reference
+   at every width. */
 .dk-nav .dk-brand-img{height:46px}
 .dk-links{display:flex;gap:36px;font-size:14px;font-weight:500;justify-self:center;position:relative}
 .dk-links a{padding:6px 2px;color:#cfc8ba;position:relative;transition:color .2s}
@@ -53,8 +65,18 @@ export const CSS = `
 /* hero — short band like the FIRST reference screenshot: hero height is
    ~39% of the viewport width (480px at the reference's 1234px), NOT a full
    viewport tall. The text block sits at the top (eyebrow ~26% down), the
-   photo fills the whole band height, and Our Projects starts right below. */
-.dk-hero{position:relative;height:clamp(500px,39vw,640px);min-height:0;display:block;overflow:hidden;background:#07070a;padding:0;border-top:0}
+   photo fills the whole band height, and Our Projects starts right below.
+   PROPORTIONAL LAW (measured 2026-12-11): the reference is a fixed
+   1234px-wide composition, so the hero must scale with the viewport —
+   at 1440/1600/1920px the old 640px cap left the headline 16/22/59px
+   too high and the centred 1280px inner pushed it 80/160/325px right
+   of the logo. Hence height max(500px,39.06vw) with NO upper cap
+   (39.06vw = 500px at 1280px, the verified width), the inner has no
+   max-width centring (its side padding is 5.39vw = the reference's
+   69px margin), and the hero type scales in vw with its 1280px values
+   as floors (desktop block below). FR keeps height:auto and AR keeps
+   the 640px cap (parity section) — only EN has a reference to match. */
+.dk-hero{position:relative;height:max(500px,39.06vw);min-height:0;display:block;overflow:hidden;background:#07070a;padding:0;border-top:0}
 .dk-hero-bg{position:absolute;inset:0;overflow:hidden}
 /* Exact reference photograph (584x431, text-free crop from the reference):
    height-matched to the hero so the WHOLE building shows uncropped — tree,
@@ -85,20 +107,28 @@ export const CSS = `
    headline 173 vs 164), so padding-top is 24.0% of the hero height, not
    25.8%. Content starts at the reference's 69px left margin (was 51px).
    Margins retuned to the reference's vertical rhythm: headline->subtitle
-   gap was 32px (ref 16px), subtitle->buttons was 29px (ref 44px). */
-.dk-hero-inner{position:relative;z-index:2;max-width:1280px;width:100%;margin:0 auto;padding:calc(min(max(500px,39vw),640px)*.24) clamp(20px,5.4vw,69px) 48px}
+   gap was 32px (ref 16px), subtitle->buttons was 29px (ref 44px).
+   NO max-width centring: at viewports wider than 1280px the centred
+   1280px inner pushed the headline 80px (1440px) to 325px (1920px)
+   right of the logo. Side padding is 5.39vw = 69px at 1280px, the
+   reference's margin, so logo and headline stay aligned at every width. */
+.dk-hero-inner{position:relative;z-index:2;width:100%;padding:calc(min(max(500px,39vw),640px)*.24) 5.39vw 48px}
 .dk-eyebrow{font-family:var(--font-mono),monospace;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin:0 0 14px}
 .dk-eyebrow-line{display:inline-block;width:64px;height:1px;background:var(--gold);opacity:.7}
 .dk-hero h1{font-size:clamp(38px,4.3vw,58px);line-height:1.14;margin:0 0 4px;max-width:660px;font-weight:500}
 /* EN is the reference language: measured live vs the FIRST reference, the
    headline is ~22% too small (cap height 37 vs 45px, line widths 359 vs
    439px, 397 vs 483px, ~550 vs 688px — all ratios 1.22-1.25). 67px
-   restores the reference size; line-height 1.06 keeps the 3 lines +
-   subtitle + buttons inside the 500px band; max-width 690px lets the
-   third line ("move brands forward.", 678px) stay on one line as in the
-   reference. FR/AR keep the base size — their longer headlines would
-   wrap to an extra line at 67px and there is no FR/AR reference. */
-html[lang="en"] .dk-hero h1{font-size:clamp(38px,5.2vw,67px);line-height:1.06;max-width:690px}
+   restores the reference size; max-width 690px lets the third line
+   ("move brands forward.", 678px) stay on one line as in the reference.
+   Line-height 0.97 is measured, not guessed: the reference's line pitch
+   is 62px at a ~65px font (62/65 = 0.96); the old 1.06 put line 2
+   5px and line 3 14px too low at 1280px and pushed the subtitle 12px
+   low. FR/AR keep the base size — their longer headlines would wrap
+   to an extra line at 67px and there is no FR/AR reference. Above
+   1280px the 67px cap is lifted by the desktop block below (5.23vw),
+   so the headline keeps scaling with the reference. */
+html[lang="en"] .dk-hero h1{font-size:clamp(38px,5.23vw,67px);line-height:.97;max-width:690px}
 .dk-hero h1 em{color:var(--gold);font-size:1.05em}
 .dk-hero-sub{font-size:clamp(15px,1.6vw,18px);line-height:1.7;color:#d6cfc1;max-width:520px;margin:0 0 24px}
 .dk-hero-actions{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
@@ -118,21 +148,38 @@ html[lang="en"] .dk-hero h1{font-size:clamp(38px,5.2vw,67px);line-height:1.06;ma
 .dk-reel-btn:hover .dk-play{border-color:var(--gold);background:rgba(216,185,138,.14)}
 /* "06 Premium Projects" card — TRANSPARENT glass, like the FIRST reference.
    The card baked into the photograph is itself a translucent dark-glass
-   card (x 59.9-92.5%, y 63.8-87.0% of the photo; "06" at 65.1-74.3% x,
-   73.8-83.8% y). The live card sits EXACTLY over it (same % box) with a
-   light glass fill (rgba .22) + blur, so the villa's blinds stay visible
-   through it and the baked text underneath is blurred into a soft shadow
+   card. Measured fresh 2026-12-11 from the FIRST reference (the previous
+   round's 63.8-87.0% was measured from the live render, not the
+   reference, which is why the baked card peeked out below the live
+   one): in the reference the baked card is x985-1185, y334-486 and its
+   "06" is x1030-1105, y382-425. The displayed photo is the reference
+   crop x650-1234, y70-501 (584x431) shown at 677x500, so reference
+   points map to live points as live_x = 603 + (ref_x-650) x 1.159,
+   live_y = (ref_y-70) x 1.160. That puts the baked card at live
+   x991-1223, y306-483, i.e. x 57.3-91.6%, y 61.2-96.6% of the photo,
+   and the baked "06" at x1043-1130, y362-412 (87x50px). The live card
+   sits EXACTLY over it (same % box) with a light glass fill
+   (rgba .22) + blur, so the villa's blinds stay visible through it
+   and the baked text underneath is blurred into a soft shadow
    instead of showing doubled. The old near-opaque fill (.94) hid the
    villa and was 27% too dark in the windows zone. Content is bottom
-   aligned with padding tuned so the live "06" lands on the baked "06":
-   padding-left 4.1% puts the "06" at the baked x, padding-bottom 11px
-   puts the digit bottoms on the baked bottoms. */
-.dk-hero-card{position:absolute;z-index:3;left:60%;top:64%;width:32.5%;height:23%;display:flex;align-items:flex-end;gap:5px;background:rgba(12,11,10,.22);border:1px solid rgba(243,237,225,.18);border-radius:14px;padding:0 6px 11px 3.25%;backdrop-filter:blur(12px);box-shadow:0 10px 28px rgba(0,0,0,.28)}
-.dk-hero-card strong{font-family:var(--font-serif),Georgia,serif;font-size:60px;font-weight:500;line-height:1}
-.dk-hero-card span{font-size:10.5px;color:#d6cfc1;max-width:88px;line-height:1.4}
+   aligned with padding tuned so the live "06" lands on the baked
+   "06": padding-left 7.7% puts the "06" at the baked x, padding-
+   bottom 61px puts the digit bottoms on the baked bottoms (the
+   baked "06" is 50px tall, so the digits are 70px, not 60px, and
+   the card is 177px tall with 61px of empty glass below the digits,
+   exactly as in the reference). The label sits 25px above the
+   digits' baseline (margin-bottom 25px), as in the reference, and
+   the gold bars stay bottom-aligned with the digits. */
+.dk-hero-card{position:absolute;z-index:3;left:57.3%;top:61.2%;width:34.3%;height:35.4%;display:flex;align-items:flex-end;gap:5px;background:rgba(12,11,10,.22);border:1px solid rgba(243,237,225,.18);border-radius:14px;padding:0 6px 61px 7.7%;backdrop-filter:blur(12px);box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.dk-hero-card strong{font-family:var(--font-serif),Georgia,serif;font-size:70px;font-weight:500;line-height:1}
+.dk-hero-card span{font-size:10.5px;color:#d6cfc1;max-width:88px;line-height:1.4;margin-bottom:25px}
 /* Bars are 3px here (not 4px): the label is 87px wide at 10.5px, so the
-   row only fits one line with slimmer bars. */
-.dk-hero-card .dk-bars{gap:3px}
+   row only fits one line with slimmer bars. Bars sit 8px above the
+   digits' baseline: measured, the live bars ended 9px below the "06"
+   bottom (420 vs 411) while the baked bars end flush with the baked
+   digits (412 vs 412). */
+.dk-hero-card .dk-bars{gap:3px;margin-bottom:8px}
 .dk-hero-card .dk-bars b{width:3px}
 .dk-bars{display:flex;align-items:flex-end;gap:4px;height:26px}
 .dk-bars b{width:4px;background:var(--gold);border-radius:2px;display:block}
@@ -145,6 +192,37 @@ html[lang="en"] .dk-hero h1{font-size:clamp(38px,5.2vw,67px);line-height:1.06;ma
 .dk-mouse{width:20px;height:32px;border:1px solid rgba(243,237,225,.4);border-radius:12px;display:inline-flex;justify-content:center;padding-top:6px}
 .dk-mouse i{width:3px;height:8px;border-radius:3px;background:var(--gold);display:block;animation:dkscroll 1.8s ease-in-out infinite}
 @keyframes dkscroll{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+/* ================================================================
+   DESKTOP PROPORTIONAL SCALING (min-width:821px) — the hero is a
+   fixed 1234px-wide reference composition, so above the verified
+   1280px width every hero length scales with the viewport (anchored
+   at its 1280px value, with that value as a max() floor so nothing
+   shrinks below 1280px). Below 821px the base rules above apply
+   unchanged (tablet/mobile were verified as-is). EN only lifts the
+   67px headline cap above 1280px (5.23vw); FR/AR keep their caps.
+   ================================================================ */
+@media (min-width:821px){
+  html[lang="en"] .dk-hero h1{font-size:5.23vw;max-width:56vw;margin-bottom:.94vw}
+  html[lang="en"] .dk-hero-inner{padding-top:calc(max(500px,39.06vw)*.24)}
+  html[lang="en"] .dk-hero-sub{margin-bottom:2.34vw}
+  .dk-nav .dk-brand-img{height:4.14vw}
+  [dir="rtl"] .dk-nav .dk-brand-img{transform:translateX(8.37vw)}
+  .dk-eyebrow{font-size:max(12px,.94vw);margin-bottom:max(14px,1.09vw);gap:max(14px,1.09vw)}
+  .dk-eyebrow-line{width:max(64px,5vw)}
+  .dk-hero-sub{font-size:max(15px,1.4vw);max-width:max(520px,40.63vw)}
+  .dk-hero-actions{gap:max(26px,2.03vw)}
+  .dk-hero-actions .dk-btn{padding:max(12px,.94vw) max(28px,2.19vw);font-size:max(14px,1.09vw)}
+  .dk-hero-actions .dk-play{width:max(42px,3.28vw);height:max(42px,3.28vw)}
+  .dk-reel-btn{gap:max(12px,.94vw);font-size:max(14px,1.09vw)}
+  .dk-hero-card strong{font-size:max(70px,5.47vw)}
+  .dk-hero-card span{font-size:max(10.5px,.82vw);max-width:88px;margin-bottom:max(25px,1.95vw)}
+  .dk-hero-card{padding:0 max(6px,.47vw) max(61px,4.77vw) 7.7%;border-radius:max(14px,1.09vw)}
+  .dk-hero-card .dk-bars{gap:max(3px,.23vw);margin-bottom:max(8px,.63vw)}
+  .dk-hero-card .dk-bars b{width:max(3px,.23vw)}
+  .dk-bars{height:max(26px,2.03vw);gap:max(4px,.31vw)}
+  .dk-bars b{width:max(4px,.31vw)}
+  .dk-bars b:nth-child(1){height:max(10px,.78vw)}.dk-bars b:nth-child(2){height:max(18px,1.41vw)}.dk-bars b:nth-child(3){height:max(14px,1.09vw)}.dk-bars b:nth-child(4){height:max(24px,1.88vw)}
+}
 /* golden scroll LED — vertical section indicator on the right edge, like the reference */
 .dk-led{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;align-items:center;gap:18px}
 .dk-led-line{position:absolute;top:8px;bottom:8px;width:1px;background:rgba(243,237,225,.16)}
@@ -329,14 +407,20 @@ html[lang="en"] .dk-hero h1{font-size:clamp(38px,5.2vw,67px);line-height:1.06;ma
   .dk-story-visual{position:relative}
   /* Tablet: the photo is the same 677px wide as desktop (hero height is
      clamped at 500px), so the card keeps the desktop % box over the baked
-     card; the "06" drops to 52px for a little slack. Bars stay visible. */
-  .dk-hero-card{left:60%;top:64%;width:32.5%;height:23%}
-  .dk-hero-card strong{font-size:52px}
+     card; the "06" stays 70px like desktop (the old 52px was 25% smaller
+     than the baked digits). Bars stay visible. */
+  .dk-hero-card{left:57.3%;top:61.2%;width:34.3%;height:35.4%}
+  .dk-hero-card strong{font-size:70px}
   .dk-hero{display:block}
   .dk-scroll{display:none}
   .dk-footer-row{grid-template-columns:1fr;justify-items:center;gap:16px}
   .dk-footer-row .dk-brand,.dk-footer-nav,.dk-social{justify-self:center}
 }
+/* RTL logo below 821px: the img is 46px tall there, so its transparent
+   right padding is 93px — translate it right by that much so the
+   visible glyphs land at the mirrored reference position. (Above
+   821px the desktop block uses 8.37vw, which scales with the img.) */
+@media (max-width:820px){[dir="rtl"] .dk-nav .dk-brand-img{transform:translateX(93px)}}
 @media (max-width: 620px){
   .dk-grid,.dk-grid4,.dk-steps,.dk-plans{grid-template-columns:1fr}
   .dk-form{grid-template-columns:1fr}
@@ -347,15 +431,17 @@ html[lang="en"] .dk-hero h1{font-size:clamp(38px,5.2vw,67px);line-height:1.06;ma
      above, so it must be restated here for phones. */
   html[lang="en"] .dk-hero h1{font-size:42px;line-height:1.14}
   /* Photo keeps its true aspect ratio on phones too, so the baked "06"
-     card stays at 59–94% x, 67–88% y of the panel — the live card below
-     covers it exactly. Text starts below the photo (40svh padding).
-     height:auto is required: the base rule sets height:100%, and with
-     both width and height set the aspect-ratio would be ignored and the
-     photo stretched. */
+     card stays at 57-92% x, 61-97% y of the panel — the live card below
+     covers it exactly (same % box as desktop). Text starts below the
+     photo (40svh padding). height:auto is required: the base rule sets
+     height:100%, and with both width and height set the aspect-ratio
+     would be ignored and the photo stretched. The baked "06" is 29px
+     tall at phone scale, so the digits are 40px (not 30px), and
+     padding-bottom 34px puts their bottoms on the baked bottoms. */
   .dk-hero-photo{width:100%;height:auto}
-  .dk-hero-card{left:60%;top:64%;width:32.5%;height:23%;padding:0 6px 6px 4.1%;gap:6px}
-  .dk-hero-card strong{font-size:30px}
-  .dk-hero-card span{font-size:10.5px;max-width:62px}
+  .dk-hero-card{left:57.3%;top:61.2%;width:34.3%;height:35.4%;padding:0 6px 34px 7.7%;gap:6px}
+  .dk-hero-card strong{font-size:40px}
+  .dk-hero-card span{font-size:10.5px;max-width:62px;margin-bottom:10px}
   .dk-hero-card .dk-bars{display:none}
   .dk-talk{display:none}
   /* Phones: keep the open language menu compact so that in RTL it
@@ -377,7 +463,10 @@ html[lang="en"] .dk-hero h1{font-size:clamp(38px,5.2vw,67px);line-height:1.06;ma
 
 /* 1. FR desktop hero grows with its longer headline so the CTA buttons
    are never clipped below the band. EN keeps its fixed 500px band. */
-html[lang="fr"] .dk-hero{height:auto;min-height:clamp(500px,39vw,640px)}
+html[lang="fr"] .dk-hero{height:auto;min-height:clamp(500px,39.06vw,640px)}
+/* 1b. AR keeps the 640px hero cap (only EN scales uncapped — only EN
+   has a reference to match). */
+html[lang="ar"] .dk-hero{height:clamp(500px,39.06vw,640px)}
 
 /* 2. Arabic font: Noto Sans Arabic (already bundled via next/font in
    app/layout.tsx) with comfortable spacing, RTL only. EN typography
@@ -411,6 +500,14 @@ html[lang="fr"] .dk-hero{height:auto;min-height:clamp(500px,39vw,640px)}
    the live "06" would sit ~55px away from the baked "06", showing the
    baked English text doubled through the transparent glass. */
 [dir="rtl"] .dk-hero-card{direction:ltr}
+/* The baked "06" is a serif numeral. In RTL the strong inherits the
+   Arabic body font (the long RTL font rule above), whose digits render
+   ~17% smaller and sit higher, so the live digits would not cover the
+   baked ones (measured AR tablet: 55px tall vs baked 65px, 12px high
+   at the bottom; AR desktop the same way). Force the serif here — the
+   strong holds only the digits "06", no Arabic text — so the digits
+   match the baked ones in every language. */
+[dir="rtl"] .dk-hero-card strong{font-family:var(--font-serif),Georgia,serif}
 /* 3b. On phones the photo sits on top and the text below, so the
    desktop side-to-side shade gradient is wrong in RTL: it darkens the
    right side of the photo, where the "06" card sits, until the card
@@ -419,17 +516,42 @@ html[lang="fr"] .dk-hero{height:auto;min-height:clamp(500px,39vw,640px)}
    untouched. */
 @media (max-width:620px){[dir="rtl"] .dk-hero-shade{background:linear-gradient(0deg,rgba(5,5,5,.12) 0%,rgba(5,5,5,0) 22%),linear-gradient(180deg,rgba(5,5,5,.25) 0%,rgba(5,5,5,0) 24%)}}
 
-/* RTL tablet: the live card MUST NOT cover the Arabic headline or CTA
-   buttons. At 621-1120px the right-aligned Arabic text block reaches
-   into the card zone (measured: buttons' left edge x~337-656 vs the
-   card's right edge x~643-657, and the card sits behind the buttons —
-   the "06" is invisible). The card cannot move (it must stay over the
-   baked card) and cannot sit above the buttons (it would cover them),
-   so the live card is hidden in this range and the card baked into the
-   photograph — the reference's own card — shows instead. Desktop AR
-   (>1120px) and mobile AR (photo on top, text below) keep the live
-   translated card. */
-@media (min-width:621px) and (max-width:1120px){[dir="rtl"] .dk-hero-card{display:none}}
+/* RTL tablet: the live card must stay VISIBLE (never hidden) and must
+   not cover Arabic text. Measured 2026-12-11: at 621-1030px the
+   right-aligned Arabic buttons reach into the card zone (the play
+   button's left edge is x309-640 vs the card's right edge x626, and
+   the pill overlaps too), so at hero 500px the card would sit behind
+   the buttons; above ~1050px the buttons clear the card at hero
+   500px. Fix for 621-1060px: grow the hero to 660px — the card's top
+   (64% = 422px) then clears the buttons (bottom at most ~417px) —
+   and anchor the photo to the RIGHT, so the card, still at its exact
+   % box over the baked card, stays fully inside the viewport (with
+   the photo anchored left, the 894px-wide photo would push the card
+   partly off-screen below ~867px). Card bottom 574px = 87% of the
+   hero, the reference proportion. The text block does not move: the
+   inner padding-top stays 120px (the base calc is already 120px in
+   this range). Do NOT hide the card at any width in any language. */
+@media (min-width:621px) and (max-width:1060px){
+  html[lang="ar"] .dk-hero{height:660px}
+  [dir="rtl"] .dk-hero-photo{left:auto;right:0}
+  /* AR tablet photo is 894x660 (1.53x the 677x500 desktop photo), so the
+     baked "06" is 65px tall here, not 50px: digits 91px, padding-bottom
+     82px puts their bottoms on the baked bottoms, label lifted 32px.
+     Card top 61.2% = 404px still clears the buttons (bottom <=387px). */
+  [dir="rtl"] .dk-hero-card strong{font-size:91px}
+  [dir="rtl"] .dk-hero-card{padding-bottom:82px}
+  [dir="rtl"] .dk-hero-card span{margin-bottom:32px}
+  /* The RTL shade is dark on the RIGHT, and at tablet widths the card
+     sits in its dark zone (measured: the live "06" peaked at 164
+     brightness instead of 228 — the shade was dimming the card's own
+     text, because the card lives inside the photo's stacking context
+     and the shade paints above the photo). The headline/buttons sit
+     above the shade (z-index 2) so they are never dimmed; only the
+     card's text is. Fade the shade out below 50% of the hero height
+     — the headline ends at 43% so it keeps its darkened backdrop,
+     while the card (top 61%, digits from 72%) sits in the clear zone. */
+  [dir="rtl"] .dk-hero-shade{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 50%,transparent 65%);mask-image:linear-gradient(180deg,#000 0,#000 50%,transparent 65%)}
+}
 
 /* 4. RTL mirrors for the decorative arcs and glows (left <-> right). */
 [dir="rtl"] .dk-work-arc{left:auto;right:-950px}
