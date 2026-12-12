@@ -548,11 +548,17 @@ html[lang="ar"] .dk-hero{height:clamp(500px,39.06vw,640px)}
 [dir="rtl"] .dk-hero-img{-webkit-mask-image:linear-gradient(270deg,transparent 0,#000 12%);mask-image:linear-gradient(270deg,transparent 0,#000 12%)}
 [dir="rtl"] .dk-hero-shade{background:linear-gradient(270deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.9) 26%,rgba(5,5,5,.30) 40%,rgba(5,5,5,.06) 55%,rgba(5,5,5,.02) 70%,rgba(5,5,5,0) 85%),linear-gradient(0deg,rgba(5,5,5,.12) 0%,rgba(5,5,5,0) 22%),linear-gradient(180deg,rgba(5,5,5,.25) 0%,rgba(5,5,5,0) 24%)}
 [dir="rtl"] .dk-hero-glow{right:auto;left:-6%}
-/* RTL card content stays LTR (number left, label, bars right) like the
-   card baked into the photograph: in RTL the flex row would mirror and
-   the live "06" would sit ~55px away from the baked "06", showing the
-   baked English text doubled through the transparent glass. */
-[dir="rtl"] .dk-hero-card{direction:ltr}
+/* RTL card content is the horizontal MIRROR of English (user direction
+   2026-12-12): gold bars on the LEFT, "06" on the RIGHT, the Arabic
+   label directly below the digits, right-aligned. direction:rtl makes
+   the card's flex row run right-to-left (text block first = right,
+   bars last = left; the bars group mirrors too, tallest bar at the
+   far left like EN's far right), and the side paddings swap so the
+   insets mirror exactly (text 4.4% from its edge, bars 1.3%). Card
+   size, position, glass, border, blur and type are unchanged; the
+   content box keeps the same width, so the cqh/cqw inner sizes are
+   identical. EN/FR untouched. */
+[dir="rtl"] .dk-hero-card{direction:rtl;padding:0 4.4% 4% 1.3%}
 /* The baked "06" is a serif numeral. In RTL the strong inherits the
    Arabic body font (the long RTL font rule above), whose digits render
    ~17% smaller and sit higher, so the live digits would not cover the
