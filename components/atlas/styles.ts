@@ -542,23 +542,37 @@ html[lang="ar"] .dk-hero{height:clamp(500px,39.06vw,640px)}
 
 /* 3. RTL hero mirror — photo panel to the left, text block on the
    right over the black background: the same composition as EN,
-   mirrored. The "06" card lives inside the photo panel, so it stays
-   exactly over the baked-in card. */
+   mirrored. The "06" card sits on the left (see the card rule below);
+   the Arabic photograph has the baked-in card removed so no duplicate
+   shows where the live card used to cover it. */
 [dir="rtl"] .dk-hero-photo{right:auto;left:0}
 [dir="rtl"] .dk-hero-img{-webkit-mask-image:linear-gradient(270deg,transparent 0,#000 12%);mask-image:linear-gradient(270deg,transparent 0,#000 12%)}
 [dir="rtl"] .dk-hero-shade{background:linear-gradient(270deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.9) 26%,rgba(5,5,5,.30) 40%,rgba(5,5,5,.06) 55%,rgba(5,5,5,.02) 70%,rgba(5,5,5,0) 85%),linear-gradient(0deg,rgba(5,5,5,.12) 0%,rgba(5,5,5,0) 22%),linear-gradient(180deg,rgba(5,5,5,.25) 0%,rgba(5,5,5,0) 24%)}
 [dir="rtl"] .dk-hero-glow{right:auto;left:-6%}
-/* RTL card content is the horizontal MIRROR of English (user direction
-   2026-12-12): gold bars on the LEFT, "06" on the RIGHT, the Arabic
-   label directly below the digits, right-aligned. direction:rtl makes
-   the card's flex row run right-to-left (text block first = right,
-   bars last = left; the bars group mirrors too, tallest bar at the
-   far left like EN's far right), and the side paddings swap so the
-   insets mirror exactly (text 4.4% from its edge, bars 1.3%). Card
-   size, position, glass, border, blur and type are unchanged; the
-   content box keeps the same width, so the cqh/cqw inner sizes are
-   identical. EN/FR untouched. */
-[dir="rtl"] .dk-hero-card{direction:rtl;padding:0 4.4% 4% 1.3%}
+/* RTL card is the horizontal MIRROR of English (user direction
+   2026-12-12), inside AND out: the whole card sits on the LEFT of the
+   hero (EN: bottom-right, right edge 60px from the viewport edge at
+   1280px; AR: left edge the same 60px from the left edge), with gold
+   bars on the LEFT inside it, "06" on the RIGHT, the Arabic label
+   directly below the digits, right-aligned. direction:rtl makes the
+   card's flex row run right-to-left (text block first = right, bars
+   last = left; the bars group mirrors too, tallest bar at the far
+   left like EN's far right), and the side paddings swap so the
+   insets mirror exactly (text 4.4% from its edge, bars 1.3%).
+   Position: left is relative to the photo panel (anchored left in
+   RTL, so panel left = viewport left). The photo carries a 1.06
+   parallax scale in the switched-to-Arabic state, which pulls a
+   left-side card ~20px further left, so the offset is 11.7% of the
+   panel (not the naive 8.9% mirror of EN's 61%) — measured rendered
+   left edge 60px at 1280px, 35px on phones (EN right gaps: 60/35px).
+   Above ~1640px the AR hero height caps at 640px while EN keeps
+   scaling, so the 6.34vw term takes over to hold the mirrored gap
+   (measured ~98px at 1920px vs EN's 91px). Card size, glass, border,
+   blur and type are unchanged; the content box keeps the same width,
+   so the cqh/cqw inner sizes are identical. The baked-in card this
+   uncovers is removed from the Arabic photograph (HERO_IMG_AR).
+   EN/FR untouched. */
+[dir="rtl"] .dk-hero-card{direction:rtl;padding:0 4.4% 4% 1.3%;left:max(11.7%,6.34vw)}
 /* The baked "06" is a serif numeral. In RTL the strong inherits the
    Arabic body font (the long RTL font rule above), whose digits render
    ~17% smaller and sit higher, so the live digits would not cover the
@@ -581,11 +595,13 @@ html[lang="ar"] .dk-hero{height:clamp(500px,39.06vw,640px)}
    500px the card would sit behind the buttons; above ~1050px the
    buttons clear the card at hero 500px. Fix for 621-1060px: grow the
    hero to 660px — the card's top (66.4% = 438px) then clears the
-   buttons (bottom at most ~417px) — and anchor the photo to the RIGHT,
-   so the card, still at its exact % box over the baked card, stays
-   fully inside the viewport (with the photo anchored left, the
-   894px-wide photo would push the card partly off-screen below
-   ~867px). The card's inner sizes scale with the card itself
+   buttons (bottom at most ~417px) — and anchor the photo to the RIGHT
+   (unchanged composition). Since 2026-12-12 the card sits on the LEFT
+   (mirror of EN), so its left offset is computed against the
+   right-anchored 894px photo panel: calc(970px - 100vw) puts the
+   rendered left edge at 60px at 768px (EN tablet right gap: 60px),
+   staying on the left across the whole 621-1060px range (measured
+   ~44-70px). The card's inner sizes scale with the card itself
    (cqh/cqw), so no digit/padding overrides are needed here. The text
    block does not move: the inner padding-top stays 120px (the base
    calc is already 120px in this range). Do NOT hide the card at any
@@ -593,6 +609,7 @@ html[lang="ar"] .dk-hero{height:clamp(500px,39.06vw,640px)}
 @media (min-width:621px) and (max-width:1060px){
   html[lang="ar"] .dk-hero{height:660px}
   [dir="rtl"] .dk-hero-photo{left:auto;right:0}
+  [dir="rtl"] .dk-hero-card{left:calc(970px - 100vw)}
   /* The RTL shade is dark on the RIGHT, and at tablet widths the card
      sits in its dark zone (measured: the live "06" peaked at 164
      brightness instead of 228 — the shade was dimming the card's own

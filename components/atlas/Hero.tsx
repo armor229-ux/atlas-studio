@@ -10,7 +10,22 @@ export default function Hero({ onReel }: { onReel: () => void }) {
   const { lang } = useLang();
   const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
+  // Arabic-only hero photograph (baked-in "06" card removed), lazy-loaded
+  // so EN/FR First Load JS is unchanged. Until it arrives the reference
+  // photograph shows; the chunk is same-origin and lands immediately.
+  const [arImg, setArImg] = useState<string | null>(null);
   const heroRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (l !== "ar" || arImg) return;
+    let live = true;
+    import("./heroArImage").then((m) => {
+      if (live) setArImg(m.HERO_IMG_AR);
+    });
+    return () => {
+      live = false;
+    };
+  }, [l, arImg]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -48,7 +63,10 @@ export default function Hero({ onReel }: { onReel: () => void }) {
               uncropped. The live "06" card sits exactly over the card baked
               into the screenshot, so the baked one never shows through. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="dk-hero-img" src={HERO_IMG} alt="" fetchPriority="high" />
+          {/* Arabic uses the same photograph with the baked-in "06" card
+              removed: the live card sits on the left in RTL, so it no
+              longer covers the baked one. EN/FR keep the exact reference. */}
+          <img className="dk-hero-img" src={l === "ar" && arImg ? arImg : HERO_IMG} alt="" fetchPriority="high" />
           {/* Golden arc overlay — traces the arc exactly as it renders on
               screen (photo-local (169,0) -> (64,120) -> (12,180)), so it
               lands on the photo's own dim arc and extends its lower sweep
