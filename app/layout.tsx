@@ -32,8 +32,24 @@ const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700
 
 export const metadata: Metadata = {
   title: "ATLAS STUDIO — Digital experiences, built with intent",
+  description:
+    "Atlas Studio is an independent digital studio in Fès, Morocco, designing and building complete premium websites for restaurants, cafés, hotels, shops and more — in English, French and Arabic.",
   themeColor: "#050505",
   icons: { icon: "/favicon.svg" },
+  openGraph: {
+    title: "ATLAS STUDIO — Digital experiences, built with intent",
+    description:
+      "Premium websites with their own identity, character and real tools that work: menus, carts, bookings and enquiries.",
+    type: "website",
+    locale: "en_US",
+    alternateLocale: ["fr_FR", "ar_MA"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ATLAS STUDIO — Digital experiences, built with intent",
+    description:
+      "Premium websites with their own identity, character and real tools that work: menus, carts, bookings and enquiries.",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
