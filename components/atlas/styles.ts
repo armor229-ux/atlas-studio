@@ -231,7 +231,14 @@ html[lang="en"] .dk-hero h1{font-size:clamp(38px,5.23vw,67px);line-height:.97;ma
    ================================================================ */
 @media (min-width:821px){
   html[lang="en"] .dk-hero h1{font-size:5.23vw;max-width:56vw;margin-bottom:.94vw}
-  html[lang="en"] .dk-hero-inner{padding-top:calc(max(500px,39.06vw)*.24)}
+  /* EN text block sits 1.4% of the hero height lower than the shared
+     24% line (7px at the 500px band): measured ink tops put the EN
+     headline glyphs 7px above the Arabic ones at desktop and tablet
+     (EN 159 vs AR 166 at 1280px) because the EN headline's tighter
+     line-height lifts its glyphs inside the same box. The extra
+     offset aligns the EN eyebrow/headline ink with the Arabic
+     vertical rhythm under the logo/navbar. EN only; FR/AR keep 24%. */
+  html[lang="en"] .dk-hero-inner{padding-top:calc(max(500px,39.06vw)*.254)}
   html[lang="en"] .dk-hero-sub{margin-bottom:2.34vw}
   .dk-nav .dk-brand-img{height:4.14vw}
   [dir="rtl"] .dk-nav .dk-brand-img{transform:translateX(8.37vw)}
@@ -475,10 +482,19 @@ html[lang="en"] .dk-hero h1{font-size:clamp(38px,5.23vw,67px);line-height:.97;ma
    visible glyphs land at the mirrored reference position. (Above
    821px the desktop block uses 8.37vw, which scales with the img.) */
 @media (max-width:820px){[dir="rtl"] .dk-nav .dk-brand-img{transform:translateX(93px)}}
+/* EN tablet: same +1.4% hero-height text offset as desktop (7px at
+   the 500px band), aligning EN headline ink with the Arabic rhythm.
+   FR/AR tablet keep the shared 24% padding. */
+@media (min-width:621px) and (max-width:820px){
+  html[lang="en"] .dk-hero-inner{padding-top:calc(min(max(500px,39vw),640px)*.254)}
+}
 @media (max-width: 620px){
   .dk-grid,.dk-grid4,.dk-steps,.dk-plans{grid-template-columns:1fr}
   .dk-form{grid-template-columns:1fr}
   .dk-hero-inner{padding-top:40svh;padding-bottom:64px}
+  /* EN phones: headline ink measured 5px above the Arabic position;
+     nudge the EN text block down to match. FR/AR unchanged. */
+  html[lang="en"] .dk-hero-inner{padding-top:calc(40svh + 5px)}
   .dk-hero{justify-content:flex-start;height:auto;min-height:100svh}
   .dk-hero h1{font-size:42px}
   /* EN desktop rule (67px) has higher specificity than the 42px rule

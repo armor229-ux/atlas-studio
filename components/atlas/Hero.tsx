@@ -10,22 +10,26 @@ export default function Hero({ onReel }: { onReel: () => void }) {
   const { lang } = useLang();
   const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
-  // Arabic-only hero photograph (baked-in "06" card removed), lazy-loaded
-  // so EN/FR First Load JS is unchanged. Until it arrives the reference
-  // photograph shows; the chunk is same-origin and lands immediately.
-  const [arImg, setArImg] = useState<string | null>(null);
+  // Cleaned hero photograph (baked-in "06" card removed), lazy-loaded
+  // so FR First Load JS is unchanged. EN and AR use it: the live glass
+  // card is translucent, so the baked card in the reference photograph
+  // showed through as a duplicated ghost ("06", label and border
+  // doubled) behind the live one. Until the chunk arrives the
+  // reference photograph shows; it is same-origin and lands
+  // immediately. FR keeps the exact reference photograph.
+  const [cleanImg, setCleanImg] = useState<string | null>(null);
   const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (l !== "ar" || arImg) return;
+    if (l === "fr" || cleanImg) return;
     let live = true;
     import("./heroArImage").then((m) => {
-      if (live) setArImg(m.HERO_IMG_AR);
+      if (live) setCleanImg(m.HERO_IMG_AR);
     });
     return () => {
       live = false;
     };
-  }, [l, arImg]);
+  }, [l, cleanImg]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -60,13 +64,15 @@ export default function Hero({ onReel }: { onReel: () => void }) {
           {/* Exact building photograph from the first reference screenshot:
               tree, building, lit ground floor with LED lights, golden arc.
               Height-matched to the hero band so the whole photo shows
-              uncropped. The live "06" card sits exactly over the card baked
-              into the screenshot, so the baked one never shows through. */}
+              uncropped. The live "06" card sits at the reference card's
+              exact position and size; EN/AR use the cleaned photograph
+              (baked card removed) so no duplicate shows through the
+              translucent glass. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {/* Arabic uses the same photograph with the baked-in "06" card
-              removed: the live card sits on the left in RTL, so it no
-              longer covers the baked one. EN/FR keep the exact reference. */}
-          <img className="dk-hero-img" src={l === "ar" && arImg ? arImg : HERO_IMG} alt="" fetchPriority="high" />
+          {/* EN/AR use the same photograph with the baked-in "06" card
+              removed, so nothing duplicates behind the translucent
+              live card. FR keeps the exact reference photograph. */}
+          <img className="dk-hero-img" src={l !== "fr" && cleanImg ? cleanImg : HERO_IMG} alt="" fetchPriority="high" />
           {/* Golden arc overlay — traces the arc exactly as it renders on
               screen (photo-local (169,0) -> (64,120) -> (12,180)), so it
               lands on the photo's own dim arc and extends its lower sweep
