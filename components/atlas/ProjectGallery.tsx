@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
-import ProjectCard from "./ProjectCard";
+import dynamic from "next/dynamic";
+const ExhibitionHall = dynamic(() => import("./ExhibitionHall"), { ssr: false });
 import { PROJECTS, tr, type Lang } from "./data";
 import { IMG_PLACEHOLDER, loadProjectImages, useProjectImages } from "./lazyImages";
 
@@ -50,11 +51,7 @@ export default function ProjectGallery({
   /* No auto-advance: the exhibition stays where the visitor put it.
    * Arrows and keyboard move the featured frame and bring it into view. */
   const goTo = (i: number) => {
-    const next = (i + PROJECTS.length) % PROJECTS.length;
-    setActive(next);
-    document
-      .querySelectorAll(".dk-show")
-      [next]?.scrollIntoView({ behavior: "smooth", block: "center" });
+    setActive((i + PROJECTS.length) % PROJECTS.length);
   };
 
   useEffect(() => {
@@ -106,10 +103,38 @@ export default function ProjectGallery({
             </button>
           </div>
         </div>
-        <div className="dk-grid reveal">
-          {PROJECTS.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} active={i === active} lang={l} onOpen={openDemo} img={images?.[p.id]?.img} />
-          ))}
+        <div className="dk-hall reveal">
+          <ExhibitionHall active={active} images={images} onSelect={goTo} onOpen={openDemo} />
+          <div className="dk-hall-caption">
+            <span className="dk-hall-num" dir="ltr">{String(active + 1).padStart(2, "0")}</span>
+            <div className="dk-hall-info">
+              <span className="dk-hall-cat">{project.cat[l]} — {tr(l, "work.live")}</span>
+              <h3>{project.name}</h3>
+              <p>{project.blurb[l]}</p>
+            </div>
+            <div className="dk-hall-actions">
+              <button type="button" className="dk-btn dk-btn-gold" onClick={() => openDemo(active)}>
+                {tr(l, "work.open")}
+              </button>
+              <a className="dk-btn dk-btn-ghost" href={project.url} target="_blank" rel="noreferrer">
+                {tr(l, "work.visit")} {l === "ar" ? "↖" : "↗"}
+              </a>
+            </div>
+          </div>
+          <nav className="dk-hall-rail" aria-label="Exhibits">
+            {PROJECTS.map((p, i) => (
+              <button
+                key={p.id}
+                type="button"
+                className={i === active ? "on" : ""}
+                aria-current={i === active}
+                onClick={() => goTo(i)}
+              >
+                <span dir="ltr">{String(i + 1).padStart(2, "0")}</span>
+                <em>{p.name}</em>
+              </button>
+            ))}
+          </nav>
         </div>
       </section>
 

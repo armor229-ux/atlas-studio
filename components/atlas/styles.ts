@@ -874,4 +874,36 @@ html{scroll-behavior:smooth}
   .dk-work-head{flex-wrap:wrap}
   .dk-work-rule{display:none}
 }
+
+/* ---- Exhibition Hall: flagship 3D showroom ---- */
+.dk-hall{position:relative;z-index:1;border:1px solid var(--line2);background:#08080a}
+.dk-hall-canvas{position:relative;height:min(78vh,720px);min-height:480px;cursor:grab;touch-action:pan-y}
+.dk-hall-canvas:active{cursor:grabbing}
+.dk-hall-canvas canvas{display:block}
+.dk-hall-caption{display:flex;align-items:flex-end;gap:28px;padding:26px clamp(20px,3vw,40px);border-top:1px solid var(--line2);background:#0b0b0e}
+.dk-hall-num{font-size:clamp(44px,5vw,72px);line-height:.9;font-weight:300;color:transparent;-webkit-text-stroke:1px rgba(216,185,138,.75)}
+.dk-hall-info{flex:1;min-width:0}
+.dk-hall-cat{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.dk-hall-info h3{margin:6px 0 0;font-size:clamp(24px,3vw,38px);font-weight:500;letter-spacing:.02em;text-transform:uppercase}
+.dk-hall-info p{margin:8px 0 0;color:#cfc8ba;font-size:14.5px;line-height:1.6;max-width:560px}
+.dk-hall-actions{display:flex;gap:12px;flex-wrap:wrap}
+.dk-hall-actions .dk-btn{padding:13px 24px}
+.dk-hall-rail{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line2);background:#0b0b0e}
+.dk-hall-rail button{display:flex;flex-direction:column;gap:3px;align-items:flex-start;padding:16px clamp(12px,1.6vw,22px);background:transparent;border:0;border-inline-start:1px solid var(--line2);color:#8f887a;text-align:start;transition:background .25s,color .25s}
+.dk-hall-rail button:first-child{border-inline-start:0}
+.dk-hall-rail button span{font-size:11px;letter-spacing:.14em;color:var(--gold)}
+.dk-hall-rail button em{font-style:normal;font-size:13px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dk-hall-rail button:hover{color:var(--ivory);background:rgba(216,185,138,.06)}
+.dk-hall-rail button.on{color:var(--ivory);background:rgba(216,185,138,.1);box-shadow:inset 0 2px 0 var(--gold)}
+@media (max-width:820px){
+  .dk-hall-canvas{height:62vh;min-height:420px}
+  .dk-hall-caption{flex-direction:column;align-items:flex-start;gap:16px}
+  .dk-hall-actions{width:100%}
+  .dk-hall-actions .dk-btn{flex:1}
+  .dk-hall-rail{grid-template-columns:repeat(3,1fr)}
+  .dk-hall-rail button{border-top:1px solid var(--line2)}
+}
+@media (prefers-reduced-motion:reduce){
+  .dk-hall-rail button,.dk-hall-actions .dk-btn{transition:none}
+}
 `;
