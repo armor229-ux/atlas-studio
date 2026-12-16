@@ -59,7 +59,8 @@ export default function ProjectGallery({
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const dragRef = useRef(0);
-  const dragState = useRef<{ x: number; moved: boolean } | null>(null);
+  const dragState = useRef<{ x: number; t: number; vx: number; moved: boolean } | null>(null);
+  const settleRef = useRef<number | null>(null);
   const images = useProjectImages(sectionRef);
 
   const hall = canGl && !simple;
@@ -147,16 +148,24 @@ export default function ProjectGallery({
   /* Drag / swipe to travel the hall. The camera follows the drag
      (dragRef, in world units) and settles on the nearest exhibit. */
   const onPointerDown = (e: React.PointerEvent) => {
-    dragState.current = { x: e.clientX, moved: false };
+    if (settleRef.current) cancelAnimationFrame(settleRef.current);
+    dragState.current = { x: e.clientX, t: performance.now(), vx: 0, moved: false };
     setInteracting(true);
   };
   const onPointerMove = (e: React.PointerEvent) => {
     const d = dragState.current;
     if (!d) return;
+    const now = performance.now();
+    const dt = Math.max(now - d.t, 1);
+    d.vx = 0.75 * d.vx + 0.25 * ((e.clientX - (d as { lx?: number }).lx!) / dt || 0);
+    (d as { lx?: number }).lx = e.clientX;
+    d.t = now;
     const dx = e.clientX - d.x;
     if (Math.abs(dx) > 6) d.moved = true;
     const w = stageRef.current?.clientWidth || 1;
-    dragRef.current = THREE_CLAMP((-dx / w) * 7.4, -7.4, 7.4);
+    // Resistance past one room: the hall has weight.
+    const raw = (-dx / w) * 8.2;
+    dragRef.current = THREE_CLAMP(raw, -8.2, 8.2) * (Math.abs(raw) > 4.1 ? 0.82 : 1);
   };
   const endDrag = (e: React.PointerEvent) => {
     const d = dragState.current;
@@ -164,9 +173,20 @@ export default function ProjectGallery({
     setInteracting(false);
     if (!d) return;
     const dx = e.clientX - d.x;
-    dragRef.current = 0;
-    if (dx < -56) go(rtl ? -1 : 1);
-    else if (dx > 56) go(rtl ? 1 : -1);
+    const flick = Math.abs(d.vx) > 0.45;
+    if (dx < -56 || (flick && d.vx < 0)) go(rtl ? -1 : 1);
+    else if (dx > 56 || (flick && d.vx > 0)) go(rtl ? 1 : -1);
+    // Spring the drag offset home instead of snapping it.
+    const from = dragRef.current;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const k = Math.min((now - start) / 420, 1);
+      const ease = 1 - Math.pow(1 - k, 3);
+      dragRef.current = from * (1 - ease);
+      if (k < 1) settleRef.current = requestAnimationFrame(tick);
+      else dragRef.current = 0;
+    };
+    settleRef.current = requestAnimationFrame(tick);
   };
 
   return (
@@ -192,6 +212,7 @@ export default function ProjectGallery({
           <div className="dk-pav reveal">
             <div
               className="dk-pav-stage"
+              style={{ ["--pav-accent" as string]: project.accent }}
               ref={stageRef}
               role="region"
               aria-roledescription="3D exhibition"
@@ -223,6 +244,12 @@ export default function ProjectGallery({
                 onOpen={openDemo}
               />
               <span className="dk-pav-vignette" aria-hidden="true" />
+              <span className="dk-pav-ghost" key={`ghost-${project.id}`} aria-hidden="true">
+                0{active + 1}
+              </span>
+              <span className="dk-pav-progress" aria-hidden="true">
+                <i style={{ width: `${((active + 1) / PROJECTS.length) * 100}%` }} />
+              </span>
 
               <button
                 type="button"
@@ -236,7 +263,7 @@ export default function ProjectGallery({
                 <span className="dk-pav-index">
                   <b>0{active + 1}</b>
                   <i aria-hidden="true" />
-                  {project.cat[l]}
+                  {project.cat[l]} · {tr(l, `pav.room.${project.id}`)}
                 </span>
                 <h3>{project.name}</h3>
                 <p className="dk-pav-tag">{tr(l, TAGLINES[project.id])}</p>

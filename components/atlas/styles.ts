@@ -842,4 +842,15 @@ html{scroll-behavior:smooth}
   .dk-pav-cap{animation:none}
   .dk-pav-rail button i{transition:none}
 }
+
+/* Six Rooms refinement: ghost numeral, progress thread, accent wash */
+.dk-pav-ghost{position:absolute;z-index:2;top:6%;inset-inline-end:4%;font-family:var(--font-serif),Georgia,serif;font-size:clamp(120px,17vw,240px);line-height:1;font-weight:600;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--pav-accent,#d8b98a) 55%,transparent);opacity:.5;pointer-events:none;animation:dkpavghost 1.1s cubic-bezier(.22,1,.36,1) both}
+@keyframes dkpavghost{from{opacity:0;transform:translateY(26px)}to{opacity:.5;transform:none}}
+.dk-pav-progress{position:absolute;z-index:5;top:0;inset-inline-start:0;width:100%;height:2px;background:rgba(243,237,225,.08);pointer-events:none}
+.dk-pav-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--pav-accent,#d8b98a));transition:width .8s cubic-bezier(.22,1,.36,1)}
+.dk-pav-stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(58% 46% at 72% 42%,color-mix(in srgb,var(--pav-accent,#d8b98a) 17%,transparent),transparent 70%);transition:background .8s}
+[dir="rtl"] .dk-pav-stage::after{background:radial-gradient(58% 46% at 28% 42%,color-mix(in srgb,var(--pav-accent,#d8b98a) 17%,transparent),transparent 70%)}
+.dk-pav-cap h3{text-wrap:balance}
+@media (max-width:640px){.dk-pav-ghost{font-size:110px;top:9%}.dk-pav-index{letter-spacing:.16em;font-size:10.5px;white-space:nowrap}.dk-pav-index i{width:26px}}
+@media (prefers-reduced-motion: reduce){.dk-pav-ghost{animation:none}.dk-pav-progress i{transition:none}}
 `;

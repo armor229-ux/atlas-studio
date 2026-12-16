@@ -159,6 +159,12 @@ export const T2: Record<string, Record<Lang, string>> = {
   "pav.exhibit": { en: "Exhibit", fr: "Pièce", ar: "معروض" },
   "pav.prev": { en: "Previous exhibit", fr: "Pièce précédente", ar: "المعروض السابق" },
   "pav.next": { en: "Next exhibit", fr: "Pièce suivante", ar: "المعروض التالي" },
+  "pav.room.maison-table": { en: "The Dining Arch", fr: "L'Arche à dîner", ar: "قوس العشاء" },
+  "pav.room.amara-cafe": { en: "The Canopy", fr: "La Canopée", ar: "المظلة" },
+  "pav.room.forma-estates": { en: "The Façade", fr: "La Façade", ar: "الواجهة" },
+  "pav.room.azur-hotel": { en: "The Horizon", fr: "L'Horizon", ar: "الأفق" },
+  "pav.room.bun-club": { en: "The Sign", fr: "L'Enseigne", ar: "اللافتة" },
+  "pav.room.fresh-press": { en: "The Sun Screen", fr: "L'Écran solaire", ar: "شاشة الشمس" },
 }
 
 export const TAGLINES: Record<string, string> = {
