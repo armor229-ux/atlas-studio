@@ -754,7 +754,8 @@ html{scroll-behavior:smooth}
 .dk-steps li:hover::before{width:100%}
 [dir="rtl"] .dk-steps li::before{left:auto;right:0}
 /* banner: richer field, taller presence */
-.dk-banner{background:linear-gradient(115deg,#191611 0%,#121114 46%,#0c1018 100%);box-shadow:inset 0 1px 0 rgba(243,237,225,.07),0 34px 80px rgba(0,0,0,.5);min-height:210px}
+.dk-banner{background:radial-gradient(760px 340px at 12% 50%,rgba(216,185,138,.16),transparent 68%),linear-gradient(115deg,#171410 0%,#121114 52%,#0c1018 100%);box-shadow:inset 0 1px 0 rgba(243,237,225,.07),0 34px 80px rgba(0,0,0,.5);min-height:210px}
+.dk-banner-glow{width:900px;background:radial-gradient(ellipse 460px 240px at 38% 50%,rgba(216,185,138,.34),rgba(216,185,138,.13) 45%,rgba(216,185,138,.04) 68%,transparent 85%)}
 .dk-banner h2{font-size:clamp(30px,3.8vw,44px);letter-spacing:-.015em}
 /* form: soft gold focus ring, hover affordance, placeholder tone */
 .dk-form input,.dk-form select,.dk-form textarea{transition:border-color .25s,box-shadow .25s,background .25s}
@@ -776,5 +777,69 @@ html{scroll-behavior:smooth}
   .dk-btn,.dk-talk,.dk-svc,.dk-plan,.dk-social a{transition:border-color .2s,color .2s,background .2s}
   .dk-btn:hover,.dk-talk:hover,.dk-svc:hover,.dk-plan:hover,.dk-plan.pop,.dk-plan.pop:hover,.dk-social a:hover{transform:none}
   .reveal{transform:none}
+}
+/* ================================================================
+   THE ATLAS PAVILION — flagship 3D exhibition hall
+   Stage, editorial caption, index rail, travel controls.
+   ================================================================ */
+.dk-pav{position:relative;z-index:1}
+.dk-pav-stage{position:relative;height:clamp(540px,76vh,780px);border:1px solid rgba(216,185,138,.22);border-radius:26px;overflow:hidden;background:#060607;box-shadow:0 50px 120px rgba(0,0,0,.65),inset 0 1px 0 rgba(243,237,225,.07);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.dk-pav-stage:active{cursor:grabbing}
+.dk-pav-stage canvas{display:block}
+.dk-pav-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.85);z-index:0}
+.dk-pav-stage>div:not(.dk-pav-cap):not(.dk-pav-rail){position:relative;z-index:1}
+.dk-pav-vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,5,.5),transparent 22%,transparent 58%,rgba(5,5,5,.78) 100%),linear-gradient(90deg,rgba(5,5,5,.55),transparent 30%,transparent 72%,rgba(5,5,5,.45))}
+[dir="rtl"] .dk-pav-vignette{background:linear-gradient(180deg,rgba(5,5,5,.5),transparent 22%,transparent 58%,rgba(5,5,5,.78) 100%),linear-gradient(270deg,rgba(5,5,5,.55),transparent 30%,transparent 72%,rgba(5,5,5,.45))}
+.dk-pav-toggle{position:absolute;top:18px;inset-inline-end:18px;z-index:5;padding:8px 16px;border-radius:999px;border:1px solid rgba(243,237,225,.28);background:rgba(8,8,10,.55);backdrop-filter:blur(10px);color:var(--ivory);font-size:12px;font-weight:600;letter-spacing:.06em;transition:border-color .25s,background .25s}
+.dk-pav-toggle:hover{border-color:var(--gold);background:rgba(216,185,138,.14)}
+.dk-pav-toggle.static{position:static}
+.dk-pav-simplebar{display:flex;justify-content:flex-end;margin-bottom:18px;position:relative;z-index:1}
+.dk-pav-cap{position:absolute;z-index:4;inset-inline-start:clamp(22px,4vw,54px);bottom:clamp(64px,9vh,88px);max-width:min(480px,72%);pointer-events:none;animation:dkpavcap .8s cubic-bezier(.22,1,.36,1) both}
+@keyframes dkpavcap{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.dk-pav-index{display:flex;align-items:center;gap:14px;font-family:var(--font-mono),monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.dk-pav-index b{font-size:15px}
+.dk-pav-index i{display:block;width:52px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+[dir="rtl"] .dk-pav-index i{background:linear-gradient(270deg,var(--gold),transparent)}
+.dk-pav-cap h3{margin:14px 0 0;font-size:clamp(36px,4.6vw,58px);line-height:1.02;font-weight:600;letter-spacing:-.015em;text-transform:uppercase;text-shadow:0 6px 34px rgba(0,0,0,.7)}
+.dk-pav-tag{margin:12px 0 0;font-family:var(--font-serif),Georgia,serif;font-style:italic;font-size:clamp(17px,1.9vw,22px);color:#e9dfc9}
+.dk-pav-blurb{margin:10px 0 0;font-size:14.5px;line-height:1.65;color:#c9c0ab;max-width:400px}
+.dk-pav-actions{display:flex;align-items:center;gap:22px;margin-top:26px;pointer-events:auto;flex-wrap:wrap}
+.dk-pav-enter{padding:15px 30px}
+.dk-pav-visit{color:var(--ivory);font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(216,185,138,.55);padding-bottom:3px;transition:color .25s,border-color .25s}
+.dk-pav-visit:hover{color:var(--gold);border-color:var(--gold)}
+.dk-pav-rail{position:absolute;z-index:4;bottom:22px;inset-inline-end:clamp(22px,4vw,54px);display:flex;gap:6px}
+.dk-pav-rail button{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:8px 10px 4px;border:0;background:none;color:#8f887a;font-family:var(--font-mono),monospace;font-size:11.5px;letter-spacing:.14em;transition:color .3s}
+.dk-pav-rail button i{display:block;width:34px;height:2px;background:rgba(243,237,225,.22);transition:width .55s cubic-bezier(.22,1,.36,1),background .3s}
+.dk-pav-rail button:hover{color:var(--ivory)}
+.dk-pav-rail button.on{color:var(--gold)}
+.dk-pav-rail button.on i{width:58px;background:var(--gold)}
+.dk-pav-nav{position:absolute;z-index:4;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:1px solid rgba(243,237,225,.3);background:rgba(8,8,10,.5);backdrop-filter:blur(10px);color:var(--ivory);font-size:19px;display:flex;align-items:center;justify-content:center;transition:border-color .25s,background .25s,transform .25s}
+.dk-pav-nav:hover{border-color:var(--gold);background:rgba(216,185,138,.16)}
+.dk-pav-prev{inset-inline-start:20px}
+.dk-pav-next{inset-inline-end:20px}
+.dk-pav-hint{position:absolute;z-index:4;top:24px;inset-inline-start:clamp(22px,4vw,54px);font-family:var(--font-mono),monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(201,192,171,.75);pointer-events:none}
+@media (min-width:1025px){.dk-pav-cap{inset-inline-start:96px}}
+@media (max-width:1024px){
+  .dk-pav-stage{height:clamp(560px,78vh,720px)}
+  .dk-pav-cap{max-width:min(440px,80%)}
+}
+@media (max-width:640px){
+  .dk-pav-stage{height:600px;border-radius:20px}
+  .dk-pav-cap{inset-inline-start:20px;inset-inline-end:20px;bottom:84px;max-width:none}
+  .dk-pav-cap h3{font-size:31px;letter-spacing:0}
+  .dk-pav-blurb{display:none}
+  .dk-pav-nav{width:46px;height:46px;top:44%;bottom:auto;transform:translateY(-50%)}
+  .dk-pav-prev{inset-inline-start:14px}
+  .dk-pav-next{inset-inline-end:14px}
+  .dk-pav-rail{inset-inline-end:8px;bottom:14px}
+  .dk-pav-rail button{padding:8px 6px 4px}
+  .dk-pav-rail button i{width:22px}
+  .dk-pav-rail button.on i{width:38px}
+  .dk-pav-hint{display:none}
+  .dk-pav-actions{gap:16px;margin-top:20px}
+}
+@media (prefers-reduced-motion: reduce){
+  .dk-pav-cap{animation:none}
+  .dk-pav-rail button i{transition:none}
 }
 `;

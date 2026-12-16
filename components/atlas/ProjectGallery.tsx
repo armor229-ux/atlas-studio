@@ -1,10 +1,40 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+/**
+ * THE ATLAS PAVILION — flagship exhibition hall (replaces the former
+ * CSS-3D card grid as the primary presentation; the grid remains as
+ * the graceful fallback).
+ *
+ * Journey: the visitor arrives at a monumental night gallery, the
+ * camera dollies in as the section enters view, then travels
+ * laterally between six exhibits (drag / swipe / arrows / index
+ * rail / clicking a neighbouring monolith). "Enter exhibit" opens
+ * the live website in the immersive preview modal; "Visit full
+ * site" leaves to the real demo. A Simple view toggle — and
+ * automatic fallback for no-WebGL or reduced-motion — restores the
+ * classic grid with every link intact.
+ */
+
+import dynamic from "next/dynamic";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
 import ProjectCard from "./ProjectCard";
-import { PROJECTS, tr, type Lang } from "./data";
+import { PROJECTS, TAGLINES, tr, type Lang } from "./data";
 import { IMG_PLACEHOLDER, loadProjectImages, useProjectImages } from "./lazyImages";
+
+const ShowroomScene = dynamic(() => import("./showroom/ShowroomScene"), {
+  ssr: false,
+  loading: () => null,
+});
+
+function webglAvailable(): boolean {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
 
 export default function ProjectGallery({
   reel,
@@ -15,20 +45,53 @@ export default function ProjectGallery({
 }) {
   const { lang } = useLang();
   const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
+  const rtl = l === "ar";
   const [active, setActive] = useState(0);
   const [device, setDevice] = useState<"desktop" | "tablet" | "mobile">("desktop");
   const [modal, setModal] = useState(false);
+  const [simple, setSimple] = useState(false);
+  const [canGl, setCanGl] = useState(false);
+  const [entered, setEntered] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [quality, setQuality] = useState<"high" | "low">("high");
+  const [interacting, setInteracting] = useState(false);
   const project = PROJECTS[active];
   const sectionRef = useRef<HTMLElement | null>(null);
-  /* Screenshots load (dynamic import, once) when this section nears the
-   * viewport — they are not in First Load JS. */
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const dragRef = useRef(0);
+  const dragState = useRef<{ x: number; moved: boolean } | null>(null);
   const images = useProjectImages(sectionRef);
 
-  /* The showreel needs the small shots even if the user opens it from the
-   * hero without scrolling to the gallery first. */
+  const hall = canGl && !simple;
+
+  /* Capability gate: WebGL + motion preference + device class.
+     Phones/tablets get the low tier (no reflector, capped DPR). */
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setCanGl(webglAvailable() && !reduced);
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    setQuality(coarse || window.innerWidth < 1024 ? "low" : "high");
+  }, []);
+
   useEffect(() => {
     if (reel) loadProjectImages();
   }, [reel]);
+
+  /* Entrance + render pause off-screen */
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          setInView(e.isIntersecting);
+          if (e.isIntersecting && e.intersectionRatio > 0.25) setEntered(true);
+        }),
+      { threshold: [0, 0.25, 0.5] }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [hall]);
 
   /* Scroll reveals for this section */
   useEffect(() => {
@@ -45,14 +108,20 @@ export default function ProjectGallery({
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [hall]);
 
-  /* Auto-advance the featured project */
+  const go = useCallback(
+    (dir: 1 | -1) =>
+      setActive((a) => (a + dir + PROJECTS.length) % PROJECTS.length),
+    []
+  );
+
+  /* Slow auto-tour while the hall is on screen and untouched */
   useEffect(() => {
-    if (modal || reel) return;
-    const id = setInterval(() => setActive((a) => (a + 1) % PROJECTS.length), 7000);
+    if (modal || reel || interacting || !inView) return;
+    const id = setInterval(() => go(1), 9000);
     return () => clearInterval(id);
-  }, [modal, reel]);
+  }, [modal, reel, interacting, inView, go]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -61,17 +130,43 @@ export default function ProjectGallery({
         setReel(false);
       }
       if (modal || reel) return;
-      if (e.key === "ArrowRight") setActive((a) => (a + 1) % PROJECTS.length);
-      if (e.key === "ArrowLeft") setActive((a) => (a - 1 + PROJECTS.length) % PROJECTS.length);
+      // Direction-aware: in RTL, "forward" is visually leftward.
+      if (e.key === "ArrowRight") go(rtl ? -1 : 1);
+      if (e.key === "ArrowLeft") go(rtl ? 1 : -1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [modal, reel]);
+  }, [modal, reel, go, rtl]);
 
   const openDemo = (i: number) => {
     setActive(i);
     setDevice("desktop");
     setModal(true);
+  };
+
+  /* Drag / swipe to travel the hall. The camera follows the drag
+     (dragRef, in world units) and settles on the nearest exhibit. */
+  const onPointerDown = (e: React.PointerEvent) => {
+    dragState.current = { x: e.clientX, moved: false };
+    setInteracting(true);
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    const d = dragState.current;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    if (Math.abs(dx) > 6) d.moved = true;
+    const w = stageRef.current?.clientWidth || 1;
+    dragRef.current = THREE_CLAMP((-dx / w) * 7.4, -7.4, 7.4);
+  };
+  const endDrag = (e: React.PointerEvent) => {
+    const d = dragState.current;
+    dragState.current = null;
+    setInteracting(false);
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    dragRef.current = 0;
+    if (dx < -56) go(rtl ? -1 : 1);
+    else if (dx > 56) go(rtl ? 1 : -1);
   };
 
   return (
@@ -84,27 +179,149 @@ export default function ProjectGallery({
           <span className="dk-work-rule" aria-hidden="true" />
           <p>{tr(l, "work.note")}</p>
           <div className="dk-work-arrows">
-            <button
-              type="button"
-              aria-label="Previous project"
-              onClick={() => setActive((a) => (a - 1 + PROJECTS.length) % PROJECTS.length)}
-            >
-              {l === "ar" ? "→" : "←"}
+            <button type="button" aria-label={tr(l, "pav.prev")} onClick={() => go(-1)}>
+              {rtl ? "→" : "←"}
             </button>
-            <button
-              type="button"
-              aria-label="Next project"
-              onClick={() => setActive((a) => (a + 1) % PROJECTS.length)}
-            >
-              {l === "ar" ? "←" : "→"}
+            <button type="button" aria-label={tr(l, "pav.next")} onClick={() => go(1)}>
+              {rtl ? "←" : "→"}
             </button>
           </div>
         </div>
-        <div className="dk-grid reveal">
-          {PROJECTS.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} active={i === active} lang={l} onOpen={openDemo} img={images?.[p.id]?.img} />
-          ))}
-        </div>
+
+        {hall ? (
+          <div className="dk-pav reveal">
+            <div
+              className="dk-pav-stage"
+              ref={stageRef}
+              role="region"
+              aria-roledescription="3D exhibition"
+              aria-label={`${tr(l, "work.kicker")} — ${project.name}`}
+              onPointerDown={onPointerDown}
+              onPointerMove={onPointerMove}
+              onPointerUp={endDrag}
+              onPointerCancel={endDrag}
+              onPointerLeave={() => setInteracting(false)}
+            >
+              {/* Progressive poster: the real screenshot holds the
+                  stage until the hall renders its first frame. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="dk-pav-poster"
+                src={images?.[project.id]?.img ?? IMG_PLACEHOLDER}
+                alt=""
+                aria-hidden="true"
+              />
+              <ShowroomScene
+                active={active}
+                images={images}
+                entered={entered}
+                quality={quality}
+                dragRef={dragRef}
+                rtl={rtl}
+                frameloop={inView ? "always" : "demand"}
+                onSelect={setActive}
+                onOpen={openDemo}
+              />
+              <span className="dk-pav-vignette" aria-hidden="true" />
+
+              <button
+                type="button"
+                className="dk-pav-toggle"
+                onClick={() => setSimple(true)}
+              >
+                {tr(l, "pav.simple")}
+              </button>
+
+              <div className="dk-pav-cap" key={project.id} aria-live="polite">
+                <span className="dk-pav-index">
+                  <b>0{active + 1}</b>
+                  <i aria-hidden="true" />
+                  {project.cat[l]}
+                </span>
+                <h3>{project.name}</h3>
+                <p className="dk-pav-tag">{tr(l, TAGLINES[project.id])}</p>
+                <p className="dk-pav-blurb">{project.blurb[l]}</p>
+                <div className="dk-pav-actions">
+                  <button
+                    type="button"
+                    className="dk-btn dk-btn-gold dk-pav-enter"
+                    onClick={() => openDemo(active)}
+                  >
+                    {tr(l, "pav.enter")}
+                  </button>
+                  <a
+                    className="dk-pav-visit"
+                    href={project.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {tr(l, "work.visit")} {rtl ? "↖" : "↗"}
+                  </a>
+                </div>
+              </div>
+
+              <div className="dk-pav-rail" role="tablist" aria-label={tr(l, "work.kicker")}>
+                {PROJECTS.map((p, i) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={i === active}
+                    aria-label={`${tr(l, "pav.exhibit")} 0${i + 1} — ${p.name}`}
+                    className={i === active ? "on" : ""}
+                    onClick={() => setActive(i)}
+                  >
+                    <span>0{i + 1}</span>
+                    <i aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                className="dk-pav-nav dk-pav-prev"
+                aria-label={tr(l, "pav.prev")}
+                onClick={() => go(-1)}
+              >
+                {rtl ? "→" : "←"}
+              </button>
+              <button
+                type="button"
+                className="dk-pav-nav dk-pav-next"
+                aria-label={tr(l, "pav.next")}
+                onClick={() => go(1)}
+              >
+                {rtl ? "←" : "→"}
+              </button>
+              <span className="dk-pav-hint" aria-hidden="true">
+                {tr(l, "pav.drag")}
+              </span>
+            </div>
+          </div>
+        ) : (
+          <>
+            {canGl && (
+              <div className="dk-pav-simplebar reveal">
+                <button type="button" className="dk-pav-toggle static" onClick={() => setSimple(false)}>
+                  {tr(l, "pav.hall")}
+                </button>
+              </div>
+            )}
+            <div className="dk-grid reveal">
+              {PROJECTS.map((p, i) => (
+                <ProjectCard
+                  key={p.id}
+                  project={p}
+                  index={i}
+                  active={i === active}
+                  lang={l}
+                  onOpen={openDemo}
+                  img={images?.[p.id]?.img}
+                />
+              ))}
+            </div>
+          </>
+        )}
       </section>
 
       {/* ---------- DEMO MODAL ---------- */}
@@ -130,7 +347,7 @@ export default function ProjectGallery({
                 </button>
               </div>
               <a className="dk-btn dk-btn-gold dk-modal-visit" href={project.url} target="_blank" rel="noreferrer">
-                {tr(l, "work.visit")} {l === "ar" ? "↖" : "↗"}
+                {tr(l, "work.visit")} {rtl ? "↖" : "↗"}
               </a>
               <button type="button" className="dk-modal-x" aria-label={tr(l, "modal.close")} onClick={() => setModal(false)}>
                 ✕
@@ -179,4 +396,8 @@ export default function ProjectGallery({
       )}
     </>
   );
+}
+
+function THREE_CLAMP(v: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, v));
 }

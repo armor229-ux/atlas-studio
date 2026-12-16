@@ -152,6 +152,13 @@ export const T2: Record<string, Record<Lang, string>> = {
   "footer.tag": { en: "Digital experiences, built with intent.", fr: "Expériences digitales, construites avec intention.", ar: "تجارب رقمية تُبنى بقصد." },
   "footer.rights": { en: "© 2026 Atlas Studio. All rights reserved.", fr: "© 2026 Atlas Studio. Tous droits réservés.", ar: "© 2026 أطلس ستوديو. جميع الحقوق محفوظة." },
   "modal.close": { en: "Close preview", fr: "Fermer l'aperçu", ar: "إغلاق المعاينة" },
+  "pav.enter": { en: "Enter exhibit", fr: "Entrer dans l'exposition", ar: "ادخل المعرض" },
+  "pav.drag": { en: "Drag or use arrows to travel the hall", fr: "Glissez ou utilisez les flèches pour parcourir la galerie", ar: "اسحب أو استخدم الأسهم للتنقل في القاعة" },
+  "pav.simple": { en: "Simple view", fr: "Vue simple", ar: "عرض بسيط" },
+  "pav.hall": { en: "Exhibition hall", fr: "Galerie 3D", ar: "قاعة العرض" },
+  "pav.exhibit": { en: "Exhibit", fr: "Pièce", ar: "معروض" },
+  "pav.prev": { en: "Previous exhibit", fr: "Pièce précédente", ar: "المعروض السابق" },
+  "pav.next": { en: "Next exhibit", fr: "Pièce suivante", ar: "المعروض التالي" },
 }
 
 export const TAGLINES: Record<string, string> = {
