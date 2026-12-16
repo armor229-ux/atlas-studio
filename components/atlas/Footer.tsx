@@ -1,7 +1,7 @@
 "use client";
 
 import { useLang } from "@/components/LanguageProvider";
-import { LOGO_IMG, tr, type Lang } from "./data";
+import { tr, type Lang } from "./data";
 
 export default function Footer() {
   const { lang } = useLang();
@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="dk-footer-row">
         <a href="#top" className="dk-brand" aria-label="Atlas Studio — home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="dk-brand-img" src={LOGO_IMG} alt="Atlas Studio" height={30} />
+          <span className="dk-logo" role="img" aria-label="Atlas Studio"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L36 36 H29.5 L20 16.5 L10.5 36 H4 Z" fill="#d8b98a"/><path d="M13.5 27.5 H26.5 L24.6 23.2 H15.4 Z" fill="#050505"/></svg><span className="dk-logo-word">ATLAS<em>STUDIO</em></span></span>
         </a>
         <nav className="dk-footer-nav" aria-label="Footer">
           <a href="#top">{tr(l, "nav.home")}</a>

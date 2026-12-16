@@ -335,7 +335,7 @@ export default function EnergyFibres({
     });
     renderer.setClearColor(0x050505, front ? 0 : 1);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = front ? 1.0 : 0.94;
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -368,7 +368,7 @@ export default function EnergyFibres({
       uPointer: { value: new THREE.Vector2(0, 0) },
       uWidth: { value: front ? 0.017 : quality === "high" ? 0.011 : 0.014 },
       uDepth: { value: front ? 3.4 : 0 },
-      uAlphaMul: { value: front ? 1.45 : 1 },
+      uAlphaMul: { value: front ? 0.72 : 0.8 },
       uGold: { value: new THREE.Color("#d8b98a") },
       uIvory: { value: new THREE.Color("#fff6e3") },
       uAccent: { value: new THREE.Color("#d8b98a") },
@@ -442,7 +442,7 @@ export default function EnergyFibres({
     const composer = front ? null : new EffectComposer(renderer);
     const bloom = new UnrealBloomPass(
       new THREE.Vector2(640, 360),
-      quality === "high" ? 0.42 : 0.36,
+      quality === "high" ? 0.26 : 0.22,
       0.55,
       0.62
     );
@@ -493,7 +493,7 @@ export default function EnergyFibres({
       uniforms.uAccentMix.value = inProjects * 0.55;
       const formNow = uniforms.uForm.value;
       const densityComp = formNow < 0.6 ? 0.9 : formNow < 1.6 ? 0.52 : formNow < 2.6 ? 0.58 : formNow < 3.6 ? 0.3 : formNow < 4.6 ? 0.52 : formNow < 10.6 ? 0.62 : formNow < 11.4 ? 0.34 : 0.55;
-      uniforms.uBright.value = densityComp * (0.95 + 0.3 * THREE.MathUtils.smoothstep(p, 0.9, 1));
+      uniforms.uBright.value = densityComp * 0.82 * (0.95 + 0.3 * THREE.MathUtils.smoothstep(p, 0.9, 1));
       // glow heart: golden node (act 02) + iris centre (act 06)
       const nodeGlow = Math.exp(-Math.pow((p - 0.2) / 0.045, 2));
       const irisGlow = THREE.MathUtils.smoothstep(p, 0.93, 1);

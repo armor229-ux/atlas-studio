@@ -144,7 +144,7 @@ export default function ProjectGallery({
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={images?.[p.id]?.img ?? IMG_PLACEHOLDER}
+                src={images?.[p.id]?.shot ?? IMG_PLACEHOLDER}
                 alt={`${p.name} website preview`}
                 loading="lazy"
               />

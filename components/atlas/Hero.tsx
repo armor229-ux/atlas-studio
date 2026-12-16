@@ -40,8 +40,8 @@ export default function Hero({ onReel }: { onReel: () => void }) {
           {tr(l, "ef.act1.kicker")} <span aria-hidden="true" />
         </p>
         <h1 className="dk-hero2-title">
-          <span className="dk-hero2-line dk-hero2-anim">{tr(l, "hero.line1")}</span>
-          <span className="dk-hero2-line dk-hero2-shift dk-hero2-anim">{tr(l, "hero.line2")}</span>
+          <span className="dk-hero2-line dk-hero2-anim">{tr(l, "hero.line1").split(" ").map((w, i) => (<span key={i} className="dk-word" style={{ animationDelay: `${0.25 + i * 0.16}s` }}>{w}{" "}</span>))}</span>
+          <span className="dk-hero2-line dk-hero2-shift dk-hero2-anim">{tr(l, "hero.line2").split(" ").map((w, i) => (<span key={i} className="dk-word" style={{ animationDelay: `${0.55 + i * 0.16}s` }}>{w}{" "}</span>))}</span>
           <span className="dk-hero2-line dk-hero2-anim">
             {tr(l, "hero.line3a")} <em>{tr(l, "hero.line3b")}</em>
           </span>

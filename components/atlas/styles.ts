@@ -1123,4 +1123,117 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){
   .dk-hero2-scroll span{animation:none}
 }
+/* ===== TYPOGRAPHY & READABILITY CORRECTION (2026-12-16) =====
+   Root cause of the audit failures: the foreground rebuild stripped
+   every surface to transparent, so ivory type sat directly on the
+   brightest fibre core (white-on-white, erased pricing/headings).
+   Fix: feathered dark "type fields" local to each text block (fibres
+   dim behind copy, stay alive around it), solid surfaces only where
+   money/forms demand it (pricing, order form), header backdrop,
+   full-bleed feathered stage, solid buttons. Techniques adapted
+   originally from AnimatedWebs free references (Semantic Bloom:
+   words light as strands pass; Scroll Path Text: glyph stagger
+   reveal) — no template code or prompt text copied. */
+/* full-bleed stage: no rectangle edge, strands feather into obsidian */
+.dk-global-stage{inset:-3vmax;background:radial-gradient(75% 60% at 78% 32%,rgba(216,185,138,.13),transparent 60%),#050505}
+.dk-global-stage .dk-ef-canvas{transform:scale(1.05)}
+.dk-global-vignette{background:radial-gradient(88% 76% at 50% 46%,transparent 46%,rgba(5,5,5,.62) 100%),linear-gradient(180deg,rgba(5,5,5,.55),transparent 16%,transparent 82%,rgba(5,5,5,.7));box-shadow:inset 0 0 190px 70px rgba(5,5,5,.92)}
+.dk-global-front{opacity:.85}
+/* header: reliable backdrop, content never collides */
+.dk-global[data-cinematic="on"] .dk-nav{background:rgba(5,5,5,.88);backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid rgba(216,185,138,.16);padding-block:12px}
+.dk-global-content section[id]{scroll-margin-top:92px}
+/* type fields: local dimming behind copy, feathered, no box edge */
+.dk-global[data-cinematic="on"] .dk-hero2-inner,
+.dk-global[data-cinematic="on"] .dk-about .reveal,
+.dk-global[data-cinematic="on"] .dk-sec-head,
+.dk-global[data-cinematic="on"] .dk-svc,
+.dk-global[data-cinematic="on"] .dk-chapter,
+.dk-global[data-cinematic="on"] .dk-steps li,
+.dk-global[data-cinematic="on"] .dk-world .dk-ef-proj-text,
+.dk-global[data-cinematic="on"] .dk-work-head,
+.dk-global[data-cinematic="on"] .dk-banner,
+.dk-global[data-cinematic="on"] .dk-partners .reveal{position:relative;isolation:isolate}
+.dk-global[data-cinematic="on"] .dk-hero2-inner::before,
+.dk-global[data-cinematic="on"] .dk-about .reveal::before,
+.dk-global[data-cinematic="on"] .dk-sec-head::before,
+.dk-global[data-cinematic="on"] .dk-svc::before,
+.dk-global[data-cinematic="on"] .dk-chapter::before,
+.dk-global[data-cinematic="on"] .dk-steps li::before,
+.dk-global[data-cinematic="on"] .dk-world .dk-ef-proj-text::before,
+.dk-global[data-cinematic="on"] .dk-work-head::before,
+.dk-global[data-cinematic="on"] .dk-banner::before,
+.dk-global[data-cinematic="on"] .dk-partners .reveal::before{content:"";position:absolute;inset:-30px -42px;z-index:-1;pointer-events:none;background:radial-gradient(125% 145% at 32% 42%,rgba(5,5,5,.86) 0%,rgba(5,5,5,.66) 52%,rgba(5,5,5,.28) 74%,transparent 88%)}
+[dir="rtl"] .dk-global[data-cinematic="on"] .dk-hero2-inner::before,
+[dir="rtl"] .dk-global[data-cinematic="on"] .dk-about .reveal::before,
+[dir="rtl"] .dk-global[data-cinematic="on"] .dk-sec-head::before,
+[dir="rtl"] .dk-global[data-cinematic="on"] .dk-svc::before,
+[dir="rtl"] .dk-global[data-cinematic="on"] .dk-world .dk-ef-proj-text::before{background:radial-gradient(125% 145% at 68% 42%,rgba(5,5,5,.86) 0%,rgba(5,5,5,.66) 52%,rgba(5,5,5,.28) 74%,transparent 88%)}
+/* hero: deliberate first paint, no clipped ghost, solid middle line */
+.dk-hero2{background:radial-gradient(72% 56% at 82% 28%,rgba(216,185,138,.16),transparent 62%),radial-gradient(50% 42% at 12% 88%,rgba(216,185,138,.07),transparent 65%),#050505}
+.dk-global[data-cinematic="on"] .dk-hero2{background:radial-gradient(72% 56% at 82% 28%,rgba(216,185,138,.1),transparent 62%)}
+.dk-hero2-atlas{inset-inline-end:1.5vw;font-size:clamp(110px,19vw,300px);-webkit-text-stroke:1px rgba(216,185,138,.26)}
+.dk-hero2-shift{color:rgba(243,237,225,.94);-webkit-text-stroke:0;font-family:var(--font-serif),Georgia,serif;font-style:italic;font-weight:500}
+.dk-hero2-title{text-shadow:0 6px 38px rgba(0,0,0,.92),0 2px 10px rgba(0,0,0,.9)}
+.dk-hero2-sub{color:rgba(243,237,225,.94)}
+.dk-hero2-index{background:radial-gradient(120% 120% at 50% 50%,rgba(5,5,5,.78),transparent 72%);padding:18px 22px}
+/* solid readable buttons, no marbled translucency */
+.dk-btn-gold{background:linear-gradient(180deg,#e6c996,#c9a45f);color:#1a1206;box-shadow:0 14px 36px rgba(0,0,0,.55)}
+.dk-reel-btn,.dk-talk{background:rgba(8,8,10,.88);backdrop-filter:blur(10px);border:1px solid rgba(216,185,138,.4);color:var(--ivory)}
+.dk-ef-visit{background:rgba(5,5,5,.72);padding:10px 14px;border:1px solid rgba(216,185,138,.35);border-radius:999px}
+/* pricing: solid contrast surfaces — money must always read */
+.dk-global[data-cinematic="on"] .dk-plan{background:linear-gradient(180deg,rgba(16,15,18,.96),rgba(9,9,11,.96))!important;backdrop-filter:blur(18px);border:1px solid rgba(216,185,138,.24)!important;border-radius:18px!important;padding:36px 30px 32px;box-shadow:0 34px 80px rgba(0,0,0,.66)!important}
+.dk-global[data-cinematic="on"] .dk-plan.pop{background:linear-gradient(180deg,rgba(42,34,20,.97),rgba(13,11,9,.97))!important;border:1px solid rgba(216,185,138,.72)!important;box-shadow:0 40px 96px rgba(0,0,0,.72),0 0 70px rgba(216,185,138,.14)!important}
+.dk-global[data-cinematic="on"] .dk-plan h3{color:var(--ivory)}
+.dk-global[data-cinematic="on"] .dk-price{color:#fff8ea}
+.dk-global[data-cinematic="on"] .dk-plan li{color:#e9e1cf}
+.dk-global[data-cinematic="on"] .dk-plans{gap:22px;align-items:stretch}
+/* contact form: solid surface, legible labels/fields */
+.dk-global[data-cinematic="on"] .dk-form-wrap{background:linear-gradient(180deg,rgba(15,14,17,.95),rgba(9,9,11,.95))!important;backdrop-filter:blur(18px);border:1px solid rgba(216,185,138,.22)!important;border-radius:20px!important;padding:clamp(28px,4vw,52px);box-shadow:0 40px 96px rgba(0,0,0,.68)!important}
+.dk-global[data-cinematic="on"] .dk-form label{color:var(--ivory)}
+.dk-global[data-cinematic="on"] .dk-form input,.dk-global[data-cinematic="on"] .dk-form select,.dk-global[data-cinematic="on"] .dk-form textarea{background:rgba(243,237,225,.07);border:1px solid rgba(216,185,138,.32);border-radius:10px;padding:14px 16px;color:var(--ivory)}
+.dk-global[data-cinematic="on"] .dk-form select option{color:#141310}
+.dk-form textarea{resize:vertical}
+/* projects: title clear of plane, one number only, genuine preview framed */
+.dk-global[data-cinematic="on"] .dk-world .dk-ef-proj-text{margin-inline-end:-4vw;padding:8px 0}
+.dk-global[data-cinematic="on"] .dk-world.flip .dk-ef-proj-text{margin-inline-start:-4vw}
+.dk-ef-ghost{display:none}
+.dk-global[data-cinematic="on"] .dk-world .dk-ef-shot{clip-path:none;border:1px solid rgba(216,185,138,.3);border-radius:14px;box-shadow:0 44px 110px rgba(0,0,0,.72)}
+.dk-ef-blurb{color:rgba(243,237,225,.92)}
+.dk-ef-tag{color:#f6eeda}
+.dk-world-rail button{background:rgba(5,5,5,.82)!important;backdrop-filter:blur(10px);border:1px solid rgba(243,237,225,.14)!important;border-radius:12px}
+/* body copy contrast floor everywhere */
+.dk-global[data-cinematic="on"] p{color:rgba(243,237,225,.92)}
+.dk-global[data-cinematic="on"] .dk-sec-sub,.dk-global[data-cinematic="on"] .dk-about-body{color:rgba(243,237,225,.9)}
+.dk-eyebrow,.dk-ef-kicker{text-shadow:0 2px 14px rgba(0,0,0,.95)}
+.dk-step-num{color:var(--gold);-webkit-text-stroke:0}
+.dk-footer{background:rgba(5,5,5,.9)!important;backdrop-filter:blur(14px);border-top:1px solid rgba(216,185,138,.16)}
+/* RTL independent fixes */
+[dir="rtl"] .dk-form label{text-align:right}
+[dir="rtl"] .dk-form input,[dir="rtl"] .dk-form select,[dir="rtl"] .dk-form textarea{text-align:right}
+[dir="rtl"] .dk-form input[dir="ltr"]{text-align:left}
+[dir="rtl"] .dk-hero2-title{line-height:1.14}
+[dir="rtl"] .dk-price{direction:ltr;text-align:right}
+[dir="rtl"] .dk-led{right:auto;left:22px}
+@media (max-width:900px){
+  .dk-global[data-cinematic="on"] .dk-hero2-inner::before,.dk-global[data-cinematic="on"] .dk-sec-head::before,.dk-global[data-cinematic="on"] .dk-world .dk-ef-proj-text::before{inset:-20px -16px}
+  .dk-hero2-atlas{font-size:26vw;top:11svh}
+  .dk-global[data-cinematic="on"] .dk-world .dk-ef-proj-text{margin:0 0 -18px}
+  .dk-global[data-cinematic="on"] .dk-plan{padding:30px 24px 28px}
+  .dk-global-content section[id]{scroll-margin-top:76px}
+}
+
+.dk-logo{display:inline-flex;align-items:center;gap:12px;direction:ltr}
+.dk-logo svg{width:34px;height:34px;display:block;flex:none}
+.dk-logo-word{display:flex;flex-direction:column;line-height:1.05;font-weight:750;letter-spacing:.3em;font-size:15px;color:var(--ivory)}
+.dk-logo-word em{font-style:normal;font-weight:600;letter-spacing:.44em;font-size:10.5px;color:var(--gold)}
+.dk-footer .dk-logo svg{width:30px;height:30px}
+@keyframes dkword{from{opacity:.32;filter:blur(3px)}to{opacity:1;filter:blur(0)}}
+.dk-word{display:inline-block;animation:dkword 1.1s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion: reduce){.dk-word{animation:none}}
+.dk-word{margin-inline-end:.24em}
+.dk-word:last-child{margin-inline-end:0}
+.dk-global[data-cinematic="on"] .dk-hero2-inner::before,.dk-global[data-cinematic="on"] .dk-about .reveal::before,.dk-global[data-cinematic="on"] .dk-sec-head::before,.dk-global[data-cinematic="on"] .dk-svc::before,.dk-global[data-cinematic="on"] .dk-chapter::before,.dk-global[data-cinematic="on"] .dk-steps li::before,.dk-global[data-cinematic="on"] .dk-world .dk-ef-proj-text::before,.dk-global[data-cinematic="on"] .dk-work-head::before,.dk-global[data-cinematic="on"] .dk-banner::before,.dk-global[data-cinematic="on"] .dk-partners .reveal::before{inset:-70px -90px;background:radial-gradient(105% 125% at 34% 44%,rgba(5,5,5,.84) 0%,rgba(5,5,5,.58) 46%,rgba(5,5,5,.2) 66%,transparent 80%)}
+.dk-hero2-atlas{font-size:clamp(96px,15.5vw,240px);inset-inline-end:3vw;top:10svh}
+.dk-global[data-cinematic="on"] .dk-plan.pop{border-radius:18px!important}
+.dk-global[data-cinematic="on"] .dk-hero2-inner::before,.dk-global[data-cinematic="on"] .dk-about .reveal::before,.dk-global[data-cinematic="on"] .dk-sec-head::before,.dk-global[data-cinematic="on"] .dk-svc::before,.dk-global[data-cinematic="on"] .dk-chapter::before,.dk-global[data-cinematic="on"] .dk-steps li::before,.dk-global[data-cinematic="on"] .dk-world .dk-ef-proj-text::before,.dk-global[data-cinematic="on"] .dk-work-head::before,.dk-global[data-cinematic="on"] .dk-banner::before,.dk-global[data-cinematic="on"] .dk-partners .reveal::before{-webkit-mask-image:radial-gradient(closest-side,black 52%,transparent 98%);mask-image:radial-gradient(closest-side,black 52%,transparent 98%)}
 `;

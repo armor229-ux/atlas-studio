@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
-import { LOGO_IMG, tr, type Lang } from "./data";
+import { tr, type Lang } from "./data";
 
 /**
  * Header. When inHero it renders absolutely inside the hero section,
@@ -101,7 +101,7 @@ export default function Header({ inHero = false }: { inHero?: boolean }) {
       <header className={cls}>
         <a href="#top" className="dk-brand" aria-label="Atlas Studio — home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="dk-brand-img" src={LOGO_IMG} alt="Atlas Studio" height={34} />
+          <span className="dk-logo" role="img" aria-label="Atlas Studio"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L36 36 H29.5 L20 16.5 L10.5 36 H4 Z" fill="#d8b98a"/><path d="M13.5 27.5 H26.5 L24.6 23.2 H15.4 Z" fill="#050505"/></svg><span className="dk-logo-word">ATLAS<em>STUDIO</em></span></span>
         </a>
         <nav className="dk-links" aria-label="Main" ref={navRef} onMouseLeave={() => setHover(null)}>
           {links.map((it, i) => (
