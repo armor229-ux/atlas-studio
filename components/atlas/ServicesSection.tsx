@@ -31,11 +31,10 @@ export function AboutSection() {
   );
 }
 
-export default function ServicesSection() {
+export function ServicesSection() {
   const { lang } = useLang();
   const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
   return (
-    <>
       <section className="dk-sec" id="services">
         <div className="dk-sec-head reveal">
           <p className="dk-eyebrow">{tr(l, "svc.eyebrow")}</p>
@@ -58,7 +57,13 @@ export default function ServicesSection() {
           ))}
         </div>
       </section>
+  );
+}
 
+export function ProcessSection() {
+  const { lang } = useLang();
+  const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
+  return (
       <section className="dk-sec" id="process">
         <div className="dk-sec-head reveal">
           <p className="dk-eyebrow">{tr(l, "proc.eyebrow")}</p>
@@ -81,6 +86,7 @@ export default function ServicesSection() {
           ))}
         </ol>
       </section>
-    </>
   );
 }
+
+export default ServicesSection;

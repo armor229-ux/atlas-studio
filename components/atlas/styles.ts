@@ -927,4 +927,85 @@ html{scroll-behavior:smooth}
    and story visual can actually stick — hidden creates a scroll
    container ancestor that breaks position:sticky. */
 .dk{overflow-x:clip}
+
+/* ===== GLOBAL CINEMATIC — one stage, whole website ===== */
+.dk-global{position:relative;isolation:isolate}
+.dk-global-stage{position:fixed;inset:0;z-index:0;background:#050505;pointer-events:none}
+.dk-global-stage .dk-ef-canvas{position:absolute;inset:0}
+.dk-global-vignette{position:absolute;inset:0;background:radial-gradient(95% 80% at 50% 46%,transparent 52%,rgba(5,5,5,.6) 100%),linear-gradient(180deg,rgba(5,5,5,.5),transparent 16%,transparent 84%,rgba(5,5,5,.66))}
+.dk-global-thread{position:absolute;top:0;inset-inline-start:0;width:100%;height:2px;background:rgba(243,237,225,.07);z-index:3}
+.dk-global-thread i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2,#b9975f),var(--gold));transform-origin:0 50%;transform:scaleX(0)}
+[dir="rtl"] .dk-global-thread i{transform-origin:100% 50%}
+.dk-global-content{position:relative;z-index:1}
+.dk-global[data-cinematic="on"] .dk-hero,
+.dk-global[data-cinematic="on"] .dk-about,
+.dk-global[data-cinematic="on"] .dk-story,
+.dk-global[data-cinematic="on"] .dk-partners,
+.dk-global[data-cinematic="on"] .dk-sec,
+.dk-global[data-cinematic="on"] .dk-work,
+.dk-global[data-cinematic="on"] .dk-contact,
+.dk-global[data-cinematic="on"] .dk-footer{background:transparent;border-top-color:rgba(216,185,138,.12)}
+/* Act 01 — hero inside the fibre universe: approved content, photo
+   becomes a faint architectural memory behind the living fibres. */
+.dk-global[data-cinematic="on"] .dk-hero{height:auto;min-height:100svh;background:transparent}
+.dk-global[data-cinematic="on"] .dk-hero-photo{opacity:.17;mix-blend-mode:screen}
+.dk-global[data-cinematic="on"] .dk-hero-shade{background:linear-gradient(90deg,rgba(5,5,5,.88) 0%,rgba(5,5,5,.62) 34%,rgba(5,5,5,.12) 62%,rgba(5,5,5,0) 85%),linear-gradient(0deg,rgba(5,5,5,.72),transparent 34%),linear-gradient(180deg,rgba(5,5,5,.45),transparent 26%)}
+[dir="rtl"] .dk-global[data-cinematic="on"] .dk-hero-shade{background:linear-gradient(270deg,rgba(5,5,5,.88) 0%,rgba(5,5,5,.62) 34%,rgba(5,5,5,.12) 62%,rgba(5,5,5,0) 85%),linear-gradient(0deg,rgba(5,5,5,.72),transparent 34%),linear-gradient(180deg,rgba(5,5,5,.45),transparent 26%)}
+.dk-global[data-cinematic="on"] .dk-hero-inner{padding-top:24svh;padding-bottom:16svh}
+.dk-global[data-cinematic="on"] .dk-hero-anim{opacity:1!important;transform:none!important}
+.dk-global[data-cinematic="on"] .dk-nav.dk-nav-hero{position:fixed;background:linear-gradient(180deg,rgba(5,5,5,.82),transparent);backdrop-filter:blur(8px)}
+.dk-global[data-cinematic="on"] h1,.dk-global[data-cinematic="on"] h2{text-shadow:0 8px 44px rgba(0,0,0,.85)}
+/* Editorial panels float in the environment, never opaque slabs. */
+.dk-global[data-cinematic="on"] .dk-svc,
+.dk-global[data-cinematic="on"] .dk-plan,
+.dk-global[data-cinematic="on"] .dk-banner,
+.dk-global[data-cinematic="on"] .dk-form-wrap{background:rgba(9,9,11,.74);backdrop-filter:blur(14px);border:1px solid rgba(216,185,138,.18);border-radius:18px}
+.dk-global[data-cinematic="on"] .dk-form-wrap{padding:clamp(24px,4vw,48px)}
+.dk-global[data-cinematic="on"] .dk-plan.pop{background:linear-gradient(180deg,rgba(216,185,138,.16),rgba(9,9,11,.62) 58%)}
+.dk-global[data-cinematic="on"] .dk-story-visual{background:rgba(9,9,11,.5);backdrop-filter:blur(10px)}
+.dk-global[data-cinematic="on"] .dk-chapter{background:rgba(9,9,11,.42);backdrop-filter:blur(10px);border:1px solid rgba(243,237,225,.08);border-radius:14px;padding:20px}
+.dk-global[data-cinematic="on"] .dk-about .reveal,
+.dk-global[data-cinematic="on"] .dk-sec-head{background:rgba(5,5,5,.56);backdrop-filter:blur(8px);border-radius:18px;padding:clamp(20px,3vw,36px)}
+.dk-global[data-cinematic="on"] .dk-about{padding-top:16svh;padding-bottom:16svh}
+.dk-global[data-cinematic="on"] #services,.dk-global[data-cinematic="on"] #process{padding-top:16svh;padding-bottom:16svh}
+.dk-global[data-cinematic="on"] .dk-svc:nth-child(2){transform:translateY(26px)}
+.dk-global[data-cinematic="on"] .dk-svc:nth-child(4){transform:translateY(26px)}
+.dk-global[data-cinematic="on"] .dk-steps li{background:rgba(9,9,11,.5);backdrop-filter:blur(12px);border:1px solid rgba(216,185,138,.16);border-radius:16px;padding:24px 20px}
+.dk-global[data-cinematic="on"] #pricing{padding-top:12svh}
+.dk-global[data-cinematic="on"] .dk-contact{padding-top:14svh;padding-bottom:14svh}
+.dk-global[data-cinematic="on"] .dk-banner{background:rgba(9,9,11,.4)}
+/* Act 04 — six worlds in flow */
+.dk-worlds{max-width:none;padding-inline:0}
+.dk-worlds .dk-work-head{max-width:1280px;margin-inline:auto;padding-inline:clamp(20px,4vw,56px);padding-top:14svh}
+.dk-world{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:clamp(24px,4.5vw,72px);min-height:100svh;max-width:1440px;margin:0 auto;padding:12svh clamp(22px,6vw,96px);scroll-margin-top:0}
+.dk-world.flip .dk-ef-proj-text{order:2}
+.dk-world.flip .dk-ef-shot{order:1}
+.dk-world .dk-ef-ghost{top:6%}
+.dk-world .dk-ef-blurb{display:block}
+.dk-world .dk-ef-proj-text{background:rgba(5,5,5,.52);backdrop-filter:blur(9px);border-radius:20px;padding:clamp(20px,2.6vw,36px)}
+.dk-world-rail{position:sticky;top:92px;z-index:20;display:flex;justify-content:flex-end;gap:6px;max-width:1440px;margin:0 auto;padding-inline:clamp(22px,6vw,96px);pointer-events:none}
+.dk-world-rail button{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:7px;background:rgba(5,5,5,.45);backdrop-filter:blur(8px);border:1px solid rgba(243,237,225,.1);border-radius:12px;padding:8px 9px;color:rgba(243,237,225,.55);font-family:var(--font-mono),monospace;font-size:11px;letter-spacing:.14em;transition:color .3s,border-color .3s}
+.dk-world-rail button i{display:block;width:24px;height:2px;background:rgba(243,237,225,.24);transition:width .45s cubic-bezier(.22,1,.36,1),background .3s}
+.dk-world-rail button.on{color:var(--gold);border-color:rgba(216,185,138,.45)}
+.dk-world-rail button.on i{width:42px;background:var(--gold)}
+/* Fallback: conventional readable worlds, no canvas */
+.dk-global[data-cinematic="off"] .dk-world{min-height:0;padding-top:56px;padding-bottom:56px;border-top:1px solid var(--line2)}
+.dk-global[data-cinematic="off"] .dk-world .dk-ef-proj-text h3{color:var(--ivory)}
+@media (max-width:900px){
+  .dk-global[data-cinematic="on"] .dk-hero-inner{padding-top:20svh}
+  .dk-global[data-cinematic="on"] .dk-hero-photo{width:100%;height:100%}
+  .dk-global[data-cinematic="on"] .dk-hero-card{left:54%;top:74%;width:42%;height:13%}
+  .dk-world{grid-template-columns:1fr;align-content:center;gap:22px;min-height:100svh;padding:14svh 22px 10svh}
+  .dk-world.flip .dk-ef-proj-text{order:1}
+  .dk-world.flip .dk-ef-shot{order:2}
+  .dk-world .dk-ef-shot{max-height:34svh}
+  .dk-world-rail{top:74px;padding-inline:14px}
+  .dk-world-rail button i{width:16px}
+  .dk-world-rail button.on i{width:28px}
+  .dk-global[data-cinematic="on"] .dk-svc:nth-child(2),.dk-global[data-cinematic="on"] .dk-svc:nth-child(4){transform:none}
+  .dk-global[data-cinematic="on"] .dk-about,.dk-global[data-cinematic="on"] #services,.dk-global[data-cinematic="on"] #process{padding-top:12svh;padding-bottom:12svh}
+}
+@media (prefers-reduced-motion: reduce){
+  .dk-world-rail button i{transition:none}
+}
 `;

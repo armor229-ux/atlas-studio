@@ -55,8 +55,10 @@ export default function Header({ inHero = false }: { inHero?: boolean }) {
 
   const links = [
     { href: "#top", key: "nav.home" },
-    { href: "#work", key: "nav.work" },
     { href: "#about", key: "nav.about" },
+    { href: "#services", key: "nav.services" },
+    { href: "#work", key: "nav.work" },
+    { href: "#process", key: "nav.process" },
     { href: "#contact", key: "nav.contact" },
   ] as const;
 
@@ -169,10 +171,9 @@ export default function Header({ inHero = false }: { inHero?: boolean }) {
       </header>
       {menu && (
         <div className="dk-mmenu">
-          <a href="#top" onClick={() => setMenu(false)}>{tr(l, "nav.home")}</a>
-          <a href="#work" onClick={() => setMenu(false)}>{tr(l, "nav.work")}</a>
-          <a href="#about" onClick={() => setMenu(false)}>{tr(l, "nav.about")}</a>
-          <a href="#contact" onClick={() => setMenu(false)}>{tr(l, "nav.contact")}</a>
+          {links.map((it) => (
+            <a key={it.href} href={it.href} onClick={() => setMenu(false)}>{tr(l, it.key)}</a>
+          ))}
         </div>
       )}
     </>

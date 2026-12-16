@@ -384,7 +384,7 @@ export default function EnergyFibres({
     const nodeUniforms = {
       uTime: uniforms.uTime,
       uForm: uniforms.uForm,
-      uSize: { value: quality === "high" ? 15 : 19 },
+      uSize: { value: quality === "high" ? 10 : 13 },
       uGold: uniforms.uGold,
     };
     const nodes = new THREE.Points(
@@ -476,7 +476,7 @@ export default function EnergyFibres({
       const inProjects = THREE.MathUtils.smoothstep(p, 0.44, 0.5) * (1 - THREE.MathUtils.smoothstep(p, 0.79, 0.86));
       uniforms.uAccentMix.value = inProjects * 0.55;
       const formNow = uniforms.uForm.value;
-      const densityComp = formNow < 0.6 ? 0.55 : formNow < 1.6 ? 0.5 : formNow < 4.6 ? 0.65 : formNow < 10.6 ? 0.7 : formNow < 11.4 ? 0.34 : 0.62;
+      const densityComp = formNow < 0.6 ? 0.9 : formNow < 1.6 ? 0.52 : formNow < 2.6 ? 0.58 : formNow < 3.6 ? 0.3 : formNow < 4.6 ? 0.52 : formNow < 10.6 ? 0.62 : formNow < 11.4 ? 0.34 : 0.55;
       uniforms.uBright.value = densityComp * (0.95 + 0.3 * THREE.MathUtils.smoothstep(p, 0.9, 1));
       // glow heart: golden node (act 02) + iris centre (act 06)
       const nodeGlow = Math.exp(-Math.pow((p - 0.2) / 0.045, 2));
