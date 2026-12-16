@@ -853,4 +853,78 @@ html{scroll-behavior:smooth}
 .dk-pav-cap h3{text-wrap:balance}
 @media (max-width:640px){.dk-pav-ghost{font-size:110px;top:9%}.dk-pav-index{letter-spacing:.16em;font-size:10.5px;white-space:nowrap}.dk-pav-index i{width:26px}}
 @media (prefers-reduced-motion: reduce){.dk-pav-ghost{animation:none}.dk-pav-progress i{transition:none}}
+
+/* ===== ENERGY FIBRES — cinematic scroll showroom ===== */
+.dk-ef-track{position:relative;width:100vw;margin-inline:calc(50% - 50vw);height:760vh;z-index:1}
+.dk-ef-stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:#050505;isolation:isolate}
+.dk-ef-canvas{position:absolute;inset:0;z-index:0}
+.dk-ef-canvas canvas{display:block;width:100%;height:100%}
+.dk-ef-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(90% 75% at 50% 46%,transparent 55%,rgba(5,5,5,.55) 100%),linear-gradient(180deg,rgba(5,5,5,.55),transparent 18%,transparent 80%,rgba(5,5,5,.72))}
+.dk-ef-thread{position:absolute;top:0;inset-inline-start:0;width:100%;height:2px;background:rgba(243,237,225,.07);z-index:6;pointer-events:none}
+.dk-ef-thread i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2,#b9975f),var(--gold));transform-origin:0 50%;transform:scaleX(0)}
+[dir="rtl"] .dk-ef-thread i{transform-origin:100% 50%}
+.dk-ef-toggle{z-index:7}
+.dk-ef-act{position:absolute;z-index:4;opacity:0;pointer-events:none;will-change:opacity,transform}
+.dk-ef-kicker{display:inline-flex;align-items:center;gap:14px;font-size:11px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.dk-ef-kicker::after{content:"";width:52px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+[dir="rtl"] .dk-ef-kicker::after{background:linear-gradient(270deg,var(--gold),transparent)}
+.dk-ef-act h3{margin:18px 0 0;font-weight:600;letter-spacing:-.02em;line-height:1.04;text-shadow:0 8px 44px rgba(0,0,0,.8)}
+.dk-ef-act p{color:rgba(243,237,225,.82);line-height:1.65;text-shadow:0 4px 24px rgba(0,0,0,.85)}
+.dk-ef-act1{inset-inline-start:clamp(22px,6vw,96px);top:54%;translate:0 -50%;max-width:min(640px,86vw)}
+.dk-ef-act1 h3{font-size:clamp(34px,4.6vw,64px);text-transform:uppercase}
+.dk-ef-act1 p{margin-top:20px;font-size:clamp(15px,1.35vw,18px);max-width:480px}
+.dk-ef-scrollcue{display:inline-block;margin-top:34px;font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:rgba(243,237,225,.66);animation:dkefcue 2.6s ease-in-out infinite}
+@keyframes dkefcue{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(7px);opacity:1}}
+.dk-ef-act3{left:50%;top:50%;translate:-50% -50%;text-align:center;max-width:min(760px,88vw);width:100%}
+.dk-ef-act3 .dk-ef-kicker{justify-content:center}
+.dk-ef-act3 h3{font-size:clamp(40px,5.6vw,80px);font-family:var(--font-serif),Georgia,serif;font-weight:500}
+.dk-ef-act3 p{margin:22px auto 0;font-size:clamp(15px,1.4vw,19px);max-width:600px}
+.dk-ef-act4k{position:absolute;z-index:4;top:clamp(70px,11vh,110px);left:50%;translate:-50% 0;font-size:11px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);opacity:0;pointer-events:none;white-space:nowrap}
+.dk-ef-act6{left:50%;top:50%;translate:-50% -50%;text-align:center;max-width:min(720px,90vw);width:100%}
+.dk-ef-act6 .dk-ef-kicker{justify-content:center}
+.dk-ef-act6 h3{font-size:clamp(48px,7vw,104px);text-transform:uppercase;letter-spacing:.01em}
+.dk-ef-act6 p{margin:20px auto 0;font-size:clamp(15px,1.4vw,19px);max-width:560px}
+.dk-ef-proj{position:absolute;z-index:4;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:clamp(24px,4.5vw,72px);padding:clamp(84px,12vh,130px) clamp(22px,6vw,96px) clamp(76px,11vh,110px);opacity:0;pointer-events:none;will-change:opacity,transform}
+.dk-ef-ghost{position:absolute;top:4%;inset-inline-end:3%;font-family:var(--font-serif),Georgia,serif;font-size:clamp(130px,19vw,280px);line-height:1;font-weight:600;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--ef-accent,#d8b98a) 60%,transparent);opacity:.42;pointer-events:none}
+.dk-ef-index{display:flex;align-items:center;gap:14px;font-family:var(--font-mono),monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.dk-ef-index b{font-size:15px}
+.dk-ef-index i{display:block;width:52px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+[dir="rtl"] .dk-ef-index i{background:linear-gradient(270deg,var(--gold),transparent)}
+.dk-ef-proj-text h3{margin:16px 0 0;font-size:clamp(40px,5.2vw,74px);line-height:1;font-weight:600;letter-spacing:-.015em;text-transform:uppercase;text-shadow:0 8px 44px rgba(0,0,0,.85)}
+.dk-ef-tag{margin:16px 0 0;font-family:var(--font-serif),Georgia,serif;font-style:italic;font-size:clamp(18px,1.9vw,25px);color:rgba(243,237,225,.92)}
+.dk-ef-blurb{margin:14px 0 0;color:rgba(243,237,225,.74);line-height:1.65;max-width:440px;font-size:15.5px}
+.dk-ef-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:30px}
+.dk-ef-actions.center{justify-content:center}
+.dk-ef-visit{font-weight:700;font-size:14px;color:var(--ivory);border-bottom:1px solid rgba(216,185,138,.55);padding-bottom:3px;transition:color .25s,border-color .25s}
+.dk-ef-visit:hover{color:var(--gold);border-color:var(--gold)}
+.dk-ef-shot{position:relative;display:block;width:100%;aspect-ratio:16/10;border:1px solid color-mix(in srgb,var(--ef-accent,#d8b98a) 42%,rgba(243,237,225,.16));border-radius:18px;overflow:hidden;padding:0;background:#0a0a0c;cursor:pointer;box-shadow:0 44px 110px rgba(0,0,0,.72),0 0 90px color-mix(in srgb,var(--ef-accent,#d8b98a) 22%,transparent);transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .6s}
+.dk-ef-shot:hover{transform:translateY(-6px) scale(1.012)}
+.dk-ef-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.dk-ef-shot span{position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(5,5,5,.42));pointer-events:none}
+.dk-ef-rail{position:absolute;z-index:6;inset-inline-end:clamp(14px,2.6vw,40px);bottom:clamp(20px,4vh,40px);display:flex;gap:6px;opacity:0}
+.dk-ef-rail button{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;padding:8px 7px;color:rgba(243,237,225,.55);font-family:var(--font-mono),monospace;font-size:11px;letter-spacing:.14em;transition:color .3s}
+.dk-ef-rail button i{display:block;width:24px;height:2px;background:rgba(243,237,225,.24);transition:width .45s cubic-bezier(.22,1,.36,1),background .3s}
+.dk-ef-rail button.on{color:var(--gold)}
+.dk-ef-rail button.on i{width:42px;background:var(--gold)}
+.dk-ef-rail button:hover{color:var(--ivory)}
+@media (max-width:900px){
+  .dk-ef-track{height:680vh}
+  .dk-ef-proj{grid-template-columns:1fr;align-content:center;gap:22px;padding:96px 22px 92px}
+  .dk-ef-proj-text h3{font-size:clamp(34px,10vw,48px)}
+  .dk-ef-blurb{display:none}
+  .dk-ef-shot{max-height:36svh}
+  .dk-ef-ghost{font-size:120px;top:7%}
+  .dk-ef-act1 h3{font-size:clamp(32px,9.4vw,46px)}
+  .dk-ef-rail{inset-inline-end:8px;bottom:14px}
+  .dk-ef-rail button i{width:17px}
+  .dk-ef-rail button.on i{width:30px}
+}
+@media (prefers-reduced-motion: reduce){
+  .dk-ef-scrollcue{animation:none}
+  .dk-ef-shot{transition:none}
+}
+/* overflow-x:clip (not hidden) so the sticky Energy Fibres stage
+   and story visual can actually stick — hidden creates a scroll
+   container ancestor that breaks position:sticky. */
+.dk{overflow-x:clip}
 `;
