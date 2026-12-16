@@ -1236,4 +1236,53 @@ html{scroll-behavior:smooth}
 .dk-hero2-atlas{font-size:clamp(96px,15.5vw,240px);inset-inline-end:3vw;top:10svh}
 .dk-global[data-cinematic="on"] .dk-plan.pop{border-radius:18px!important}
 .dk-global[data-cinematic="on"] .dk-hero2-inner::before,.dk-global[data-cinematic="on"] .dk-about .reveal::before,.dk-global[data-cinematic="on"] .dk-sec-head::before,.dk-global[data-cinematic="on"] .dk-svc::before,.dk-global[data-cinematic="on"] .dk-chapter::before,.dk-global[data-cinematic="on"] .dk-steps li::before,.dk-global[data-cinematic="on"] .dk-world .dk-ef-proj-text::before,.dk-global[data-cinematic="on"] .dk-work-head::before,.dk-global[data-cinematic="on"] .dk-banner::before,.dk-global[data-cinematic="on"] .dk-partners .reveal::before{-webkit-mask-image:radial-gradient(closest-side,black 52%,transparent 98%);mask-image:radial-gradient(closest-side,black 52%,transparent 98%)}
+
+/* ===== Spatial arc rebuild (original, Arc-Folio-inspired architecture) ===== */
+.dk{background:#070605}
+.dk-arc{position:relative;padding:104px clamp(20px,5vw,72px) 64px;background:radial-gradient(90% 70% at 50% 0%,#1d1712 0%,#070605 62%);overflow:hidden}
+.dk-arc-head{max-width:1280px;margin:0 auto;text-align:center}
+.dk-arc-eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:11px;color:var(--gold);margin:0 0 18px}
+.dk-arc-title{font-size:clamp(40px,5.6vw,82px);line-height:.98;margin:0;font-weight:650}
+.dk-arc-title em{color:var(--gold)}
+.dk-arc-sub{max-width:640px;margin:22px auto 0;color:#cfc7b8;font-size:clamp(15px,1.6vw,18px);line-height:1.65}
+.dk-arc-controls{display:inline-flex;gap:4px;margin-top:30px;padding:4px;border:1px solid var(--line);border-radius:999px;background:#100d0a}
+.dk-arc-controls button{border:0;background:transparent;color:var(--muted);padding:9px 22px;border-radius:999px;font-weight:700;font-size:13px}
+.dk-arc-controls button.on{background:var(--gold);color:#14100a}
+.dk-arc-stage{position:relative;height:min(52vh,520px);min-height:380px;max-width:1400px;margin:26px auto 0;perspective:1500px;touch-action:pan-y;outline:none}
+.dk-arc-stage:focus-visible{box-shadow:0 0 0 2px var(--gold);border-radius:24px}
+.dk-arc-card{position:absolute;left:50%;top:50%;width:min(520px,72vw);aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#14110d;border:1px solid rgba(216,185,138,.35);box-shadow:0 34px 80px rgba(0,0,0,.65);cursor:pointer;will-change:transform;transition:opacity .3s}
+.dk-arc-card img{width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
+.dk-arc-card-meta{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:34px 20px 16px;background:linear-gradient(180deg,transparent,rgba(5,4,3,.92) 55%);color:var(--ivory)}
+.dk-arc-card-meta span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.dk-arc-card-meta strong{font-size:22px}
+.dk-arc-card.active{border-color:var(--gold)}
+.dk-arc-stage.view-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;height:auto;min-height:0;perspective:none}
+.dk-arc-stage.view-grid .dk-arc-card{position:relative;left:auto;top:auto;width:100%;transform:none!important;opacity:1!important;filter:none!important}
+.dk-arc-caption{max-width:1280px;margin:8px auto 0;display:flex;align-items:center;gap:28px;flex-wrap:wrap;background:#100d0a;border:1px solid var(--line);border-radius:18px;padding:20px 24px}
+.dk-arc-caption>div:first-child{flex:1;min-width:240px}
+.dk-arc-caption strong{font-size:24px}
+.dk-arc-caption p{margin:6px 0 0;color:#cfc7b8;line-height:1.55}
+.dk-arc-actions{display:flex;gap:12px;flex-wrap:wrap}
+.dk-arc-actions .dk-btn:not(.dk-btn-gold){border-color:rgba(243,237,225,.35);color:var(--ivory)}
+.dk-arc-nav{display:flex;align-items:center;gap:14px;font-family:var(--font-mono),monospace;color:var(--gold)}
+.dk-arc-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#171310;color:var(--ivory);font-size:18px}
+.dk-arc-hint{text-align:center;color:var(--muted);font-size:13px;margin:18px auto 0}
+.dk-modal-head button{background:transparent;border:1px solid var(--line2);color:var(--ivory);border-radius:999px;padding:8px 14px;margin-inline-start:8px}
+.dk-modal-head button.on{background:var(--gold);color:#14100a;border-color:var(--gold)}
+.dk-modal-head a{margin-inline-start:12px;color:var(--gold);font-weight:700}
+/* Solid readable sections — no text over animated background */
+.dk-about,.dk-sec,.dk-contact,.dk-story,.dk-partners{background:#070605}
+.dk-svc,.dk-plan,.dk-steps li{background:linear-gradient(180deg,#161310,#0e0c0a);border:1px solid rgba(216,185,138,.2);border-radius:16px}
+.dk-steps li{padding:22px 20px}
+.dk-plan.pop{background:linear-gradient(180deg,#2a2114,#171208);border-color:var(--gold)}
+.dk-work-head,.dk-sec-head{background:#070605}
+@media (max-width:900px){
+  .dk-arc{padding-top:96px}
+  .dk-arc-stage{height:46vh;min-height:340px}
+  .dk-arc-card{width:min(420px,84vw)}
+  .dk-arc-stage.view-grid{grid-template-columns:1fr 1fr}
+  .dk-arc-caption{flex-direction:column;align-items:stretch}
+}
+@media (max-width:560px){.dk-arc-stage.view-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){.dk-arc-card{transition:none}}
 `;

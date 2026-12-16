@@ -3,9 +3,8 @@
 import { useEffect, useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
 import { CSS } from "@/components/atlas/styles";
-import GlobalCinematic from "@/components/atlas/GlobalCinematic";
-import Hero from "@/components/atlas/Hero";
-import ScrollLed from "@/components/atlas/ScrollLed";
+import Header from "@/components/atlas/Header";
+import InteractiveArc from "@/components/atlas/InteractiveArc";
 import ProjectGallery from "@/components/atlas/ProjectGallery";
 import StorySection from "@/components/atlas/StorySection";
 import PartnersSection from "@/components/atlas/PartnersSection";
@@ -15,22 +14,17 @@ import Footer from "@/components/atlas/Footer";
 import type { Lang } from "@/components/atlas/data";
 
 /**
- * ATLAS STUDIO — one continuous cinematic experience.
- *
- * The entire homepage is a single scroll-driven story on one fixed
- * Energy Fibres stage (GlobalCinematic): Act 01 Hero, Act 02 About
- * (+ story chapters, selected concepts), Act 03 Services, Act 04 the
- * six project worlds, Act 05 Process (+ pricing), Act 06 Contact
- * iris + footer. Content stays in the DOM, crawlable and functional;
- * without WebGL2 / with reduced motion the conventional site renders.
+ * ATLAS STUDIO — interactive spatial showcase.
+ * The hero is a tactile 3D arc of the six real project websites
+ * (drag / scroll / keys / Arc-Grid-Stack views / live preview),
+ * followed by solid, readable editorial sections. The 3D is the
+ * interface, not a background behind floating text.
  */
 export default function AtlasHome() {
   const { lang } = useLang();
   const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
   const [reel, setReel] = useState(false);
 
-  /* Scroll reveals for editorial content (entrances only — the
-     environment itself is driven by the one global timeline). */
   useEffect(() => {
     const els = document.querySelectorAll(
       ".dk-partners .reveal, .dk-about .reveal, .dk-sec .reveal, .dk-contact .reveal, .dk-story .reveal, .dk-work .reveal"
@@ -52,24 +46,16 @@ export default function AtlasHome() {
   return (
     <div className="dk" dir={l === "ar" ? "rtl" : "ltr"}>
       <style>{CSS}</style>
-      <GlobalCinematic>
-        <ScrollLed />
-        {/* ACT 01 — Hero / identity */}
-        <Hero onReel={() => setReel(true)} />
-        {/* ACT 02 — About / the studio */}
-        <AboutSection />
-        <StorySection />
-        <PartnersSection />
-        {/* ACT 03 — Services / what we create */}
-        <ServicesSection />
-        {/* ACT 04 — the six digital worlds */}
-        <ProjectGallery reel={reel} setReel={setReel} />
-        {/* ACT 05 — Process / how we work (+ pricing) */}
-        <ProcessSection />
-        {/* ACT 06 — Contact / final iris (pricing leads into it) */}
-        <ContactSection />
-        <Footer />
-      </GlobalCinematic>
+      <Header />
+      <InteractiveArc />
+      <AboutSection />
+      <StorySection />
+      <PartnersSection />
+      <ServicesSection />
+      <ProjectGallery reel={reel} setReel={setReel} />
+      <ProcessSection />
+      <ContactSection />
+      <Footer />
     </div>
   );
 }
