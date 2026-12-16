@@ -83,12 +83,22 @@ export default function ContactSection() {
             <h2>{tr(l, "banner.title")}</h2>
             <p>{tr(l, "banner.sub")}</p>
           </div>
+          <button
+            type="button"
+            className="dk-btn dk-btn-gold"
+            onClick={() => document.getElementById("order-form")?.scrollIntoView({ behavior: "smooth" })}
+          >
+            {tr(l, "banner.cta")} {l === "ar" ? "←" : "→"}
+          </button>
         </div>
         <div className="dk-form-wrap reveal" id="order-form">
           <div className="dk-form-head">
             <p className="dk-eyebrow">{tr(l, "contact.eyebrow")}</p>
             <h2>{tr(l, "contact.title")}</h2>
             <p className="dk-sec-sub">{tr(l, "contact.sub")}</p>
+            <p className="dk-contact-lines">
+              {tr(l, "contact.phone")} · {tr(l, "contact.email")}
+            </p>
           </div>
           {result ? (
             <div className="dk-ok" role="status">

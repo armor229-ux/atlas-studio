@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
-import { tr, type Lang } from "./data";
+import { LOGO_IMG, tr, type Lang } from "./data";
 
 /**
  * Header. When inHero it renders absolutely inside the hero section,
@@ -55,10 +55,8 @@ export default function Header({ inHero = false }: { inHero?: boolean }) {
 
   const links = [
     { href: "#top", key: "nav.home" },
-    { href: "#about", key: "nav.about" },
-    { href: "#services", key: "nav.services" },
     { href: "#work", key: "nav.work" },
-    { href: "#process", key: "nav.process" },
+    { href: "#about", key: "nav.about" },
     { href: "#contact", key: "nav.contact" },
   ] as const;
 
@@ -101,7 +99,7 @@ export default function Header({ inHero = false }: { inHero?: boolean }) {
       <header className={cls}>
         <a href="#top" className="dk-brand" aria-label="Atlas Studio — home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <span className="dk-logo" role="img" aria-label="Atlas Studio"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L36 36 H29.5 L20 16.5 L10.5 36 H4 Z" fill="#d8b98a"/><path d="M13.5 27.5 H26.5 L24.6 23.2 H15.4 Z" fill="#050505"/></svg><span className="dk-logo-word">ATLAS<em>STUDIO</em></span></span>
+          <img className="dk-brand-img" src={LOGO_IMG} alt="Atlas Studio" height={34} />
         </a>
         <nav className="dk-links" aria-label="Main" ref={navRef} onMouseLeave={() => setHover(null)}>
           {links.map((it, i) => (
@@ -171,9 +169,10 @@ export default function Header({ inHero = false }: { inHero?: boolean }) {
       </header>
       {menu && (
         <div className="dk-mmenu">
-          {links.map((it) => (
-            <a key={it.href} href={it.href} onClick={() => setMenu(false)}>{tr(l, it.key)}</a>
-          ))}
+          <a href="#top" onClick={() => setMenu(false)}>{tr(l, "nav.home")}</a>
+          <a href="#work" onClick={() => setMenu(false)}>{tr(l, "nav.work")}</a>
+          <a href="#about" onClick={() => setMenu(false)}>{tr(l, "nav.about")}</a>
+          <a href="#contact" onClick={() => setMenu(false)}>{tr(l, "nav.contact")}</a>
         </div>
       )}
     </>

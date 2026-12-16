@@ -1,19 +1,9 @@
 "use client";
 
-/**
- * ACT 04 — THE SIX DIGITAL WORLDS.
- *
- * The projects are no longer an isolated showroom: each project is a
- * full-height world inside the page flow, and the ONE global
- * cinematic stage (GlobalCinematic) transforms the fibre environment
- * behind it as the visitor scrolls. This component owns no canvas
- * and no scroll controller — only project content, spatial rail
- * navigation, the live-preview modal and the showreel.
- */
-
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
-import { PROJECTS, TAGLINES, tr, type Lang } from "./data";
+import ProjectCard from "./ProjectCard";
+import { PROJECTS, tr, type Lang } from "./data";
 import { IMG_PLACEHOLDER, loadProjectImages, useProjectImages } from "./lazyImages";
 
 export default function ProjectGallery({
@@ -25,44 +15,44 @@ export default function ProjectGallery({
 }) {
   const { lang } = useLang();
   const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
-  const rtl = l === "ar";
   const [active, setActive] = useState(0);
   const [device, setDevice] = useState<"desktop" | "tablet" | "mobile">("desktop");
   const [modal, setModal] = useState(false);
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const images = useProjectImages(sectionRef);
   const project = PROJECTS[active];
+  const sectionRef = useRef<HTMLElement | null>(null);
+  /* Screenshots load (dynamic import, once) when this section nears the
+   * viewport — they are not in First Load JS. */
+  const images = useProjectImages(sectionRef);
 
+  /* The showreel needs the small shots even if the user opens it from the
+   * hero without scrolling to the gallery first. */
   useEffect(() => {
     if (reel) loadProjectImages();
   }, [reel]);
 
-  /* Rail active state follows the one global timeline. */
+  /* Scroll reveals for this section */
   useEffect(() => {
-    const root = document.querySelector<HTMLElement>(".dk-global");
-    if (!root) return;
-    const sync = () => {
-      const i = Number(root.dataset.project ?? 0);
-      if (Number.isFinite(i)) setActive(i);
-    };
-    sync();
-    const mo = new MutationObserver(sync);
-    mo.observe(root, { attributes: true, attributeFilter: ["data-project"] });
-    return () => mo.disconnect();
+    const els = document.querySelectorAll("#work .reveal");
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.12 }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, []);
 
-  const goTo = useCallback((i: number) => {
-    const next = Math.min(Math.max(i, 0), PROJECTS.length - 1);
-    document
-      .getElementById(`project-${PROJECTS[next].id}`)
-      ?.scrollIntoView({ behavior: "smooth", block: "center" });
-  }, []);
-
-  const openDemo = (i: number) => {
-    setActive(i);
-    setDevice("desktop");
-    setModal(true);
-  };
+  /* Auto-advance the featured project */
+  useEffect(() => {
+    if (modal || reel) return;
+    const id = setInterval(() => setActive((a) => (a + 1) % PROJECTS.length), 7000);
+    return () => clearInterval(id);
+  }, [modal, reel]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -70,88 +60,51 @@ export default function ProjectGallery({
         setModal(false);
         setReel(false);
       }
+      if (modal || reel) return;
+      if (e.key === "ArrowRight") setActive((a) => (a + 1) % PROJECTS.length);
+      if (e.key === "ArrowLeft") setActive((a) => (a - 1 + PROJECTS.length) % PROJECTS.length);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [setReel]);
+  }, [modal, reel]);
+
+  const openDemo = (i: number) => {
+    setActive(i);
+    setDevice("desktop");
+    setModal(true);
+  };
 
   return (
     <>
-      <section className="dk-work dk-worlds" id="work" ref={sectionRef}>
+      <section className="dk-work" id="work" ref={sectionRef}>
+        <span className="dk-work-arc" aria-hidden="true" />
+        <span className="dk-work-glow" aria-hidden="true" />
         <div className="dk-work-head reveal">
-          <p className="dk-ef-kicker">{tr(l, "ef.act4.kicker")}</p>
           <h2>{tr(l, "work.kicker")}</h2>
           <span className="dk-work-rule" aria-hidden="true" />
           <p>{tr(l, "work.note")}</p>
           <div className="dk-work-arrows">
-            <button type="button" aria-label={tr(l, "pav.prev")} onClick={() => goTo(active - 1)}>
-              {rtl ? "→" : "←"}
+            <button
+              type="button"
+              aria-label="Previous project"
+              onClick={() => setActive((a) => (a - 1 + PROJECTS.length) % PROJECTS.length)}
+            >
+              {l === "ar" ? "→" : "←"}
             </button>
-            <button type="button" aria-label={tr(l, "pav.next")} onClick={() => goTo(active + 1)}>
-              {rtl ? "←" : "→"}
+            <button
+              type="button"
+              aria-label="Next project"
+              onClick={() => setActive((a) => (a + 1) % PROJECTS.length)}
+            >
+              {l === "ar" ? "←" : "→"}
             </button>
           </div>
         </div>
-
-        <nav className="dk-world-rail" aria-label={tr(l, "work.kicker")}>
+        <div className="dk-grid reveal">
           {PROJECTS.map((p, i) => (
-            <button
-              key={p.id}
-              type="button"
-              aria-label={`${tr(l, "pav.exhibit")} 0${i + 1} — ${p.name}`}
-              aria-current={i === active}
-              className={i === active ? "on" : ""}
-              onClick={() => goTo(i)}
-            >
-              <span>0{i + 1}</span>
-              <i aria-hidden="true" />
-            </button>
+            <ProjectCard key={p.id} project={p} index={i} active={i === active} lang={l} onOpen={openDemo} img={images?.[p.id]?.img} />
           ))}
-        </nav>
-
-        {PROJECTS.map((p, i) => (
-          <article
-            key={p.id}
-            id={`project-${p.id}`}
-            data-project-world={i}
-            className={`dk-world${i % 2 ? " flip" : ""}${i === active ? " active" : ""}`}
-            style={{ ["--ef-accent" as string]: p.accent }}
-          >
-            <span className="dk-ef-ghost" aria-hidden="true">0{i + 1}</span>
-            <div className="dk-ef-proj-text">
-              <span className="dk-ef-index">
-                <b>0{i + 1}</b>
-                <i aria-hidden="true" />
-                {tr(l, `ef.cat.${p.id}`)}
-              </span>
-              <h3>{p.name}</h3>
-              <p className="dk-ef-tag">{tr(l, TAGLINES[p.id])}</p>
-              <p className="dk-ef-blurb">{p.blurb[l]}</p>
-              <div className="dk-ef-actions">
-                <button type="button" className="dk-btn dk-btn-gold" onClick={() => openDemo(i)}>
-                  {tr(l, "ef.enter")}
-                </button>
-                <a className="dk-ef-visit" href={p.url} target="_blank" rel="noreferrer">
-                  {tr(l, "work.visit")} {rtl ? "↖" : "↗"}
-                </a>
-              </div>
-            </div>
-            <button
-              type="button"
-              className="dk-ef-shot"
-              onClick={() => openDemo(i)}
-              aria-label={`${tr(l, "ef.enter")} — ${p.name}`}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={images?.[p.id]?.shot ?? IMG_PLACEHOLDER}
-                alt={`${p.name} website preview`}
-                loading="lazy"
-              />
-              <span aria-hidden="true" />
-            </button>
-          </article>
-        ))}
+        </div>
       </section>
 
       {/* ---------- DEMO MODAL ---------- */}
@@ -177,7 +130,7 @@ export default function ProjectGallery({
                 </button>
               </div>
               <a className="dk-btn dk-btn-gold dk-modal-visit" href={project.url} target="_blank" rel="noreferrer">
-                {tr(l, "work.visit")} {rtl ? "↖" : "↗"}
+                {tr(l, "work.visit")} {l === "ar" ? "↖" : "↗"}
               </a>
               <button type="button" className="dk-modal-x" aria-label={tr(l, "modal.close")} onClick={() => setModal(false)}>
                 ✕

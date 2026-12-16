@@ -61,18 +61,16 @@ export default function StorySection() {
         </div>
         <div className="dk-story-grid">
           <div className="dk-story-visual" aria-hidden="true">
-            {/* One bent plane; its texture swaps as chapters activate.
-                The DOM img is the layout/fallback (see BentPlanes.tsx). */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              data-bent=""
-              data-pos="0.15"
-              src={imgs[active]}
-              alt=""
-              className="on"
-              loading="eager"
-              draggable={false}
-            />
+            {imgs.map((src, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={i}
+                src={src}
+                alt=""
+                className={i === active ? "on" : ""}
+                loading={i === 0 ? "eager" : "lazy"}
+              />
+            ))}
             {/* dir="ltr": inside the RTL page the bidi algorithm would flip
                 "01 / 04" into "04 / 01". */}
             <span className="dk-story-count" dir="ltr">

@@ -11,10 +11,10 @@ import { useEffect, useState } from "react";
  */
 const SECTIONS = [
   { id: "top", label: "Home" },
+  { id: "work", label: "Work" },
+  { id: "story", label: "Story" },
   { id: "about", label: "About" },
   { id: "services", label: "Services" },
-  { id: "work", label: "Projects" },
-  { id: "process", label: "Process" },
   { id: "contact", label: "Contact" },
 ];
 
