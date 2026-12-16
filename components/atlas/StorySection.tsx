@@ -2,14 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
-import { HERO_IMG, PROJECTS, tr, type Lang } from "./data";
+import { PROJECTS, tr, type Lang } from "./data";
 import { IMG_PLACEHOLDER, useProjectImages } from "./lazyImages";
 
 /**
  * "Every brand has a story." — scroll-driven storytelling, minimal.
  * Four chapters about the studio's own process (no client names, no
  * testimonials). The visual panel crossfades as chapters scroll into view;
- * images are the reference hero crop + real demo screenshots.
+ * images are captures of the actual demo website heroes.
  */
 export default function StorySection() {
   const { lang } = useLang();
@@ -22,10 +22,10 @@ export default function StorySection() {
   const images = useProjectImages(sectionRef);
 
   const imgs = [
-    HERO_IMG,
+    images?.[PROJECTS[0].id]?.shot ?? IMG_PLACEHOLDER,
     images?.[PROJECTS[2].id]?.shot ?? IMG_PLACEHOLDER,
     images?.[PROJECTS[1].id]?.shot ?? IMG_PLACEHOLDER,
-    images?.[PROJECTS[0].id]?.shot ?? IMG_PLACEHOLDER,
+    images?.[PROJECTS[3].id]?.shot ?? IMG_PLACEHOLDER,
   ];
   const chapters = [
     { n: "01", t: "story.c1t", b: "story.c1b" },

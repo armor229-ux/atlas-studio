@@ -33,9 +33,6 @@ export default function PartnersSection() {
           </a>
         ))}
       </div>
-      <p className="dk-partners-note" style={{ marginTop: 18, fontSize: 12 }}>
-        {tr(l, "work.view")} — {tr(l, "work.note")}
-      </p>
       </div>
     </section>
   );

@@ -96,9 +96,6 @@ export default function ContactSection() {
             <p className="dk-eyebrow">{tr(l, "contact.eyebrow")}</p>
             <h2>{tr(l, "contact.title")}</h2>
             <p className="dk-sec-sub">{tr(l, "contact.sub")}</p>
-            <p className="dk-contact-lines">
-              {tr(l, "contact.phone")} · {tr(l, "contact.email")}
-            </p>
           </div>
           {result ? (
             <div className="dk-ok" role="status">
@@ -116,7 +113,7 @@ export default function ContactSection() {
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Mohammed"
+                  placeholder="Your name"
                 />
               </label>
               <label>

@@ -777,4 +777,101 @@ html{scroll-behavior:smooth}
   .dk-btn:hover,.dk-talk:hover,.dk-svc:hover,.dk-plan:hover,.dk-plan.pop,.dk-plan.pop:hover,.dk-social a:hover{transform:none}
   .reveal{transform:none}
 }
+
+/* ================================================================
+   REFINEMENT PASS (2026-12-16) — audit of the restored showroom
+   version. One architectural grid: logo, hero and every section
+   share --gutter. Showroom becomes a quiet exhibition: real demo
+   heroes, monochrome chrome, no ambient float, no fake reflection.
+   ================================================================ */
+.dk{--gutter:clamp(20px,5.39vw,112px);--muted:#b8b0a0}
+.dk-nav{padding-left:calc(var(--gutter) - .84vw);padding-right:var(--gutter)}
+[dir="rtl"] .dk-nav{padding-left:var(--gutter);padding-right:calc(var(--gutter) - .84vw)}
+.dk-hero-inner{padding-left:var(--gutter);padding-right:var(--gutter)}
+.dk-work,.dk-story,.dk-partners,.dk-sec,.dk-about,.dk-contact{max-width:none;padding-left:var(--gutter);padding-right:var(--gutter)}
+.dk-footer{padding-left:var(--gutter);padding-right:var(--gutter)}
+.dk-story::after,.dk-about::after,.dk-footer::before{left:var(--gutter);right:var(--gutter)}
+.dk-eyebrow{font-size:11px;letter-spacing:.26em}
+[dir="rtl"] .dk-eyebrow{letter-spacing:0}
+.dk-hero-sub{line-height:1.65}
+.dk-work{padding-top:64px;padding-bottom:88px}
+.dk-work-head{align-items:flex-end;margin-bottom:44px}
+.dk-work-head h2{line-height:1.02}
+.dk-work-count{font-family:var(--font-mono),monospace;font-size:12px;letter-spacing:.18em;color:var(--gold);padding-bottom:6px}
+.dk-work-arrows{margin-left:0}
+[dir="rtl"] .dk-work-arrows{margin-left:0;margin-right:0}
+.dk-grid{gap:64px 28px}
+/* exhibition stage: hairline floor, restrained accent light */
+.dk-show-stage{padding:22px 18px 30px;background:linear-gradient(180deg,rgba(243,237,225,.025),transparent 55%);border-top:1px solid rgba(243,237,225,.07)}
+.dk-show-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at 50% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%);opacity:.55;pointer-events:none}
+.dk-show-float{animation:none;position:relative;z-index:1}
+.dk-browser{border-radius:10px;border-color:rgba(243,237,225,.18);box-shadow:0 34px 70px rgba(0,0,0,.62),0 6px 18px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .45s}
+.dk-show.active .dk-browser{border-color:rgba(216,185,138,.75);box-shadow:0 40px 84px rgba(0,0,0,.68),0 0 0 1px rgba(216,185,138,.22)}
+@media (hover:hover){
+  .dk-show:hover .dk-browser{transform:translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));border-color:rgba(216,185,138,.6);box-shadow:0 48px 96px rgba(0,0,0,.7),0 10px 24px rgba(0,0,0,.5)}
+  .dk-browser-sheen{opacity:0;transition:opacity .45s}
+  .dk-show:hover .dk-browser-sheen{opacity:.55}
+}
+.dk-browser-bar{padding:10px 14px;background:#101013;border-bottom:1px solid rgba(243,237,225,.09)}
+.dk-browser-dots i{width:8px;height:8px;background:#4a463e}
+.dk-browser-dots i:first-child{background:var(--gold)}
+.dk-browser-dots i:nth-child(2){background:#8a8172}
+.dk-browser-dots i:nth-child(3){background:#3d3a34}
+.dk-browser-url{background:transparent;border-color:rgba(243,237,225,.1);color:#a79e8d;font-size:10.5px}
+.dk-browser-screen img{aspect-ratio:16/10;object-fit:cover;filter:none}
+.dk-show-shadow{bottom:16px;width:72%;height:20px;opacity:.75}
+.dk-show-floor{position:absolute;left:18px;right:18px;bottom:14px;height:1px;background:linear-gradient(90deg,transparent,rgba(216,185,138,.4),transparent);pointer-events:none}
+.dk-show-reflect{display:none}
+.dk-show-cap{padding:20px 2px 0;border-top:1px solid rgba(243,237,225,.08);margin-top:18px}
+.dk-show-cat{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#a79e8d}
+.dk-show-open h3{font-size:20px;letter-spacing:.015em}
+.dk-show-open p{color:#b8b0a0}
+/* story / services / plans: editorial, less card-kit */
+.dk-story{padding-top:104px;padding-bottom:104px}
+.dk-story-visual{border-radius:10px;aspect-ratio:16/10}
+.dk-partners{padding-top:84px;padding-bottom:20px}
+.dk-about,.dk-sec{padding-top:96px;padding-bottom:96px}
+.dk-svc{border:0;border-top:1px solid rgba(216,185,138,.35);border-radius:0;background:transparent;box-shadow:none;padding:26px 4px 8px}
+.dk-svc:hover{transform:none;box-shadow:none;border-top-color:var(--gold)}
+.dk-svc-num{border:0;background:transparent;width:auto;height:auto;font-family:var(--font-serif),Georgia,serif;font-size:20px;color:var(--gold)}
+.dk-plan{border-radius:12px}
+.dk-banner{border-radius:14px}
+.dk-banner-glow{opacity:.55}
+.dk-form input,.dk-form select,.dk-form textarea{border-radius:8px}
+.dk-modal-box{border-radius:12px}
+.dk-reel-frame{border-radius:10px}
+@media (max-width:960px){
+  .dk-grid{gap:52px 22px}
+  .dk-work{padding-top:52px;padding-bottom:72px}
+  .dk-story,.dk-about,.dk-sec{padding-top:76px;padding-bottom:76px}
+}
+@media (max-width:620px){
+  .dk{--gutter:20px}
+  .dk-nav{padding-left:12px;padding-right:20px}
+  [dir="rtl"] .dk-nav{padding-left:20px;padding-right:12px}
+  .dk-grid{gap:48px}
+  .dk-show-stage{padding:16px 10px 24px}
+  .dk-work-head{margin-bottom:34px}
+  .dk-work-count{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .dk-browser,.dk-show:hover .dk-browser{transition:border-color .2s;transform:none}
+}
+
+/* refinement QA fixes: grid items may shrink; tablet head stays one row */
+.dk-grid>*{min-width:0}
+.dk-show{min-width:0}
+.dk-show-cap-row{width:100%}
+.dk-show-open h3{overflow-wrap:anywhere}
+@media (max-width:960px){
+  .dk-work-head{flex-wrap:nowrap}
+  .dk-work-rule{min-width:24px}
+  .dk-work-head p{font-size:13px}
+  .dk-work-count{display:none}
+  .dk-work-arrows button{width:40px;height:40px}
+}
+@media (max-width:620px){
+  .dk-work-head{flex-wrap:wrap}
+  .dk-work-rule{display:none}
+}
 `;

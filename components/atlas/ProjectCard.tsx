@@ -62,8 +62,8 @@ export default function ProjectCard({
     const px = (e.clientX - r.left) / r.width - 0.5; // -0.5 .. 0.5
     const py = (e.clientY - r.top) / r.height - 0.5;
     const rtl = stage.closest('[dir="rtl"]') != null;
-    const ry = (rtl ? -1 : 1) * px * 12;
-    const rx = -py * 9;
+    const ry = (rtl ? -1 : 1) * px * 7;
+    const rx = -py * 5;
     browser.style.setProperty("--rx", rx.toFixed(2) + "deg");
     browser.style.setProperty("--ry", ry.toFixed(2) + "deg");
     if (shadowRef.current) {
@@ -84,7 +84,7 @@ export default function ProjectCard({
   return (
     <article
       className={`dk-show ${active ? "active" : ""}`}
-      style={{ "--i": index } as React.CSSProperties}
+      style={{ "--i": index, "--accent": project.accent } as React.CSSProperties}
     >
       <div
         className="dk-show-stage"
@@ -114,24 +114,16 @@ export default function ProjectCard({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={img ?? IMG_PLACEHOLDER}
-                alt={`${project.name} website preview`}
+                alt={`${project.name} — actual website hero`}
                 loading="lazy"
-                style={{ objectPosition: project.pos }}
+                style={{ objectPosition: "top center" }}
               />
               <span className="dk-browser-sheen" aria-hidden="true" />
             </span>
           </button>
         </div>
         <span className="dk-show-shadow" ref={shadowRef} aria-hidden="true" />
-        <span className="dk-show-reflect" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={img ?? IMG_PLACEHOLDER}
-            alt=""
-            loading="lazy"
-            style={{ objectPosition: project.pos }}
-          />
-        </span>
+        <span className="dk-show-floor" aria-hidden="true" />
       </div>
       <div className="dk-show-cap">
         <span className="dk-show-cat">

@@ -47,12 +47,15 @@ export default function ProjectGallery({
     return () => io.disconnect();
   }, []);
 
-  /* Auto-advance the featured project */
-  useEffect(() => {
-    if (modal || reel) return;
-    const id = setInterval(() => setActive((a) => (a + 1) % PROJECTS.length), 7000);
-    return () => clearInterval(id);
-  }, [modal, reel]);
+  /* No auto-advance: the exhibition stays where the visitor put it.
+   * Arrows and keyboard move the featured frame and bring it into view. */
+  const goTo = (i: number) => {
+    const next = (i + PROJECTS.length) % PROJECTS.length;
+    setActive(next);
+    document
+      .querySelectorAll(".dk-show")
+      [next]?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -61,12 +64,12 @@ export default function ProjectGallery({
         setReel(false);
       }
       if (modal || reel) return;
-      if (e.key === "ArrowRight") setActive((a) => (a + 1) % PROJECTS.length);
-      if (e.key === "ArrowLeft") setActive((a) => (a - 1 + PROJECTS.length) % PROJECTS.length);
+      if (e.key === "ArrowRight") goTo(active + (l === "ar" ? -1 : 1));
+      if (e.key === "ArrowLeft") goTo(active + (l === "ar" ? 1 : -1));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [modal, reel]);
+  }, [modal, reel, active, l]);
 
   const openDemo = (i: number) => {
     setActive(i);
@@ -83,18 +86,21 @@ export default function ProjectGallery({
           <h2>{tr(l, "work.kicker")}</h2>
           <span className="dk-work-rule" aria-hidden="true" />
           <p>{tr(l, "work.note")}</p>
+          <span className="dk-work-count" dir="ltr" aria-hidden="true">
+            {String(active + 1).padStart(2, "0")} / 06
+          </span>
           <div className="dk-work-arrows">
             <button
               type="button"
               aria-label="Previous project"
-              onClick={() => setActive((a) => (a - 1 + PROJECTS.length) % PROJECTS.length)}
+              onClick={() => goTo(active - 1)}
             >
               {l === "ar" ? "→" : "←"}
             </button>
             <button
               type="button"
               aria-label="Next project"
-              onClick={() => setActive((a) => (a + 1) % PROJECTS.length)}
+              onClick={() => goTo(active + 1)}
             >
               {l === "ar" ? "←" : "→"}
             </button>
