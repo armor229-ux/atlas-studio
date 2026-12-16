@@ -113,6 +113,7 @@ uniform float uTime;
 uniform float uForm;
 uniform vec2 uPointer;
 uniform float uWidth;
+uniform float uDepth;
 varying float vS;
 varying float vSeed;
 varying float vGlow;
@@ -229,6 +230,11 @@ vec3 fibrePos(float s, vec4 sd){
   vec2 d = p.xy - uPointer * vec2(5.5, 3.2);
   float infl = exp(-dot(d, d) * 0.16);
   p.xy += normalize(d + 0.001) * infl * 0.35;
+  /* foreground pass: same formation, pulled toward the camera and
+     enlarged so strands pass in front of the DOM composition */
+  p.xy *= 1.0 + uDepth * 0.16;
+  p.z += uDepth;
+  p.x += uDepth * 0.22 * sin(sd.x * 6.2831 + uTime * 0.12);
   return p;
 }
 void main(){
@@ -256,6 +262,7 @@ uniform vec3 uIvory;
 uniform vec3 uAccent;
 uniform float uAccentMix;
 uniform float uBright;
+uniform float uAlphaMul;
 varying float vS;
 varying float vSeed;
 varying float vGlow;
@@ -263,7 +270,7 @@ void main(){
   float ends = smoothstep(0.0, 0.14, vS) * smoothstep(1.0, 0.82, vS);
   vec3 col = mix(uGold, uIvory, pow(vGlow, 3.0) * 0.75);
   col = mix(col, uAccent, uAccentMix * (0.35 + 0.65 * vSeed));
-  float a = ends * (0.03 + 0.10 * vGlow) * uBright;
+  float a = ends * (0.03 + 0.10 * vGlow) * uBright * uAlphaMul;
   gl_FragColor = vec4(col * (0.32 + 0.85 * vGlow) * uBright, a);
 }
 `;
@@ -300,11 +307,16 @@ export default function EnergyFibres({
   shared,
   quality,
   running,
+  layer = "back",
 }: {
   shared: React.MutableRefObject<EfShared>;
   quality: "high" | "low";
   running: boolean;
+  /** back = full scene behind DOM; front = near-camera strand pass
+      composited above DOM (same timeline/camera/formation state) */
+  layer?: "back" | "front";
 }) {
+  const front = layer === "front";
   const hostRef = useRef<HTMLDivElement | null>(null);
   const runRef = useRef(running);
   runRef.current = running;
@@ -313,15 +325,15 @@ export default function EnergyFibres({
     const host = hostRef.current;
     if (!host) return;
     const isMobile = window.innerWidth < 760;
-    const FIBRES = quality === "high" ? 1750 : isMobile ? 800 : 1200;
-    const SEG = quality === "high" ? 36 : 26;
+    const FIBRES = front ? (quality === "high" ? 320 : 180) : quality === "high" ? 1750 : isMobile ? 800 : 1200;
+    const SEG = front ? 30 : quality === "high" ? 36 : 26;
 
     const renderer = new THREE.WebGLRenderer({
       antialias: false,
-      alpha: false,
+      alpha: front,
       powerPreference: "high-performance",
     });
-    renderer.setClearColor(0x050505, 1);
+    renderer.setClearColor(0x050505, front ? 0 : 1);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
     host.appendChild(renderer.domElement);
@@ -341,7 +353,7 @@ export default function EnergyFibres({
     geo.index = base.index;
     geo.setAttribute("position", base.attributes.position);
     const seeds = new Float32Array(FIBRES * 4);
-    let rs = 1234567;
+    let rs = front ? 987654321 : 1234567;
     const rnd = () => {
       rs = (rs * 16807) % 2147483647;
       return (rs - 1) / 2147483646;
@@ -354,7 +366,9 @@ export default function EnergyFibres({
       uTime: { value: 0 },
       uForm: { value: 0 },
       uPointer: { value: new THREE.Vector2(0, 0) },
-      uWidth: { value: quality === "high" ? 0.011 : 0.014 },
+      uWidth: { value: front ? 0.017 : quality === "high" ? 0.011 : 0.014 },
+      uDepth: { value: front ? 3.4 : 0 },
+      uAlphaMul: { value: front ? 1.45 : 1 },
       uGold: { value: new THREE.Color("#d8b98a") },
       uIvory: { value: new THREE.Color("#fff6e3") },
       uAccent: { value: new THREE.Color("#d8b98a") },
@@ -399,7 +413,7 @@ export default function EnergyFibres({
       })
     );
     nodes.frustumCulled = false;
-    scene.add(nodes);
+    if (!front) scene.add(nodes);
 
     /* ---- central warm glow (node / iris heart) ---- */
     const glowCanvas = document.createElement("canvas");
@@ -422,19 +436,21 @@ export default function EnergyFibres({
       })
     );
     glow.position.set(0, 0, -1.4);
-    scene.add(glow);
+    if (!front) scene.add(glow);
 
     /* ---- bloom composer (multi-resolution Unreal) ---- */
-    const composer = new EffectComposer(renderer);
-    composer.addPass(new RenderPass(scene, camera));
+    const composer = front ? null : new EffectComposer(renderer);
     const bloom = new UnrealBloomPass(
       new THREE.Vector2(640, 360),
       quality === "high" ? 0.42 : 0.36,
       0.55,
       0.62
     );
-    composer.addPass(bloom);
-    composer.addPass(new OutputPass());
+    if (composer) {
+      composer.addPass(new RenderPass(scene, camera));
+      composer.addPass(bloom);
+      composer.addPass(new OutputPass());
+    }
 
     const resize = () => {
       const w = host.clientWidth || 1;
@@ -442,8 +458,8 @@ export default function EnergyFibres({
       const dpr = Math.min(window.devicePixelRatio || 1, quality === "high" ? 1.35 : 1.15);
       renderer.setPixelRatio(dpr);
       renderer.setSize(w, h);
-      composer.setPixelRatio(dpr);
-      composer.setSize(w, h);
+      composer?.setPixelRatio(dpr);
+      composer?.setSize(w, h);
       bloom.setSize(Math.floor(w / 2), Math.floor(h / 2));
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -492,7 +508,8 @@ export default function EnergyFibres({
       camera.position.set(cx + sway, cy + Math.cos(t * 0.18) * 0.08, cz);
       look.set(lx, ly, -1.2);
       camera.lookAt(look);
-      composer.render();
+      if (composer) composer.render();
+      else renderer.render(scene, camera);
     };
     tick();
 
@@ -507,12 +524,13 @@ export default function EnergyFibres({
       (nodes.material as THREE.Material).dispose();
       glowTex.dispose();
       (glow.material as THREE.Material).dispose();
-      composer.dispose();
+      composer?.dispose();
+      bloom.dispose();
       renderer.dispose();
       host.removeChild(renderer.domElement);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [quality]);
+  }, [quality, front]);
 
   return <div ref={hostRef} className="dk-ef-canvas" aria-hidden="true" />;
 }

@@ -3,8 +3,10 @@
 /**
  * GLOBAL CINEMATIC ARCHITECTURE — one stage for the whole website.
  *
- * A single fixed WebGL canvas (the Energy Fibres engine) sits behind
- * every section. One global scroll-progress system maps the page's
+ * Depth compositing: the Energy Fibres scene renders in two passes
+ * sharing one timeline/camera/formation state — a full back stage
+ * behind the DOM and a near-camera foreground strand pass above it,
+ * so fibres occupy real space in front of and behind the interface. One global scroll-progress system maps the page's
  * real anchor positions onto one normalized story timeline
  * (Hero → About → Services → six project worlds → Process/Pricing →
  * Contact iris), exponential smoothing drives WebGL + DOM together,
@@ -176,6 +178,15 @@ export default function GlobalCinematic({ children }: { children: ReactNode }) {
         </div>
       )}
       <div className="dk-global-content">{children}</div>
+      {mode === "on" && (
+        <div className="dk-global-front" aria-hidden="true">
+          {/* Foreground fibre pass: same scene state/timeline/camera as
+              the back stage, near-camera strands composited above the
+              DOM so fibres pass in front of type and project planes.
+              Pointer-events none — interface stays fully usable. */}
+          <EnergyFibres shared={shared} quality={quality} running={visible} layer="front" />
+        </div>
+      )}
     </div>
   );
 }

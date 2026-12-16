@@ -1008,4 +1008,119 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){
   .dk-world-rail button i{transition:none}
 }
+/* ===== FIBRES ARE THE EXPERIENCE — foreground spatial rebuild =====
+   No panels, no cards, no hero container. Type and project planes are
+   woven into the fibre volume; a near-camera foreground pass crosses
+   in front of them. Fallback (cinematic off) keeps the same editorial
+   composition on obsidian with a gold field, fully readable. */
+.dk-global-front{position:fixed;inset:0;z-index:40;pointer-events:none}
+.dk-global-front .dk-ef-canvas{position:absolute;inset:0}
+.dk-global-front canvas{display:block;width:100%;height:100%}
+/* --- Act 01 hero from zero --- */
+.dk-hero2{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:13svh clamp(22px,6vw,96px) 8svh;background:radial-gradient(70% 55% at 82% 30%,rgba(216,185,138,.14),transparent 62%),#050505}
+.dk-global[data-cinematic="on"] .dk-hero2{background:transparent}
+.dk-hero2-atlas{position:absolute;top:6svh;inset-inline-end:-1vw;font-size:clamp(120px,24vw,380px);line-height:.82;font-weight:800;letter-spacing:.01em;color:transparent;-webkit-text-stroke:1px rgba(216,185,138,.34);pointer-events:none;user-select:none}
+.dk-hero2-inner{position:relative;max-width:1500px;width:100%;margin:0 auto}
+.dk-hero2-kicker{display:flex;align-items:center;gap:16px;font-size:11px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin:0 0 3.5svh}
+.dk-hero2-kicker span{display:block;width:72px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+[dir="rtl"] .dk-hero2-kicker span{background:linear-gradient(270deg,var(--gold),transparent)}
+.dk-hero2-title{margin:0;font-size:clamp(44px,7vw,108px);line-height:.96;letter-spacing:-.02em;font-weight:650;text-shadow:0 10px 50px rgba(0,0,0,.75)}
+.dk-hero2-line{display:block}
+.dk-hero2-shift{margin-inline-start:clamp(0px,10vw,170px);color:transparent;-webkit-text-stroke:1.5px rgba(243,237,225,.85)}
+.dk-hero2-title em{color:var(--gold);font-size:1.04em}
+.dk-hero2-row{display:flex;align-items:flex-end;justify-content:space-between;gap:36px;flex-wrap:wrap;margin-top:4.5svh}
+.dk-hero2-sub{max-width:460px;margin:0;font-size:clamp(15px,1.35vw,18px);line-height:1.7;color:rgba(243,237,225,.86);text-shadow:0 4px 24px rgba(0,0,0,.9)}
+.dk-hero2-actions{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.dk-hero2-index{position:absolute;inset-inline-end:clamp(22px,6vw,96px);top:19svh;display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:end}
+.dk-hero2-index{text-shadow:0 6px 34px rgba(0,0,0,.95)}
+.dk-hero2-index strong{font-family:var(--font-serif),Georgia,serif;font-size:clamp(54px,6vw,92px);line-height:1;font-weight:500;color:var(--ivory);text-shadow:0 8px 40px rgba(0,0,0,.8)}
+.dk-hero2-index span{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.dk-hero2-index i{display:block;width:120px;height:1px;margin-top:12px;background:linear-gradient(90deg,transparent,var(--gold))}
+[dir="rtl"] .dk-hero2-index i{background:linear-gradient(270deg,transparent,var(--gold))}
+.dk-hero2-scroll{position:absolute;inset-inline-start:50%;translate:-50% 0;bottom:3svh;white-space:nowrap;display:flex;align-items:center;gap:14px;font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:rgba(243,237,225,.72)}
+.dk-hero2-scroll span{display:block;width:1px;height:52px;background:linear-gradient(180deg,var(--gold),transparent);animation:dkefcue 2.6s ease-in-out infinite}
+/* --- de-panel everything when cinematic --- */
+.dk-global[data-cinematic="on"] .dk-about .reveal,
+.dk-global[data-cinematic="on"] .dk-sec-head,
+.dk-global[data-cinematic="on"] .dk-svc,
+.dk-global[data-cinematic="on"] .dk-plan,
+.dk-global[data-cinematic="on"] .dk-plan.pop,
+.dk-global[data-cinematic="on"] .dk-banner,
+.dk-global[data-cinematic="on"] .dk-form-wrap,
+.dk-global[data-cinematic="on"] .dk-chapter,
+.dk-global[data-cinematic="on"] .dk-steps li,
+.dk-global[data-cinematic="on"] .dk-world .dk-ef-proj-text{background:transparent!important;backdrop-filter:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.dk-global[data-cinematic="on"] .dk-about .reveal,.dk-global[data-cinematic="on"] .dk-sec-head{padding:0}
+.dk-global[data-cinematic="on"] .dk-form-wrap{padding:0}
+.dk-global[data-cinematic="on"] h2{font-size:clamp(38px,5.4vw,76px);line-height:1.02;letter-spacing:-.02em}
+.dk-global[data-cinematic="on"] .dk-about h2{max-width:12ch}
+.dk-global[data-cinematic="on"] .dk-about-body{font-size:clamp(16px,1.5vw,20px);max-width:640px;margin-inline-start:clamp(0px,8vw,140px);text-shadow:0 4px 24px rgba(0,0,0,.9)}
+.dk-global[data-cinematic="on"] .dk-about-stats{border-top:0;margin-top:8svh}
+.dk-global[data-cinematic="on"] .dk-about-stats strong{font-size:clamp(44px,5vw,72px)}
+.dk-global[data-cinematic="on"] .dk-story-visual{border:0;border-radius:0;background:transparent;backdrop-filter:none;clip-path:polygon(0 0,100% 4%,97% 100%,3% 96%)}
+.dk-global[data-cinematic="on"] .dk-chapter{border-top:1px solid rgba(216,185,138,.22)!important;padding:26px 0}
+.dk-global[data-cinematic="on"] .dk-partners-row{border:0}
+.dk-global[data-cinematic="on"] .dk-partner{border:0;font-size:clamp(13px,1.6vw,19px)}
+/* services: hairline rows woven through structure, staggered */
+.dk-global[data-cinematic="on"] .dk-grid4{display:block}
+.dk-global[data-cinematic="on"] .dk-svc{display:grid;grid-template-columns:90px minmax(0,.9fr) minmax(0,1.1fr);align-items:baseline;gap:clamp(16px,4vw,64px);padding:34px 0;border-top:1px solid rgba(216,185,138,.25)!important;transform:none!important}
+.dk-global[data-cinematic="on"] .dk-svc:nth-child(2){margin-inline-start:clamp(0px,7vw,120px)}
+.dk-global[data-cinematic="on"] .dk-svc:nth-child(3){margin-inline-start:clamp(0px,14vw,240px)}
+.dk-global[data-cinematic="on"] .dk-svc:nth-child(4){margin-inline-start:clamp(0px,7vw,120px)}
+.dk-global[data-cinematic="on"] .dk-svc h3{font-size:clamp(26px,3.2vw,44px);margin:0}
+.dk-global[data-cinematic="on"] .dk-svc p{font-size:15.5px;color:rgba(243,237,225,.8);text-shadow:0 4px 20px rgba(0,0,0,.9)}
+.dk-global[data-cinematic="on"] .dk-svc-num{font-size:14px}
+/* process: sequence, ghost numerals */
+.dk-global[data-cinematic="on"] .dk-steps{gap:clamp(20px,4vw,64px)}
+.dk-global[data-cinematic="on"] .dk-steps li{border-top:1px solid rgba(216,185,138,.3)!important;padding:26px 0 0}
+.dk-global[data-cinematic="on"] .dk-step-num{font-family:var(--font-serif),Georgia,serif;font-size:clamp(48px,5vw,76px);color:transparent;-webkit-text-stroke:1px rgba(216,185,138,.65);line-height:1}
+.dk-global[data-cinematic="on"] .dk-steps h3{font-size:20px;margin-top:16px}
+/* pricing: hairline columns, no boxes */
+.dk-global[data-cinematic="on"] .dk-plans{gap:clamp(24px,4vw,72px)}
+.dk-global[data-cinematic="on"] .dk-plan{padding:34px 0 0;border-top:1px solid rgba(216,185,138,.3)!important}
+.dk-global[data-cinematic="on"] .dk-plan.pop{border-top:2px solid var(--gold)!important}
+.dk-global[data-cinematic="on"] .dk-price{font-size:clamp(38px,4vw,58px)}
+/* projects: type overlaps the plane, plane is clipped, no card */
+.dk-global[data-cinematic="on"] .dk-world{gap:0;max-width:1560px}
+.dk-global[data-cinematic="on"] .dk-world .dk-ef-proj-text{position:relative;z-index:3;padding:0;margin-inline-end:-9vw}
+.dk-global[data-cinematic="on"] .dk-world.flip .dk-ef-proj-text{margin-inline-end:0;margin-inline-start:-9vw}
+.dk-global[data-cinematic="on"] .dk-world .dk-ef-shot{border:0;border-radius:0;clip-path:polygon(4% 0,100% 3%,96% 100%,0 97%);box-shadow:none}
+.dk-global[data-cinematic="on"] .dk-ef-proj-text h3{font-size:clamp(48px,6.4vw,96px)}
+.dk-global[data-cinematic="on"] .dk-world-rail button{background:transparent;backdrop-filter:none;border:0;border-radius:0}
+.dk-global[data-cinematic="on"] .dk-work-head h2{font-size:clamp(40px,5.6vw,80px)}
+/* contact: iris composition, underline form */
+.dk-global[data-cinematic="on"] .dk-banner{padding:6svh 0;overflow:visible}
+.dk-global[data-cinematic="on"] .dk-banner-arc,.dk-global[data-cinematic="on"] .dk-banner-arc2,.dk-global[data-cinematic="on"] .dk-banner-glow{display:none}
+.dk-global[data-cinematic="on"] .dk-banner h2{font-size:clamp(40px,6vw,84px);max-width:14ch}
+.dk-global[data-cinematic="on"] .dk-form input,.dk-global[data-cinematic="on"] .dk-form select,.dk-global[data-cinematic="on"] .dk-form textarea{background:rgba(5,5,5,.35);border:0;border-bottom:1px solid rgba(216,185,138,.4);border-radius:0;padding:15px 4px}
+.dk-global[data-cinematic="on"] .dk-form input:focus,.dk-global[data-cinematic="on"] .dk-form select:focus,.dk-global[data-cinematic="on"] .dk-form textarea:focus{border-bottom-color:var(--gold)}
+.dk-global[data-cinematic="on"] .dk-footer{background:transparent}
+.dk-global[data-cinematic="on"] .dk-nav{background:linear-gradient(180deg,rgba(5,5,5,.72),transparent);backdrop-filter:none}
+@media (max-width:900px){
+  .dk-hero2{padding:15svh 22px 12svh}
+  .dk-hero2-atlas{font-size:34vw;top:9svh}
+  .dk-hero2-title{font-size:clamp(40px,12.5vw,58px)}
+  .dk-hero2-shift{margin-inline-start:8vw}
+  .dk-hero2-index{bottom:auto;top:19svh;inset-inline-end:22px}
+  .dk-hero2-index strong{font-size:44px}
+  .dk-hero2-index i{width:64px}
+  .dk-hero2-scroll{inset-inline-start:22px;translate:none;bottom:3.5svh}
+  .dk-global[data-cinematic="on"] .dk-svc{grid-template-columns:52px 1fr;grid-template-rows:auto auto}
+  .dk-global[data-cinematic="on"] .dk-svc p{grid-column:2}
+  .dk-global[data-cinematic="on"] .dk-svc:nth-child(n){margin-inline-start:0}
+  .dk-global[data-cinematic="on"] .dk-world .dk-ef-proj-text,.dk-global[data-cinematic="on"] .dk-world.flip .dk-ef-proj-text{margin:0 0 -34px}
+  .dk-global[data-cinematic="on"] .dk-ef-proj-text h3{font-size:clamp(40px,11vw,56px)}
+  .dk-global[data-cinematic="on"] .dk-about-body{margin-inline-start:0}
+}
+[dir="rtl"] .dk-hero2-title{font-size:clamp(40px,6.1vw,94px)}
+[dir="rtl"] .dk-hero2-shift{margin-inline-start:clamp(0px,5vw,80px)}
+/* stacking: foreground fibres cross content, never nav/modal/menu */
+.dk-global-content{z-index:auto}
+.dk-global-content>*{position:relative;z-index:1}
+.dk-global-content>.dk-work{z-index:auto}
+.dk-global-content>.dk-led{position:fixed;z-index:55}
+.dk-global-content>.dk-modal{position:fixed;z-index:100}
+@media (prefers-reduced-motion: reduce){
+  .dk-hero2-scroll span{animation:none}
+}
 `;
