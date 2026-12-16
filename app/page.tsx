@@ -11,14 +11,16 @@ import PartnersSection from "@/components/atlas/PartnersSection";
 import { AboutSection, ProcessSection, ServicesSection } from "@/components/atlas/ServicesSection";
 import ContactSection from "@/components/atlas/ContactSection";
 import Footer from "@/components/atlas/Footer";
+import BentPlanes from "@/components/atlas/BentPlanes";
 import type { Lang } from "@/components/atlas/data";
 
 /**
- * ATLAS STUDIO — interactive spatial showcase.
- * The hero is a tactile 3D arc of the six real project websites
- * (drag / scroll / keys / Arc-Grid-Stack views / live preview),
- * followed by solid, readable editorial sections. The 3D is the
- * interface, not a background behind floating text.
+ * ATLAS STUDIO — editorial foundation + interactive arc.
+ * The hero/projects chapter is a tactile 3D arc of the six real project
+ * websites (drag / scroll / keys / Arc-Grid-Stack views / live preview).
+ * About / Story / Services / Process are editorial chapters carried by
+ * real demo screenshots as scroll-bent WebGL planes (BentPlanes) beside
+ * solid, readable text. Pricing and contact stay on solid surfaces.
  */
 export default function AtlasHome() {
   const { lang } = useLang();
@@ -46,6 +48,7 @@ export default function AtlasHome() {
   return (
     <div className="dk" dir={l === "ar" ? "rtl" : "ltr"}>
       <style>{CSS}</style>
+      <BentPlanes />
       <Header />
       <InteractiveArc />
       <AboutSection />

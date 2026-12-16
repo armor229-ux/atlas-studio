@@ -1285,4 +1285,63 @@ html{scroll-behavior:smooth}
 }
 @media (max-width:560px){.dk-arc-stage.view-grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion: reduce){.dk-arc-card{transition:none}}
+/* ---- Editorial bent-plane chapters (About / Story / Services / Process) ----
+   One fixed canvas draws WebGL planes over the real DOM screenshots.
+   Canvas sits above section grounds, below header (60) and modal (100);
+   captions and the story counter sit above the canvas. No canvas
+   rectangle: the canvas is transparent except where a plane is drawn. */
+.dk-bent-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.dk img[data-bent]{transition:opacity .45s ease}
+.dk img.bent-live{opacity:0!important}
+.dk-ed-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(32px,4.5vw,64px);align-items:center;position:relative;z-index:1}
+.dk-ed-flip{grid-template-columns:.98fr 1.02fr}
+.dk-about .dk-ed-grid{align-items:start}
+.dk-plane{display:block;position:relative}
+.dk-plane figure{margin:0}
+.dk-plane-media{display:block;position:relative;aspect-ratio:16/11;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#171310,#0d0b09);border:1px solid rgba(216,185,138,.22);box-shadow:0 34px 80px rgba(0,0,0,.6)}
+.dk-plane-tall .dk-plane-media{aspect-ratio:4/3.4}
+.dk-plane-media img{width:100%;height:100%;object-fit:cover;object-position:top}
+.dk-plane figcaption{position:relative;z-index:4;display:flex;align-items:baseline;gap:14px;padding:16px 4px 0;color:var(--muted)}
+.dk-plane figcaption span:first-child{font-family:var(--font-mono),monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.dk-plane figcaption strong{font-size:19px;color:var(--ivory);font-weight:600}
+.dk-plane-arrow{margin-inline-start:auto;color:var(--gold);font-size:17px;transition:transform .25s ease}
+.dk-plane:hover .dk-plane-arrow{transform:translate(3px,-3px)}
+[dir="rtl"] .dk-plane:hover .dk-plane-arrow{transform:translate(-3px,-3px) scaleX(-1)}
+[dir="rtl"] .dk-plane-arrow{transform:scaleX(-1)}
+.dk-plane-sticky{position:sticky;top:104px;align-self:start}
+.dk-ed-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.dk-ed-row{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:26px 6px;border-top:1px solid var(--line2);align-items:start;transition:background .3s ease}
+.dk-ed-row:last-child{border-bottom:1px solid var(--line2)}
+.dk-ed-row:hover{background:linear-gradient(90deg,rgba(216,185,138,.06),transparent 70%)}
+[dir="rtl"] .dk-ed-row:hover{background:linear-gradient(-90deg,rgba(216,185,138,.06),transparent 70%)}
+.dk-ed-num{font-family:var(--font-serif),Georgia,serif;font-size:30px;line-height:1;color:var(--gold);padding-top:2px}
+[dir="rtl"] .dk-ed-num{font-family:var(--font-arabic-body),"Noto Sans Arabic",sans-serif}
+.dk-ed-row h3{font-size:21px;margin:0 0 8px}
+.dk-ed-row p{margin:0;color:#b8b0a0;font-size:15px;line-height:1.65;max-width:520px}
+.dk-story-count{z-index:4;background:rgba(5,5,5,.8)}
+/* Story content above the bent canvas (counter + chapter text readable);
+   the visual frame is transparent so the plane shows through it, and the
+   DOM img covers it fully in the no-WebGL fallback. */
+.dk-story-inner{z-index:4}
+.dk-story-visual{background:transparent}
+@media (max-width:960px){
+  .dk-ed-grid,.dk-ed-flip{grid-template-columns:1fr;gap:36px}
+  .dk-plane-sticky{position:relative;top:auto}
+  .dk-plane-media{aspect-ratio:16/10}
+  .dk-plane-tall .dk-plane-media{aspect-ratio:16/11}
+  .dk-ed-row{grid-template-columns:48px 1fr;gap:14px;padding:22px 2px}
+  .dk-ed-num{font-size:24px}
+}
+@media (max-width:560px){
+  .dk-about-stats{flex-wrap:nowrap}
+  .dk-about-stats div{min-width:0;padding:0 12px}
+  .dk-about-stats div:first-child{padding-left:0}
+  [dir="rtl"] .dk-about-stats div:first-child{padding-right:0}
+  .dk-about-stats strong{font-size:30px}
+  .dk-about-stats span{font-size:11.5px}
+}
+@media (prefers-reduced-motion: reduce){
+  .dk img[data-bent]{transition:none}
+  .dk-plane-arrow{transition:none}
+}
 `;
