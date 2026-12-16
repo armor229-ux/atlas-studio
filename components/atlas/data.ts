@@ -151,6 +151,9 @@ export const T2: Record<string, Record<Lang, string>> = {
   "banner.cta": { en: "Start a project", fr: "Démarrer un projet", ar: "ابدأ مشروعًا" },
   "footer.tag": { en: "Digital experiences, built with intent.", fr: "Expériences digitales, construites avec intention.", ar: "تجارب رقمية تُبنى بقصد." },
   "footer.rights": { en: "© 2026 Atlas Studio. All rights reserved.", fr: "© 2026 Atlas Studio. Tous droits réservés.", ar: "© 2026 أطلس ستوديو. جميع الحقوق محفوظة." },
+  "hall.label": { en: "3D exhibition hall with six website exhibits. Use the project list below to choose one.", fr: "Hall d'exposition 3D avec six sites. Utilisez la liste ci-dessous pour en choisir un.", ar: "قاعة عرض ثلاثية الأبعاد فيها ستة مواقع. استخدم القائمة بالأسفل لاختيار واحد." },
+  "contact.privacy": { en: "Your details are used only to reply about your project. No newsletters, no sharing.", fr: "Vos coordonnées servent uniquement à vous répondre au sujet de votre projet. Aucune newsletter, aucun partage.", ar: "تُستخدم بياناتك فقط للرد عليك بخصوص مشروعك. لا نشرات بريدية ولا مشاركة." },
+  "contact.namePh": { en: "Your name", fr: "Votre nom", ar: "اسمك" },
   "modal.close": { en: "Close preview", fr: "Fermer l'aperçu", ar: "إغلاق المعاينة" },
 }
 

@@ -113,7 +113,9 @@ export default function ContactSection() {
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Your name"
+                  placeholder={tr(l, "contact.namePh")}
+                  name="name"
+                  autoComplete="name"
                 />
               </label>
               <label>
@@ -124,6 +126,8 @@ export default function ContactSection() {
                   value={form.contact}
                   onChange={(e) => setForm({ ...form, contact: e.target.value })}
                   placeholder="+212 6… / name@email.com"
+                  name="contact"
+                  autoComplete="email"
                 />
               </label>
               <label>
@@ -133,11 +137,13 @@ export default function ContactSection() {
                   value={form.businessType}
                   onChange={(e) => setForm({ ...form, businessType: e.target.value })}
                   placeholder={tr(l, "contact.businessPh")}
+                  name="businessType"
+                  autoComplete="organization"
                 />
               </label>
               <label>
                 {tr(l, "contact.plan")}
-                <select value={plan} onChange={(e) => setPlan(e.target.value)}>
+                <select name="plan" value={plan} onChange={(e) => setPlan(e.target.value)}>
                   {PLANS.map((p) => (
                     <option key={p.key} value={p.key}>
                       {tr(l, p.name)} — {p.price} MAD
@@ -147,13 +153,14 @@ export default function ContactSection() {
               </label>
               <label className="dk-full">
                 {tr(l, "contact.message")}
-                <textarea rows={3} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
+                <textarea name="message" rows={3} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
               </label>
               {formErr && (
                 <p className="dk-err" role="alert">
                   {formErr}
                 </p>
               )}
+              <p className="dk-form-note dk-full">{tr(l, "contact.privacy")}</p>
               <button type="submit" className="dk-btn dk-btn-gold dk-full" disabled={sending}>
                 {sending ? tr(l, "contact.sending") : tr(l, "contact.send")}
               </button>

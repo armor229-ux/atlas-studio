@@ -906,4 +906,13 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){
   .dk-hall-rail button,.dk-hall-actions .dk-btn{transition:none}
 }
+/* ---- Cyclorama descent progress hairline + form note (separable audit) ---- */
+.dk-hall-canvas{--cyc:0}
+.dk-hall-canvas::after{content:"";position:absolute;inset-inline-start:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,var(--gold),transparent);transform-origin:0 50%;transform:scaleX(var(--cyc));opacity:.85;pointer-events:none;z-index:2}
+[dir="rtl"] .dk-hall-canvas::after{transform-origin:100% 50%}
+.dk-hall-canvas[data-phase="settled"]::after{opacity:0;transition:opacity .8s ease}
+.dk-form-note{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+@media (max-width:640px){
+  .dk-hall-canvas{height:58vh;min-height:440px}
+}
 `;

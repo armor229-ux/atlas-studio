@@ -33,10 +33,10 @@ export default function Navbar() {
           <span className="brand-name">Atlas Studio</span>
         </Link>
         <nav className="topnav">
-          <a href="/#demos">{tr("nav.demos")}</a>
-          <a href="/#prices">{tr("nav.prices")}</a>
-          <a href="/#how">{tr("nav.how")}</a>
-          <a href="/#order" className="nav-cta">{tr("nav.order")}</a>
+          <a href="/#work">{tr("nav.demos")}</a>
+          <a href="/#pricing">{tr("nav.prices")}</a>
+          <a href="/#process">{tr("nav.how")}</a>
+          <a href="/#contact" className="nav-cta">{tr("nav.order")}</a>
         </nav>
         <div className="lang-switch" role="group" aria-label="Language">
           {LANGS.map((l) => (

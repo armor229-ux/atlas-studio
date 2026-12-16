@@ -61,12 +61,24 @@ export default function ProjectGallery({
         setReel(false);
       }
       if (modal || reel) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
       if (e.key === "ArrowRight") goTo(active + (l === "ar" ? -1 : 1));
       if (e.key === "ArrowLeft") goTo(active + (l === "ar" ? 1 : -1));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [modal, reel, active, l]);
+
+  const lastFocus = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (modal || reel) {
+      lastFocus.current = document.activeElement as HTMLElement | null;
+      const t = setTimeout(() => document.querySelector<HTMLElement>(".dk-modal-x")?.focus(), 60);
+      return () => clearTimeout(t);
+    }
+    lastFocus.current?.focus?.();
+  }, [modal, reel]);
 
   const openDemo = (i: number) => {
     setActive(i);
@@ -104,7 +116,7 @@ export default function ProjectGallery({
           </div>
         </div>
         <div className="dk-hall reveal">
-          <ExhibitionHall active={active} images={images} onSelect={goTo} onOpen={openDemo} />
+          <ExhibitionHall active={active} images={images} onSelect={goTo} onOpen={openDemo} label={tr(l, "hall.label")} rtl={l === "ar"} />
           <div className="dk-hall-caption">
             <span className="dk-hall-num" dir="ltr">{String(active + 1).padStart(2, "0")}</span>
             <div className="dk-hall-info">
@@ -150,13 +162,13 @@ export default function ProjectGallery({
                 </span>
               </div>
               <div className="dk-device" role="group" aria-label="Preview device">
-                <button type="button" className={device === "desktop" ? "on" : ""} onClick={() => setDevice("desktop")}>
+                <button type="button" className={device === "desktop" ? "on" : ""} aria-pressed={device === "desktop"} onClick={() => setDevice("desktop")}>
                   {tr(l, "work.desktop")}
                 </button>
-                <button type="button" className={device === "tablet" ? "on" : ""} onClick={() => setDevice("tablet")}>
+                <button type="button" className={device === "tablet" ? "on" : ""} aria-pressed={device === "tablet"} onClick={() => setDevice("tablet")}>
                   {tr(l, "work.tablet")}
                 </button>
-                <button type="button" className={device === "mobile" ? "on" : ""} onClick={() => setDevice("mobile")}>
+                <button type="button" className={device === "mobile" ? "on" : ""} aria-pressed={device === "mobile"} onClick={() => setDevice("mobile")}>
                   {tr(l, "work.mobile")}
                 </button>
               </div>

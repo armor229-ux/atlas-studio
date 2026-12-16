@@ -16,8 +16,8 @@ export default function Footer() {
           <p>Web design studio — Fès, Morocco.</p>
         </div>
         <div>
-          <p>Phone — Number coming soon</p>
-          <p>Email — Email coming soon</p>
+          <p><a href="/#contact">Start a project — contact form</a></p>
+          <p><a href="/#work">Selected work</a></p>
         </div>
       </div>
     </footer>
