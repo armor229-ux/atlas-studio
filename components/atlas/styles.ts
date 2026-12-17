@@ -353,6 +353,38 @@ export const CSS = `
 .dk-cursor.is-down .dk-cursor-ring{width:30px;height:30px}
 .dk-cursor.is-text{opacity:0}
 @media(hover:none),(pointer:coarse){.dk-cursor{display:none}}
+
+/* ---------- living backgrounds (background layers only) ---------- */
+@keyframes dkDriftA{0%{transform:translate3d(-3%,-2%,0) scale(1.04) rotate(0deg)}50%{transform:translate3d(3%,2.5%,0) scale(1.1) rotate(2deg)}100%{transform:translate3d(-3%,-2%,0) scale(1.04) rotate(0deg)}}
+@keyframes dkDriftB{0%{transform:translate3d(3.5%,1.5%,0) scale(1.08) rotate(1.5deg)}50%{transform:translate3d(-3%,-2.5%,0) scale(1.03) rotate(-1.5deg)}100%{transform:translate3d(3.5%,1.5%,0) scale(1.08) rotate(1.5deg)}}
+@keyframes dkDriftC{0%{transform:translate3d(0,3%,0) scale(1.05)}50%{transform:translate3d(2.5%,-3%,0) scale(1.12)}100%{transform:translate3d(0,3%,0) scale(1.05)}}
+@keyframes dkDotsDrift{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(26px,26px,0)}}
+@keyframes dkRingBreath{0%{transform:translate(-50%,-50%) scale(1);opacity:1}50%{transform:translate(-50%,-50%) scale(1.045);opacity:.82}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes dkFooterGlow{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(0,-34px,0) scale(1.08)}100%{transform:translate3d(0,0,0) scale(1)}}
+.dk-hero,.dk-story,.dk-work,.dk-manifesto,.dk-services,.dk-process,.dk-pricing,.dk-faqcalc,.dk-contact,.dk-footer{isolation:isolate}
+.dk-story,.dk-work,.dk-services,.dk-process,.dk-pricing,.dk-faqcalc{position:relative;overflow:clip}
+.dk-hero::before{content:"";position:absolute;inset:-18%;z-index:0;pointer-events:none;background:radial-gradient(42% 38% at 18% 24%,rgba(124,107,217,.34),transparent 70%),radial-gradient(40% 36% at 84% 30%,rgba(246,199,168,.55),transparent 70%),radial-gradient(46% 40% at 55% 88%,rgba(231,224,248,.8),transparent 72%);animation:dkDriftA 34s ease-in-out infinite;will-change:transform}
+.dk-hero::after{inset:-30px;animation:dkDotsDrift 22s linear infinite alternate}
+.dk-story::before,.dk-work::before,.dk-services::before,.dk-pricing::before,.dk-faqcalc::before{content:"";position:absolute;inset:-18%;z-index:-1;pointer-events:none;will-change:transform}
+.dk-story::before{background:radial-gradient(38% 34% at 12% 16%,rgba(231,224,248,.95),transparent 70%),radial-gradient(36% 32% at 90% 78%,rgba(253,230,211,.95),transparent 70%);animation:dkDriftB 40s ease-in-out infinite}
+.dk-work::before{background:radial-gradient(42% 38% at 85% 12%,rgba(255,255,255,.75),transparent 70%),radial-gradient(40% 36% at 10% 88%,rgba(246,199,168,.65),transparent 72%);animation:dkDriftA 38s ease-in-out infinite}
+.dk-manifesto::after{content:"";position:absolute;inset:-18%;z-index:0;pointer-events:none;background:radial-gradient(44% 40% at 16% 20%,rgba(255,255,255,.55),transparent 70%),radial-gradient(42% 38% at 86% 82%,rgba(246,199,168,.5),transparent 72%);animation:dkDriftC 36s ease-in-out infinite;will-change:transform}
+.dk-manifesto::before{inset:-30px;animation:dkDotsDrift 26s linear infinite alternate-reverse}
+.dk-manifesto-rings{animation:dkRingBreath 18s ease-in-out infinite;will-change:transform,opacity}
+.dk-services::before{background:radial-gradient(36% 32% at 88% 14%,rgba(231,224,248,.9),transparent 70%),radial-gradient(34% 30% at 8% 86%,rgba(253,230,211,.9),transparent 70%);animation:dkDriftA 42s ease-in-out infinite}
+.dk-process::after{content:"";position:absolute;inset:-18%;z-index:-1;pointer-events:none;background:radial-gradient(42% 38% at 14% 82%,rgba(246,199,168,.55),transparent 72%),radial-gradient(40% 36% at 88% 16%,rgba(255,255,255,.6),transparent 70%);animation:dkDriftB 36s ease-in-out infinite;will-change:transform}
+.dk-process::before{inset:-30px;animation:dkDotsDrift 24s linear infinite alternate}
+.dk-pricing::before{background:radial-gradient(36% 32% at 10% 18%,rgba(253,230,211,.95),transparent 70%),radial-gradient(38% 34% at 92% 84%,rgba(231,224,248,.95),transparent 70%);animation:dkDriftC 40s ease-in-out infinite}
+.dk-faqcalc::before{background:radial-gradient(40% 36% at 86% 12%,rgba(231,224,248,.9),transparent 70%),radial-gradient(38% 34% at 12% 90%,rgba(246,199,168,.55),transparent 72%);animation:dkDriftA 44s ease-in-out infinite}
+.dk-contact::after{content:"";position:absolute;inset:-18%;z-index:0;pointer-events:none;background:radial-gradient(44% 40% at 12% 18%,rgba(255,255,255,.55),transparent 70%),radial-gradient(42% 38% at 90% 86%,rgba(124,107,217,.34),transparent 72%);animation:dkDriftB 34s ease-in-out infinite;will-change:transform}
+.dk-contact::before{inset:-30px;animation:dkDotsDrift 24s linear infinite alternate-reverse}
+.dk-footer::before{animation:dkFooterGlow 20s ease-in-out infinite;will-change:transform}
+.dk-footer::after{animation:dkFooterGlow 24s ease-in-out infinite reverse;will-change:transform}
+
+/* ---------- eyebrow dot removed (cleaner, less template-like) ---------- */
+.dk-eyebrow-dot,.dk-master-cat span{display:none}
+.dk-eyebrow,.dk-master-cat{gap:0;padding:7px 15px}
+.dk[dir=rtl] .dk-eyebrow{padding:7px 15px}
 /* ---------- responsive ---------- */
 @media(max-width:1360px){.dk-master-size{display:none}}
 @media(max-width:1180px){
@@ -429,5 +461,7 @@ export const CSS = `
 .reveal{opacity:1;transform:none}
 .dk-manifesto-text span{opacity:1}
 .dk-marquee-track{animation:none}
+.dk-hero::before,.dk-hero::after,.dk-story::before,.dk-work::before,.dk-manifesto::before,.dk-manifesto::after,.dk-manifesto-rings,.dk-services::before,.dk-process::before,.dk-process::after,.dk-pricing::before,.dk-faqcalc::before,.dk-contact::before,.dk-contact::after,.dk-footer::before,.dk-footer::after{animation:none!important;transform:none}
+.dk-manifesto-rings{transform:translate(-50%,-50%)}
 }
 `;
