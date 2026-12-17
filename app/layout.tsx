@@ -5,12 +5,10 @@ import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import "./globals.css";
 
-/* ATLAS type system (section 9).
-   Fraunces — editorial display serif (optical sizes, italic) for
-   headlines EN/FR; Archivo — quiet grotesque for body, labels, nav.
-   Amiri — classical naskh display for Arabic headlines; Noto Sans
-   Arabic for Arabic body/UI. All OFL-licensed (Google Fonts), bundled
-   locally by next/font with display:swap — no CDN at runtime. */
+/* ATLAS type system: Archivo grotesque for huge tight headlines and
+   body EN/FR; Fraunces italic serif for accent words inside headlines;
+   Noto Sans Arabic bold for Arabic headlines/body with Amiri italic
+   accents. All OFL-licensed, bundled locally by next/font. */
 const serif = Fraunces({
   subsets: ["latin", "latin-ext"],
   variable: "--font-serif",
@@ -32,7 +30,7 @@ const grotesk = Space_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600"
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-inter", display: "swap", preload: false });
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins", display: "swap", preload: false });
 
-export const viewport: Viewport = { themeColor: "#050505" };
+export const viewport: Viewport = { themeColor: "#f2f0f7" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://atlas-studio-topaz.vercel.app"),

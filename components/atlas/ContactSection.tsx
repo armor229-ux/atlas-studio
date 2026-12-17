@@ -1,13 +1,46 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
 import { PLANS, tr, type Lang } from "./data";
 import { CONTACT_CONFIG, whatsappHref } from "./contactConfig";
 
-/** Pricing + contact banner + order form, in one component so the chosen
- *  plan flows straight into the form. Prices are server-computed by
- *  /api/orders; the client never decides the price. */
+/** Pricing scene and final contact scene are separate page scenes; the
+ *  chosen plan flows into the form through a window event. Prices are
+ *  server-computed by /api/orders; the client never decides the price. */
+export function PricingSection() {
+  const { lang } = useLang();
+  const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
+  const [chosen, setChosen] = useState("business");
+  const choosePlan = (key: string) => {
+    setChosen(key);
+    window.dispatchEvent(new CustomEvent("atlas-plan", { detail: key }));
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  };
+  return (
+    <section className="dk-sec dk-pricing" id="pricing">
+      <div className="dk-sec-head reveal">
+        <p className="dk-eyebrow"><span className="dk-eyebrow-dot" aria-hidden="true" />{tr(l, "price.eyebrow")}</p>
+        <h2>{tr(l, "price.title")}</h2>
+        <p className="dk-sec-sub">{tr(l, "price.sub")}</p>
+      </div>
+      <div className="dk-plans reveal">
+        {PLANS.map((p) => (
+          <article key={p.key} className={`dk-plan ${p.popular ? "pop" : ""}${chosen === p.key ? " chosen" : ""}`}>
+            {p.popular && <span className="dk-pop">{tr(l, "price.popular")}</span>}
+            <h3>{tr(l, p.name)}</h3>
+            <p className="dk-price"><bdi dir="ltr">{p.price} <span>MAD</span></bdi></p>
+            <ul>{p.features.map((f) => <li key={f}>{tr(l, f)}</li>)}</ul>
+            <button type="button" className="dk-btn dk-btn-gold dk-plan-btn" onClick={() => choosePlan(p.key)}>
+              {tr(l, "price.choose")}
+            </button>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function ContactSection() {
   const { lang } = useLang();
   const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
@@ -17,10 +50,11 @@ export default function ContactSection() {
   const [result, setResult] = useState<null | { id: string; planKey: string; price: number; deposit: number }>(null);
   const [formErr, setFormErr] = useState("");
 
-  const choosePlan = (key: string) => {
-    setPlan(key);
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-  };
+  useEffect(() => {
+    const onPlan = (e: Event) => setPlan((e as CustomEvent<string>).detail);
+    window.addEventListener("atlas-plan", onPlan);
+    return () => window.removeEventListener("atlas-plan", onPlan);
+  }, []);
 
   const submitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,37 +78,6 @@ export default function ContactSection() {
   };
 
   return (
-    <>
-      <section className="dk-sec" id="pricing">
-        <div className="dk-sec-head reveal">
-          <p className="dk-eyebrow">{tr(l, "price.eyebrow")}</p>
-          <h2>{tr(l, "price.title")}</h2>
-          <p className="dk-sec-sub">{tr(l, "price.sub")}</p>
-        </div>
-        <div className="dk-plans reveal">
-          {PLANS.map((p) => (
-            <article key={p.key} className={`dk-plan ${p.popular ? "pop" : ""}`}>
-              {p.popular && <span className="dk-pop">{tr(l, "price.popular")}</span>}
-              <h3>{tr(l, p.name)}</h3>
-              <p className="dk-price">
-                {/* bdi isolates "1,500 MAD" as one LTR run inside the RTL card: amount
-                    always before MAD, while the line stays right-aligned like the rest
-                    of the Arabic card. No-op in EN/FR (LTR content in LTR context). */}
-                <bdi dir="ltr">{p.price} <span>MAD</span></bdi>
-              </p>
-              <ul>
-                {p.features.map((f) => (
-                  <li key={f}>{tr(l, f)}</li>
-                ))}
-              </ul>
-              <button type="button" className="dk-btn dk-btn-gold dk-plan-btn" onClick={() => choosePlan(p.key)}>
-                {tr(l, "price.choose")}
-              </button>
-            </article>
-          ))}
-        </div>
-      </section>
-
       <section className="dk-contact" id="contact">
         <div className="dk-banner reveal">
           <div className="dk-banner-arc" aria-hidden="true" />
@@ -94,7 +97,7 @@ export default function ContactSection() {
         </div>
         <div className="dk-form-wrap reveal" id="order-form">
           <div className="dk-form-head">
-            <p className="dk-eyebrow">{tr(l, "contact.eyebrow")}</p>
+            <p className="dk-eyebrow"><span className="dk-eyebrow-dot" aria-hidden="true" />{tr(l, "contact.eyebrow")}</p>
             <h2>{tr(l, "contact.title")}</h2>
             <p className="dk-sec-sub">{tr(l, "contact.sub")}</p>
           </div>
@@ -182,7 +185,6 @@ export default function ContactSection() {
             </div>
           )}
         </div>
-      </section>
-    </>
+    </section>
   );
 }

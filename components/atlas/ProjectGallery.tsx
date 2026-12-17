@@ -192,10 +192,12 @@ export default function ProjectGallery({
   return (
     <>
       <section className="dk-work dk-master" id="work" ref={sectionRef} aria-label={tr(l, "work.kicker")}>
-        <div className="dk-master-ambient" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img key={project.id} src={images?.[project.id]?.shot ?? IMG_PLACEHOLDER} alt="" />
+        <div className="dk-work-head reveal">
+          <p className="dk-eyebrow"><span className="dk-eyebrow-dot" aria-hidden="true" />{tr(l, "work.kicker")}</p>
+          <h2>{tr(l, "work.title")}</h2>
+          <p className="dk-sec-sub">{tr(l, "work.note")}</p>
         </div>
+        <div className="dk-master-card">
         <div className="dk-master-main">
           <div className="dk-master-info" key={`info-${project.id}`}>
             <p className="dk-master-counter" dir="ltr">
@@ -335,6 +337,7 @@ export default function ProjectGallery({
           <button type="button" className="dk-master-arrow next" onClick={() => step(1)} aria-label={tr(l, "work.next")}>→</button>
         </div>
 
+        </div>
         <div className="dk-master-brands">
           <p>{tr(l, "work.brands")}</p>
           <div className="dk-master-brand-names" aria-hidden="true">

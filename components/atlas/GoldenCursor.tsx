@@ -3,10 +3,10 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Custom premium golden cursor — precise pointers only.
- * A minimal champagne ring + dot with a soft warm glow (the site's
- * existing --gold #d8b98a). Expands over interactive elements.
- * Touch devices never see it; text fields keep the native I-beam.
+ * Trailing cursor dot — precise pointers only. A small violet dot
+ * follows with eased lag and expands into a ring over interactive
+ * elements. Touch devices never see it; the native cursor stays
+ * visible and text fields keep the native I-beam.
  */
 export default function GoldenCursor() {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -34,10 +34,10 @@ export default function GoldenCursor() {
       if (!seen) { seen = true; x = tx; y = ty; el.classList.add("on"); }
       const t = e.target as HTMLElement | null;
       const textField = t?.closest("input,textarea,select,[contenteditable='true']");
-      const interactive = t?.closest("a,button,[role='button'],label,.dk-poster");
+      const interactive = t?.closest("a,button,[role='button'],label,.dk-master-thumb");
       el.classList.toggle("is-text", !!textField);
       el.classList.toggle("is-hover", !!interactive && !textField);
-      el.classList.toggle("is-card", !!t?.closest(".dk-poster") && !textField);
+      el.classList.toggle("is-card", !!t?.closest(".dk-master-thumb") && !textField);
       kick();
     };
     const onLeave = () => el.classList.remove("on");

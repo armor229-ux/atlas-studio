@@ -167,7 +167,7 @@ export default function FaqCalculator() {
   return (
     <section className="dk-sec dk-faqcalc" id="estimate">
       <div className="dk-sec-head reveal">
-        <p className="dk-eyebrow">{t(l, "eyebrow")}</p>
+        <p className="dk-eyebrow"><span className="dk-eyebrow-dot" aria-hidden="true" />{t(l, "eyebrow")}</p>
         <h2>{t(l, "title")}</h2>
         <p className="dk-sec-sub">{t(l, "sub")}</p>
       </div>
@@ -244,7 +244,7 @@ export default function FaqCalculator() {
       </div>
 
       <div className="dk-faq reveal">
-        <h3 className="dk-faq-title">{t(l, "faqTitle")}</h3>
+        <p className="dk-eyebrow dk-faq-eyebrow"><span className="dk-eyebrow-dot" aria-hidden="true" />FAQ</p><h3 className="dk-faq-title">{t(l, "faqTitle")}</h3>
         {FAQ.map((item, i) => (
           <div key={i} className={`dk-faq-item ${open === i ? "open" : ""}`}>
             <button

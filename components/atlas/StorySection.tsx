@@ -53,9 +53,7 @@ export default function StorySection() {
     <section className="dk-story" id="story" aria-label={tr(l, "story.title")} ref={sectionRef}>
       <div className="dk-story-inner">
         <div className="dk-story-head reveal">
-          <p className="dk-eyebrow">
-            {tr(l, "story.kicker")} <span className="dk-eyebrow-line" />
-          </p>
+          <p className="dk-eyebrow"><span className="dk-eyebrow-dot" aria-hidden="true" />{tr(l, "story.kicker")}</p>
           <h2>{tr(l, "story.title")}</h2>
           <p className="dk-sec-sub">{tr(l, "story.sub")}</p>
         </div>
@@ -73,6 +71,8 @@ export default function StorySection() {
             ))}
             {/* dir="ltr": inside the RTL page the bidi algorithm would flip
                 "01 / 04" into "04 / 01". */}
+            <span className="dk-story-chip dk-story-chip-a">{PROJECTS[[0,2,1,3][active]].name}</span>
+            <span className="dk-story-chip dk-story-chip-b">{PROJECTS[[0,2,1,3][active]].cat[l]}</span>
             <span className="dk-story-count" dir="ltr">
               {String(active + 1).padStart(2, "0")} / 04
             </span>
@@ -96,7 +96,12 @@ export default function StorySection() {
                 <span className="dk-chapter-num">{c.n}</span>
                 <div>
                   <h3>{tr(l, c.t)}</h3>
-                  <p>{tr(l, c.b)}</p>
+                  <div className="dk-chapter-body">
+                    <p>{tr(l, c.b)}</p>
+                    <a href="#work" className="dk-btn dk-btn-gold dk-chapter-cta" onClick={(e) => e.stopPropagation()}>
+                      {tr(l, "hero.explore")} <span aria-hidden="true">{l === "ar" ? "←" : "→"}</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             ))}
