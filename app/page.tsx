@@ -11,7 +11,9 @@ import ContactSection, { PricingSection } from "@/components/atlas/ContactSectio
 import FaqCalculator, { WhatsAppFloat } from "@/components/atlas/FaqCalculator";
 import Footer from "@/components/atlas/Footer";
 import GoldenCursor from "@/components/atlas/GoldenCursor";
+import Preloader from "@/components/atlas/Preloader";
 import type { Lang } from "@/components/atlas/data";
+import { PROFILE } from "@/components/atlas/heroImages";
 
 /**
  * ATLAS STUDIO — complete redesign in a light editorial scene system:
@@ -44,8 +46,10 @@ export default function AtlasHome() {
   }, [l]);
 
   return (
-    <div className="dk" dir={l === "ar" ? "rtl" : "ltr"}>
+    <div className="dk" dir={l === "ar" ? "rtl" : "ltr"} style={{ "--vy-profile": `url(${PROFILE})` } as React.CSSProperties}>
       <style>{CSS}</style>
+      <Preloader />
+      <div className="dk-grain" aria-hidden="true" />
       <GoldenCursor />
       <Hero />
       <StorySection />

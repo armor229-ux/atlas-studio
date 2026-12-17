@@ -2,13 +2,28 @@
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
 import { PROJECTS, tr, type Lang } from "./data";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export function AboutSection() {
   const { lang } = useLang();
   const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
+  const ref = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const ctx = gsap.context(() => {
+      gsap.to(".dk-float-a", { y: -90, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: 0.6 } });
+      gsap.to(".dk-float-b", { y: 70, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: 0.6 } });
+      gsap.to(".dk-manifesto-rings", { yPercent: 12, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: 0.6 } });
+    }, ref);
+    return () => ctx.revert();
+  }, []);
   return (
-    <section className="dk-about dk-manifesto" id="about">
+    <section className="dk-about dk-manifesto" id="about" ref={ref}>
       <div className="dk-manifesto-rings" aria-hidden="true" />
+      <span className="dk-float-card dk-float-a" aria-hidden="true">{PROJECTS[0].name}<i>{PROJECTS[0].cat[l]}</i></span>
+      <span className="dk-float-card dk-float-b" aria-hidden="true">{PROJECTS[3].name}<i>{PROJECTS[3].cat[l]}</i></span>
       <div className="reveal dk-manifesto-inner">
         <p className="dk-eyebrow"><span className="dk-eyebrow-dot" aria-hidden="true" />{tr(l, "about.eyebrow")}</p>
         <h2>{tr(l, "about.title")}</h2>
@@ -32,15 +47,39 @@ export default function ServicesSection() {
   const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
   const [stage, setStage] = useState(0);
   const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const processRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
+    /* Desktop: section pins for ~3 viewport heights while scroll scrubs
+       the four stages (gradient deepens, core grows, rail advances);
+       reversing scroll runs it backward. Mobile/reduced: stacked list
+       with centre-based stage detection. */
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mm = gsap.matchMedia();
+    if (!reduced) {
+      gsap.registerPlugin(ScrollTrigger);
+      mm.add("(min-width: 1021px)", () => {
+        const sec = processRef.current;
+        if (!sec) return;
+        const st = ScrollTrigger.create({
+          trigger: sec, start: "top top", end: "+=2600", pin: true, scrub: 0.6,
+          anticipatePin: 1,
+          onUpdate: (self) => {
+            sec.style.setProperty("--pp", String(self.progress));
+            const s = Math.min(3, Math.floor(self.progress * 4));
+            setStage((a) => (a === s ? a : s));
+          },
+        });
+        return () => st.kill();
+      });
+    }
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => {
-        if (e.isIntersecting) setStage(Number((e.target as HTMLElement).dataset.i));
+        if (e.isIntersecting && window.innerWidth <= 1020) setStage(Number((e.target as HTMLElement).dataset.i));
       }),
       { rootMargin: "-38% 0px -38% 0px" }
     );
     stepRefs.current.forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
+    return () => { io.disconnect(); mm.revert(); };
   }, []);
   const steps = [
     ["proc.1t", "proc.1d"], ["proc.2t", "proc.2d"],
@@ -65,7 +104,8 @@ export default function ServicesSection() {
         </div>
       </section>
 
-      <section className="dk-sec dk-process" id="process">
+      <section className="dk-sec dk-process" id="process" ref={processRef} data-stage={stage}>
+        <div className="dk-process-deep" aria-hidden="true" />
         <div className="dk-process-grid">
           <div className="dk-process-left">
             <div className="dk-sec-head reveal">
@@ -101,6 +141,12 @@ export default function ServicesSection() {
               </li>
             ))}
           </ol>
+        </div>
+        <div className="dk-proc-rail" aria-hidden="true" dir="ltr">
+          {steps.map((_, i) => (
+            <span key={i} className={stage === i ? "on" : ""}>0{i + 1}</span>
+          ))}
+          <i><b style={{ transform: `scaleX(${(stage + 1) / 4})` }} /></i>
         </div>
       </section>
     </>

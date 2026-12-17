@@ -34,19 +34,50 @@ export default function StorySection() {
     { n: "04", t: "story.c4t", b: "story.c4b" },
   ];
 
+  const imgRefs = useRef<(HTMLImageElement | null)[]>([]);
+  const fillRef = useRef<HTMLSpanElement | null>(null);
+  const chaptersRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            const i = Number((e.target as HTMLElement).dataset.i);
-            setActive(i);
-          }
-        }),
-      { rootMargin: "-42% 0px -42% 0px" }
-    );
-    refs.current.forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
+    /* Scroll-scrubbed: panel crossfade, chapter opacity and progress
+       fill are direct functions of scroll position — mid-scroll shows
+       two states ghosted, scrolling up reverses symmetrically. */
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const vh = window.innerHeight, mid = vh / 2;
+      let best = 0, bestW = -1;
+      const weights = refs.current.map((el) => {
+        if (!el) return 0;
+        const r = el.getBoundingClientRect();
+        const d = Math.abs(r.top + r.height / 2 - mid);
+        return Math.max(0, 1 - d / (vh * 0.5));
+      });
+      weights.forEach((w, i) => { if (w > bestW) { bestW = w; best = i; } });
+      refs.current.forEach((el, i) => {
+        if (!el) return;
+        const w = weights[i];
+        if (!reduced) {
+          el.style.opacity = String(0.32 + 0.68 * w);
+          const img = imgRefs.current[i];
+          /* Only the two nearest states ghost; the rest stay hidden. */
+          const near = Math.abs(i - best) <= 1;
+          if (img) { img.style.opacity = String(near ? Math.pow(w, 1.7) : 0); img.style.transform = `scale(${1.045 - 0.045 * w})`; }
+        }
+      });
+      setActive((a) => (a === best ? a : best));
+      const box = chaptersRef.current, fill = fillRef.current;
+      if (box && fill) {
+        const r = box.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+        fill.style.transform = `scaleY(${p})`;
+      }
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (raf) cancelAnimationFrame(raf); };
   }, []);
 
   return (
@@ -63,6 +94,7 @@ export default function StorySection() {
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={i}
+                ref={(el) => { imgRefs.current[i] = el; }}
                 src={src}
                 alt=""
                 className={i === active ? "on" : ""}
@@ -77,7 +109,8 @@ export default function StorySection() {
               {String(active + 1).padStart(2, "0")} / 04
             </span>
           </div>
-          <div className="dk-story-chapters">
+          <div className="dk-story-chapters" ref={chaptersRef}>
+            <span className="dk-story-progress" aria-hidden="true"><span ref={fillRef} /></span>
             {chapters.map((c, i) => (
               <div
                 key={c.n}

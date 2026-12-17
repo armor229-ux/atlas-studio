@@ -68,7 +68,7 @@ export default function ContactSection() {
         body: JSON.stringify({ ...form, plan }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data?.error || "failed");
+      if (!res.ok || !data?.id || typeof data?.price !== "number" || typeof data?.deposit !== "number") throw new Error(data?.error || "failed");
       setResult({ id: data.id, planKey: data.plan, price: data.price, deposit: data.deposit });
     } catch {
       setFormErr(tr(l, "contact.err"));
