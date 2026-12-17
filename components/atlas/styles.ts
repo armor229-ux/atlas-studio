@@ -511,8 +511,8 @@ export const CSS = `
 @media(pointer:coarse){.vy-layer{transform:none}}
 
 /* ---------- audit fixes: process card fill + varied service art ---------- */
-.dk-steps{height:300px}
-.dk-steps li{align-content:center}
+.dk-steps{height:250px;align-self:center}
+.dk-steps li{align-items:center}
 .dk-svc-2 .dk-svc-orb{transform:translate(34px,-16px) scale(.82)}
 .dk-svc-2 .dk-svc-ring{transform:rotate(-18deg) translateY(14px)}
 .dk-svc-3 .dk-svc-orb{transform:translate(-30px,20px) scale(1.12);border-radius:38% 62% 55% 45%}
