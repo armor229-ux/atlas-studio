@@ -1205,4 +1205,51 @@ html[lang="en"] .dk-hero h1{font-size:clamp(38px,4.6vw,62px);line-height:1.04}
  .dk-master-viewport,.dk-master-poster,.dk-master-devices button{transition:none}
  .dk-master-live-dot.loading{animation:none}
 }
+
+/* ================================================================
+   HERO -> PROJECTS TRANSITION CORRECTION (2026-12-17)
+   Focused fix only: cursor, navbar and preview behaviour untouched.
+   Root causes measured in-browser: the fixed hero band clipped the
+   EN actions and hid the AR actions entirely; the projects section
+   then began with a hard photo edge and a brown ambient wash that
+   did not match the obsidian/champagne identity elsewhere.
+   ================================================================ */
+/* Hero keeps its approved minimum band, but may grow to contain its
+   own copy in every language instead of clipping it. */
+.dk-hero{height:auto;min-height:max(500px,39.06vw)}
+html[lang="fr"] .dk-hero,html[lang="ar"] .dk-hero{height:auto;min-height:clamp(500px,39.06vw,640px)}
+/* The photograph now dissolves into the page ground at the boundary
+   instead of ending on a hard horizontal cut. */
+.dk-hero-shade{background:linear-gradient(90deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.9) 26%,rgba(5,5,5,.30) 40%,rgba(5,5,5,.06) 55%,rgba(5,5,5,.02) 70%,rgba(5,5,5,0) 85%),linear-gradient(0deg,rgba(5,5,5,.96) 0%,rgba(5,5,5,.58) 9%,rgba(5,5,5,0) 28%),linear-gradient(180deg,rgba(5,5,5,.25) 0%,rgba(5,5,5,0) 24%)}
+[dir="rtl"] .dk-hero-shade{background:linear-gradient(270deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.9) 26%,rgba(5,5,5,.30) 40%,rgba(5,5,5,.06) 55%,rgba(5,5,5,.02) 70%,rgba(5,5,5,0) 85%),linear-gradient(0deg,rgba(5,5,5,.96) 0%,rgba(5,5,5,.58) 9%,rgba(5,5,5,0) 28%),linear-gradient(180deg,rgba(5,5,5,.25) 0%,rgba(5,5,5,0) 24%)}
+/* Projects section: same obsidian ground and restrained champagne
+   lighting as the rest of Atlas; the blurred project ambient is a
+   whisper, not a brown panel. A fading gold hairline marks the
+   intentional boundary, matching the story/about separators. */
+.dk-master{padding-top:clamp(56px,5vw,84px);background:linear-gradient(180deg,#050505 0%,#07070a 190px,#050505 560px),radial-gradient(900px 520px at 18% 12%,rgba(216,185,138,.032),transparent 62%),radial-gradient(760px 460px at 88% 4%,rgba(216,185,138,.02),transparent 65%),#050505}
+.dk-master::before{content:"";position:absolute;top:0;left:4vw;right:4vw;height:1px;background:linear-gradient(90deg,transparent,rgba(216,185,138,.34),transparent);pointer-events:none;z-index:2}
+/* The blurred project ambient created the mismatched brown panel and
+   a visible vertical seam; the section now uses the site ground. */
+.dk-master-ambient{display:none}
+/* Counter/info and preview share one top baseline; no centred drift. */
+.dk-master-main{align-items:start}
+.dk-master-counter{margin-bottom:clamp(28px,3.2vw,44px)}
+.dk-master-cat{border-color:var(--line);background:rgba(216,185,138,.05)}
+.dk-master-services{border-top-color:var(--line2)}
+.dk-master-browser{border-color:rgba(243,237,225,.16);background:var(--panel);box-shadow:0 34px 84px rgba(0,0,0,.62),0 10px 28px rgba(0,0,0,.48)}
+.dk-master-bar{background:linear-gradient(180deg,#141417,#0e0e11);border-bottom-color:var(--line2)}
+.dk-master-controls{background:linear-gradient(180deg,#121215,#0d0d10);border-top-color:var(--line2)}
+.dk-master-thumb-art{border-color:var(--line2);background:var(--panel)}
+.dk-master-brands{border-top-color:var(--line2)}
+/* Preserve the measured Arabic tablet composition: its taller band
+   is what keeps the 06 card clear of the support copy and actions. */
+@media (min-width:621px) and (max-width:1060px){
+ html[lang="ar"] .dk-hero{min-height:660px}
+}
+@media (max-width:620px){
+ .dk-hero{min-height:100svh}
+ .dk-master{padding-top:48px}
+ .dk-master-counter{margin-bottom:24px}
+ [dir="rtl"] .dk-hero-shade{background:linear-gradient(0deg,rgba(5,5,5,.96) 0%,rgba(5,5,5,.58) 9%,rgba(5,5,5,0) 28%),linear-gradient(180deg,rgba(5,5,5,.25) 0%,rgba(5,5,5,0) 24%)}
+}
 `;
