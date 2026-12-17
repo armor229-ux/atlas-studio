@@ -17,7 +17,7 @@ export const PROJECTS = [
 ]
 
 export const T: Record<string, Record<Lang, string>> = {
-  "nav.work": { en: "Work", fr: "Réalisations", ar: "أعمالنا" },
+  "nav.work": { en: "Projects", fr: "Projets", ar: "المشاريع" },
   "nav.services": { en: "Services", fr: "Services", ar: "خدماتنا" },
   "nav.pricing": { en: "Pricing", fr: "Tarifs", ar: "الأسعار" },
   "nav.process": { en: "Process", fr: "Processus", ar: "طريقتنا" },
@@ -132,6 +132,18 @@ export const T2: Record<string, Record<Lang, string>> = {
   "work.kicker": { en: "Selected work", fr: "Projets sélectionnés", ar: "أعمال مختارة" },
   "work.note": { en: "Not mock-ups — open one and use it.", fr: "Pas des maquettes — ouvrez-en un, utilisez-le.", ar: "ليست نماذج — افتح واحدًا وجرّبه." },
   "work.view": { en: "View live", fr: "Voir en direct", ar: "عرض مباشر" },
+  "work.explore": { en: "Explore Project", fr: "Explorer le projet", ar: "استكشف المشروع" },
+  "work.all": { en: "View All Projects", fr: "Voir tous les projets", ar: "عرض كل المشاريع" },
+  "work.brands": { en: "Six live concepts, open to explore", fr: "Six concepts en ligne, à explorer", ar: "ستة مفاهيم مباشرة، جاهزة للاستكشاف" },
+  "work.prev": { en: "Previous project", fr: "Projet précédent", ar: "المشروع السابق" },
+  "work.next": { en: "Next project", fr: "Projet suivant", ar: "المشروع التالي" },
+  "work.expand": { en: "Open live preview", fr: "Ouvrir l'aperçu en direct", ar: "افتح المعاينة المباشرة" },
+  "work.fullscreen": { en: "Fullscreen", fr: "Plein écran", ar: "ملء الشاشة" },
+  "work.openLive": { en: "Open Live Website", fr: "Ouvrir le site en direct", ar: "افتح الموقع المباشر" },
+  "work.controls": { en: "Preview controls", fr: "Contrôles de l'aperçu", ar: "أدوات المعاينة" },
+  "work.services": { en: "On the site", fr: "Sur le site", ar: "في الموقع" },
+  "work.loading": { en: "Loading the live site…", fr: "Chargement du site en direct…", ar: "جارٍ تحميل الموقع المباشر…" },
+  "work.fallback": { en: "The live preview could not load here.", fr: "L'aperçu en direct n'a pas pu se charger ici.", ar: "تعذّر تحميل المعاينة المباشرة هنا." },
   "tag.maison": { en: "Fifteen dishes, one quiet room.", fr: "Quinze plats, une salle feutrée.", ar: "خمسة عشر طبقًا، وقاعة هادئة." },
   "tag.amara": { en: "Coffee, without the queue.", fr: "Le café, sans la file.", ar: "قهوة، دون انتظار." },
   "tag.forma": { en: "Homes, listed plainly.", fr: "Des logements, présentés simplement.", ar: "منازل، معروضة بوضوح." },

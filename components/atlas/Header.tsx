@@ -47,7 +47,7 @@ export default function Header({ inHero = false }: { inHero?: boolean }) {
     { code: "ar" as Lang, name: "العربية" },
   ];
   const [stuck, setStuck] = useState(false);
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(1);
   const [hover, setHover] = useState<number | null>(null);
   const [dot, setDot] = useState<{ left: number; show: boolean }>({ left: 0, show: false });
   const navRef = useRef<HTMLElement>(null);
@@ -57,6 +57,7 @@ export default function Header({ inHero = false }: { inHero?: boolean }) {
     { href: "#top", key: "nav.home" },
     { href: "#work", key: "nav.work" },
     { href: "#about", key: "nav.about" },
+    { href: "#services", key: "nav.services" },
     { href: "#contact", key: "nav.contact" },
   ] as const;
 
@@ -172,6 +173,7 @@ export default function Header({ inHero = false }: { inHero?: boolean }) {
           <a href="#top" onClick={() => setMenu(false)}>{tr(l, "nav.home")}</a>
           <a href="#work" onClick={() => setMenu(false)}>{tr(l, "nav.work")}</a>
           <a href="#about" onClick={() => setMenu(false)}>{tr(l, "nav.about")}</a>
+          <a href="#services" onClick={() => setMenu(false)}>{tr(l, "nav.services")}</a>
           <a href="#contact" onClick={() => setMenu(false)}>{tr(l, "nav.contact")}</a>
         </div>
       )}

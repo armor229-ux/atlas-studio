@@ -17,8 +17,23 @@ export default function ProjectGallery({
   const [active, setActive] = useState(0);
   const [device, setDevice] = useState<"desktop" | "tablet" | "mobile">("desktop");
   const [modal, setModal] = useState(false);
+  /* Live-preview state: the real demo runs in an iframe at true device
+   * viewport size, scaled to fit the stage. The real hero capture stays
+   * as poster until the iframe verifiably loads; if embedding fails the
+   * poster + an honest note remain — never a blank frame. */
+  const [frameState, setFrameState] = useState<"loading" | "live" | "fallback">("loading");
+  const [stage, setStage] = useState({ w: 960, h: 600 });
   const project = PROJECTS[active];
   const sectionRef = useRef<HTMLElement | null>(null);
+  const browserRef = useRef<HTMLDivElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const VIEWPORTS = {
+    desktop: { w: 1440, h: 900 },
+    tablet: { w: 834, h: 1040 },
+    mobile: { w: 390, h: 760 },
+  } as const;
+  const vp = VIEWPORTS[device];
+  const scale = Math.min(stage.w / vp.w, stage.h / vp.h);
   /* Screenshots load (dynamic import, once) when this section nears the
    * viewport — they are not in First Load JS. */
   const images = useProjectImages(sectionRef);
@@ -28,6 +43,34 @@ export default function ProjectGallery({
   useEffect(() => {
     if (reel) loadProjectImages();
   }, [reel]);
+
+  /* On a phone, start in the mobile viewport so the preview is legible. */
+  useEffect(() => {
+    if (window.innerWidth < 700) setDevice("mobile");
+  }, []);
+
+  /* Measure the stage so the device viewport scales to fit exactly. */
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) setStage({ w: r.width, h: r.height });
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  /* If the live frame has not verifiably loaded in time, fall back to
+   * the real capture + note instead of leaving a blank/pretend embed. */
+  useEffect(() => {
+    setFrameState("loading");
+    const t = setTimeout(
+      () => setFrameState((s) => (s === "live" ? s : "fallback")),
+      9000
+    );
+    return () => clearTimeout(t);
+  }, [active]);
 
   /* Scroll reveals for this section */
   useEffect(() => {
@@ -69,89 +112,237 @@ export default function ProjectGallery({
 
   const openDemo = (i: number) => {
     setActive(i);
-    setDevice("desktop");
     setModal(true);
   };
+  const step = (d: number) => setActive((a) => (a + d + PROJECTS.length) % PROJECTS.length);
 
+  /* Fullscreen the preview itself; where the API is unavailable or
+   * refused, fall back to the large modal preview. */
+  const goFullscreen = async () => {
+    const el = browserRef.current;
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+        return;
+      }
+      if (!el?.requestFullscreen) throw new Error("unsupported");
+      await el.requestFullscreen();
+    } catch {
+      setModal(true);
+    }
+  };
 
-  /* Cinematic card tilt: mouse + hover-capable only, off for reduced
-   * motion. Direct CSS-var writes, no re-renders. */
-  const tilt = (e: React.PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== "mouse") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const el = e.currentTarget;
-    const r = el.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width;
-    const py = (e.clientY - r.top) / r.height;
-    el.style.setProperty("--ry", ((px - 0.5) * 5).toFixed(2) + "deg");
-    el.style.setProperty("--rx", ((0.5 - py) * 4).toFixed(2) + "deg");
-    el.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
-    el.style.setProperty("--my", (py * 100).toFixed(1) + "%");
-    el.style.setProperty("--px", ((px - 0.5) * -7).toFixed(1) + "px");
-    el.style.setProperty("--py", ((py - 0.5) * -5).toFixed(1) + "px");
-    el.classList.add("tilting");
+  /* Verify the frame really shows this project (same-origin demos):
+   * a blocked/blank embed must not be presented as live. */
+  const onFrameLoad = (e: React.SyntheticEvent<HTMLIFrameElement>) => {
+    try {
+      const doc = e.currentTarget.contentDocument;
+      const ok =
+        !!doc &&
+        doc.location.pathname.includes(`/${project.id}/`) &&
+        (doc.body?.childElementCount ?? 0) > 0;
+      setFrameState(ok ? "live" : "fallback");
+    } catch {
+      setFrameState("fallback");
+    }
   };
-  const untilt = (e: React.PointerEvent<HTMLElement>) => {
-    const el = e.currentTarget;
-    el.classList.remove("tilting");
-    ["--rx", "--ry", "--px", "--py"].forEach((v) => el.style.removeProperty(v));
+  const CATS: Record<string, Record<Lang, string>> = {
+    "maison-table": { en: "Restaurant & Gastronomy", fr: "Restaurant & gastronomie", ar: "مطعم وفن الطهي" },
+    "amara-cafe": { en: "Coffee Shop", fr: "Café", ar: "مقهى" },
+    "forma-estates": { en: "Real Estate", fr: "Immobilier", ar: "عقارات" },
+    "azur-hotel": { en: "Hospitality", fr: "Hôtellerie", ar: "ضيافة" },
+    "bun-club": { en: "Fast Food", fr: "Fast-food", ar: "وجبات سريعة" },
+    "fresh-press": { en: "Juice & Fresh Food", fr: "Jus & frais", ar: "عصائر وطعام طازج" },
   };
+  /* Only features that actually exist in each demo (checked in its files). */
+  const SERVICES: Record<string, Record<Lang, string[]>> = {
+    "maison-table": {
+      en: ["Menu & tasting menu", "Table reservations", "Online ordering"],
+      fr: ["Menu & menu dégustation", "Réservation de table", "Commande en ligne"],
+      ar: ["القائمة وقائمة التذوّق", "حجز الطاولات", "الطلب عبر الإنترنت"],
+    },
+    "amara-cafe": {
+      en: ["Menu & ordering", "Gallery & reviews", "Visit & opening hours"],
+      fr: ["Menu & commande", "Galerie & avis", "Visite & horaires"],
+      ar: ["القائمة والطلب", "المعرض والآراء", "الزيارة وساعات العمل"],
+    },
+    "forma-estates": {
+      en: ["Home search & filters", "Viewing enquiries", "Free valuation"],
+      fr: ["Recherche & filtres", "Demandes de visite", "Estimation gratuite"],
+      ar: ["البحث والفلاتر", "طلبات المعاينة", "تقييم مجاني"],
+    },
+    "azur-hotel": {
+      en: ["Rooms & availability", "Booking requests", "Dining & experiences"],
+      fr: ["Chambres & disponibilité", "Demandes de réservation", "Restauration & expériences"],
+      ar: ["الغرف والتوفر", "طلبات الحجز", "المطعم والتجارب"],
+    },
+    "bun-club": {
+      en: ["Menu & combos", "Cart ordering", "Gallery & visit"],
+      fr: ["Menu & formules", "Commande au panier", "Galerie & visite"],
+      ar: ["القائمة والعروض", "الطلب بالسلة", "المعرض والزيارة"],
+    },
+    "fresh-press": {
+      en: ["Menu & ordering", "Cart & delivery progress", "Hours & location"],
+      fr: ["Menu & commande", "Panier & suivi de livraison", "Horaires & adresse"],
+      ar: ["القائمة والطلب", "السلة وتتبّع التوصيل", "الساعات والموقع"],
+    },
+  };
+
 
   return (
     <>
-      <section className="dk-work" id="work" ref={sectionRef}>
-        <div className="dk-work-head reveal">
-          <h2>{tr(l, "work.kicker")}</h2>
-          <span className="dk-work-rule" aria-hidden="true" />
-          <p>{tr(l, "work.note")}</p>
-          <span className="dk-work-count" dir="ltr" aria-hidden="true">01 — 06</span>
+      <section className="dk-work dk-master" id="work" ref={sectionRef} aria-label={tr(l, "work.kicker")}>
+        <div className="dk-master-ambient" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img key={project.id} src={images?.[project.id]?.shot ?? IMG_PLACEHOLDER} alt="" />
         </div>
-        <div className="dk-poster-grid">
-          {PROJECTS.map((p, i) => (
-            <article
-              key={p.id}
-              className="dk-poster reveal"
-              style={{ "--accent": p.accent } as React.CSSProperties}
-              onPointerMove={(e) => tilt(e)}
-              onPointerLeave={(e) => untilt(e)}
-            >
-              <button
-                type="button"
-                className="dk-poster-main"
-                data-demo-url={p.url}
-                onClick={() => openDemo(i)}
-                aria-label={`${p.name} — ${tr(l, "work.open")}`}
+        <div className="dk-master-main">
+          <div className="dk-master-info" key={`info-${project.id}`}>
+            <p className="dk-master-counter" dir="ltr">
+              <span>{String(active + 1).padStart(2, "0")}</span> / 06
+              <i aria-hidden="true"><b style={{ width: `${((active + 1) / 6) * 100}%` }} /></i>
+            </p>
+            <p className="dk-master-cat"><span aria-hidden="true" />{CATS[project.id][l]}</p>
+            <h2 className="dk-master-title">{project.name}</h2>
+            <p className="dk-master-tag">{tr(l, TAGLINES[project.id])}</p>
+            <p className="dk-master-blurb">{project.blurb[l]}</p>
+            <div className="dk-master-services">
+              <p>{tr(l, "work.services")}</p>
+              <ul>
+                {SERVICES[project.id][l].map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+            </div>
+            <a className="dk-master-explore" href={project.url} target="_blank" rel="noreferrer">
+              <span>{tr(l, "work.explore")}</span>
+              <i aria-hidden="true">{l === "ar" ? "←" : "→"}</i>
+            </a>
+          </div>
+
+          <div className="dk-master-browser" ref={browserRef}>
+            <div className="dk-master-bar">
+              <span className="dk-master-dots" aria-hidden="true"><i /><i /><i /></span>
+              <span className="dk-master-url" dir="ltr">
+                <i className={`dk-master-live-dot ${frameState}`} aria-hidden="true" />
+                {project.id} · live demo
+              </span>
+              <button type="button" className="dk-master-expand" onClick={goFullscreen} aria-label={tr(l, "work.fullscreen")}>⛶</button>
+            </div>
+            <div className={`dk-master-stage ${device}`} ref={stageRef}>
+              <div
+                className="dk-master-viewport"
+                style={{
+                  width: vp.w,
+                  height: vp.h,
+                  transform: `translate(-50%, -50%) scale(${scale})`,
+                }}
               >
-                <span className="dk-poster-art">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={images?.[p.id]?.shot ?? IMG_PLACEHOLDER}
-                    alt={`${p.name} — actual website hero`}
-                    loading="lazy"
-                    style={{ objectPosition: p.pos }}
-                  />
-                  <span className="dk-poster-light" aria-hidden="true" />
-                </span>
-              </button>
-              <div className="dk-poster-foot">
-                <p className="dk-poster-meta">
-                  <span dir="ltr">{String(i + 1).padStart(2, "0")}</span> · {p.cat[l]}
-                </p>
-                <h3 className="dk-poster-name">{p.name}</h3>
-                <p className="dk-poster-tag">{tr(l, TAGLINES[p.id])}</p>
-                <p className="dk-poster-blurb">{p.blurb[l]}</p>
-                <div className="dk-poster-actions">
-                  <button type="button" className="dk-text-link" onClick={() => openDemo(i)}>
-                    {tr(l, "work.open")}
-                  </button>
-                  <a className="dk-text-link" href={p.url} target="_blank" rel="noreferrer">
-                    {tr(l, "work.visit")} {l === "ar" ? "↖" : "↗"}
-                  </a>
-                </div>
+                <iframe
+                  key={project.id}
+                  title={`${project.name} — live preview`}
+                  src={project.url}
+                  loading="lazy"
+                  onLoad={onFrameLoad}
+                />
               </div>
-            </article>
-          ))}
+              {/* Real hero capture: poster while loading, honest fallback if blocked */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                key={`poster-${project.id}`}
+                className={`dk-master-poster${frameState === "live" ? " hidden" : ""}`}
+                src={images?.[project.id]?.shot ?? IMG_PLACEHOLDER}
+                alt={`${project.name} — actual website hero`}
+                style={{ objectPosition: project.pos }}
+              />
+              {frameState !== "live" && (
+                <p className="dk-master-frame-note" role="status">
+                  {frameState === "loading" ? (
+                    tr(l, "work.loading")
+                  ) : (
+                    <>
+                      {tr(l, "work.fallback")}{" "}
+                      <a href={project.url} target="_blank" rel="noreferrer">
+                        {tr(l, "work.openLive")} ↗
+                      </a>
+                    </>
+                  )}
+                </p>
+              )}
+            </div>
+            <div className="dk-master-controls" role="group" aria-label={tr(l, "work.controls")}>
+              <div className="dk-master-devices" role="group" aria-label={tr(l, "work.controls")}>
+                {(
+                  [
+                    ["desktop", "work.desktop", "M3 5h18v11H3z M9 20h6 M12 16v4"],
+                    ["tablet", "work.tablet", "M6 3h12v18H6z M11 18h2"],
+                    ["mobile", "work.mobile", "M8 3h8v18H8z M11 18h2"],
+                  ] as const
+                ).map(([d, label, path]) => (
+                  <button
+                    key={d}
+                    type="button"
+                    className={device === d ? "on" : ""}
+                    aria-pressed={device === d}
+                    onClick={() => setDevice(d)}
+                  >
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                      <path d={path} strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    <span>{tr(l, label)}</span>
+                  </button>
+                ))}
+              </div>
+              <span className="dk-master-size" dir="ltr" aria-hidden="true">
+                {vp.w} × {vp.h}
+              </span>
+              <div className="dk-master-actions">
+                <button type="button" onClick={goFullscreen}>
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                    <path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <span>{tr(l, "work.fullscreen")}</span>
+                </button>
+                <a href={project.url} target="_blank" rel="noreferrer">
+                  <span>{tr(l, "work.openLive")}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="dk-master-strip">
+          <button type="button" className="dk-master-arrow prev" onClick={() => step(-1)} aria-label={tr(l, "work.prev")}>←</button>
+          <div className="dk-master-thumbs" role="tablist" aria-label={tr(l, "work.kicker")}>
+            {PROJECTS.map((p, i) => (
+              <button
+                key={p.id}
+                type="button"
+                role="tab"
+                aria-selected={i === active}
+                className={`dk-master-thumb${i === active ? " on" : ""}`}
+                onClick={() => setActive(i)}
+              >
+                <span className="dk-master-thumb-art">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={images?.[p.id]?.shot ?? IMG_PLACEHOLDER} alt="" loading="lazy" style={{ objectPosition: p.pos }} />
+                </span>
+                <span className="dk-master-thumb-label"><b dir="ltr">{String(i + 1).padStart(2, "0")}</b>{p.name}</span>
+              </button>
+            ))}
+          </div>
+          <button type="button" className="dk-master-arrow next" onClick={() => step(1)} aria-label={tr(l, "work.next")}>→</button>
+        </div>
+
+        <div className="dk-master-brands">
+          <p>{tr(l, "work.brands")}</p>
+          <div className="dk-master-brand-names" aria-hidden="true">
+            {PROJECTS.map((p) => <span key={p.id}>{p.name}</span>)}
+          </div>
+          <button type="button" className="dk-master-all" onClick={() => setReel(true)}>
+            {tr(l, "work.all")} <span aria-hidden="true">{l === "ar" ? "←" : "→"}</span>
+          </button>
         </div>
       </section>
 
@@ -178,7 +369,7 @@ export default function ProjectGallery({
                 </button>
               </div>
               <a className="dk-btn dk-btn-gold dk-modal-visit" href={project.url} target="_blank" rel="noreferrer">
-                {tr(l, "work.visit")} {l === "ar" ? "↖" : "↗"}
+                {tr(l, "work.openLive")} {l === "ar" ? "↖" : "↗"}
               </a>
               <button type="button" className="dk-modal-x" aria-label={tr(l, "modal.close")} onClick={() => setModal(false)}>
                 ✕
