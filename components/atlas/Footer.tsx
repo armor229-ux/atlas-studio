@@ -8,6 +8,7 @@ export default function Footer() {
   const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
   return (
     <footer className="dk-footer">
+      <p className="dk-footer-word" aria-hidden="true">ATLAS STUDIO</p>
       <div className="dk-footer-row">
         <a href="#top" className="dk-brand" aria-label="Atlas Studio — home">
           {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -47,6 +47,7 @@ export default function Header({ inHero = false }: { inHero?: boolean }) {
     { code: "ar" as Lang, name: "العربية" },
   ];
   const [stuck, setStuck] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState(1);
   const [hover, setHover] = useState<number | null>(null);
   const [dot, setDot] = useState<{ left: number; show: boolean }>({ left: 0, show: false });
@@ -88,13 +89,20 @@ export default function Header({ inHero = false }: { inHero?: boolean }) {
 
   useEffect(() => {
     if (!inHero) return;
-    const onScroll = () => setStuck(window.scrollY > window.innerHeight - 90);
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setStuck(y > window.innerHeight - 90);
+      if (y <= window.innerHeight) { setHidden(false); lastY = y; }
+      else if (y > lastY + 24) { setHidden(true); lastY = y; }
+      else if (y < lastY - 24) { setHidden(false); lastY = y; }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [inHero]);
 
-  const cls = `dk-nav${inHero && !stuck ? " dk-nav-hero" : ""}${stuck ? " dk-nav-stuck" : ""}`;
+  const cls = `dk-nav${inHero && !stuck ? " dk-nav-hero" : ""}${stuck ? " dk-nav-stuck" : ""}${hidden && !menu ? " dk-nav-hidden" : ""}`;
   return (
     <>
       <header className={cls}>

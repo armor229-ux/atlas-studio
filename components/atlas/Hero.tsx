@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useLang } from "@/components/LanguageProvider";
-import { HERO_IMG, tr, type Lang } from "./data";
+import { HERO_IMG, PROJECTS, tr, type Lang } from "./data";
 import Header from "./Header";
 
 export default function Hero({ onReel }: { onReel: () => void }) {
@@ -126,6 +126,17 @@ export default function Hero({ onReel }: { onReel: () => void }) {
             </span>{" "}
             {tr(l, "hero.reel")}
           </button>
+        </div>
+      </div>
+      <div className="dk-marquee" aria-hidden="true">
+        <div className="dk-marquee-track">
+          {[0, 1].map((copy) => (
+            <span key={copy} className="dk-marquee-set">
+              {PROJECTS.map((p) => (
+                <span key={p.id} className="dk-marquee-item">{p.name}<i>·</i></span>
+              ))}
+            </span>
+          ))}
         </div>
       </div>
       <a href="#work" className="dk-scroll" aria-label={tr(l, "hero.scroll")}>
