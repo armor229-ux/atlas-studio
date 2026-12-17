@@ -2,9 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
-import dynamic from "next/dynamic";
-const ExhibitionHall = dynamic(() => import("./ExhibitionHall"), { ssr: false });
-import { PROJECTS, tr, type Lang } from "./data";
+import { PROJECTS, TAGLINES, tr, type Lang } from "./data";
 import { IMG_PLACEHOLDER, loadProjectImages, useProjectImages } from "./lazyImages";
 
 export default function ProjectGallery({
@@ -48,27 +46,16 @@ export default function ProjectGallery({
     return () => io.disconnect();
   }, []);
 
-  /* No auto-advance: the exhibition stays where the visitor put it.
-   * Arrows and keyboard move the featured frame and bring it into view. */
-  const goTo = (i: number) => {
-    setActive((i + PROJECTS.length) % PROJECTS.length);
-  };
-
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setModal(false);
         setReel(false);
       }
-      if (modal || reel) return;
-      const t = e.target as HTMLElement | null;
-      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
-      if (e.key === "ArrowRight") goTo(active + (l === "ar" ? -1 : 1));
-      if (e.key === "ArrowLeft") goTo(active + (l === "ar" ? 1 : -1));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [modal, reel, active, l]);
+  }, [modal, reel]);
 
   const lastFocus = useRef<HTMLElement | null>(null);
   useEffect(() => {
@@ -86,67 +73,85 @@ export default function ProjectGallery({
     setModal(true);
   };
 
+
+  /* Cinematic card tilt: mouse + hover-capable only, off for reduced
+   * motion. Direct CSS-var writes, no re-renders. */
+  const tilt = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== "mouse") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    el.style.setProperty("--ry", ((px - 0.5) * 5).toFixed(2) + "deg");
+    el.style.setProperty("--rx", ((0.5 - py) * 4).toFixed(2) + "deg");
+    el.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+    el.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+    el.style.setProperty("--px", ((px - 0.5) * -7).toFixed(1) + "px");
+    el.style.setProperty("--py", ((py - 0.5) * -5).toFixed(1) + "px");
+    el.classList.add("tilting");
+  };
+  const untilt = (e: React.PointerEvent<HTMLElement>) => {
+    const el = e.currentTarget;
+    el.classList.remove("tilting");
+    ["--rx", "--ry", "--px", "--py"].forEach((v) => el.style.removeProperty(v));
+  };
+
   return (
     <>
       <section className="dk-work" id="work" ref={sectionRef}>
-        <span className="dk-work-arc" aria-hidden="true" />
-        <span className="dk-work-glow" aria-hidden="true" />
         <div className="dk-work-head reveal">
           <h2>{tr(l, "work.kicker")}</h2>
           <span className="dk-work-rule" aria-hidden="true" />
           <p>{tr(l, "work.note")}</p>
-          <span className="dk-work-count" dir="ltr" aria-hidden="true">
-            {String(active + 1).padStart(2, "0")} / 06
-          </span>
-          <div className="dk-work-arrows">
-            <button
-              type="button"
-              aria-label="Previous project"
-              onClick={() => goTo(active - 1)}
-            >
-              {l === "ar" ? "→" : "←"}
-            </button>
-            <button
-              type="button"
-              aria-label="Next project"
-              onClick={() => goTo(active + 1)}
-            >
-              {l === "ar" ? "←" : "→"}
-            </button>
-          </div>
+          <span className="dk-work-count" dir="ltr" aria-hidden="true">01 — 06</span>
         </div>
-        <div className="dk-hall reveal">
-          <ExhibitionHall active={active} images={images} onSelect={goTo} onOpen={openDemo} label={tr(l, "hall.label")} rtl={l === "ar"} />
-          <div className="dk-hall-caption">
-            <span className="dk-hall-num" dir="ltr">{String(active + 1).padStart(2, "0")}</span>
-            <div className="dk-hall-info">
-              <span className="dk-hall-cat">{project.cat[l]} — {tr(l, "work.live")}</span>
-              <h3>{project.name}</h3>
-              <p>{project.blurb[l]}</p>
-            </div>
-            <div className="dk-hall-actions">
-              <button type="button" className="dk-btn dk-btn-gold" onClick={() => openDemo(active)}>
-                {tr(l, "work.open")}
-              </button>
-              <a className="dk-btn dk-btn-ghost" href={project.url} target="_blank" rel="noreferrer">
-                {tr(l, "work.visit")} {l === "ar" ? "↖" : "↗"}
-              </a>
-            </div>
-          </div>
-          <nav className="dk-hall-rail" aria-label="Exhibits">
-            {PROJECTS.map((p, i) => (
+        <div className="dk-poster-grid">
+          {PROJECTS.map((p, i) => (
+            <article
+              key={p.id}
+              className="dk-poster reveal"
+              style={{ "--accent": p.accent } as React.CSSProperties}
+              onPointerMove={(e) => tilt(e)}
+              onPointerLeave={(e) => untilt(e)}
+            >
               <button
-                key={p.id}
                 type="button"
-                className={i === active ? "on" : ""}
-                aria-current={i === active}
-                onClick={() => goTo(i)}
+                className="dk-poster-main"
+                data-demo-url={p.url}
+                onClick={() => openDemo(i)}
+                aria-label={`${p.name} — ${tr(l, "work.open")}`}
               >
-                <span dir="ltr">{String(i + 1).padStart(2, "0")}</span>
-                <em>{p.name}</em>
+                <span className="dk-poster-art">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={images?.[p.id]?.shot ?? IMG_PLACEHOLDER}
+                    alt={`${p.name} — actual website hero`}
+                    loading="lazy"
+                    style={{ objectPosition: p.pos }}
+                  />
+                  <span className="dk-poster-light" aria-hidden="true" />
+                </span>
               </button>
-            ))}
-          </nav>
+              <div className="dk-poster-foot">
+                <p className="dk-poster-meta">
+                  <span dir="ltr">{String(i + 1).padStart(2, "0")}</span> · {p.cat[l]}
+                </p>
+                <h3 className="dk-poster-name">{p.name}</h3>
+                <p className="dk-poster-tag">{tr(l, TAGLINES[p.id])}</p>
+                <p className="dk-poster-blurb">{p.blurb[l]}</p>
+                <div className="dk-poster-actions">
+                  <button type="button" className="dk-text-link" onClick={() => openDemo(i)}>
+                    {tr(l, "work.open")}
+                  </button>
+                  <a className="dk-text-link" href={p.url} target="_blank" rel="noreferrer">
+                    {tr(l, "work.visit")} {l === "ar" ? "↖" : "↗"}
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 

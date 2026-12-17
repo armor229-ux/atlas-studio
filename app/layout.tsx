@@ -5,18 +5,20 @@ import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import "./globals.css";
 
-/* ATLAS / MONOLITH — new identity from zero.
-   Fraunces (display serif, optical sizes, italic) is the voice of the
-   studio; Archivo is the workhorse for UI and body. Both bundled locally
-   by next/font — no Google Fonts CDN at runtime. */
+/* ATLAS type system (section 9).
+   Fraunces — editorial display serif (optical sizes, italic) for
+   headlines EN/FR; Archivo — quiet grotesque for body, labels, nav.
+   Amiri — classical naskh display for Arabic headlines; Noto Sans
+   Arabic for Arabic body/UI. All OFL-licensed (Google Fonts), bundled
+   locally by next/font with display:swap — no CDN at runtime. */
 const serif = Fraunces({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-serif",
   weight: ["300", "400", "500", "600", "700", "900"],
   display: "swap",
 });
 const body = Archivo({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-body",
   weight: ["400", "500", "600", "700", "800"],
   display: "swap",
@@ -35,14 +37,14 @@ export const viewport: Viewport = { themeColor: "#050505" };
 export const metadata: Metadata = {
   metadataBase: new URL("https://atlas-studio-topaz.vercel.app"),
   alternates: { canonical: "/" },
-  title: "ATLAS STUDIO — Digital experiences, built with intent",
+  title: "Atlas Studio — Websites for restaurants, cafés, hotels and shops",
   description:
-    "Atlas Studio is an independent digital studio in Fès, Morocco, designing and building complete premium websites for restaurants, cafés, hotels, shops and more — in English, French and Arabic.",
+    "Atlas Studio is a small studio in Fès, Morocco. Complete websites for restaurants, cafés, hotels and shops — menus, bookings and ordering included, in English, French and Arabic.",
   icons: { icon: "/favicon.svg" },
   openGraph: {
-    title: "ATLAS STUDIO — Digital experiences, built with intent",
+    title: "Atlas Studio — Websites for restaurants, cafés, hotels and shops",
     description:
-      "Premium websites with their own identity, character and real tools that work: menus, carts, bookings and enquiries.",
+      "Six complete websites you can open and use — menus, carts, bookings and enquiries, built in Fès.",
     type: "website",
     url: "/",
     siteName: "Atlas Studio",
@@ -53,9 +55,9 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     images: ["/hero-reference.jpg"],
-    title: "ATLAS STUDIO — Digital experiences, built with intent",
+    title: "Atlas Studio — Websites for restaurants, cafés, hotels and shops",
     description:
-      "Premium websites with their own identity, character and real tools that work: menus, carts, bookings and enquiries.",
+      "Six complete websites you can open and use — menus, carts, bookings and enquiries, built in Fès.",
   },
 };
 

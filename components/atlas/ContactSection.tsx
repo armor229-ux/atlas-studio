@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
 import { PLANS, tr, type Lang } from "./data";
+import { CONTACT_CONFIG, whatsappHref } from "./contactConfig";
 
 /** Pricing + contact banner + order form, in one component so the chosen
  *  plan flows straight into the form. Prices are server-computed by
@@ -165,6 +166,20 @@ export default function ContactSection() {
                 {sending ? tr(l, "contact.sending") : tr(l, "contact.send")}
               </button>
             </form>
+          )}
+          {(CONTACT_CONFIG.whatsappNumber || CONTACT_CONFIG.email) && (
+            <div className="dk-direct-contact">
+              {CONTACT_CONFIG.whatsappNumber && (
+                <a className="dk-btn dk-btn-ghost" href={whatsappHref("Hello Atlas Studio, I would like a website.")} target="_blank" rel="noreferrer">
+                  WhatsApp
+                </a>
+              )}
+              {CONTACT_CONFIG.email && (
+                <a className="dk-btn dk-btn-ghost" href={`mailto:${CONTACT_CONFIG.email}`}>
+                  {CONTACT_CONFIG.email}
+                </a>
+              )}
+            </div>
           )}
         </div>
       </section>
