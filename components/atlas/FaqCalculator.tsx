@@ -14,9 +14,9 @@ const C = {
   eyebrow: { en: "Estimate & FAQ", fr: "Estimation & FAQ", ar: "التقدير والأسئلة الشائعة" },
   title: { en: "What will your website cost?", fr: "Combien coûtera votre site ?", ar: "كم سيكلّف موقعك؟" },
   sub: {
-    en: "Build your estimate in seconds. It is an estimate, not a final quote — the exact price is confirmed before any work starts.",
-    fr: "Composez votre estimation en quelques secondes. C'est une estimation, pas un devis final — le prix exact est confirmé avant tout travail.",
-    ar: "ابنِ تقديرك في ثوانٍ. هذا تقدير وليس عرض سعر نهائيًا — يُؤكَّد السعر الدقيق قبل بدء أي عمل.",
+    en: "Build your estimate in seconds. It is an estimate, not a final quote, the exact price is confirmed before any work starts.",
+    fr: "Composez votre estimation en quelques secondes. C'est une estimation, pas un devis final, le prix exact est confirmé avant tout travail.",
+    ar: "ابنِ تقديرك في ثوانٍ. هذا تقدير وليس عرض سعر نهائيًا, يُؤكَّد السعر الدقيق قبل بدء أي عمل.",
   },
   pages: { en: "Pages", fr: "Pages", ar: "الصفحات" },
   p1: { en: "One page", fr: "Une page", ar: "صفحة واحدة" },
@@ -71,25 +71,25 @@ const FAQ: { q: Record<Lang, string>; a: Record<Lang, string> }[] = [
   {
     q: { en: "What do you need from me?", fr: "De quoi avez-vous besoin de ma part ?", ar: "ماذا تحتاجون مني؟" },
     a: {
-      en: "Your menu, rooms, products and prices — the real things you sell — plus your logo and photos if you have them. We shape the website around them.",
-      fr: "Votre menu, vos chambres, vos produits et vos prix — ce que vous vendez vraiment — ainsi que votre logo et vos photos si vous en avez. Nous construisons le site autour de cela.",
-      ar: "قائمتك وغرفك ومنتجاتك وأسعارك — ما تبيعه فعلًا — إضافة إلى شعارك وصورك إن وُجدت. نبني الموقع حولها.",
+      en: "Your menu, rooms, products and prices, the real things you sell, plus your logo and photos if you have them. We shape the website around them.",
+      fr: "Votre menu, vos chambres, vos produits et vos prix, ce que vous vendez vraiment, ainsi que votre logo et vos photos si vous en avez. Nous construisons le site autour de cela.",
+      ar: "قائمتك وغرفك ومنتجاتك وأسعارك, ما تبيعه فعلًا, إضافة إلى شعارك وصورك إن وُجدت. نبني الموقع حولها.",
     },
   },
   {
     q: { en: "Can my website be in French, Arabic and English?", fr: "Mon site peut-il être en français, arabe et anglais ?", ar: "هل يمكن أن يكون موقعي بالفرنسية والعربية والإنجليزية؟" },
     a: {
-      en: "Yes. Atlas Studio builds in English, French and Arabic, with proper right-to-left layout for Arabic — this website itself is an example.",
-      fr: "Oui. Atlas Studio construit en anglais, français et arabe, avec une vraie mise en page de droite à gauche pour l'arabe — ce site en est l'exemple.",
-      ar: "نعم. أطلس ستوديو يبني بالإنجليزية والفرنسية والعربية، مع تخطيط صحيح من اليمين إلى اليسار للعربية — وهذا الموقع نفسه مثال على ذلك.",
+      en: "Yes. Atlas Studio builds in English, French and Arabic, with proper right-to-left layout for Arabic, this website itself is an example.",
+      fr: "Oui. Atlas Studio construit en anglais, français et arabe, avec une vraie mise en page de droite à gauche pour l'arabe, ce site en est l'exemple.",
+      ar: "نعم. أطلس ستوديو يبني بالإنجليزية والفرنسية والعربية، مع تخطيط صحيح من اليمين إلى اليسار للعربية, وهذا الموقع نفسه مثال على ذلك.",
     },
   },
   {
     q: { en: "Can customers order or book through the website?", fr: "Les clients peuvent-ils commander ou réserver via le site ?", ar: "هل يمكن للزبناء الطلب أو الحجز عبر الموقع؟" },
     a: {
-      en: "Yes — ordering, booking and enquiry flows are part of the Business and Premium packages, as you can see in the live demos above.",
-      fr: "Oui — commande, réservation et demandes font partie des formules Business et Premium, comme dans les démos en direct ci-dessus.",
-      ar: "نعم — الطلب والحجز والاستفسار جزء من باقتي الأعمال والمميز، كما ترى في العروض الحية أعلاه.",
+      en: "Yes, ordering, booking and enquiry flows are part of the Business and Premium packages, as you can see in the live demos above.",
+      fr: "Oui, commande, réservation et demandes font partie des formules Business et Premium, comme dans les démos en direct ci-dessus.",
+      ar: "نعم, الطلب والحجز والاستفسار جزء من باقتي الأعمال والمميز، كما ترى في العروض الحية أعلاه.",
     },
   },
   {

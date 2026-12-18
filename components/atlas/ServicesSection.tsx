@@ -124,7 +124,7 @@ export default function ServicesSection() {
               ))}
             </div>
             <p className="dk-orbit-caption" aria-live="polite">
-              <span dir="ltr">0{stage + 1} / 04</span> — {tr(l, steps[stage][0])}
+              <span dir="ltr">0{stage + 1} / 04</span>, {tr(l, steps[stage][0])}
             </p>
           </div>
           <ol className="dk-steps">
@@ -135,6 +135,10 @@ export default function ServicesSection() {
                 ref={(el) => { stepRefs.current[i] = el; }}
                 className={stage === i ? "on" : ""}
                 onClick={() => setStage(i)}
+                role="button"
+                tabIndex={0}
+                aria-pressed={stage === i}
+                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setStage(i); } }}
               >
                 <span className="dk-step-num" dir="ltr">0{i + 1}</span>
                 <div><h3>{tr(l, t)}</h3><p>{tr(l, d)}</p></div>

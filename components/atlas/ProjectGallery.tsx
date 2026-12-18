@@ -357,7 +357,7 @@ export default function ProjectGallery({
               <div>
                 <strong>{project.name}</strong>
                 <span>
-                  {project.cat[l]} — {tr(l, "work.live")}
+                  {project.cat[l]}, {tr(l, "work.live")}
                 </span>
               </div>
               <div className="dk-device" role="group" aria-label="Preview device">

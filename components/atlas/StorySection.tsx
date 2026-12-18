@@ -37,6 +37,16 @@ export default function StorySection() {
   const imgRefs = useRef<(HTMLImageElement | null)[]>([]);
   const fillRef = useRef<HTMLSpanElement | null>(null);
   const chaptersRef = useRef<HTMLDivElement | null>(null);
+  /* A chapter chosen by click or keyboard stays selected until the
+     visitor deliberately scrolls away; otherwise the scroll scrub
+     immediately overrides the manual selection. */
+  const manualRef = useRef<{ index: number; y: number } | null>(null);
+  const updateRef = useRef<(() => void) | null>(null);
+  const selectChapter = (i: number) => {
+    manualRef.current = { index: i, y: window.scrollY };
+    setActive(i);
+    requestAnimationFrame(() => updateRef.current?.());
+  };
   useEffect(() => {
     /* Scroll-scrubbed: panel crossfade, chapter opacity and progress
        fill are direct functions of scroll position — mid-scroll shows
@@ -54,6 +64,14 @@ export default function StorySection() {
         return Math.max(0, 1 - d / (vh * 0.5));
       });
       weights.forEach((w, i) => { if (w > bestW) { bestW = w; best = i; } });
+      const manual = manualRef.current;
+      if (manual && Math.abs(window.scrollY - manual.y) <= 80) {
+        best = manual.index;
+        weights.fill(0);
+        weights[best] = 1;
+      } else if (manual) {
+        manualRef.current = null;
+      }
       refs.current.forEach((el, i) => {
         if (!el) return;
         const w = weights[i];
@@ -73,11 +91,12 @@ export default function StorySection() {
         fill.style.transform = `scaleY(${p})`;
       }
     };
+    updateRef.current = update;
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (raf) cancelAnimationFrame(raf); };
+    return () => { updateRef.current = null; window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (raf) cancelAnimationFrame(raf); };
   }, []);
 
   return (
@@ -119,11 +138,17 @@ export default function StorySection() {
                   refs.current[i] = el;
                 }}
                 className={`dk-chapter reveal${i === active ? " active" : ""}`}
-                onClick={() => setActive(i)}
+                onClick={() => selectChapter(i)}
                 role="button"
                 tabIndex={0}
+                aria-pressed={i === active}
+                aria-current={i === active ? "true" : undefined}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") setActive(i);
+                  if (e.target !== e.currentTarget) return;
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    selectChapter(i);
+                  }
                 }}
               >
                 <span className="dk-chapter-num">{c.n}</span>

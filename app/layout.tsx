@@ -12,7 +12,7 @@ import "./globals.css";
 const serif = Fraunces({
   subsets: ["latin", "latin-ext"],
   variable: "--font-serif",
-  weight: ["300", "400", "500", "600", "700", "900"],
+  weight: ["400", "600"],
   display: "swap",
 });
 const body = Archivo({
@@ -35,14 +35,14 @@ export const viewport: Viewport = { themeColor: "#f2f0f7" };
 export const metadata: Metadata = {
   metadataBase: new URL("https://atlas-studio-topaz.vercel.app"),
   alternates: { canonical: "/" },
-  title: "Atlas Studio — Websites for restaurants, cafés, hotels and shops",
+  title: "Atlas Studio, Websites for restaurants, cafés, hotels and shops",
   description:
-    "Atlas Studio is a small studio in Fès, Morocco. Complete websites for restaurants, cafés, hotels and shops — menus, bookings and ordering included, in English, French and Arabic.",
+    "Atlas Studio is a small studio in Fès, Morocco. Complete websites for restaurants, cafés, hotels and shops, menus, bookings and ordering included, in English, French and Arabic.",
   icons: { icon: "/favicon.svg" },
   openGraph: {
-    title: "Atlas Studio — Websites for restaurants, cafés, hotels and shops",
+    title: "Atlas Studio, Websites for restaurants, cafés, hotels and shops",
     description:
-      "Six complete websites you can open and use — menus, carts, bookings and enquiries, built in Fès.",
+      "Six complete websites you can open and use, menus, carts, bookings and enquiries, built in Fès.",
     type: "website",
     url: "/",
     siteName: "Atlas Studio",
@@ -53,9 +53,9 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     images: ["/hero-reference.jpg"],
-    title: "Atlas Studio — Websites for restaurants, cafés, hotels and shops",
+    title: "Atlas Studio, Websites for restaurants, cafés, hotels and shops",
     description:
-      "Six complete websites you can open and use — menus, carts, bookings and enquiries, built in Fès.",
+      "Six complete websites you can open and use, menus, carts, bookings and enquiries, built in Fès.",
   },
 };
 

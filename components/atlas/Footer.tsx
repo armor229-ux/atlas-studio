@@ -44,7 +44,7 @@ export default function Footer() {
       </div>
       <div className="dk-footer-bottom">
         <p className="dk-rights">{tr(l, "footer.rights")}</p>
-        <p className="dk-footer-mono" dir="ltr">FÈS · MOROCCO — EN / FR / AR</p>
+        <p className="dk-footer-mono" dir="ltr">FÈS, MOROCCO · EN / FR / AR</p>
       </div>
     </footer>
   );

@@ -106,7 +106,7 @@ export default function ContactSection() {
               <strong>{tr(l, "contact.ok")}</strong>
               <p>{tr(l, "contact.okDetail")}</p>
               <p className="dk-ok-detail">
-                {tr(l, PLANS.find((p) => p.key === result.planKey)?.name ?? "price.business")} — {result.price.toLocaleString()} MAD · {tr(l, "price.sub")} · Ref {result.id}
+                {tr(l, PLANS.find((p) => p.key === result.planKey)?.name ?? "price.business")}, {result.price.toLocaleString()} MAD · {tr(l, "price.sub")} · Ref {result.id}
               </p>
             </div>
           ) : (
@@ -150,7 +150,7 @@ export default function ContactSection() {
                 <select name="plan" value={plan} onChange={(e) => setPlan(e.target.value)}>
                   {PLANS.map((p) => (
                     <option key={p.key} value={p.key}>
-                      {tr(l, p.name)} — {p.price} MAD
+                      {tr(l, p.name)}, {p.price} MAD
                     </option>
                   ))}
                 </select>
