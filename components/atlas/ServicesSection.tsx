@@ -13,9 +13,9 @@ export function AboutSection() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
-      gsap.to(".dk-float-a", { y: -90, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: 0.6 } });
-      gsap.to(".dk-float-b", { y: 70, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: 0.6 } });
-      gsap.to(".dk-manifesto-rings", { yPercent: 12, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: 0.6 } });
+      gsap.to(".dk-float-a", { y: -50, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: 0.35 } });
+      gsap.to(".dk-float-b", { y: 40, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: 0.35 } });
+      gsap.to(".dk-manifesto-rings", { yPercent: 7, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: 0.35 } });
     }, ref);
     return () => ctx.revert();
   }, []);
@@ -54,24 +54,28 @@ export default function ServicesSection() {
        reversing scroll runs it backward. Mobile/reduced: stacked list
        with centre-based stage detection. */
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const mm = gsap.matchMedia();
-    if (!reduced) {
-      gsap.registerPlugin(ScrollTrigger);
-      mm.add("(min-width: 1021px)", () => {
-        const sec = processRef.current;
-        if (!sec) return;
-        const st = ScrollTrigger.create({
-          trigger: sec, start: "top top", end: "+=2600", pin: true, scrub: 0.6,
-          anticipatePin: 1,
-          onUpdate: (self) => {
-            sec.style.setProperty("--pp", String(self.progress));
-            const s = Math.min(3, Math.floor(self.progress * 4));
-            setStage((a) => (a === s ? a : s));
-          },
-        });
-        return () => st.kill();
-      });
-    }
+    /* Desktop: the section is 1500px taller than the viewport and its
+       grid sticks (CSS position:sticky) while scroll scrubs the four
+       stages. Sticky replaces the old GSAP pin, whose spacer toggle
+       jumped the whole viewport (CLS 1.0 at pin start and end) and
+       felt stuck. Progress is a direct function of scroll position,
+       so reversing runs it backward with no catch-up lag. */
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const sec = processRef.current;
+      if (!sec || reduced || window.innerWidth <= 1020) return;
+      const travel = sec.offsetHeight - window.innerHeight;
+      if (travel <= 0) return;
+      const p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / travel));
+      sec.style.setProperty("--pp", String(p));
+      const s = Math.min(3, Math.floor(p * 4));
+      setStage((a) => (a === s ? a : s));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => {
         if (e.isIntersecting && window.innerWidth <= 1020) setStage(Number((e.target as HTMLElement).dataset.i));
@@ -79,7 +83,12 @@ export default function ServicesSection() {
       { rootMargin: "-38% 0px -38% 0px" }
     );
     stepRefs.current.forEach((el) => el && io.observe(el));
-    return () => { io.disconnect(); mm.revert(); };
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
   const steps = [
     ["proc.1t", "proc.1d"], ["proc.2t", "proc.2d"],

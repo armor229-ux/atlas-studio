@@ -40,18 +40,20 @@ export default function Hero() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ctx = gsap.context(() => {
       gsap.fromTo(".dk-hero-anim", { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 1.05, stagger: 0.11, ease: "power3.out", delay: 0.1 });
-      gsap.fromTo(".vy-form", { opacity: 0, y: 26 }, { opacity: () => (window.innerWidth <= 700 ? 0.4 : window.innerWidth <= 1020 ? 0.46 : 0.62), y: 0, duration: 1.5, stagger: 0.14, ease: "power2.out" });
+      gsap.fromTo(".vy-form", { opacity: 0, y: 26 }, { opacity: () => (window.innerWidth <= 700 ? 0.4 : window.innerWidth <= 1020 ? 0.52 : 0.74), y: 0, duration: 1.5, stagger: 0.14, ease: "power2.out" });
       if (!reduced) {
-        /* Scroll-linked hero: forms grow/crop, headline exits faster,
-           background cools to the next scene so there is no seam.
+        /* Scroll-linked hero, deliberately gentle and short: a slight
+           grow/drift over the first half-viewport of scroll, then the
+           figures settle — they must not keep morphing for the whole
+           hero height (that read as lag and hid the mouse reaction).
            Scrubbed — reverses exactly on scroll up. */
         const tl = gsap.timeline({ defaults: { ease: "none" },
-          scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 0.6 } });
-        tl.to(".vy-form-left", { scale: 1.24, xPercent: -7, yPercent: 14 }, 0)
-          .to(".vy-form-right", { scale: 1.24, scaleX: -1.24, xPercent: 7, yPercent: 14 }, 0)
-          .to(".vy-orbit", { scale: 1.18, opacity: 0.35 }, 0)
-          .to(".dk-hero-inner", { y: -90, opacity: 0.15 }, 0)
-          .to(".dk-hero-cool", { opacity: 1 }, 0);
+          scrollTrigger: { trigger: heroRef.current, start: "top top", end: () => "+=" + Math.round(window.innerHeight * 0.55), scrub: 0.35 } });
+        tl.to(".vy-form-left", { scale: 1.09, xPercent: -3, yPercent: 5 }, 0)
+          .to(".vy-form-right", { scale: 1.09, scaleX: -1.09, xPercent: 3, yPercent: 5 }, 0)
+          .to(".vy-orbit", { scale: 1.08, opacity: 0.5 }, 0)
+          .to(".dk-hero-inner", { y: -40, opacity: 0.45 }, 0)
+          .to(".dk-hero-cool", { opacity: 0.7 }, 0);
       }
     }, heroRef);
     /* Live mouse reaction, measured on the reference: both figures
@@ -67,25 +69,29 @@ export default function Hero() {
       let target = 0;
       let current = 0;
       const tick = () => {
-        current += (target - current) * 0.11;
+        /* Fast enough to be clearly seen following the cursor. */
+        current += (target - current) * 0.16;
         if (Math.abs(target - current) < 0.0004) current = target;
         const scale = Math.min(1, window.innerWidth / 1440);
         /* Whole-figure drift plus a low-pivot lean: at the extremes
-           the base moves ~26px while head/hand, ~700px above the
-           pivot, travel roughly 26 + tan(3.2deg)*700 ≈ 65px. */
-        hero.style.setProperty("--mx-fig", `${(current * 26 * scale).toFixed(2)}px`);
-        hero.style.setProperty("--mx-rot", `${(current * 3.2).toFixed(3)}deg`);
+           the base moves ~34px while head/hand, ~700px above the
+           pivot, travel roughly 34 + tan(3.6deg)*700 ≈ 78px. */
+        hero.style.setProperty("--mx-fig", `${(current * 34 * scale).toFixed(2)}px`);
+        hero.style.setProperty("--mx-rot", `${(current * 3.6).toFixed(3)}deg`);
         if (current !== target) raf = requestAnimationFrame(tick);
         else raf = 0;
       };
       const onMove = (e: PointerEvent) => {
         if (e.pointerType !== "mouse") return;
-        const r = hero.getBoundingClientRect();
-        target = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+        /* Listen on window, not just the hero box: the fixed header
+           and marquee sit above parts of the hero, and moves there
+           must still register while the hero is on screen. */
+        if (window.scrollY > hero.offsetHeight) return;
+        target = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth - 0.5) * 2));
         if (!raf) raf = requestAnimationFrame(tick);
       };
-      hero.addEventListener("pointermove", onMove);
-      cleanupMouse = () => hero.removeEventListener("pointermove", onMove);
+      window.addEventListener("pointermove", onMove, { passive: true });
+      cleanupMouse = () => window.removeEventListener("pointermove", onMove);
     }
     return () => { cleanupMouse(); if (raf) cancelAnimationFrame(raf); ctx.revert(); };
   }, []);

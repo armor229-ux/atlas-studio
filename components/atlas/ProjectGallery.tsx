@@ -22,6 +22,14 @@ export default function ProjectGallery({
    * as poster until the iframe verifiably loads; if embedding fails the
    * poster + an honest note remain — never a blank frame. */
   const [frameState, setFrameState] = useState<"loading" | "live" | "fallback">("loading");
+  /* The demo iframe must never trap page scroll: it ignores pointer
+   * events until the visitor explicitly taps "interact", and a
+   * visible chip hands scroll back. Wheel/touch over the preview
+   * therefore always scrolls the page, never the demo inside. */
+  const [interacting, setInteracting] = useState(false);
+  /* Mount the live iframe only when the section nears the viewport,
+   * so its load never janks scrolling through earlier sections. */
+  const [nearWork, setNearWork] = useState(false);
   const [stage, setStage] = useState({ w: 960, h: 600 });
   const project = PROJECTS[active];
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -65,12 +73,30 @@ export default function ProjectGallery({
    * the real capture + note instead of leaving a blank/pretend embed. */
   useEffect(() => {
     setFrameState("loading");
+    setInteracting(false);
+    if (!nearWork) return;
     const t = setTimeout(
       () => setFrameState((s) => (s === "live" ? s : "fallback")),
       9000
     );
     return () => clearTimeout(t);
-  }, [active]);
+  }, [active, nearWork]);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNearWork(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   /* Scroll reveals for this section */
   useEffect(() => {
@@ -94,6 +120,7 @@ export default function ProjectGallery({
       if (e.key === "Escape") {
         setModal(false);
         setReel(false);
+        setInteracting(false);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -231,7 +258,7 @@ export default function ProjectGallery({
               </span>
               <button type="button" className="dk-master-expand" onClick={goFullscreen} aria-label={tr(l, "work.fullscreen")}>⛶</button>
             </div>
-            <div className={`dk-master-stage ${device}`} ref={stageRef}>
+            <div className={`dk-master-stage ${device}${interacting ? " interacting" : ""}`} ref={stageRef}>
               <div
                 className="dk-master-viewport"
                 style={{
@@ -240,14 +267,26 @@ export default function ProjectGallery({
                   transform: `translate(-50%, -50%) scale(${scale})`,
                 }}
               >
-                <iframe
-                  key={project.id}
-                  title={`${project.name} — live preview`}
-                  src={project.url}
-                  loading="lazy"
-                  onLoad={onFrameLoad}
-                />
+                {nearWork && (
+                  <iframe
+                    key={project.id}
+                    title={`${project.name} — live preview`}
+                    src={project.url}
+                    loading="lazy"
+                    onLoad={onFrameLoad}
+                  />
+                )}
               </div>
+              {frameState === "live" && (
+                <button
+                  type="button"
+                  className={`dk-master-interact${interacting ? " on" : ""}`}
+                  aria-pressed={interacting}
+                  onClick={() => setInteracting((v) => !v)}
+                >
+                  {interacting ? tr(l, "work.doneScroll") : tr(l, "work.interact")}
+                </button>
+              )}
               {/* Real hero capture: poster while loading, honest fallback if blocked */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -286,7 +325,7 @@ export default function ProjectGallery({
                     type="button"
                     className={device === d ? "on" : ""}
                     aria-pressed={device === d}
-                    onClick={() => setDevice(d)}
+                    onClick={() => { setDevice(d); setInteracting(false); }}
                   >
                     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                       <path d={path} strokeLinecap="round" strokeLinejoin="round" />

@@ -76,11 +76,15 @@ export default function StorySection() {
         if (!el) return;
         const w = weights[i];
         if (!reduced) {
-          el.style.opacity = String(0.32 + 0.68 * w);
+          el.style.opacity = String(0.45 + 0.55 * w);
           const img = imgRefs.current[i];
-          /* Only the two nearest states ghost; the rest stay hidden. */
-          const near = Math.abs(i - best) <= 1;
-          if (img) { img.style.opacity = String(near ? Math.pow(Math.max(0,(w-0.45)/0.55),2) : 0); img.style.transform = `scale(${1.02 - 0.02 * w})`; }
+          /* One clean image at a time: the active chapter's capture
+             is fully opaque, the rest fully hidden, and a short CSS
+             opacity transition crossfades only when the chapter
+             actually changes. The old scrub ghosted up to three
+             captures over each other mid-scroll, which read as a
+             confusing double exposure. */
+          if (img) img.style.opacity = i === best ? "1" : "0";
         }
       });
       setActive((a) => (a === best ? a : best));

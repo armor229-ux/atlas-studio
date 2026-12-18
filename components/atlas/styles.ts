@@ -802,4 +802,33 @@ html{scroll-behavior:auto}
 100%{transform:translate3d(-3px,5px,0) rotate(-.45deg) scale(1.015)}
 }
 @media(prefers-reduced-motion:reduce){.vy-figure{transform:none}.vy-figure-img{animation:none}}
+
+/* scroll and demo lag fixes: the preview never traps page scroll,
+   story images crossfade cleanly one at a time, chapter layout is
+   stable while scrolling, hero paint cost is trimmed. */
+.dk-master-stage iframe{pointer-events:none}
+.dk-master-stage.interacting iframe{pointer-events:auto}
+.dk-master-interact{position:absolute;z-index:5;left:50%;bottom:16px;transform:translateX(-50%);border:1px solid rgba(17,17,20,.16);background:rgba(255,255,255,.94);color:var(--ink);border-radius:999px;padding:10px 18px;font:600 13px/1 inherit;cursor:pointer;box-shadow:0 12px 30px rgba(17,17,20,.18);white-space:nowrap}
+.dk-master-interact:hover{background:#fff}
+.dk-master-interact.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dk-master-interact:focus-visible{outline:2px solid var(--violet2);outline-offset:2px}
+.dk-story-visual img{transition:opacity .45s ease}
+.dk-chapter-body{max-height:280px;visibility:hidden}
+.dk-chapter.active .dk-chapter-body{visibility:visible}
+.vy-figure{will-change:auto}
+.vy-figure-img{filter:none}
+.dk-hero:active .vy-figure-img{filter:none}
+.vy-spokes{width:110vmax;height:110vmax;opacity:.22}
+@media(prefers-reduced-motion:reduce){.dk-story-visual img{transition:none}}
+/* process: CSS sticky instead of a JS pin (no spacer jump) */
+@media(min-width:1021px){
+.dk-process{height:calc(100svh + 1500px);min-height:0;padding-top:0;padding-bottom:0;overflow-x:clip;overflow-y:visible}
+.dk-process-grid{position:sticky;top:0;min-height:100svh;align-content:center}
+.dk-proc-rail{position:sticky;bottom:42px;margin-top:-76px}
+}
+@media(min-width:1021px) and (prefers-reduced-motion:reduce){
+.dk-process{height:auto;min-height:100svh;padding-top:84px;padding-bottom:84px}
+.dk-process-grid{position:relative;min-height:0}
+.dk-proc-rail{position:absolute;margin-top:0}
+}
 `;

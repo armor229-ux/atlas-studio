@@ -143,6 +143,8 @@ export const T2: Record<string, Record<Lang, string>> = {
   "work.controls": { en: "Preview controls", fr: "Contrôles de l'aperçu", ar: "أدوات المعاينة" },
   "work.services": { en: "On the site", fr: "Sur le site", ar: "في الموقع" },
   "work.loading": { en: "Loading the live site…", fr: "Chargement du site en direct…", ar: "جارٍ تحميل الموقع المباشر…" },
+  "work.interact": { en: "Tap to interact with the demo", fr: "Touchez pour essayer la démo", ar: "المس لتجربة الموقع" },
+  "work.doneScroll": { en: "Done — back to scrolling", fr: "Terminé — reprendre le défilement", ar: "انتهيت — عودة للتمرير" },
   "work.fallback": { en: "The live preview could not load here.", fr: "L'aperçu en direct n'a pas pu se charger ici.", ar: "تعذّر تحميل المعاينة المباشرة هنا." },
   "tag.maison": { en: "Fifteen dishes, one quiet room.", fr: "Quinze plats, une salle feutrée.", ar: "خمسة عشر طبقًا، وقاعة هادئة." },
   "tag.amara": { en: "Coffee, without the queue.", fr: "Le café, sans la file.", ar: "قهوة، دون انتظار." },
