@@ -786,4 +786,20 @@ html{scroll-behavior:auto}
 .dk-footer-chrome{top:-250px;opacity:.24}
 @media(max-width:1020px){.dk-hero-micro{margin-top:auto}}
 @media(max-width:700px){.dk-marquee{margin-top:auto}}
+
+/* hero autonomous life: one figure per side, wavy idle sway first,
+   mouse lean second. Idle runs with no input (touch included);
+   reduced-motion stops both. */
+.dk-hero{--mx-fig:0px;--mx-rot:0deg}
+.vy-figure{position:absolute;inset:0;transform-origin:50% 96%;transform:translate3d(calc(var(--mx-fig)*var(--dir)),0,0) rotate(calc(var(--mx-rot)*var(--dir)));will-change:transform}
+.vy-figure-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:saturate(.66) brightness(1.07) contrast(.96);transform-origin:50% 96%;animation:vyIdleSway 9s ease-in-out infinite alternate}
+.vy-form-right .vy-figure-img{animation-delay:-4.5s}
+.dk-hero:active .vy-figure-img{filter:saturate(.8) brightness(1.1) contrast(.98)}
+@keyframes vyIdleSway{
+0%{transform:translate3d(-7px,3px,0) rotate(-.85deg) scale(1)}
+38%{transform:translate3d(2px,-6px,0) rotate(.25deg) scale(1.012)}
+68%{transform:translate3d(8px,-1px,0) rotate(.95deg) scale(1.006)}
+100%{transform:translate3d(-3px,5px,0) rotate(-.45deg) scale(1.015)}
+}
+@media(prefers-reduced-motion:reduce){.vy-figure{transform:none}.vy-figure-img{animation:none}}
 `;

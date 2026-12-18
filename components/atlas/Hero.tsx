@@ -5,7 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLang } from "@/components/LanguageProvider";
 import { PROJECTS, tr, type Lang } from "./data";
 import Header from "./Header";
-import { PROFILE_TORSO, PROFILE_FACE, PROFILE_HAND } from "./heroImages";
+import { PROFILE } from "./heroImages";
 
 /* Original Atlas hero artwork: a faceless classical human bust in
    three-quarter profile — smooth head silhouette with no facial
@@ -13,19 +13,20 @@ import { PROFILE_TORSO, PROFILE_FACE, PROFILE_HAND } from "./heroImages";
    dissolving to peach front and hand), created for Atlas. Mirrored
    at both hero edges so the two busts face the centred headline. */
 function HalftoneForm({ side }: { side: "left" | "right" }) {
-  /* Depth layers sliced from the same original artwork: torso base,
-     face/head, and the foreground hand. Mouse X moves each layer a
-     different amount (hand most, face least) so the figure feels
-     alive; the wrapper keeps the scroll zoom. */
+  /* ONE clean figure per side. The earlier sliced torso/face/hand
+     layers duplicated the figure: the torso slice still contained
+     the head and hand, so moving the upper layers revealed ghost
+     copies underneath. A single image cannot duplicate; life comes
+     from autonomous wavy sway (CSS, runs before any mouse input)
+     plus a mouse lean whose rotation pivot sits low, so the head
+     and hand travel furthest and the base stays planted. */
   return (
     <div className={`vy-form vy-form-${side}`} aria-hidden="true">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="vy-layer vy-layer-torso" src={PROFILE_TORSO} alt="" draggable={false} />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="vy-layer vy-layer-face" src={PROFILE_FACE} alt="" draggable={false} />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="vy-layer vy-layer-hand" src={PROFILE_HAND} alt="" draggable={false} />
-      <div className="vy-shimmer" />
+      <div className="vy-figure">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="vy-figure-img" src={PROFILE} alt="" draggable={false} />
+        <div className="vy-shimmer" />
+      </div>
     </div>
   );
 }
@@ -69,9 +70,11 @@ export default function Hero() {
         current += (target - current) * 0.11;
         if (Math.abs(target - current) < 0.0004) current = target;
         const scale = Math.min(1, window.innerWidth / 1440);
-        hero.style.setProperty("--mx-hand", `${(current * 82 * scale).toFixed(2)}px`);
-        hero.style.setProperty("--mx-face", `${(current * 16 * scale).toFixed(2)}px`);
-        hero.style.setProperty("--mx-torso", `${(current * 10 * scale).toFixed(2)}px`);
+        /* Whole-figure drift plus a low-pivot lean: at the extremes
+           the base moves ~26px while head/hand, ~700px above the
+           pivot, travel roughly 26 + tan(3.2deg)*700 ≈ 65px. */
+        hero.style.setProperty("--mx-fig", `${(current * 26 * scale).toFixed(2)}px`);
+        hero.style.setProperty("--mx-rot", `${(current * 3.2).toFixed(3)}deg`);
         if (current !== target) raf = requestAnimationFrame(tick);
         else raf = 0;
       };
