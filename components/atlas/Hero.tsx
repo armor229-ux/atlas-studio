@@ -90,6 +90,7 @@ export default function Hero() {
     <section className="dk-hero" id="top" ref={heroRef}>
       <Header />
       <div className="dk-hero-cool" aria-hidden="true" />
+      <div className="vy-spokes" aria-hidden="true" />
       <div className="vy-orbit vy-orbit-1" aria-hidden="true" />
       <div className="vy-orbit vy-orbit-2" aria-hidden="true" />
       <HalftoneForm side="left" />
@@ -97,14 +98,18 @@ export default function Hero() {
       <div className="dk-hero-inner">
         <p className="dk-eyebrow dk-hero-anim"><span className="dk-eyebrow-dot" aria-hidden="true" />{tr(l, "hero.eyebrow2")}</p>
         <h1 className="dk-hero-anim">
-          {tr(l, "hero.line1")} {tr(l, "hero.line2")}
-          <br />
-          {tr(l, "hero.line3a")} <em>{tr(l, "hero.line3b")}</em>
+          <span className="dk-line"><span>{tr(l, "hero.line1")} {tr(l, "hero.line2")}</span></span>
+          <span className="dk-line"><span>{tr(l, "hero.line3a")} <em>{tr(l, "hero.line3b")}</em></span></span>
         </h1>
         <p className="dk-hero-sub dk-hero-anim">{tr(l, "hero.support")}</p>
         <div className="dk-hero-actions dk-hero-anim">
           <a href="#work" className="dk-btn dk-btn-gold">{tr(l, "hero.explore")} <span aria-hidden="true">{l === "ar" ? "←" : "→"}</span></a>
         </div>
+      </div>
+      <div className="dk-hero-micro" aria-hidden="true">
+        <span>{l === "ar" ? "حرّك للاستكشاف" : l === "fr" ? "BOUGEZ POUR EXPLORER" : "MOVE TO EXPLORE"}</span>
+        <span dir="ltr">+ {tr(l, "hero.scroll").toUpperCase()} +</span>
+        <span dir="ltr">FÈS · MOROCCO</span>
       </div>
       <div className="dk-marquee" aria-label={tr(l, "work.brands")}>
         <div className="dk-marquee-track" aria-hidden="true">

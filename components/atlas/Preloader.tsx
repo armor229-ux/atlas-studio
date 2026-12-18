@@ -15,7 +15,7 @@ export default function Preloader() {
     const t0 = performance.now();
     let raf = 0;
     const tick = (t: number) => {
-      const p = Math.min(1, (t - t0) / 1250);
+      const p = Math.min(1, (t - t0) / 900);
       setPct(Math.round((1 - Math.pow(1 - p, 3)) * 100));
       if (p < 1) raf = requestAnimationFrame(tick);
       else finish();
@@ -26,7 +26,7 @@ export default function Preloader() {
       setTimeout(() => setShow(false), 650);
     };
     raf = requestAnimationFrame(tick);
-    const hard = setTimeout(finish, 2600);
+    const hard = setTimeout(finish, 1900);
     return () => { cancelAnimationFrame(raf); clearTimeout(hard); };
   }, []);
   if (!show) return null;

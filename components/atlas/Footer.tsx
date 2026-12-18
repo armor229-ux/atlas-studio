@@ -15,6 +15,8 @@ export default function Footer() {
   const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
   return (
     <footer className="dk-footer">
+      <span className="dk-footer-chrome" aria-hidden="true" />
+      <span className="dk-footer-dust" aria-hidden="true" />
       <div className="dk-footer-main">
         <div className="dk-footer-brand">
           <p className="dk-footer-word">ATLAS<br />STUDIO</p>

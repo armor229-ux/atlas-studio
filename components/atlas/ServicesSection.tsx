@@ -22,8 +22,8 @@ export function AboutSection() {
   return (
     <section className="dk-about dk-manifesto" id="about" ref={ref}>
       <div className="dk-manifesto-rings" aria-hidden="true" />
-      <span className="dk-float-card dk-float-a" aria-hidden="true">{PROJECTS[0].name}<i>{PROJECTS[0].cat[l]}</i></span>
-      <span className="dk-float-card dk-float-b" aria-hidden="true">{PROJECTS[3].name}<i>{PROJECTS[3].cat[l]}</i></span>
+      <span className="dk-float-card dk-float-a" aria-hidden="true"><b dir="ltr">01 / 06</b>{PROJECTS[0].name}<i>{PROJECTS[0].cat[l]}</i><u /></span>
+      <span className="dk-float-card dk-float-b" aria-hidden="true"><b dir="ltr">04 / 06</b>{PROJECTS[3].name}<i>{PROJECTS[3].cat[l]}</i><u /></span>
       <div className="reveal dk-manifesto-inner">
         <p className="dk-eyebrow"><span className="dk-eyebrow-dot" aria-hidden="true" />{tr(l, "about.eyebrow")}</p>
         <h2>{tr(l, "about.title")}</h2>

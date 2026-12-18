@@ -80,7 +80,7 @@ export default function StorySection() {
           const img = imgRefs.current[i];
           /* Only the two nearest states ghost; the rest stay hidden. */
           const near = Math.abs(i - best) <= 1;
-          if (img) { img.style.opacity = String(near ? Math.pow(w, 1.7) : 0); img.style.transform = `scale(${1.045 - 0.045 * w})`; }
+          if (img) { img.style.opacity = String(near ? Math.pow(Math.max(0,(w-0.45)/0.55),2) : 0); img.style.transform = `scale(${1.02 - 0.02 * w})`; }
         }
       });
       setActive((a) => (a === best ? a : best));
