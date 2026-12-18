@@ -73,6 +73,12 @@ export default function FlagshipLayer() {
         const pointer = { x: -9999, y: -9999 };
         type P = { x: number; y: number; vx: number; vy: number; r: number; warm: boolean; phase: number };
         let pts: P[] = [];
+        /* Hairline phosphor moment: the pointer paints fading grid
+           dots that decay in place. Capped, offscreen-free, and the
+           whole canvas is already gated by reduced motion. */
+        type Trail = { x: number; y: number; born: number };
+        let trail: Trail[] = [];
+        let lastTrail = 0;
         const resize = () => {
           w = window.innerWidth; h = window.innerHeight;
           canvas.width = Math.round(w * dpr);
@@ -93,7 +99,17 @@ export default function FlagshipLayer() {
         };
         resize();
         window.addEventListener("resize", resize);
-        const onPointer = (e: PointerEvent) => { pointer.x = e.clientX; pointer.y = e.clientY; };
+        const onPointer = (e: PointerEvent) => {
+          pointer.x = e.clientX; pointer.y = e.clientY;
+          const now = performance.now();
+          if (now - lastTrail > 42) {
+            lastTrail = now;
+            const gx = Math.round(e.clientX / 26) * 26;
+            const gy = Math.round(e.clientY / 26) * 26;
+            trail.push({ x: gx, y: gy, born: now });
+            if (trail.length > 90) trail = trail.slice(-90);
+          }
+        };
         window.addEventListener("pointermove", onPointer, { passive: true });
         let running = true;
         const onVis = () => { running = !document.hidden; if (running && !raf) raf = requestAnimationFrame(frame); };
@@ -102,7 +118,16 @@ export default function FlagshipLayer() {
           raf = 0;
           if (!running) return;
           ctx.clearRect(0, 0, w, h);
-          const dark = root?.dataset.scene === "footer" || root?.dataset.scene === "contact";
+          const scene = root?.dataset.scene || "top";
+          const dark = ["footer"].includes(scene);
+          trail = trail.filter((d) => t - d.born < 1100);
+          for (const d of trail) {
+            const age = (t - d.born) / 1100;
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, 2.6 * (1 - age) + 0.6, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(109,93,246,${(1 - age) * (dark ? 0.8 : 0.55)})`;
+            ctx.fill();
+          }
           for (const p of pts) {
             const dx = p.x - pointer.x, dy = p.y - pointer.y;
             const d2 = dx * dx + dy * dy;
@@ -121,8 +146,10 @@ export default function FlagshipLayer() {
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
             ctx.fillStyle = p.warm
-              ? `rgba(232,106,44,${dark ? tw * 0.85 : tw * 0.5})`
-              : `rgba(109,93,246,${dark ? tw * 0.9 : tw * 0.55})`;
+              ? `rgba(217,122,74,${dark ? tw * 0.9 : tw * 0.55})`
+              : dark
+                ? `rgba(246,199,168,${tw * 0.8})`
+                : `rgba(74,62,194,${tw * 0.45})`;
             ctx.fill();
           }
           raf = requestAnimationFrame(frame);

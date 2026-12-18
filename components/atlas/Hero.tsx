@@ -104,6 +104,9 @@ export default function Hero() {
       <div className="vy-orbit vy-orbit-2" aria-hidden="true" />
       <div className="vy-depth-halo" aria-hidden="true" />
       <div className="vy-depth-ring" aria-hidden="true" />
+      <div className="dk-mix-ghost" aria-hidden="true" dir="ltr">ATLAS</div>
+      <div className="dk-mix-ring" aria-hidden="true"><i /><i /><i /></div>
+      <div className="dk-mix-chrome" aria-hidden="true"><span /></div>
       <HalftoneForm side="left" />
       <HalftoneForm side="right" />
       <div className="dk-hero-inner">

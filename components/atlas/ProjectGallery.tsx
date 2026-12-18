@@ -242,7 +242,10 @@ export default function ProjectGallery({
 
   return (
     <>
-      <section className="dk-work dk-master" id="work" ref={sectionRef} aria-label={tr(l, "work.kicker")}>
+      <section className="dk-work dk-master" id="work" ref={sectionRef} aria-label={tr(l, "work.kicker")} style={{ "--chapter": project.accent } as React.CSSProperties}>
+        <div className="dk-chapter-ghost" key={`ghost-${project.id}`} aria-hidden="true" dir="ltr">{project.name.split(" ")[0].toUpperCase()}</div>
+        <p className="dk-chapter-callout dk-chapter-callout-a" aria-hidden="true"><span />{CATS[project.id][l]}</p>
+        <p className="dk-chapter-callout dk-chapter-callout-b" aria-hidden="true" dir="ltr"><span />{String(active + 1).padStart(2, "0")} / 06</p>
         <div className="dk-work-head reveal">
           <p className="dk-eyebrow"><span className="dk-eyebrow-dot" aria-hidden="true" />{tr(l, "work.kicker")}</p>
           <h2>{tr(l, "work.title")}</h2>

@@ -54,8 +54,8 @@ export default function AtlasHome() {
       <GoldenCursor />
       <FlagshipLayer />
       <Hero />
-      <StorySection />
       <ProjectGallery reel={reel} setReel={setReel} />
+      <StorySection />
       <AboutSection />
       <ServicesSection />
       <PricingSection />
