@@ -73,7 +73,7 @@ export default function Header() {
               <ul className="dk-lang-menu" role="menu" aria-label="Language">
                 {LANGS.map((it) => (
                   <li key={it.code}>
-                    <button type="button" role="menuitem" data-lang={it.code} className={l === it.code ? "on" : ""} onClick={() => { setLang(it.code); setLangOpen(false); }}>
+                    <button type="button" role="menuitem" data-lang={it.code} className={l === it.code ? "on" : ""} onClick={() => { setLang(it.code); setLangOpen(false); setMenu(false); }}>
                       <span>{it.name}</span>{l === it.code && <span className="dk-lang-check" aria-hidden="true">✓</span>}
                     </button>
                   </li>

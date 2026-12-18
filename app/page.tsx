@@ -11,6 +11,7 @@ import ContactSection, { PricingSection } from "@/components/atlas/ContactSectio
 import FaqCalculator, { WhatsAppFloat } from "@/components/atlas/FaqCalculator";
 import Footer from "@/components/atlas/Footer";
 import GoldenCursor from "@/components/atlas/GoldenCursor";
+import FlagshipLayer from "@/components/atlas/FlagshipLayer";
 import Preloader from "@/components/atlas/Preloader";
 import type { Lang } from "@/components/atlas/data";
 import { PROFILE } from "@/components/atlas/heroImages";
@@ -41,7 +42,7 @@ export default function AtlasHome() {
         }),
       { threshold: 0.1 }
     );
-    els.forEach((el) => io.observe(el));
+    els.forEach((el, i) => { (el as HTMLElement).style.transitionDelay = `${Math.min(i % 4, 3) * 70}ms`; io.observe(el); });
     return () => io.disconnect();
   }, [l]);
 
@@ -51,6 +52,7 @@ export default function AtlasHome() {
       <Preloader />
       <div className="dk-grain" aria-hidden="true" />
       <GoldenCursor />
+      <FlagshipLayer />
       <Hero />
       <StorySection />
       <ProjectGallery reel={reel} setReel={setReel} />

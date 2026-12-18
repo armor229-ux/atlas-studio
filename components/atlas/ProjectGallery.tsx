@@ -117,6 +117,13 @@ export default function ProjectGallery({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && !modal && !reel && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+        const r = sectionRef.current?.getBoundingClientRect();
+        if (r && r.top < window.innerHeight * 0.7 && r.bottom > window.innerHeight * 0.3) {
+          step(e.key === "ArrowRight" ? 1 : -1);
+        }
+      }
       if (e.key === "Escape") {
         setModal(false);
         setReel(false);
@@ -142,6 +149,23 @@ export default function ProjectGallery({
     setModal(true);
   };
   const step = (d: number) => setActive((a) => (a + d + PROJECTS.length) % PROJECTS.length);
+  /* Spatial depth on the showcase card, precise pointers only and
+     never while interacting with the live demo inside it. */
+  const onCardTilt = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || interacting) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    e.currentTarget.style.setProperty("--tilt-x", `${(-y * 2.4).toFixed(2)}deg`);
+    e.currentTarget.style.setProperty("--tilt-y", `${(x * 3.2).toFixed(2)}deg`);
+    e.currentTarget.style.setProperty("--glow-x", `${((x + 0.5) * 100).toFixed(1)}%`);
+    e.currentTarget.style.setProperty("--glow-y", `${((y + 0.5) * 100).toFixed(1)}%`);
+  };
+  const onCardLeave = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.style.setProperty("--tilt-x", "0deg");
+    e.currentTarget.style.setProperty("--tilt-y", "0deg");
+  };
 
   /* Fullscreen the preview itself; where the API is unavailable or
    * refused, fall back to the large modal preview. */
@@ -224,7 +248,7 @@ export default function ProjectGallery({
           <h2>{tr(l, "work.title")}</h2>
           <p className="dk-sec-sub">{tr(l, "work.note")}</p>
         </div>
-        <div className="dk-master-card">
+        <div className="dk-master-card" onPointerMove={onCardTilt} onPointerLeave={onCardLeave}>
         <div className="dk-master-main">
           <div className="dk-master-info" key={`info-${project.id}`}>
             <p className="dk-master-counter" dir="ltr">

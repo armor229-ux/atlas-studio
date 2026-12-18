@@ -154,12 +154,12 @@ export default function ServicesSection() {
               </li>
             ))}
           </ol>
-        </div>
-        <div className="dk-proc-rail" aria-hidden="true" dir="ltr">
-          {steps.map((_, i) => (
-            <span key={i} className={stage === i ? "on" : ""}>0{i + 1}</span>
-          ))}
-          <i><b style={{ transform: `scaleX(${(stage + 1) / 4})` }} /></i>
+          <div className="dk-proc-rail" aria-hidden="true" dir="ltr">
+            {steps.map((_, i) => (
+              <span key={i} className={stage === i ? "on" : ""}>0{i + 1}</span>
+            ))}
+            <i><b style={{ transform: `scaleX(${(stage + 1) / 4})` }} /></i>
+          </div>
         </div>
       </section>
     </>

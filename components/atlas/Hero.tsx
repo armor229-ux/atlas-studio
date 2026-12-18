@@ -102,6 +102,8 @@ export default function Hero() {
       <div className="vy-spokes" aria-hidden="true" />
       <div className="vy-orbit vy-orbit-1" aria-hidden="true" />
       <div className="vy-orbit vy-orbit-2" aria-hidden="true" />
+      <div className="vy-depth-halo" aria-hidden="true" />
+      <div className="vy-depth-ring" aria-hidden="true" />
       <HalftoneForm side="left" />
       <HalftoneForm side="right" />
       <div className="dk-hero-inner">
@@ -113,7 +115,13 @@ export default function Hero() {
         <p className="dk-hero-sub dk-hero-anim">{tr(l, "hero.support")}</p>
         <div className="dk-hero-actions dk-hero-anim">
           <a href="#work" className="dk-btn dk-btn-gold">{tr(l, "hero.explore")} <span aria-hidden="true">{l === "ar" ? "←" : "→"}</span></a>
+          <a href="#pricing" className="dk-btn dk-btn-ghost">{tr(l, "nav.pricing")}</a>
         </div>
+        <ul className="dk-hero-proof dk-hero-anim">
+          <li><b dir="ltr">06</b><span>{tr(l, "hero.stat1")}</span></li>
+          <li><b dir="ltr">EN · FR · AR</b><span>{tr(l, "hero.count")}</span></li>
+          <li><b dir="ltr">50%</b><span>{tr(l, "hero.stat3")}</span></li>
+        </ul>
       </div>
       <div className="dk-hero-micro" aria-hidden="true">
         <span>{l === "ar" ? "حرّك للاستكشاف" : l === "fr" ? "BOUGEZ POUR EXPLORER" : "MOVE TO EXPLORE"}</span>

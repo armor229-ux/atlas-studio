@@ -831,4 +831,114 @@ html{scroll-behavior:auto}
 .dk-process-grid{position:relative;min-height:0}
 .dk-proc-rail{position:absolute;margin-top:0}
 }
+
+/* ===== complete flagship upgrade =====
+   One coherent system: Voyc scene spine, Lusion framing, Resn
+   restraint, one dark atmosphere. Original Atlas artwork and words. */
+.dk{--ease:cubic-bezier(.22,1,.36,1);--scene-glow:rgba(124,107,217,.16)}
+.dk[data-scene=work]{--scene-glow:rgba(232,106,44,.15)}
+.dk[data-scene=about]{--scene-glow:rgba(124,107,217,.2)}
+.dk[data-scene=services]{--scene-glow:rgba(95,124,255,.14)}
+.dk[data-scene=process]{--scene-glow:rgba(124,107,217,.22)}
+.dk[data-scene=pricing]{--scene-glow:rgba(232,106,44,.13)}
+.dk[data-scene=contact]{--scene-glow:rgba(246,199,168,.3)}
+.dk[data-scene=footer]{--scene-glow:rgba(95,124,255,.22)}
+.dk-atmosphere{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.75}
+.dk-grain{z-index:4}
+.dk-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:120;background:transparent;pointer-events:none}
+.dk-progress-bar{height:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--violet),var(--orange))}
+.dk[dir=rtl] .dk-progress-bar{transform-origin:100% 50%}
+/* magnetic buttons */
+.dk .dk-btn,.dk a.dk-talk{transform:translate3d(var(--mag-x,0px),var(--mag-y,0px),0);transition:background .25s,box-shadow .25s,transform .45s var(--ease)}
+.dk .dk-btn:hover{transform:translate3d(var(--mag-x,0px),calc(var(--mag-y,0px) - 2px),0)}
+.dk .dk-btn:active{transform:translate3d(var(--mag-x,0px),var(--mag-y,0px),0) scale(.985)}
+/* hero depth + proof */
+.vy-depth-halo{position:absolute;left:50%;top:46%;width:min(760px,86vw);aspect-ratio:1;border-radius:50%;transform:translate(calc(-50% + var(--mx-fig,0px)),-50%);background:radial-gradient(circle,var(--scene-glow),transparent 62%);pointer-events:none;transition:background 1.2s ease}
+.vy-depth-ring{position:absolute;left:50%;top:46%;width:min(620px,78vw);aspect-ratio:1.55;border:1px solid rgba(17,17,20,.1);border-radius:50%;transform:translate(calc(-50% - var(--mx-fig,0px)),-50%) rotate(calc(var(--mx-rot,0deg) * .4));pointer-events:none}
+.dk-hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.dk-hero-proof{display:flex;gap:0;justify-content:center;list-style:none;margin:34px auto 0;padding:0;border:1px solid rgba(17,17,20,.12);border-radius:999px;background:rgba(255,255,255,.42);backdrop-filter:blur(10px);width:fit-content;max-width:94vw}
+.dk-hero-proof li{display:flex;align-items:baseline;gap:8px;padding:11px 20px;white-space:nowrap}
+.dk-hero-proof li+li{border-inline-start:1px solid rgba(17,17,20,.1)}
+.dk-hero-proof b{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.dk-hero-proof span{font-size:12px;color:var(--muted);font-weight:550}
+.dk[dir=rtl] .dk-hero-proof span{font-size:12.5px}
+/* section scene depth */
+.dk section{position:relative}
+.dk-story,.dk-work,.dk-manifesto,.dk-services,.dk-process,.dk-pricing,.dk-faqcalc,.dk-contact{isolation:isolate}
+.dk-sec-head h2,.dk-work-head h2{text-wrap:balance}
+.dk-eyebrow{backdrop-filter:blur(8px)}
+/* showcase spatial card */
+.dk-master-card{position:relative;transform:perspective(1600px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .7s var(--ease),box-shadow .7s var(--ease);transform-style:preserve-3d}
+.dk-master-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(520px circle at var(--glow-x,50%) var(--glow-y,50%),rgba(246,199,168,.22),transparent 62%);opacity:.85}
+.dk-master-info{animation:dkInfoIn .55s var(--ease)}
+@keyframes dkInfoIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.dk-master-thumb{transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s}
+.dk-master-thumb:hover{transform:translateY(-5px)}
+.dk-master-thumb.on{box-shadow:0 18px 38px rgba(64,48,140,.18)}
+.dk-master-arrow{transition:transform .35s var(--ease),background .25s,color .25s}
+.dk-master-arrow:hover{transform:scale(1.08);background:var(--ink);color:#fff}
+/* cards depth */
+.dk-svc,.dk-plan,.dk-calc,.dk-faq-item{transition:transform .55s var(--ease),box-shadow .55s var(--ease),border-color .35s}
+.dk-svc:hover{transform:translateY(-8px);box-shadow:0 34px 64px rgba(64,48,140,.16)}
+.dk-plan:hover{transform:translateY(-6px);box-shadow:0 30px 58px rgba(17,17,20,.13)}
+.dk-plan.pop:hover{transform:translateY(-6px) scale(1.01)}
+.dk-svc-art .dk-svc-orb{transition:transform 1.1s var(--ease)}
+.dk-svc:hover .dk-svc-art .dk-svc-orb{transform:translate3d(10px,-12px,0) scale(1.08)}
+.dk-float-card{animation:dkFloaty 7s ease-in-out infinite alternate}
+.dk-float-b{animation-delay:-3.5s}
+@keyframes dkFloaty{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
+/* typography polish */
+.dk p{line-height:1.6}
+.dk-sec-sub{line-height:1.62}
+.dk-master-blurb,.dk-svc p,.dk-plan li{line-height:1.58}
+.dk h2{letter-spacing:-.032em}
+.dk[dir=rtl] h2{letter-spacing:0}
+/* focus visibility everywhere */
+.dk a:focus-visible,.dk button:focus-visible,.dk input:focus-visible,.dk textarea:focus-visible,.dk select:focus-visible{outline:2px solid var(--violet2);outline-offset:3px;border-radius:6px}
+.dk .dk-btn:focus-visible,.dk a.dk-talk:focus-visible{outline-color:var(--violet2);box-shadow:0 0 0 5px rgba(124,107,217,.25)}
+/* responsive flagship */
+@media(max-width:1020px){
+.dk-atmosphere{opacity:.5}
+.dk-hero-proof li{padding:10px 14px}
+.dk-hero-proof span{display:none}
+.dk-hero-proof li{gap:0}
+}
+@media(max-width:700px){
+.dk-hero-actions{flex-direction:column;align-items:center}
+.dk-hero-actions .dk-btn{width:min(320px,86vw)}
+.dk-hero-proof{margin-top:26px}
+.dk-hero-proof li{padding:9px 13px}
+.dk-master-card{transform:none}
+.dk-svc:hover,.dk-plan:hover{transform:none}
+}
+@media(max-width:380px){
+.dk-hero-proof b{font-size:12px}
+.dk-hero-proof li{padding:8px 10px}
+.dk-eyebrow{font-size:10px;letter-spacing:.12em}
+}
+@media(prefers-reduced-motion:reduce){
+.dk-atmosphere{display:none}
+.dk-master-card,.dk-svc,.dk-plan,.dk-master-thumb{transform:none!important;transition:none}
+.dk-float-card,.dk-master-info{animation:none}
+.dk .dk-btn,.dk a.dk-talk{transform:none;transition:none}
+}
+
+/* second-review polish: exact device aspect (no lavender letterbox
+   band, poster and live frame share one uncropped rectangle),
+   process entry starts at the top, rail lives inside the sticky
+   process grid so it can never leak into Services. */
+.dk-master-stage{height:auto;aspect-ratio:1440/900;background:#fff}
+.dk-master-stage.tablet{aspect-ratio:834/1040;width:min(100%,514px);margin-inline:auto}
+.dk-master-stage.mobile{aspect-ratio:390/760;width:min(100%,300px);margin-inline:auto}
+.dk-master-browser:fullscreen .dk-master-stage{aspect-ratio:auto;width:100%}
+.dk-master-poster{object-fit:cover}
+.dk-master-stage.tablet .dk-master-poster,.dk-master-stage.mobile .dk-master-poster{object-fit:contain;background:#fff}
+@media(min-width:1021px){
+.dk-process{display:block}
+.dk-process-grid{position:sticky;top:0}
+.dk-proc-rail{position:absolute;top:50%;bottom:auto;margin-top:0;transform:translateY(-50%);inset-inline-end:28px}
+}
+@media(max-width:1020px){
+.dk-proc-rail{display:none}
+}
 `;
