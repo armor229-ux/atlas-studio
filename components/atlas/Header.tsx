@@ -4,9 +4,9 @@ import { useLang } from "@/components/LanguageProvider";
 import { LOGO_IMG, tr, type Lang } from "./data";
 
 /* Transparent floating header: Atlas logo at the inline start; links,
-   language pill and black primary CTA grouped at the inline end.
+   language pill and outline pill CTA grouped at the inline end.
    Hides scrolling down, returns scrolling up. The exact Atlas logo
-   image is rendered in near-black ink for the light canvas. */
+   image is rendered in white silhouette for the dark canvas. */
 export default function Header() {
   const { lang, setLang } = useLang();
   const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
@@ -82,7 +82,7 @@ export default function Header() {
             )}
           </div>
           <a href="#contact" className="dk-talk">{tr(l, "nav.talk")} <span className="dk-talk-arrow">{l === "ar" ? "←" : "→"}</span></a>
-          <button className="dk-burger" type="button" aria-label="Menu" aria-expanded={menu} onClick={() => { setMenu(!menu); setLangOpen(false); }}>{menu ? "✕" : "☰"}</button>
+          <button className="dk-burger" type="button" aria-label="Menu" aria-expanded={menu} onClick={() => { setMenu(!menu); setLangOpen(false); }}>{menu ? (l === "ar" ? "إغلاق" : l === "fr" ? "FERMER" : "CLOSE") : "MENU"}</button>
         </div>
       </header>
       {menu && (

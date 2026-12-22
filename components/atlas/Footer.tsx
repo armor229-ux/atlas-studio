@@ -15,13 +15,8 @@ export default function Footer() {
   const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
   return (
     <footer className="dk-footer">
-      <span className="dk-footer-chrome" aria-hidden="true" />
-      <span className="dk-footer-dust" aria-hidden="true" />
       <div className="dk-footer-main">
-        <div className="dk-footer-brand">
-          <p className="dk-footer-word">ATLAS<br />STUDIO</p>
-          <p className="dk-footer-tag">{tr(l, "footer.tag")}</p>
-        </div>
+        <p className="dk-footer-tag">{tr(l, "footer.tag")}</p>
         <nav className="dk-footer-cols" aria-label="Footer">
           <div>
             <h3>{COL.main[l]}</h3>
@@ -44,6 +39,7 @@ export default function Footer() {
           </div>
         </nav>
       </div>
+      <p className="dk-footer-word" dir="ltr" aria-hidden="true">ATLAS STUDIO</p>
       <div className="dk-footer-bottom">
         <p className="dk-rights">{tr(l, "footer.rights")}</p>
         <p className="dk-footer-mono" dir="ltr">FÈS, MOROCCO · EN / FR / AR</p>

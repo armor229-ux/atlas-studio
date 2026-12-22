@@ -30,7 +30,7 @@ const grotesk = Space_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600"
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-inter", display: "swap", preload: false });
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins", display: "swap", preload: false });
 
-export const viewport: Viewport = { themeColor: "#f2f0f7" };
+export const viewport: Viewport = { themeColor: "#0a0a0a" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://atlas-studio-topaz.vercel.app"),

@@ -10,20 +10,15 @@ import ServicesSection, { AboutSection } from "@/components/atlas/ServicesSectio
 import ContactSection, { PricingSection } from "@/components/atlas/ContactSection";
 import FaqCalculator, { WhatsAppFloat } from "@/components/atlas/FaqCalculator";
 import Footer from "@/components/atlas/Footer";
-import GoldenCursor from "@/components/atlas/GoldenCursor";
-import FlagshipLayer from "@/components/atlas/FlagshipLayer";
 import Preloader from "@/components/atlas/Preloader";
 import type { Lang } from "@/components/atlas/data";
-import { PROFILE } from "@/components/atlas/heroImages";
 
 /**
- * ATLAS STUDIO — complete redesign in a light editorial scene system:
- * lavender canvas, violet-to-peach gradients, huge tight grotesque
- * headlines with italic serif accents, pill buttons and eyebrow chips,
- * halftone Atlas forms, sticky story rail, peach showcase card,
- * manifesto, differentiator cards, orbital process, pricing,
- * calculator + FAQ, gradient final CTA and charcoal footer.
- * All content, projects, prices and languages are Atlas's own.
+ * ATLAS STUDIO — monochrome typography-led replacement direction:
+ * near-black canvas, white Archivo display type, hairlines, sharp
+ * panels and pill actions. The studio's own halftone bust is the hero
+ * centerpiece. All content, projects, prices and languages are
+ * Atlas's own. Preview only until approved.
  */
 export default function AtlasHome() {
   const { lang } = useLang();
@@ -47,12 +42,9 @@ export default function AtlasHome() {
   }, [l]);
 
   return (
-    <div className="dk" dir={l === "ar" ? "rtl" : "ltr"} style={{ "--vy-profile": `url(${PROFILE})` } as React.CSSProperties}>
+    <div className="dk" dir={l === "ar" ? "rtl" : "ltr"}>
       <style>{CSS}</style>
       <Preloader />
-      <div className="dk-grain" aria-hidden="true" />
-      <GoldenCursor />
-      <FlagshipLayer />
       <Hero />
       <ProjectGallery reel={reel} setReel={setReel} />
       <StorySection />
