@@ -5,31 +5,39 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLang } from "@/components/LanguageProvider";
 import { PROJECTS, tr, type Lang } from "./data";
 import Header from "./Header";
+import dynamic from "next/dynamic";
+
+const MidnightHeroCanvas = dynamic(() => import("./MidnightHeroCanvas"), { ssr: false });
 import { PROFILE } from "./heroImages";
 
-/* Atlas hero, monochrome replacement direction: the studio's own
-   halftone profile bust, monumental and grayscale, behind a giant
-   staggered three-line headline anchored in the lower half. Small
-   labels sit in the corners; a hairline proof row and the project
-   marquee close the first screen. All copy is Atlas's existing copy,
-   split across the stagger without changing a word. */
+/* Atlas hero prototype: cinematic midnight architecture behind a giant
+   staggered headline. The lazy-loaded 3D centrepiece is decorative,
+   pauses offscreen, and renders still under reduced motion.
+   All copy is Atlas's existing copy, unchanged. */
 export default function Hero() {
   const { lang } = useLang();
   const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
   const heroRef = useRef<HTMLElement>(null);
+  const scrollProgress = useRef(0);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    gsap.ticker.lagSmoothing(0);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ctx = gsap.context(() => {
       if (reduced) return;
       gsap.fromTo(
-        ".dk-hero-anim",
-        { y: 44, opacity: 0, filter: "blur(10px)" },
-        { y: 0, opacity: 1, filter: "blur(0px)", duration: 1.1, stagger: 0.12, ease: "power3.out", delay: 0.08 }
+        ".dk-letter",
+        { yPercent: 115, opacity: 0 },
+        { yPercent: 0, opacity: 1, duration: 0.7, stagger: 0.018, ease: "power4.out", delay: 0.05, clearProps: "transform,opacity" }
       );
       gsap.fromTo(
-        ".dk-hero-bust",
+        ".dk-hero-anim",
+        { y: 36, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.85, stagger: 0.1, ease: "power3.out", delay: 0.05 }
+      );
+      gsap.fromTo(
+        ".dk-hero-stage",
         { opacity: 0, scale: 1.07 },
         { opacity: 1, scale: 1, duration: 1.8, ease: "power2.out" }
       );
@@ -45,9 +53,10 @@ export default function Hero() {
           start: "top top",
           end: () => "+=" + Math.round(window.innerHeight * 0.8),
           scrub: 0.4,
+          onUpdate: (self) => { scrollProgress.current = self.progress; },
         },
       });
-      tl.to(".dk-hero-bust", { scale: 1.06, yPercent: 4, opacity: 0.45 }, 0)
+      tl.to(".dk-hero-stage", { scale: 1.06, yPercent: 4, opacity: 0.45 }, 0)
         .to(".dk-hero-inner", { y: -34, opacity: 0.55 }, 0);
     }, heroRef);
 
@@ -78,6 +87,23 @@ export default function Hero() {
     return () => { cleanupMouse(); if (raf) cancelAnimationFrame(raf); ctx.revert(); };
   }, []);
 
+  const Letters = ({ text }: { text: string }) =>
+    l === "ar" ? (
+      <>{text}</>
+    ) : (
+      <>
+        {text.split(" ").map((word, wi) => (
+          <span key={wi} aria-hidden="true">
+            <span className="dk-word">
+              {word.split("").map((ch, i) => (
+                <span key={i} className="dk-letter">{ch}</span>
+              ))}
+            </span>
+            {wi < text.split(" ").length - 1 ? " " : ""}
+          </span>
+        ))}
+      </>
+    );
   const line2 = tr(l, "hero.line2");
   const splitAt = line2.indexOf(" ");
   const headA = tr(l, "hero.line1");
@@ -87,26 +113,29 @@ export default function Hero() {
   return (
     <section className="dk-hero" id="top" ref={heroRef}>
       <Header />
-      <div className="dk-hero-bust" aria-hidden="true">
-        <div className="dk-hero-bust-drift">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="dk-hero-bust-img" src={PROFILE} alt="" draggable={false} />
-        </div>
+      <div className="dk-hero-stage" aria-hidden="true">
+        <MidnightHeroCanvas scroll={scrollProgress} />
+        {PROJECTS.map((p, i) => (
+          <span key={p.id} className={`dk-hero-chip c${i + 1}`} dir="ltr">
+            <i style={{ background: i % 2 ? "#d9a441" : "#18d8f2", color: i % 2 ? "#d9a441" : "#18d8f2" }} />
+            {p.name}
+          </span>
+        ))}
       </div>
       <div className="dk-hero-scrim" aria-hidden="true" />
 
       <div className="dk-hero-inner">
         <p className="dk-eyebrow dk-hero-label dk-hero-anim">{tr(l, "hero.eyebrow2")}</p>
-        <h1>
-          <span className="dk-hline dk-hline-1 dk-hero-anim">{headA}</span>
-          <span className="dk-hline dk-hline-2 dk-hero-anim">
+        <h1 aria-label={`${headA} ${headB} ${headC}`}>
+          <span className={`dk-hline dk-hline-1${l === "ar" ? " dk-hero-anim" : ""}`}><Letters text={headA} /></span>
+          <span className={`dk-hline dk-hline-2${l === "ar" ? " dk-hero-anim" : ""}`}>
             <span className="dk-hero-pill" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={PROFILE} alt="" draggable={false} />
             </span>
-            <span>{headB}</span>
+            <span><Letters text={headB} /></span>
           </span>
-          <span className="dk-hline dk-hline-3 dk-hero-anim">{headC}</span>
+          <span className={`dk-hline dk-hline-3${l === "ar" ? " dk-hero-anim" : ""}`}><Letters text={headC} /></span>
         </h1>
         <p className="dk-hero-line3 dk-hero-anim">
           {tr(l, "hero.line3a")} {tr(l, "hero.line3b")}

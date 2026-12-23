@@ -11,8 +11,8 @@ interface LangCtx {
 
 const Ctx = createContext<LangCtx>({ lang: "en", setLang: () => {}, tr: (k) => t("en", k) });
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+export function LanguageProvider({ children, initialLang = "en" }: { children: ReactNode; initialLang?: Lang }) {
+  const [lang, setLangState] = useState<Lang>(initialLang);
 
   useEffect(() => {
     const saved = localStorage.getItem("atlas-lang");
@@ -23,6 +23,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     localStorage.setItem("atlas-lang", lang);
+    document.cookie = `atlas-lang=${lang}; path=/; max-age=31536000; samesite=lax`;
   }, [lang]);
 
   return (

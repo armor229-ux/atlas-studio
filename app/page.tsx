@@ -1,60 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useLang } from "@/components/LanguageProvider";
-import { CSS } from "@/components/atlas/styles";
-import Hero from "@/components/atlas/Hero";
-import StorySection from "@/components/atlas/StorySection";
-import ProjectGallery from "@/components/atlas/ProjectGallery";
-import ServicesSection, { AboutSection } from "@/components/atlas/ServicesSection";
-import ContactSection, { PricingSection } from "@/components/atlas/ContactSection";
-import FaqCalculator, { WhatsAppFloat } from "@/components/atlas/FaqCalculator";
-import Footer from "@/components/atlas/Footer";
-import Preloader from "@/components/atlas/Preloader";
-import type { Lang } from "@/components/atlas/data";
+import VoycExact from "@/components/atlas/VoycExact";
 
 /**
- * ATLAS STUDIO — monochrome typography-led replacement direction:
- * near-black canvas, white Archivo display type, hairlines, sharp
- * panels and pill actions. The studio's own halftone bust is the hero
- * centerpiece. All content, projects, prices and languages are
- * Atlas's own. Preview only until approved.
+ * ATLAS STUDIO — editorial homepage.
+ * Content, six projects, prices, routes, calculator, FAQ and
+ * contact/order flow are Atlas's own, preserved.
  */
 export default function AtlasHome() {
-  const { lang } = useLang();
-  const l = (lang === "ar" || lang === "fr" ? lang : "en") as Lang;
-  const [reel, setReel] = useState(false);
-
-  useEffect(() => {
-    const els = document.querySelectorAll(".dk .reveal");
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("in");
-            io.unobserve(e.target);
-          }
-        }),
-      { threshold: 0.1 }
-    );
-    els.forEach((el, i) => { (el as HTMLElement).style.transitionDelay = `${Math.min(i % 4, 3) * 70}ms`; io.observe(el); });
-    return () => io.disconnect();
-  }, [l]);
-
-  return (
-    <div className="dk" dir={l === "ar" ? "rtl" : "ltr"}>
-      <style>{CSS}</style>
-      <Preloader />
-      <Hero />
-      <ProjectGallery reel={reel} setReel={setReel} />
-      <StorySection />
-      <AboutSection />
-      <ServicesSection />
-      <PricingSection />
-      <FaqCalculator />
-      <ContactSection />
-      <WhatsAppFloat />
-      <Footer />
-    </div>
-  );
+  return <VoycExact />;
 }

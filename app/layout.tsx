@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
 import { Fraunces, Archivo, IBM_Plex_Mono, Amiri, Noto_Sans_Arabic, Space_Grotesk, Inter, Poppins } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -30,7 +31,7 @@ const grotesk = Space_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600"
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-inter", display: "swap", preload: false });
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins", display: "swap", preload: false });
 
-export const viewport: Viewport = { themeColor: "#0a0a0a" };
+export const viewport: Viewport = { themeColor: "#050b1e" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://atlas-studio-topaz.vercel.app"),
@@ -59,11 +60,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const saved = (await cookies()).get("atlas-lang")?.value;
+  const initialLang = saved === "fr" || saved === "ar" ? saved : "en";
   return (
-    <html lang="en">
+    <html lang={initialLang} dir={initialLang === "ar" ? "rtl" : "ltr"}>
       <body className={`${serif.variable} ${body.variable} ${mono.variable} ${amiri.variable} ${notoAr.variable} ${grotesk.variable} ${inter.variable} ${poppins.variable}`}>
-        <LanguageProvider>
+        <LanguageProvider initialLang={initialLang}>
           <Navbar />
           <main>{children}</main>
           <Footer />

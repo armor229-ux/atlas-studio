@@ -82,7 +82,7 @@ export default function Header() {
             )}
           </div>
           <a href="#contact" className="dk-talk">{tr(l, "nav.talk")} <span className="dk-talk-arrow">{l === "ar" ? "←" : "→"}</span></a>
-          <button className="dk-burger" type="button" aria-label="Menu" aria-expanded={menu} onClick={() => { setMenu(!menu); setLangOpen(false); }}>{menu ? (l === "ar" ? "إغلاق" : l === "fr" ? "FERMER" : "CLOSE") : "MENU"}</button>
+          <button className="dk-burger" type="button" aria-label="Menu" aria-expanded={menu} onClick={() => { setMenu(!menu); setLangOpen(false); }}>{menu ? (l === "ar" ? "إغلاق" : l === "fr" ? "FERMER" : "CLOSE") : l === "ar" ? "القائمة" : "MENU"}</button>
         </div>
       </header>
       {menu && (
