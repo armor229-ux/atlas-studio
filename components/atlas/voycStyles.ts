@@ -830,4 +830,63 @@ button.vx-scale-item.active .vx-feature-copy p{max-height:8rem}
   .vx-fig{transform:none!important}.vx-hero-orbits{transform:translate(-50%,-50%) rotate(-14deg)!important}
   .vx-pill,.vx-nav>a,.vx-proof a,.vx-card,.vx-svc-row,.vx-node{transition:none!important}
 }
+
+/* Voyc-exact refinement 2026-12-24 (approved master prompt):
+   fresh side-by-side compare found hero headline wrapping to 3 lines,
+   figures over-saturated vs reference grey field, proof strip masked/
+   clipped at edges, oversized brand word, crowded mobile header.
+   Layout/colour only; Atlas words/content/assets unchanged. */
+.vx-brand-word{font-size:21px}
+.dk.vx .vx-hero h1{max-width:780px}
+.vx .vx-fig-base{width:max(104vw,166vh);filter:saturate(.80) brightness(1.05)}
+.vx .vx-fig{filter:saturate(.82) brightness(1.05)}
+.vx-hero-field{background:radial-gradient(760px 560px at 12% 48%,rgba(196,188,246,.20),transparent 66%),radial-gradient(760px 560px at 88% 48%,rgba(196,188,246,.20),transparent 66%),radial-gradient(680px 520px at 50% 58%,rgba(247,202,190,.20),transparent 68%),linear-gradient(180deg,#ececec,#e9e9e9 55%,#efedeb)}
+.vx-proof{-webkit-mask-image:none;mask-image:none;padding-inline:max(2vw,28px)}
+.vx-proof a{color:rgba(17,17,17,.52)}
+@media(max-width:740px){
+  .vx-brand-word{font-size:17px}
+  .vx-nav .vx-pill{padding:10px 14px;font-size:13.5px}
+  .dk.vx .vx-hero h1{max-width:360px}
+  .vx .vx-fig{opacity:.88}
+}
+
+/* Balanced sizes + visible hover motion 2026-12-24 (approved):
+   desktop figure layers were display:none and only the base moved
+   9px, so bodies looked frozen; nav/body type read small against
+   the huge figures. Figures now move on separate planes with the
+   mouse; type/buttons/spacing balanced up. Content unchanged. */
+.vx{font-size:16.5px}
+.vx-nav>a{font-size:15.5px;padding:.45rem .95rem}
+.vx-lang-btn{min-height:46px;padding:.8rem 1.1rem;font-size:15px}
+.vx-pill{min-height:48px;padding:.85rem 1.45rem;font-size:15.5px}
+.vx-hero-sub{font-size:17.5px;line-height:1.5;max-width:470px}
+.vx-chapter h2,.vx-pin-copy h2{font-size:clamp(27px,calc(1.05vw + 22px),40px);line-height:1.12}
+.vx .vx-lede{font-size:17px;line-height:1.55}
+.vx-proof a{font-size:15.5px}
+.vx-card p,.vx-svc-row p{font-size:15.5px;line-height:1.55}
+.vx-svc-row h3{font-size:22px}
+.vx-feature-copy p{font-size:16.5px;line-height:1.55}
+.vx-footer-col a{font-size:16.5px}
+.vx .vx-fig{display:block;width:min(35vw,530px);top:5vh;mix-blend-mode:multiply;opacity:1}
+.vx .vx-fig-base{opacity:.16}
+.vx-fig-left{left:-4.5vw;transform:translate(calc(var(--mx)*34px),calc(var(--my)*20px)) rotate(calc(var(--mx)*1.1deg))}
+.vx-fig-right{right:-4.5vw;transform:translate(calc(var(--mx)*-34px),calc(var(--my)*20px)) rotate(calc(var(--mx)*-1.1deg))}
+.vx-hero-field{transform:translate(calc(var(--mx)*-14px),calc(var(--my)*-9px)) scale(1.05)}
+.vx-hero-orbits{transform:translate(calc(-50% + var(--mx)*-26px),calc(-50% + var(--my)*-16px)) rotate(-14deg)}
+.vx-hero-mid{transform:translate(calc(var(--mx)*10px),calc(var(--my)*6px - var(--hero-scroll)*.035px))}
+@media(max-width:1080px){
+  .vx .vx-fig{width:68vw;top:11vh}
+  .vx-fig-left{left:-29vw}.vx-fig-right{right:-29vw}
+}
+@media(max-width:740px){
+  .vx{font-size:16px}
+  .vx-hero-sub{font-size:16.5px;max-width:340px}
+  .vx .vx-fig{width:104vw;top:17vh;opacity:.9}
+  .vx-fig-left{left:-60vw}.vx-fig-right{right:-60vw}
+  .vx-hero-mid{transform:none}
+  .vx-nav .vx-pill{min-height:44px;padding:10px 16px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .vx .vx-fig{transform:none!important}
+}
 `;

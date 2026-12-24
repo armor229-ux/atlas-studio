@@ -30,13 +30,21 @@ export default function HeroFigures() {
     let mx = 0;
     let my = 0;
     let visible = true;
+    let hasMouse = false;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const start = performance.now();
 
     const render = () => {
-      mx += (tx - mx) * 0.055;
-      my += (ty - my) * 0.055;
+      if (!hasMouse && coarse) {
+        const t = (performance.now() - start) / 1000;
+        tx = Math.sin(t * 0.45) * 0.38;
+        ty = Math.cos(t * 0.36) * 0.28;
+      }
+      mx += (tx - mx) * 0.09;
+      my += (ty - my) * 0.09;
       hero.style.setProperty("--mx", mx.toFixed(4));
       hero.style.setProperty("--my", my.toFixed(4));
-      if (visible && (Math.abs(tx - mx) > 0.0005 || Math.abs(ty - my) > 0.0005)) {
+      if (visible && (coarse && !hasMouse || Math.abs(tx - mx) > 0.0005 || Math.abs(ty - my) > 0.0005)) {
         raf = requestAnimationFrame(render);
       } else {
         raf = 0;
@@ -47,6 +55,7 @@ export default function HeroFigures() {
     };
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      hasMouse = true;
       const r = hero.getBoundingClientRect();
       tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
       ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
@@ -67,6 +76,7 @@ export default function HeroFigures() {
     );
     io.observe(hero);
     onScroll();
+    if (coarse) kick();
     hero.addEventListener("pointermove", onMove, { passive: true });
     hero.addEventListener("pointerleave", onLeave);
     window.addEventListener("scroll", onScroll, { passive: true });
