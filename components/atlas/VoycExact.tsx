@@ -130,13 +130,91 @@ export default function VoycExact() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Voyc-style smooth scroll for the whole homepage (approved
-  // 2026-12-24): Lenis lerp on wheel, native touch on mobile so
-  // phones stay fast, reduced-motion honoured by Lenis itself.
+  // Smooth scroll + full-site scroll storytelling (2026-12-24):
+  // Lenis drives GSAP ScrollTrigger; each main chapter pins briefly
+  // while its own content evolves with scroll, then releases.
+  // Audit: hero/about/work/services/pricing pin (desktop/tablet);
+  // process already pins via its 3600px sticky wrap (orbits scrub);
+  // FAQ/calculator/contact are forms — scrub-reveal only, never
+  // pinned (usability); footer wordmark scrubs. Mobile: no pinning
+  // (tall chapters), same scrub animations. Reduced-motion: none.
   useEffect(() => {
-    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, syncTouch: false, anchors: true, autoRaf: true, respectReducedMotion: true });
-    return () => lenis.destroy();
-  }, []);
+    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, syncTouch: false, anchors: true, respectReducedMotion: true });
+    let ctx: { revert: () => void } | undefined;
+    let rafId = 0;
+    let cancelled = false;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      import("gsap").then(async ({ gsap }) => {
+        const { ScrollTrigger } = await import("gsap/ScrollTrigger");
+        if (cancelled) return;
+        gsap.registerPlugin(ScrollTrigger);
+        lenis.on("scroll", ScrollTrigger.update);
+        const tick = (time: number) => lenis.raf(time * 1000);
+        gsap.ticker.add(tick);
+        gsap.ticker.lagSmoothing(0);
+        rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
+        const mm = gsap.matchMedia();
+        ctx = mm;
+        // Pinning is CSS-sticky wraps (React-safe); GSAP scrubs content.
+        const pin = (trigger: string, _end: string, build: (tl: gsap.core.Timeline) => void) => {
+          const wrap = document.querySelector(trigger)?.closest(".vx-story-wrap") || trigger;
+          const tl = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: { trigger: wrap, start: "top top", end: "bottom bottom", scrub: 0.6, invalidateOnRefresh: true },
+          });
+          build(tl);
+        };
+        const scrub = (trigger: string, build: (tl: gsap.core.Timeline) => void) => {
+          const tl = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: { trigger, start: "top 85%", end: "top 25%", scrub: 0.6, invalidateOnRefresh: true },
+          });
+          build(tl);
+        };
+        const chapters: Array<[string, string, (tl: gsap.core.Timeline) => void]> = [
+          [".vx-hero", "+=55%", (tl) => {
+            tl.fromTo(".vx-hero-mid", { y: 0, scale: 1, opacity: 1 }, { y: -70, scale: 0.96, opacity: 0.25 }, 0)
+              .fromTo(".vx-proof", { y: 0, opacity: 1 }, { y: 40, opacity: 0 }, 0)
+              .fromTo(".vx-hero .vx-figures, .vx-hero canvas", { scale: 1 }, { scale: 1.08 }, 0);
+          }],
+          ["#about", "+=75%", (tl) => {
+            tl.fromTo("#about .vx-diagram-panel", { x: -60, rotate: -2, opacity: 0.4 }, { x: 0, rotate: 0, opacity: 1 }, 0)
+              .fromTo("#about .vx-scale-list > *", { y: 46, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.12 }, 0.1)
+              .fromTo("#about .vx-bars i", { scaleY: 0.2 }, { scaleY: 1, stagger: 0.08, transformOrigin: "bottom" }, 0.2);
+          }],
+          ["#work", "+=65%", (tl) => {
+            tl.fromTo("#work .vx-show-head", { y: 50, opacity: 0.3 }, { y: 0, opacity: 1 }, 0)
+              .fromTo("#work .vx-screen", { scale: 0.92, y: 60 }, { scale: 1, y: 0 }, 0)
+              .fromTo("#work .vx-proj-pills", { y: 34, opacity: 0 }, { y: 0, opacity: 1 }, 0.45);
+          }],
+          ["#services", "+=75%", (tl) => {
+            tl.fromTo("#services .vx-statement-circles i", { scale: 0.6, rotate: -14, opacity: 0.3 }, { scale: 1, rotate: 0, opacity: 1, stagger: 0.1 }, 0)
+              .fromTo("#services .vx-svc-row", { x: 70, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.14 }, 0.1);
+          }],
+          ["#pricing", "+=65%", (tl) => {
+            tl.fromTo("#pricing .vx-card", { y: 90, rotate: 2, opacity: 0 }, { y: 0, rotate: 0, opacity: 1, stagger: 0.16 }, 0)
+              .fromTo("#pricing .vx-card.pop", { scale: 1 }, { scale: 1.03 }, 0.6);
+          }],
+        ];
+        mm.add("(min-width: 768px)", () => { chapters.forEach(([t, e, b]) => pin(t, e, b)); });
+        mm.add("(max-width: 767px)", () => { chapters.forEach(([t, , b]) => scrub(t, b)); });
+        // Process already pinned by sticky wrap: scrub its orbits.
+        gsap.fromTo(".vx-orbits", { rotate: -8 }, {
+          rotate: 8, ease: "none",
+          scrollTrigger: { trigger: ".vx-pin-wrap", start: "top top", end: "bottom bottom", scrub: 0.6 },
+        });
+        // Forms/footer: gentle scrub, never pinned.
+        scrub(".vx-footer", (tl) => {
+          tl.fromTo(".vx-wordmark", { y: 80, opacity: 0.25 }, { y: 0, opacity: 1 }, 0);
+        });
+        ScrollTrigger.refresh();
+      }).catch(() => { /* storytelling is progressive enhancement */ });
+    } else {
+      const loop = (time: number) => { lenis.raf(time); rafId = requestAnimationFrame(loop); };
+      rafId = requestAnimationFrame(loop);
+    }
+    return () => { cancelled = true; cancelAnimationFrame(rafId); ctx?.revert(); lenis.destroy(); };
+  }, [l]);
 
   // Demos rotate on their own while the showcase is on screen;
   // pause on hover/focus, when off-screen, tab hidden, or
@@ -281,6 +359,7 @@ export default function VoycExact() {
       )}
 
       {/* 1 — hero 100vh */}
+      <div className="vx-story-wrap" style={{ "--story": "55svh" } as React.CSSProperties}>
       <section className="vx-hero" id="top">
         <HeroFigures />
         <div className="vx-hero-mid">
@@ -308,8 +387,10 @@ export default function VoycExact() {
           ))}
         </div>
       </section>
+      </div>
 
       {/* 2 — scale chapter ~900 */}
+      <div className="vx-story-wrap" style={{ "--story": "75svh" } as React.CSSProperties}>
       <section className="vx-chapter vx-field-grey" id="about">
         <div className="vx-reveal">
           <span className="vx-label"><i />{c(l, "scaleLabel")}</span>
@@ -349,8 +430,10 @@ export default function VoycExact() {
           </div>
         </div>
       </section>
+      </div>
 
       {/* 3 — showcase chapter ~925 */}
+      <div className="vx-story-wrap" style={{ "--story": "65svh" } as React.CSSProperties}>
       <section className="vx-chapter vx-field-gold vx-show" id="work">
         <div className="vx-show-head vx-reveal">
           <div>
@@ -418,8 +501,10 @@ export default function VoycExact() {
           </div>
         </div>
       </section>
+      </div>
 
       {/* 4 — statement/services chapter ~900 */}
+      <div className="vx-story-wrap" style={{ "--story": "75svh" } as React.CSSProperties}>
       <section className="vx-chapter vx-field-ice vx-statement" id="services">
         <div className="vx-statement-dots" aria-hidden="true" />
         <div className="vx-statement-circles" aria-hidden="true"><i /><i /><i /><i /></div>
@@ -438,8 +523,10 @@ export default function VoycExact() {
           ))}
         </div>
       </section>
+      </div>
 
       {/* 5 — three white cards ~1031 (pricing) */}
+      <div className="vx-story-wrap" style={{ "--story": "65svh" } as React.CSSProperties}>
       <section className="vx-chapter vx-field-grey vx-cards-sec" id="pricing">
         <div className="vx-reveal">
           <span className="vx-label gold"><i />{c(l, "cardsLabel")}</span>
@@ -483,6 +570,7 @@ export default function VoycExact() {
           ))}
         </div>
       </section>
+      </div>
 
       {/* 6 — pinned diagram chapter ~3600, rail 01–04 */}
       <div className="vx-pin-wrap" id="process" ref={pinRef}>
