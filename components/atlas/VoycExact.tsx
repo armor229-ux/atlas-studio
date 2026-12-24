@@ -17,6 +17,7 @@ import { LOGO_IMG, PLANS, PROJECTS, tr, type Lang } from "./data";
 import FaqCalculator, { WhatsAppFloat } from "./FaqCalculator";
 import ContactSection from "./ContactSection";
 import HeroFigures from "./HeroFigures";
+import Lenis from "lenis";
 
 type Copy = Record<Lang, string>;
 const C: Record<string, Copy> = {
@@ -109,6 +110,9 @@ export default function VoycExact() {
   const [scene, setScene] = useState(0);
   const [progress, setProgress] = useState(0);
   const pinRef = useRef<HTMLDivElement>(null);
+  const showRef = useRef<HTMLDivElement>(null);
+  const showPause = useRef(false);
+  const [showInView, setShowInView] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -125,6 +129,33 @@ export default function VoycExact() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Voyc-style smooth scroll for the whole homepage (approved
+  // 2026-12-24): Lenis lerp on wheel, native touch on mobile so
+  // phones stay fast, reduced-motion honoured by Lenis itself.
+  useEffect(() => {
+    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, syncTouch: false, anchors: true, autoRaf: true, respectReducedMotion: true });
+    return () => lenis.destroy();
+  }, []);
+
+  // Demos rotate on their own while the showcase is on screen;
+  // pause on hover/focus, when off-screen, tab hidden, or
+  // reduced-motion. Manual arrows/pills reset the timer (proj dep).
+  useEffect(() => {
+    const el = showRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => setShowInView(e.isIntersecting)), { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!showInView) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => {
+      if (!showPause.current && !document.hidden) { setProj((v) => (v + 1) % PROJECTS.length); setFrameLoaded(false); }
+    }, 5500);
+    return () => window.clearInterval(id);
+  }, [showInView, proj]);
 
   // Source product-features chapter: three timed accordion states (8s in DOM).
   useEffect(() => {
@@ -340,8 +371,10 @@ export default function VoycExact() {
             <button type="button" aria-label={c(l, "next")} onClick={() => { setProj((proj + 1) % PROJECTS.length); setFrameLoaded(false); }}>{l === "ar" ? "←" : "→"}</button>
           </div>
         </div>
-        <div className={`vx-screen vx-reveal${device === "mobile" ? " mobile" : ""}`}
+        <div ref={showRef} className={`vx-screen vx-reveal${device === "mobile" ? " mobile" : ""}`}
           tabIndex={0} role="region" aria-label={active.name}
+          onMouseEnter={() => { showPause.current = true; }} onMouseLeave={() => { showPause.current = false; }}
+          onFocus={() => { showPause.current = true; }} onBlur={() => { showPause.current = false; }}
           onKeyDown={(e) => {
             if (e.key === "ArrowRight") { setProj((proj + (l === "ar" ? PROJECTS.length - 1 : 1)) % PROJECTS.length); setFrameLoaded(false); }
             if (e.key === "ArrowLeft") { setProj((proj + (l === "ar" ? 1 : PROJECTS.length - 1)) % PROJECTS.length); setFrameLoaded(false); }
@@ -354,7 +387,19 @@ export default function VoycExact() {
               <i />
             </div>
           )}
-          <iframe key={active.id + device} src={active.url} title={active.name} loading="lazy" onLoad={() => setFrameLoaded(true)} />
+          <iframe key={active.id + device} className="vx-demo-frame" src={active.url} title={active.name} loading="lazy" scrolling="no"
+            onLoad={(e) => {
+              setFrameLoaded(true);
+              try {
+                const doc = e.currentTarget.contentDocument;
+                if (doc) {
+                  const st = doc.createElement("style");
+                  st.textContent = "html,body{overflow:hidden!important;scrollbar-width:none!important}::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}";
+                  doc.head.appendChild(st);
+                }
+              } catch { /* cross-origin guard: scrolling=no still hides the bar */ }
+            }} />
+          <span className="vx-rotate-bar" aria-hidden="true">{showInView && <i key={proj} />}</span>
           <div className="vx-screen-bar">
             <div><h3>{active.name}</h3><p>{active.blurb[l]}</p></div>
             <span className="vx-label"><i />{tr(l, "work.live")}</span>
