@@ -889,4 +889,23 @@ button.vx-scale-item.active .vx-feature-copy p{max-height:8rem}
 @media(prefers-reduced-motion:reduce){
   .vx .vx-fig{transform:none!important}
 }
+
+/* Smooth scroll + rotating demos, no demo scrollbar (approved
+   2026-12-24): Lenis owns wheel smoothing, so native smooth
+   anchor behaviour is off; demo frame never shows a scrollbar
+   and never traps page scroll; demos crossfade as they rotate. */
+html:has(.vx){scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.vx-screen iframe.vx-demo-frame{pointer-events:none;scrollbar-width:none;animation:vx-demo-in .7s cubic-bezier(.22,1,.36,1)}
+.vx-screen iframe.vx-demo-frame::-webkit-scrollbar{display:none;width:0;height:0}
+@keyframes vx-demo-in{from{opacity:0;transform:scale(1.015)}to{opacity:1;transform:none}}
+.vx-rotate-bar{position:absolute;inset:auto 0 0 0;height:3px;z-index:4;background:rgba(17,17,17,.08);overflow:hidden}
+.vx-rotate-bar i{display:block;height:100%;width:100%;background:#111;transform-origin:left;animation:vx-rotate-fill 5.5s linear forwards}
+.vx[dir=rtl] .vx-rotate-bar i{transform-origin:right}
+@keyframes vx-rotate-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){
+  .vx-screen iframe.vx-demo-frame{animation:none}
+  .vx-rotate-bar{display:none}
+}
 `;
