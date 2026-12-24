@@ -908,4 +908,15 @@ html.lenis,html.lenis body{height:auto}
   .vx-screen iframe.vx-demo-frame{animation:none}
   .vx-rotate-bar{display:none}
 }
+
+/* Full-site scroll storytelling wraps (2026-12-24): sticky chapter
+   stays pinned while GSAP scrubs its content; releases after --story. */
+@media(min-width:768px){
+  .vx-story-wrap{position:relative;height:calc(100svh + var(--story,60svh))}
+  .vx .vx-story-wrap>section.vx-chapter,.vx .vx-story-wrap>section.vx-hero{position:sticky;top:0;height:100svh;min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .vx-story-wrap{height:auto}
+  .vx .vx-story-wrap>section.vx-chapter,.vx .vx-story-wrap>section.vx-hero{position:static;height:auto}
+}
 `;
