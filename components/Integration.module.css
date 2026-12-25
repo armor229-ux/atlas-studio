@@ -133,9 +133,6 @@
 }
 
 .copy {
-  flex: 2;
-  display: flex;
-  flex-direction: column;
   z-index: 2;
 }
 
@@ -263,6 +260,9 @@
   overflow: visible;
 }
 @media (min-width: 61.25em) {
+  .graphic {
+    align-self: stretch;
+  }
   .graphic svg {
     height: 100%;
   }

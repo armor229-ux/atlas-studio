@@ -598,18 +598,17 @@ a {
 @keyframes revealflow {
   0% {
     opacity: 0;
-    transform: translateY(4px) scale(0.6);
+    transform: none;
   }
-  30% {
+  15% {
     opacity: 1;
-    transform: translateY(0) scale(1);
   }
-  70% {
+  75% {
     opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: translateY(-6px) scale(0.9);
+    transform: translate(42px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
