@@ -14,6 +14,18 @@ export default function Loader() {
   const [phase, setPhase] = useState<"count" | "cover" | "open" | "done">("count");
 
   useEffect(() => {
+    // Initial load only: later full navigations (incl. language switches,
+    // which cross root layouts) skip the sequence entirely.
+    try {
+      if (window.sessionStorage.getItem("atlas-loader-seen")) {
+        setPct(100);
+        setPhase("done");
+        return;
+      }
+      window.sessionStorage.setItem("atlas-loader-seen", "1");
+    } catch {
+      // storage unavailable: fall through to the normal sequence
+    }
     const el = window.document.getElementById("main");
     if (el) el.setAttribute("aria-busy", "true");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -51,6 +63,14 @@ export default function Loader() {
 
   return (
     <>
+      {/* Runs before the loader paints on repeat navigations in this
+          session, so it never flashes; CSS hides both layers. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            "try{if(sessionStorage.getItem('atlas-loader-seen'))document.documentElement.dataset.atlasLoaderSeen='1'}catch(e){}",
+        }}
+      />
       <div
         className={`${styles.loaderVisual} ${phase !== "count" ? styles.complete : ""}`}
         aria-hidden="true"

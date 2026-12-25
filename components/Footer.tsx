@@ -25,7 +25,9 @@ export default function Footer({ logoSvg }: { logoSvg: string }) {
       { label: "Maison Table", href: "#work" },
       { label: "Amara Café", href: "#work" },
       { label: "Forma Estates", href: "#work" },
-      { label: "Azur Hotel", href: "#work" } ] },
+      { label: "Azur Hotel", href: "#work" },
+      { label: "Bun Club", href: "#work" },
+      { label: "Fresh Press", href: "#work" } ] },
     { overline: t.footLang, links: [
       { label: "English", href: "/" }, { label: "Français", href: "/fr" },
       { label: "العربية", href: "/ar" } ] },

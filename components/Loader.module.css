@@ -1,5 +1,10 @@
 /* loader + curtain — extracted from voyc.ai loaderVisual/curtain modules */
 
+:global(html[data-atlas-loader-seen="1"]) .loaderVisual,
+:global(html[data-atlas-loader-seen="1"]) .curtain {
+  display: none;
+}
+
 .loaderVisual {
   justify-content: center;
   align-items: center;
