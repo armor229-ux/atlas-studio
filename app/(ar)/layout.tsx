@@ -1,0 +1,35 @@
+import type { Metadata, Viewport } from "next";
+import "../globals.css";
+
+export const metadata: Metadata = {
+  title: "Atlas Studio, Websites for restaurants, cafés, hotels and shops",
+  description:
+    "Atlas Studio is a small studio in Fès, Morocco. Complete websites for restaurants, cafés, hotels and shops, menus, bookings and ordering included, in English, French and Arabic.",
+  alternates: { canonical: "https://atlas-studio-topaz.vercel.app/" },
+  openGraph: {
+    title: "Atlas Studio, Websites for restaurants, cafés, hotels and shops",
+    description: "Six complete websites you can open and use, menus, carts, bookings and enquiries, built in Fès.",
+    url: "https://atlas-studio-topaz.vercel.app",
+    siteName: "Atlas Studio",
+    locale: "en_US",
+    images: [
+      {
+        url: "https://atlas-studio-topaz.vercel.app/hero-reference.jpg",
+        alt: "Atlas Studio, Websites for restaurants, cafés, hotels and shops",
+      },
+    ],
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ar" dir="rtl">
+      <body>{children}</body>
+    </html>
+  );
+}
