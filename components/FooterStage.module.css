@@ -1,0 +1,17 @@
+/* Footer stage canvas — fills the absolutely positioned .stage strip exactly
+   like the reference's R3F canvas (display:block, 100% x 100%). The fallback
+   keeps the old ghosted static capture for browsers without WebGL. */
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fallbackImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.05;
+  filter: grayscale(1);
+}

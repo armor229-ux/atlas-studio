@@ -1,0 +1,133 @@
+/* statement — extracted from voyc.ai */
+
+.statement {
+  z-index: 0;
+  background: #fff;
+  height: 100vh;
+  position: relative;
+  overflow: clip;
+}
+
+.fixed {
+  position: fixed;
+  inset: 0;
+  transform: translate3d(0, var(--parallax, 0px), 0);
+  transition: opacity 0.3s linear;
+}
+
+.dots {
+  pointer-events: none;
+  background-image: radial-gradient(circle, #27272733 1px, #0000 2px);
+  background-size: 44px 44px;
+  position: absolute;
+  inset: 0;
+}
+
+.circles {
+  width: 120vw;
+  height: 100vh;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(2);
+}
+@media (min-width: 61.25em) {
+  .circles {
+    transform: translate(-50%, -50%);
+  }
+}
+.circles img,
+.circles svg {
+  width: 100%;
+  height: 100%;
+}
+.circles svg > * {
+  transform-box: fill-box;
+  transform-origin: 50%;
+  animation: 4s ease-in-out infinite statementSwell;
+}
+.circles svg > :nth-child(3) {
+  animation-delay: 0.3s;
+}
+.circles svg > :nth-child(2) {
+  animation-delay: 0.6s;
+}
+.circles svg > :first-child {
+  animation-delay: 0.9s;
+}
+@keyframes statementSwell {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.grain {
+  pointer-events: none;
+  opacity: 0.1;
+  background-image: url("/assets/img/grain.png");
+  background-repeat: repeat;
+  background-size: 32px 32px;
+  position: absolute;
+  inset: 0;
+}
+
+.inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  z-index: 1;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  display: flex;
+  position: relative;
+}
+@media (min-width: 46.25em) {
+  .inner {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+@media (min-width: 61.25em) {
+  .inner {
+    padding-left: 2vw;
+    padding-right: 2vw;
+  }
+}
+
+.container {
+  position: relative;
+}
+
+.image {
+  display: none;
+  position: absolute;
+}
+@media (min-width: 46.25em) {
+  .image {
+    display: block;
+  }
+  .imageOne {
+    top: -7vh;
+    left: 0;
+    transform: translate(-50%, -100%);
+  }
+  .imageTwo {
+    bottom: -6vh;
+    right: 0;
+    transform: translate(50%, 100%);
+  }
+}
+.image img {
+  width: auto;
+  height: auto;
+  max-width: none;
+}
