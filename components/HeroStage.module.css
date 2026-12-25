@@ -1,0 +1,15 @@
+/* Canvas fills the masked .stage container exactly like the reference's
+   R3F canvas (display:block, 100% x 100%). The fallback image reuses the
+   original stageImg sizing (object-fit: cover). */
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.stageImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

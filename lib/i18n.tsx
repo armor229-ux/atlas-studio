@@ -1,0 +1,10 @@
+"use client";
+import { createContext, useContext } from "react";
+import { DICTS, type Dict, type Locale } from "./dicts";
+export type { Dict, Locale };
+export { DICTS };
+const Ctx = createContext<{ locale: Locale; t: Dict }>({ locale: "en", t: DICTS.en });
+export function LocaleProvider({ locale, children }: { locale: Locale; children: React.ReactNode }) {
+  return <Ctx.Provider value={{ locale, t: DICTS[locale] }}>{children}</Ctx.Provider>;
+}
+export const useLocale = () => useContext(Ctx);
