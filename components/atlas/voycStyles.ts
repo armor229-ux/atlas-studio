@@ -919,4 +919,12 @@ html.lenis,html.lenis body{height:auto}
   .vx-story-wrap{height:auto}
   .vx .vx-story-wrap>section.vx-chapter,.vx .vx-story-wrap>section.vx-hero{position:static;height:auto}
 }
+
+/* Original triangle logo restored 2026-12-25 (Mohamed): undo the
+   wordmark replacement that hid LOGO_IMG; original asset only. */
+.vx-brand img{display:block;height:34px;width:auto;filter:none}
+.vx-brand-word{display:none}
+.vx-footer-brand img{display:block;height:40px;width:auto;filter:brightness(0) invert(1)}
+.vx-footer-word{display:none}
+@media(max-width:740px){.vx-brand img{height:28px}}
 `;
