@@ -608,7 +608,7 @@ a {
   }
   100% {
     opacity: 0;
-    transform: translate(42px);
+    transform: translate(var(--flow-x, 42px), var(--flow-y, 0px));
   }
 }
 @media (prefers-reduced-motion: reduce) {
