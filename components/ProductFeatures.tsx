@@ -44,7 +44,7 @@ function FeatureVisual({ index, active }: { index: number; active: boolean }) {
     const langs = [
       { code: "EN", name: "English", dir: "ltr" as const, img: DEMO_POSTERS[0] },
       { code: "FR", name: "Français", dir: "ltr" as const, img: DEMO_POSTERS[1] },
-      { code: "AR", name: "العربية", dir: "rtl" as const, img: DEMO_POSTERS[3] },
+      { code: "AR", name: "العربية", dir: "rtl" as const, img: "/assets/img/poster-atlas-ar.jpg" },
     ];
     return (
       <div className={cls} aria-hidden="true">
