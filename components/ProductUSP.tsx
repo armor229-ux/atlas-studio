@@ -47,15 +47,15 @@ export default function ProductUSP() {
         <div className={styles.features}>
           {CARDS.map((card, i) => (
             <Reveal key={card.title} rise delay={i * 0.08} duration={0.7} className={styles.uspReveal}>
-              <div className={`${styles.uspCard}`}>
-                <div className={styles.pillow}>{t.cards[i][0]}</div>
+              <div className={`${styles.uspCard} ${i === 1 ? styles.featured : ""}`}>
+                <div className={`${styles.pillow} ${i === 1 ? styles.pillowFeatured : ""}`}>{t.cards[i][0]}</div>
                 <div
                   className={styles.image}
                   style={{ "--aspect-mobile": "1.25" } as React.CSSProperties}
                 >
                   <VideoAutoplay src={card.video} poster={card.poster} />
                 </div>
-                <h3 className="typo h5">{card.title}</h3>
+                <h3 className={styles.price}><bdi dir="ltr">{card.title}</bdi></h3>
                 <p className={`typo p ${styles.text}`}>{t.cards[i][1]}</p>
               </div>
             </Reveal>

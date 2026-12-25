@@ -4,16 +4,80 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./ProductFeatures.module.css";
 import SectionHead from "./SectionHead";
 import Headline from "./Headline";
-import VideoAutoplay from "./VideoAutoplay";
 import Reveal from "./Reveal";
 import Em from "./Em";
 import { useLocale } from "@/lib/i18n";
 
-const FEATURE_MEDIA = [
-  { pillow: "01", video: "/assets/video/demo-maison-table-wide.mp4", poster: "/assets/img/poster-maison-table-wide.jpg" },
-  { pillow: "02", video: "/assets/video/demo-amara-cafe-wide.mp4", poster: "/assets/img/poster-amara-cafe-wide.jpg" },
-  { pillow: "03", video: "/assets/video/demo-forma-estates-wide.mp4", poster: "/assets/img/poster-forma-estates-wide.jpg" },
+const FEATURE_MEDIA = [{ pillow: "01" }, { pillow: "02" }, { pillow: "03" }];
+
+const DEMO_POSTERS = [
+  "/assets/img/poster-maison-table-wide.jpg",
+  "/assets/img/poster-amara-cafe-wide.jpg",
+  "/assets/img/poster-forma-estates-wide.jpg",
+  "/assets/img/poster-azur-hotel-square.jpg",
+  "/assets/img/poster-bun-club-square.jpg",
+  "/assets/img/poster-fresh-press-square.jpg",
 ];
+
+/* Each step gets its own visual inside the same Voyc frame:
+   01 the six live demos, 02 the three languages, 03 the 50/50 payment. */
+function FeatureVisual({ index, active }: { index: number; active: boolean }) {
+  const { t } = useLocale();
+  const cls = `${styles.visual} ${active ? styles.visible : ""}`;
+  if (index === 0) {
+    return (
+      <div className={cls} aria-hidden="true">
+        <div className={styles.demoGrid}>
+          {DEMO_POSTERS.map((src) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={src} src={src} alt="" loading="lazy" />
+          ))}
+        </div>
+        <span className={styles.visualPill}>
+          <span className={styles.liveDot} />
+          {t.visualLabels[0]} · {t.features[0][1]}
+        </span>
+      </div>
+    );
+  }
+  if (index === 1) {
+    const langs = [
+      { code: "EN", name: "English", dir: "ltr" as const, img: DEMO_POSTERS[0] },
+      { code: "FR", name: "Français", dir: "ltr" as const, img: DEMO_POSTERS[1] },
+      { code: "AR", name: "العربية", dir: "rtl" as const, img: DEMO_POSTERS[3] },
+    ];
+    return (
+      <div className={cls} aria-hidden="true">
+        <div className={styles.langGrid}>
+          {langs.map((l) => (
+            <div key={l.code} className={styles.langCard} dir={l.dir}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={l.img} alt="" loading="lazy" />
+              <span className={styles.langCode}>{l.code}</span>
+              <span className={styles.langName}>{l.name}</span>
+            </div>
+          ))}
+        </div>
+        <span className={styles.visualPill}>{t.features[1][1]}</span>
+      </div>
+    );
+  }
+  return (
+    <div className={cls} aria-hidden="true">
+      <div className={styles.payGrid}>
+        <div className={styles.payHalf}>
+          <span className={styles.payPct}>50%</span>
+          <span className={styles.payLabel}>{t.visualLabels[1]}</span>
+        </div>
+        <div className={`${styles.payHalf} ${styles.payHalfAlt}`}>
+          <span className={styles.payPct}>50%</span>
+          <span className={styles.payLabel}>{t.visualLabels[2]}</span>
+        </div>
+      </div>
+      <span className={styles.visualPill}>{t.features[2][1]}</span>
+    </div>
+  );
+}
 
 /**
  * One accordion row. The collapse height is measured from the DOM and set
@@ -25,7 +89,7 @@ function Feature({
   active,
   onSelect,
 }: {
-  feature: { pillow: string; title: string; text: string; video: string; poster: string };
+  feature: { pillow: string; title: string; text: string };
   active: boolean;
   onSelect: () => void;
 }) {
@@ -47,6 +111,16 @@ function Feature({
     <article
       className={`${styles.feature} ${active ? styles.active : ""}`}
       onClick={onSelect}
+      role="button"
+      tabIndex={0}
+      aria-expanded={active}
+      aria-label={`${feature.pillow} ${feature.title}`}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect();
+        }
+      }}
     >
       <div className={styles.timeline} />
       <div className={styles.overline}>
@@ -227,13 +301,7 @@ export default function ProductFeatures() {
         <Reveal duration={0.7} className={styles.features}>
           <div className={styles.images}>
               {FEATURES.map((f, i) => (
-                <VideoAutoplay
-                  key={f.pillow}
-                  src={f.video}
-                  poster={f.poster}
-                  className={`${styles.video} ${i === active ? styles.visible : ""}`}
-                  play={i === active && inView}
-                />
+                <FeatureVisual key={f.pillow} index={i} active={i === active} />
               ))}
             </div>
             <div className={styles.content}>

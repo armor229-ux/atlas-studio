@@ -211,3 +211,114 @@
 .active .button {
   pointer-events: initial;
 }
+
+/* step visuals — same frame/crossfade as the original media layer */
+.visual {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.455, 0.03, 0.515, 0.955) 0.15s;
+  background: #272727;
+}
+.visual.visible {
+  opacity: 1;
+  z-index: 1;
+  transition-delay: 0s;
+}
+.demoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+}
+.demoGrid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.langGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+}
+.langCard {
+  position: relative;
+  overflow: hidden;
+}
+.langCard img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.55);
+}
+.langCode {
+  position: absolute;
+  top: 8%;
+  inset-inline-start: 10%;
+  color: #fff;
+  font-family: "Fira", sans-serif;
+  font-size: clamp(28px, 4vw, 56px);
+  line-height: 1;
+}
+.langName {
+  position: absolute;
+  bottom: 14%;
+  inset-inline-start: 10%;
+  color: #fff;
+  font-size: clamp(15px, 1.6vw, 22px);
+}
+.payGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  height: 100%;
+}
+.payHalf {
+  background: #9b8fee;
+  color: #161616;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+.payHalfAlt {
+  background: #ffcf9e;
+}
+.payPct {
+  font-size: clamp(44px, 7vw, 104px);
+  line-height: 1;
+  font-weight: 600;
+}
+.payLabel {
+  font-size: clamp(15px, 1.8vw, 24px);
+}
+.visualPill {
+  position: absolute;
+  bottom: 1rem;
+  inset-inline-start: 1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(22, 22, 22, 0.82);
+  color: #fff;
+  border-radius: 99px;
+  padding: 0.45rem 0.9rem;
+  font-size: 14px;
+  max-width: calc(100% - 2rem);
+}
+.liveDot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 99px;
+  background: #ff724a;
+  flex: none;
+}

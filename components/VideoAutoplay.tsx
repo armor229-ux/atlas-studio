@@ -27,9 +27,15 @@ export default function VideoAutoplay({
   useEffect(() => {
     const el = wrapRef.current;
     if (!el || play !== undefined) return;
+    // Hysteresis: start at 25% visible, stop only when fully out of view.
+    // A single threshold toggled play/pause (poster<->video swap) repeatedly
+    // while scrolling across the boundary, which read as shaking previews.
     const io = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.25 }
+      ([entry]) =>
+        setInView((prev) =>
+          entry.intersectionRatio >= 0.25 ? true : entry.isIntersecting ? prev : false
+        ),
+      { threshold: [0, 0.25] }
     );
     io.observe(el);
     return () => io.disconnect();
