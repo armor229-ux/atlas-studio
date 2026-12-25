@@ -29,7 +29,7 @@ const CARDS = [
 export default function ProductUSP() {
   const { t } = useLocale();
   return (
-    <section className={styles.productUSP}>
+    <section className={styles.productUSP} id="pricing">
       <div className={styles.inner}>
         <SectionHead label={t.pricingLabel} color="#9b8fee">
           <Headline level="h2">
@@ -47,7 +47,7 @@ export default function ProductUSP() {
         <div className={styles.features}>
           {CARDS.map((card, i) => (
             <Reveal key={card.title} rise delay={i * 0.08} duration={0.7} className={styles.uspReveal}>
-              <div className={`${styles.uspCard} ${styles.hover}`}>
+              <div className={`${styles.uspCard}`}>
                 <div className={styles.pillow}>{t.cards[i][0]}</div>
                 <div
                   className={styles.image}

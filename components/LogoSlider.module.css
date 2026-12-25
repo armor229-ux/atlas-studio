@@ -40,6 +40,7 @@
 
 .element {
   align-items: center;
+  height: 48px;
   margin-right: 1.5rem;
   display: flex;
   flex: none;
@@ -51,6 +52,9 @@
 }
 .element img {
   width: auto;
-  height: 48px;
+  /* wordmark SVGs are wide; 24px tall => ~76-126px wide, Voyc-scale grey */
+  height: 24px;
   margin: 0;
+  opacity: 0.55;
+  filter: grayscale(1);
 }

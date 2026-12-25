@@ -12,7 +12,7 @@ export default function FooterCTA() {
     <section className={styles.footerCTA}>
       <div className={styles.background} aria-hidden="true" />
       <div className={styles.inner}>
-        <Headline level="h1" extra={styles.headline}>
+        <Headline level="h1" as="h2" extra={styles.headline}>
           <span className="line">
             <span className="lineInner">{t.ctaA}</span>
           </span>

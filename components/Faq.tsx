@@ -13,8 +13,8 @@ import { useLocale } from "@/lib/i18n";
 export default function Faq() {
   const { t } = useLocale();
   const FAQS = t.faqs.map(([q,a])=>({q,a}));
-  /* first item open by default — matches the original Atlas FAQ */
-  const [open, setOpen] = useState<number | null>(0);
+  /* all items closed by default — matches the Voyc reference */
+  const [open, setOpen] = useState<number | null>(null);
 
   return (
     <section className={styles.faq}>

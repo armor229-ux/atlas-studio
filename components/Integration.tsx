@@ -53,7 +53,7 @@ export default function Integration({ graphics }: { graphics: string[] }) {
   const bgClass = (i: number) => (i <= step ? styles.active : "");
 
   return (
-    <section ref={sectionRef} className={styles.integration}>
+    <section ref={sectionRef} className={styles.integration} id="process">
       <div className={styles.frame}>
         <div className={styles.backgrounds} aria-hidden="true">
           <div className={`${styles.background} ${styles.hub} ${bgClass(0)}`} />

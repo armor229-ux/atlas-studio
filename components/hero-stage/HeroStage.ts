@@ -314,7 +314,7 @@ export class HeroStage {
   private elapsed = 0;
   private raf = 0;
   private running = false;
-  private visible = true;
+  private inViewport = false;
   private disposed = false;
 
   private left?: Figure;
@@ -404,7 +404,9 @@ export class HeroStage {
     this.setupObservers();
     this.loadModel();
     this.resize();
-    this.start();
+    // no unconditional start: the IntersectionObserver starts the loop
+    // only when the canvas is actually on screen (footer stage included)
+    this.syncLoop();
   }
 
   /* ---------------- observers ---------------- */
@@ -445,16 +447,15 @@ export class HeroStage {
 
     // frameloop gating: pause when offscreen or tab hidden (Stage.tsx)
     const io = new IntersectionObserver(([entry]) => {
-      this.visible = entry.isIntersecting;
+      this.inViewport = entry.isIntersecting;
       this.syncLoop();
     });
     io.observe(canvas);
     this.onCleanup.push(() => io.disconnect());
 
-    const onVis = () => {
-      this.visible = !document.hidden;
-      this.syncLoop();
-    };
+    // document visibility is separate from viewport visibility:
+    // returning to the tab must not restart an offscreen stage
+    const onVis = () => this.syncLoop();
     document.addEventListener("visibilitychange", onVis);
     this.onCleanup.push(() => document.removeEventListener("visibilitychange", onVis));
   }
@@ -477,6 +478,8 @@ export class HeroStage {
         this.layout();
         this.leftRoot.add(this.left.root);
         this.rightRoot.add(this.right.root);
+        // reduced motion renders single frames; draw one with the model
+        if (this.reducedMotion) this.syncLoop();
       },
       undefined,
       () => {
@@ -501,6 +504,7 @@ export class HeroStage {
     const worldH = 2 * Math.tan((this.camera.fov * Math.PI) / 360) * distance;
     this.factor = h / worldH;
     this.layout();
+    if (this.reducedMotion) this.syncLoop();
   }
 
   private layout() {
@@ -556,7 +560,7 @@ export class HeroStage {
   /* ---------------- frame loop ---------------- */
 
   private syncLoop() {
-    const shouldRun = this.visible && !document.hidden;
+    const shouldRun = this.inViewport && !document.hidden;
     if (shouldRun && !this.running) this.start();
     else if (!shouldRun && this.running) this.stop();
   }
@@ -568,6 +572,9 @@ export class HeroStage {
       if (!this.running) return;
       this.raf = requestAnimationFrame(loop);
       this.frame();
+      // reduced motion: one static frame, then stop until re-triggered
+      // (model load / resize / re-entering the viewport calls syncLoop)
+      if (this.reducedMotion) this.stop();
     };
     this.raf = requestAnimationFrame(loop);
   }

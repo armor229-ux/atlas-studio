@@ -76,14 +76,14 @@
 }
 .logoWrap svg {
   width: auto;
-  height: 36px;
+  height: 40px;
 }
 .logoWrap svg path {
   fill: #fff;
 }
 @media (min-width: 61.25em) {
   .logoWrap svg {
-    height: 4rem;
+    height: 4.5rem;
   }
 }
 

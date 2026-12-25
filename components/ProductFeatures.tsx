@@ -205,6 +205,7 @@ export default function ProductFeatures() {
   return (
     <section
       ref={sectionRef}
+      id="work"
       className={`${styles.productFeatures} ${inView ? styles.inView : ""}`}
     >
       <div className={styles.inner}>

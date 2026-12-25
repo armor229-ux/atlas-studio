@@ -28,29 +28,39 @@ export default function VideoAutoplay({
     const el = wrapRef.current;
     if (!el || play !== undefined) return;
     const io = new IntersectionObserver(
-      ([entry]) => {
-        setInView(entry.isIntersecting);
-        const video = ref.current;
-        if (!video) return;
-        if (entry.isIntersecting) video.play().catch(() => {});
-        else video.pause();
-      },
+      ([entry]) => setInView(entry.isIntersecting),
       { threshold: 0.25 }
     );
     io.observe(el);
     return () => io.disconnect();
   }, [play]);
 
+  /* play only when wanted, on screen, tab visible, motion allowed;
+     the poster background shows otherwise */
   useEffect(() => {
-    if (play === undefined) return;
     const video = ref.current;
     if (!video) return;
-    if (play) video.play().catch(() => {});
-    else video.pause();
-  }, [play]);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const apply = () => {
+      const want = play !== undefined ? play : inView;
+      if (want && !document.hidden && !reduced) video.play().catch(() => {});
+      else video.pause();
+    };
+    apply();
+    document.addEventListener("visibilitychange", apply);
+    return () => document.removeEventListener("visibilitychange", apply);
+  }, [play, inView]);
 
   return (
-    <div ref={wrapRef} className={`${styles.videoAutoplay} ${className}`}>
+    <div
+      ref={wrapRef}
+      className={`${styles.videoAutoplay} ${className}`}
+      style={{
+        backgroundImage: `url(${poster})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
+    >
       <video
         ref={ref}
         src={src}
@@ -59,7 +69,7 @@ export default function VideoAutoplay({
         disablePictureInPicture
         muted
         loop
-        preload="none"
+        preload="metadata"
       />
     </div>
   );

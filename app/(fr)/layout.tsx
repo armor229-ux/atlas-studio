@@ -2,20 +2,28 @@ import type { Metadata, Viewport } from "next";
 import "../globals.css";
 
 export const metadata: Metadata = {
-  title: "Atlas Studio, Websites for restaurants, cafés, hotels and shops",
+  title: "Atlas Studio, Sites web pour restaurants, cafés, hôtels et boutiques",
   description:
-    "Atlas Studio is a small studio in Fès, Morocco. Complete websites for restaurants, cafés, hotels and shops, menus, bookings and ordering included, in English, French and Arabic.",
-  alternates: { canonical: "https://atlas-studio-topaz.vercel.app/" },
+    "Atlas Studio est un petit studio à Fès, au Maroc. Des sites web complets pour restaurants, cafés, hôtels et boutiques, menus, réservations et commandes inclus, en anglais, français et arabe.",
+  alternates: {
+    canonical: "https://atlas-studio-topaz.vercel.app/fr",
+    languages: {
+      en: "https://atlas-studio-topaz.vercel.app/",
+      fr: "https://atlas-studio-topaz.vercel.app/fr",
+      ar: "https://atlas-studio-topaz.vercel.app/ar",
+      "x-default": "https://atlas-studio-topaz.vercel.app/",
+    },
+  },
   openGraph: {
-    title: "Atlas Studio, Websites for restaurants, cafés, hotels and shops",
-    description: "Six complete websites you can open and use, menus, carts, bookings and enquiries, built in Fès.",
-    url: "https://atlas-studio-topaz.vercel.app",
+    title: "Atlas Studio, Sites web pour restaurants, cafés, hôtels et boutiques",
+    description: "Six sites web complets à ouvrir et à utiliser, menus, paniers, réservations et demandes, créés à Fès.",
+    url: "https://atlas-studio-topaz.vercel.app/fr",
     siteName: "Atlas Studio",
-    locale: "en_US",
+    locale: "fr_FR",
     images: [
       {
-        url: "https://atlas-studio-topaz.vercel.app/hero-reference.jpg",
-        alt: "Atlas Studio, Websites for restaurants, cafés, hotels and shops",
+        url: "https://atlas-studio-topaz.vercel.app/assets/img/hero@2x.png",
+        alt: "Atlas Studio, Sites web pour restaurants, cafés, hôtels et boutiques",
       },
     ],
   },

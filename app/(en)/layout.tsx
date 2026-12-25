@@ -5,7 +5,15 @@ export const metadata: Metadata = {
   title: "Atlas Studio, Websites for restaurants, cafés, hotels and shops",
   description:
     "Atlas Studio is a small studio in Fès, Morocco. Complete websites for restaurants, cafés, hotels and shops, menus, bookings and ordering included, in English, French and Arabic.",
-  alternates: { canonical: "https://atlas-studio-topaz.vercel.app/" },
+  alternates: {
+    canonical: "https://atlas-studio-topaz.vercel.app/",
+    languages: {
+      en: "https://atlas-studio-topaz.vercel.app/",
+      fr: "https://atlas-studio-topaz.vercel.app/fr",
+      ar: "https://atlas-studio-topaz.vercel.app/ar",
+      "x-default": "https://atlas-studio-topaz.vercel.app/",
+    },
+  },
   openGraph: {
     title: "Atlas Studio, Websites for restaurants, cafés, hotels and shops",
     description: "Six complete websites you can open and use, menus, carts, bookings and enquiries, built in Fès.",
@@ -14,7 +22,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "https://atlas-studio-topaz.vercel.app/hero-reference.jpg",
+        url: "https://atlas-studio-topaz.vercel.app/assets/img/hero@2x.png",
         alt: "Atlas Studio, Websites for restaurants, cafés, hotels and shops",
       },
     ],

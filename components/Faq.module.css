@@ -44,7 +44,8 @@
 
 /* sub-paragraph under the FAQ section headline (audited original copy) */
 .sub {
-  margin: 0.75rem auto 0;
+  /* !important: .typo.p{margin:0} otherwise outranks this and left-aligns the box */
+  margin: 0.75rem auto 0 !important;
   max-width: 40em;
   text-align: center;
 }

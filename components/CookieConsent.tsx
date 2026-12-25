@@ -57,7 +57,7 @@ export default function CookieConsent() {
       <div className={`${styles.box} ${entered ? styles.entered : ""}`}>
         <p className={`typo pSmall ${styles.text}`}>
           {t.cookieText}{" "}
-          <a className={styles.details} href="https://atlas-studio-topaz.vercel.app/" target="_blank" rel="noreferrer">
+          <a className={styles.details} href="#contact">
             {t.cookieDetails}
           </a>
         </p>

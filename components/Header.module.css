@@ -80,23 +80,22 @@
 }
 
 .link {
-  height: 28px;
+  height: 34px;
   display: block;
 }
 @media (min-width: 46.25em) {
   .link {
-    height: 36px;
+    height: 44px;
   }
 }
 .logo {
   width: auto;
-  height: 28px;
-  transform: translateY(10%);
+  height: 34px;
   transition: filter 0.3s cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 @media (min-width: 46.25em) {
   .logo {
-    height: 36px;
+    height: 44px;
   }
 }
 .logo:hover {
@@ -114,6 +113,13 @@
 }
 .navBig {
   padding: 0.75rem 1rem;
+}
+/* Voyc nav hover: translucent white pill (radius/transition from .button.nav) */
+.nav :global(.button.nav):hover,
+.nav :global(.button.nav):focus-visible,
+.mobileNav :global(.button.nav):hover,
+.mobileNav :global(.button.nav):focus-visible {
+  background-color: rgba(255, 255, 255, 0.5);
 }
 .login {
   color: #000;

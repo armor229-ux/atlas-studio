@@ -4,15 +4,11 @@ import { useEffect, useState } from "react";
 import styles from "./Header.module.css";
 import { useLocale } from "@/lib/i18n";
 
-const NAV_HREFS = [
-  "https://atlas-studio-topaz.vercel.app/#work",
-  "https://atlas-studio-topaz.vercel.app/#services",
-  "https://atlas-studio-topaz.vercel.app/#pricing",
-  "https://atlas-studio-topaz.vercel.app/#process",
-];
+const NAV_HREFS = ["#work", "#services", "#pricing", "#process"];
 
 export default function Header() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const homeHref = locale === "en" ? "/" : `/${locale}`;
   const NAV = [...t.nav.map((label, i) => ({ label, href: NAV_HREFS[i], variant: "nav" })), { label: t.start, href: "#contact", variant: "navBig" }];
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -57,7 +53,7 @@ export default function Header() {
         <div className={styles.inner}>
           <a
             className={styles.link}
-            href="https://atlas-studio-topaz.vercel.app/"
+            href={homeHref}
             aria-label={t.home}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}

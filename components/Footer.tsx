@@ -16,16 +16,16 @@ export default function Footer({ logoSvg }: { logoSvg: string }) {
   const { t } = useLocale();
   const COLUMNS = [
     { overline: t.footMain, links: [
-      { label: t.nav[0], href: "https://atlas-studio-topaz.vercel.app/#work" },
-      { label: t.nav[1], href: "https://atlas-studio-topaz.vercel.app/#services" },
-      { label: t.nav[2], href: "https://atlas-studio-topaz.vercel.app/#pricing" },
-      { label: t.nav[3], href: "https://atlas-studio-topaz.vercel.app/#process" },
+      { label: t.nav[0], href: "#work" },
+      { label: t.nav[1], href: "#services" },
+      { label: t.nav[2], href: "#pricing" },
+      { label: t.nav[3], href: "#process" },
       { label: t.contact, href: "#contact" } ] },
     { overline: t.footWork, links: [
-      { label: "Maison Table", href: "https://atlas-studio-topaz.vercel.app/ATLAS-STUDIO-DEMO-WEBSITES/maison-table/index.html" },
-      { label: "Amara Café", href: "https://atlas-studio-topaz.vercel.app/ATLAS-STUDIO-DEMO-WEBSITES/amara-cafe/index.html" },
-      { label: "Forma Estates", href: "https://atlas-studio-topaz.vercel.app/ATLAS-STUDIO-DEMO-WEBSITES/forma-estates/index.html" },
-      { label: "Azur Hotel", href: "https://atlas-studio-topaz.vercel.app/ATLAS-STUDIO-DEMO-WEBSITES/azur-hotel/index.html" } ] },
+      { label: "Maison Table", href: "#work" },
+      { label: "Amara Café", href: "#work" },
+      { label: "Forma Estates", href: "#work" },
+      { label: "Azur Hotel", href: "#work" } ] },
     { overline: t.footLang, links: [
       { label: "English", href: "/" }, { label: "Français", href: "/fr" },
       { label: "العربية", href: "/ar" } ] },
@@ -108,18 +108,18 @@ export default function Footer({ logoSvg }: { logoSvg: string }) {
 
         <div className={styles.meta}>
           <div className={`${styles.metaRow} ${styles.madeBy}`}>
-            <a href="https://atlas-studio-topaz.vercel.app/#top" className={`button legal ${styles.legal}`}>
+            <a href="#top" className={`button legal ${styles.legal}`}>
               <span>{t.madeIn}</span>
             </a>
           </div>
           <div className={styles.metaRow}>
             <div>
-              <a href="https://atlas-studio-topaz.vercel.app/#work" className={`button legal ${styles.legal}`}>
+              <a href="#work" className={`button legal ${styles.legal}`}>
                 <span>{t.nav[0]}</span>
               </a>
             </div>
             <div>
-              <a href="https://atlas-studio-topaz.vercel.app/#pricing" className={`button legal ${styles.legal}`}>
+              <a href="#pricing" className={`button legal ${styles.legal}`}>
                 <span>{t.nav[2]}</span>
               </a>
             </div>

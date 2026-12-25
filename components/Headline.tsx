@@ -8,10 +8,13 @@ import { useEffect, useRef, useState } from "react";
  */
 export default function Headline({
   level = "h2",
+  as,
   extra = "",
   children,
 }: {
   level?: "h1" | "h2" | "h3" | "h4" | "h5";
+  /* semantic tag when it must differ from the visual typo level */
+  as?: "h1" | "h2" | "h3" | "h4" | "h5";
   extra?: string;
   children: React.ReactNode;
 }) {
@@ -34,7 +37,7 @@ export default function Headline({
     return () => io.disconnect();
   }, []);
 
-  const Tag = (level === "h1" ? "h1" : level === "h3" ? "h3" : level === "h4" ? "h4" : level === "h5" ? "h5" : "h2") as "h1" | "h2" | "h3" | "h4" | "h5";
+  const Tag = (as ?? level) as "h1" | "h2" | "h3" | "h4" | "h5";
 
   return (
     <Tag ref={ref} className={`typo ${level} headline ${inView ? "inView" : ""} ${extra}`}>

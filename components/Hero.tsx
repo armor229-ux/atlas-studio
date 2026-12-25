@@ -77,7 +77,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className={styles.frontHero}>
+    <section className={styles.frontHero} id="top">
       <DataStream />
       <div className={styles.stage}>
         <HeroStage />
