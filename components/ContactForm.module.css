@@ -1,0 +1,146 @@
+/* contactForm — new UI on the Voyc design system only: page background,
+   shell paddings, SectionHead/typo classes, white card (var(--card), 0.5px
+   var(--line) hairline, 6px radius, var(--shadow)), inputs on var(--bg)
+   like the calculator controls, .button.default submit. Two-column
+   head | form >= 61.25em, fields two-up >= 46.25em (matches original). */
+
+.contact {
+  z-index: 1;
+  background: var(--bg);
+  position: relative;
+}
+
+.inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+@media (min-width: 46.25em) {
+  .inner {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+@media (min-width: 61.25em) {
+  .inner {
+    padding-left: 2vw;
+    padding-right: 2vw;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 4rem;
+    align-items: start;
+  }
+}
+
+.head {
+  min-width: 0;
+}
+.sub {
+  margin: 0;
+  max-width: 34em;
+}
+
+.cardReveal {
+  display: block;
+  min-width: 0;
+}
+.card {
+  background: var(--card);
+  border: 0.5px solid var(--line);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  max-width: 760px;
+}
+@media (min-width: 46.25em) {
+  .card {
+    padding: 2rem;
+  }
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+@media (min-width: 46.25em) {
+  .form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.25rem 1rem;
+  }
+}
+.full {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.fieldLabel {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.input {
+  width: 100%;
+  background: var(--bg);
+  border: 0.5px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+.input::placeholder {
+  color: #27272780;
+  font-weight: 600;
+}
+.input:focus-visible {
+  outline: 1px solid #000;
+  background: var(--card);
+}
+textarea.input {
+  resize: vertical;
+}
+
+.err {
+  color: var(--orange);
+}
+.note {
+  color: rgba(39, 39, 39, 0.68);
+}
+.submit {
+  width: 100%;
+}
+
+/* success state (replaces the form) */
+.ok {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+.okDetail {
+  color: rgba(39, 39, 39, 0.68);
+}

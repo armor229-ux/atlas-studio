@@ -1,0 +1,56 @@
+/* logoSlider — extracted from voyc.ai logoSlider module */
+
+.logoSlider {
+  z-index: 10;
+  width: 100%;
+  padding-bottom: 1rem;
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #0000 5%, #000 30% 70%, #0000 95%);
+  mask-image: linear-gradient(90deg, #0000 5%, #000 30% 70%, #0000 95%);
+}
+@media (min-width: 61.25em) {
+  .logoSlider {
+    padding-bottom: 2vw;
+  }
+}
+.logoSlider:focus {
+  outline: none;
+}
+
+.slider {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: logoSlide 28s linear infinite;
+}
+.logoSlider:hover .slider {
+  animation-play-state: paused;
+}
+@keyframes logoSlide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slider {
+    animation: none;
+  }
+}
+
+.element {
+  align-items: center;
+  margin-right: 1.5rem;
+  display: flex;
+  flex: none;
+}
+@media (min-width: 61.25em) {
+  .element {
+    margin-right: 2vw;
+  }
+}
+.element img {
+  width: auto;
+  height: 48px;
+  margin: 0;
+}

@@ -1,0 +1,119 @@
+/* productUSP + uspCard — extracted from voyc.ai */
+
+.productUSP {
+  z-index: 1;
+  background: #e9e9e9;
+  position: relative;
+}
+.inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+@media (min-width: 46.25em) {
+  .inner {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+@media (min-width: 61.25em) {
+  .inner {
+    padding-left: 2vw;
+    padding-right: 2vw;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+.features {
+  gap: 1rem;
+  display: grid;
+}
+@media (min-width: 46.25em) {
+  .features {
+    gap: 1.5rem;
+  }
+}
+@media (min-width: 61.25em) {
+  .features {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+}
+
+.uspReveal {
+  height: 100%;
+}
+
+.uspCard {
+  background: #fff;
+  border: 0.5px solid #2727274d;
+  border-radius: 6px;
+  flex: 1 0 auto;
+  padding: 1rem;
+  box-shadow: 0 3px 5px #0000001a;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+.hover {
+  transition: transform 0.3s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+.hover:hover {
+  transform: translateY(-0.5rem);
+}
+
+.pillow {
+  letter-spacing: 7%;
+  text-transform: uppercase;
+  color: #272727;
+  background: #e9e9e9;
+  border: 0.5px solid #2727274d;
+  border-radius: 99px;
+  justify-content: center;
+  place-self: flex-start;
+  align-items: center;
+  height: 1.25rem;
+  margin-bottom: 1rem;
+  padding: 0 0.75em;
+  font-family: "Fira", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  text-decoration: none;
+  display: flex;
+  flex: none;
+}
+
+.image {
+  --aspect: 1/1;
+  aspect-ratio: var(--aspect-mobile, var(--aspect));
+  border: 0.5px solid #2727274d;
+  border-radius: 6px;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 2rem;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+@media (min-width: 61.25em) {
+  .image {
+    aspect-ratio: var(--aspect);
+  }
+}
+
+.text {
+  text-wrap: pretty;
+  max-width: 40em;
+  margin: 0;
+}
