@@ -55,33 +55,132 @@ const QUOTES = [
   },
 ];
 
-export default function CustomerQuotes() {
-  const { t } = useLocale();
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+/* Horizontal slide matching original Voyc (Flickity): physics settle
+   (attraction/friction fitted to Voyc's sampled curve), drag/swipe,
+   wrap-around via clones, no autoplay. RTL mirrors direction. */
+const SLIDES = [QUOTES[QUOTES.length - 1], ...QUOTES, QUOTES[0]];
+const realIndex = (v: number) => (v - 1 + QUOTES.length) % QUOTES.length;
 
-  const go = useCallback((dir: number) => {
-    setIndex((i) => (i + dir + QUOTES.length) % QUOTES.length);
-  }, []);
+export default function CustomerQuotes() {
+  const { t, locale } = useLocale();
+  const rtl = locale === "ar";
+  const sign = rtl ? 1 : -1;
+  const [index, setIndex] = useState(0);
+  const sliderRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const vRef = useRef(1); // virtual index incl. clones (0 and 7)
+  const xRef = useRef<number | null>(null);
+  const velRef = useRef(0);
+  const rafRef = useRef<number | null>(null);
+  const dragRef = useRef<{ startX: number; startPos: number; startV: number; lastX: number; lastT: number; moved: boolean } | null>(null);
+  const suppressClick = useRef(false);
+
+  const cellW = () => sliderRef.current?.clientWidth ?? 0;
+  const applyX = (x: number) => {
+    xRef.current = x;
+    if (trackRef.current) trackRef.current.style.transform = `translateX(${x}px)`;
+  };
+  const reduced = () =>
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const settle = useCallback(() => {
+    // Jump from clone to the real slide without animation (wrap-around).
+    if (vRef.current === 0) vRef.current = QUOTES.length;
+    if (vRef.current === QUOTES.length + 1) vRef.current = 1;
+    applyX(sign * vRef.current * cellW());
+    velRef.current = 0;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sign]);
+
+  const animateTo = useCallback(
+    (v: number) => {
+      vRef.current = Math.max(0, Math.min(QUOTES.length + 1, v));
+      setIndex(realIndex(vRef.current));
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      const target = sign * vRef.current * cellW();
+      if (reduced() || xRef.current === null) {
+        applyX(target);
+        settle();
+        return;
+      }
+      const step = () => {
+        const x = xRef.current ?? target;
+        velRef.current += (target - x) * 0.035;
+        velRef.current *= 1 - 0.28;
+        const nx = x + velRef.current;
+        applyX(nx);
+        if (Math.abs(target - nx) < 0.5 && Math.abs(velRef.current) < 0.5) {
+          settle();
+          rafRef.current = null;
+          return;
+        }
+        rafRef.current = requestAnimationFrame(step);
+      };
+      rafRef.current = requestAnimationFrame(step);
+    },
+    [sign, settle]
+  );
+
+  const go = useCallback((dir: number) => animateTo(vRef.current + dir), [animateTo]);
 
   useEffect(() => {
-    if (paused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    timer.current = setInterval(() => go(1), 6000);
-    return () => {
-      if (timer.current) clearInterval(timer.current);
+    applyX(sign * vRef.current * cellW());
+    const onResize = () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      applyX(sign * vRef.current * cellW());
     };
-  }, [paused, go, index]);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sign]);
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    dragRef.current = {
+      startX: e.clientX,
+      startPos: xRef.current ?? sign * vRef.current * cellW(),
+      startV: vRef.current,
+      lastX: e.clientX,
+      lastT: performance.now(),
+      moved: false,
+    };
+    velRef.current = 0;
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    const d = dragRef.current;
+    if (!d) return;
+    const dx = e.clientX - d.startX;
+    if (Math.abs(dx) > 6) d.moved = true;
+    if (!d.moved) return;
+    const now = performance.now();
+    const dt = Math.max(1, now - d.lastT);
+    velRef.current = ((e.clientX - d.lastX) / dt) * 16.7;
+    d.lastX = e.clientX;
+    d.lastT = now;
+    applyX(d.startPos + dx);
+  };
+  const onPointerUp = (e: React.PointerEvent) => {
+    const d = dragRef.current;
+    if (!d) return;
+    dragRef.current = null;
+    if (!d.moved) return;
+    suppressClick.current = true;
+    const dx = e.clientX - d.startX;
+    const flick = Math.abs(velRef.current) > 2;
+    if (Math.abs(dx) > 40 || flick) {
+      const dirSign = (flick ? velRef.current : dx) < 0 ? 1 : -1;
+      animateTo(d.startV + (rtl ? -dirSign : dirSign));
+    } else {
+      animateTo(d.startV);
+    }
+  };
 
   return (
-    <section
-      className={`${styles.customerQuotes} ${styles.frontpage}`}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-    >
+    <section className={`${styles.customerQuotes} ${styles.frontpage}`}>
       {/* Demo display fonts, subset to the six titles only. */}
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -104,11 +203,35 @@ export default function CustomerQuotes() {
         </SectionHead>
 
         <Reveal rise duration={0.7}>
-          <div className={styles.slider}>
-            {QUOTES.map((q, i) => (
+          <div
+            className={styles.slider}
+            ref={sliderRef}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerUp}
+            onClickCapture={(e) => {
+              if (suppressClick.current) {
+                e.preventDefault();
+                e.stopPropagation();
+                suppressClick.current = false;
+              }
+            }}
+            onDragStart={(e) => e.preventDefault()}
+          >
+            <div
+              className={styles.track}
+              ref={trackRef}
+              style={{ transform: `translateX(${rtl ? 100 : -100}%)` }}
+            >
+            {SLIDES.map((q, v) => {
+              const i = realIndex(v);
+              const isClone = v === 0 || v === SLIDES.length - 1;
+              return (
               <div
-                key={q.name}
-                className={`${styles.quote} ${i === index ? styles.active : ""}`}
+                key={`${q.name}-${v}`}
+                className={styles.quote}
+                aria-hidden={isClone || i !== index}
               >
                 <div className={styles.quoteInner}>
                   <div className={styles.quoteText}>
@@ -137,7 +260,7 @@ export default function CustomerQuotes() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`${t.viewLive}: ${q.name}`}
-                    tabIndex={i === index ? 0 : -1}
+                    tabIndex={!isClone && i === index ? 0 : -1}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={q.poster} alt={q.name} className={styles.previewImg} loading="lazy" />
@@ -149,7 +272,9 @@ export default function CustomerQuotes() {
                   </a>
                 </div>
               </div>
-            ))}
+              );
+            })}
+            </div>
           </div>
         </Reveal>
 
@@ -177,7 +302,7 @@ export default function CustomerQuotes() {
                   type="button"
                   aria-label={t.showQuote(i + 1)}
                   className={`${styles.dot} ${i === index ? styles.active : ""}`}
-                  onClick={() => setIndex(i)}
+                  onClick={() => animateTo(i + 1)}
                 />
               ))}
             </div>
