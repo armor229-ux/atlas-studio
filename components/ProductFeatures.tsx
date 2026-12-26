@@ -19,6 +19,15 @@ const DEMO_POSTERS = [
   "/assets/img/poster-fresh-press-square.jpg",
 ];
 
+const DEMOS = [
+  { name: "Maison Table", slug: "maison-table" },
+  { name: "Amara Café", slug: "amara-cafe" },
+  { name: "Forma Estates", slug: "forma-estates" },
+  { name: "Azur Hotel", slug: "azur-hotel" },
+  { name: "Bun Club", slug: "bun-club" },
+  { name: "Fresh Press", slug: "fresh-press" },
+];
+
 /* Each step gets its own visual inside the same Voyc frame:
    01 the six live demos, 02 the three languages, 03 the 50/50 payment. */
 function FeatureVisual({ index, active }: { index: number; active: boolean }) {
@@ -26,11 +35,20 @@ function FeatureVisual({ index, active }: { index: number; active: boolean }) {
   const cls = `${styles.visual} ${active ? styles.visible : ""}`;
   if (index === 0) {
     return (
-      <div className={cls} aria-hidden="true">
+      <div className={cls} aria-hidden={!active}>
         <div className={styles.demoGrid}>
-          {DEMO_POSTERS.map((src) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={src} src={src} alt="" loading="lazy" />
+          {DEMOS.map((demo, i) => (
+            <a
+              key={demo.slug}
+              href={`/ATLAS-STUDIO-DEMO-WEBSITES/${demo.slug}/index.html`}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={demo.name}
+              tabIndex={active ? 0 : -1}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={DEMO_POSTERS[i]} alt={demo.name} loading="lazy" />
+            </a>
           ))}
         </div>
         <span className={styles.visualPill}>

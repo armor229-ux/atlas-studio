@@ -22,12 +22,12 @@ export default function Footer({ logoSvg }: { logoSvg: string }) {
       { label: t.nav[3], href: "#process" },
       { label: t.contact, href: "#contact" } ] },
     { overline: t.footWork, links: [
-      { label: "Maison Table", href: "#work" },
-      { label: "Amara Café", href: "#work" },
-      { label: "Forma Estates", href: "#work" },
-      { label: "Azur Hotel", href: "#work" },
-      { label: "Bun Club", href: "#work" },
-      { label: "Fresh Press", href: "#work" } ] },
+      { label: "Maison Table", href: "/ATLAS-STUDIO-DEMO-WEBSITES/maison-table/index.html" },
+      { label: "Amara Café", href: "/ATLAS-STUDIO-DEMO-WEBSITES/amara-cafe/index.html" },
+      { label: "Forma Estates", href: "/ATLAS-STUDIO-DEMO-WEBSITES/forma-estates/index.html" },
+      { label: "Azur Hotel", href: "/ATLAS-STUDIO-DEMO-WEBSITES/azur-hotel/index.html" },
+      { label: "Bun Club", href: "/ATLAS-STUDIO-DEMO-WEBSITES/bun-club/index.html" },
+      { label: "Fresh Press", href: "/ATLAS-STUDIO-DEMO-WEBSITES/fresh-press/index.html" } ] },
     { overline: t.footLang, links: [
       { label: "English", href: "/" }, { label: "Français", href: "/fr" },
       { label: "العربية", href: "/ar" } ] },
