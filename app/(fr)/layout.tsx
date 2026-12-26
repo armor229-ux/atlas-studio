@@ -22,10 +22,22 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     images: [
       {
-        url: "https://atlas-studio-topaz.vercel.app/assets/img/hero@2x.png",
+        url: "https://atlas-studio-topaz.vercel.app/assets/img/og-atlas-studio.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
         alt: "Atlas Studio, Sites web pour restaurants, cafés, hôtels et boutiques",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Atlas Studio",
+    images: ["https://atlas-studio-topaz.vercel.app/assets/img/og-atlas-studio.png"],
+  },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/assets/img/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 

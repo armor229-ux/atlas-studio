@@ -100,7 +100,7 @@ export default function Loader() {
       <div className={`${styles.curtain} ${phase === "open" ? styles.open : ""}`} aria-hidden="true">
         <div className={styles.logoContainer}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/img/svg-logo-header.svg" alt="Atlas Studio" className={styles.logo} />
+          <img src="/assets/img/atlas-logo-official.svg" alt="Atlas Studio" className={styles.logo} />
         </div>
         <div className={styles.panel} />
       </div>

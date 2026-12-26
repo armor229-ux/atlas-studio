@@ -22,7 +22,7 @@ import { DICTS, type Locale } from "@/lib/dicts";
 const readSvg = (name: string) =>
   readFileSync(join(process.cwd(), "public", "assets", "img", name), "utf8");
 
-const FOOTER_LOGO_SVG = readSvg("svg-logo-footer.svg");
+const FOOTER_LOGO_SVG = readSvg("atlas-logo-official-white.svg");
 
 const INTEGRATION_GRAPHICS = [
   "svg-int-0.svg",
