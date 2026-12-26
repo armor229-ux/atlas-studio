@@ -8,30 +8,44 @@ import Reveal from "./Reveal";
 import Em from "./Em";
 import { useLocale } from "@/lib/i18n";
 
+/* Selected work: each slide shows the project's real website preview
+   (authentic poster frame of the live demo) and links to the live demo. */
 const QUOTES = [
   {
     logo: "/assets/img/logo-maison-table.svg",
     name: "Maison Table",
+    slug: "maison-table",
+    poster: "/assets/img/preview-maison-table.jpg",
   },
   {
     logo: "/assets/img/logo-amara-cafe.svg",
     name: "Amara Café",
+    slug: "amara-cafe",
+    poster: "/assets/img/preview-amara-cafe.jpg",
   },
   {
     logo: "/assets/img/logo-forma-estates.svg",
     name: "Forma Estates",
+    slug: "forma-estates",
+    poster: "/assets/img/preview-forma-estates.jpg",
   },
   {
     logo: "/assets/img/logo-azur-hotel.svg",
     name: "Azur Hotel",
+    slug: "azur-hotel",
+    poster: "/assets/img/preview-azur-hotel.jpg",
   },
   {
     logo: "/assets/img/logo-bun-club.svg",
     name: "Bun Club",
+    slug: "bun-club",
+    poster: "/assets/img/preview-bun-club.jpg",
   },
   {
     logo: "/assets/img/logo-fresh-press.svg",
     name: "Fresh Press",
+    slug: "fresh-press",
+    poster: "/assets/img/preview-fresh-press.jpg",
   },
 ];
 
@@ -47,6 +61,7 @@ export default function CustomerQuotes() {
 
   useEffect(() => {
     if (paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     timer.current = setInterval(() => go(1), 6000);
     return () => {
       if (timer.current) clearInterval(timer.current);
@@ -58,6 +73,8 @@ export default function CustomerQuotes() {
       className={`${styles.customerQuotes} ${styles.frontpage}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
     >
       <div className={styles.inner}>
         <SectionHead label={t.workLabel} color="#ff724a">
@@ -81,21 +98,44 @@ export default function CustomerQuotes() {
                 className={`${styles.quote} ${i === index ? styles.active : ""}`}
               >
                 <div className={styles.quoteInner}>
-                  <div>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={q.logo} alt="" className={styles.quoteLogo} />
-                    <blockquote className={`typo quote ${styles.quoteTitle}`}>{t.quotes[i][0]}</blockquote>
-                  </div>
-                  <div className={styles.quoteBottom}>
-                    <div className={styles.quoteAuthorData}>
-                      <div className={styles.quoteAuthor}>
-                        <div>
-                          <div className={`typo h4 ${styles.authorName}`}>{q.name}</div>
-                          <div className="typo label">{t.quotes[i][1]}</div>
+                  <div className={styles.quoteText}>
+                    <div>
+                      <div className={styles.quoteTop}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={q.logo} alt="" className={styles.quoteLogo} />
+                        <span className={styles.quoteIndex} aria-hidden="true">
+                          {String(i + 1).padStart(2, "0")} / {String(QUOTES.length).padStart(2, "0")}
+                        </span>
+                      </div>
+                      <blockquote className={`typo quote ${styles.quoteTitle}`}>{t.quotes[i][0]}</blockquote>
+                    </div>
+                    <div className={styles.quoteBottom}>
+                      <div className={styles.quoteAuthorData}>
+                        <div className={styles.quoteAuthor}>
+                          <div>
+                            <div className={`typo h4 ${styles.authorName}`}>{q.name}</div>
+                            <div className="typo label">{t.quotes[i][1]}</div>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
+                  <a
+                    className={styles.preview}
+                    href={`/ATLAS-STUDIO-DEMO-WEBSITES/${q.slug}/index.html`}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${t.viewLive}: ${q.name}`}
+                    tabIndex={i === index ? 0 : -1}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={q.poster} alt={q.name} className={styles.previewImg} loading="lazy" />
+                    <span className={styles.previewPill}>
+                      <span className={styles.liveDot} aria-hidden="true" />
+                      {t.viewLive}
+                      <span aria-hidden="true">↗</span>
+                    </span>
+                  </a>
                 </div>
               </div>
             ))}
