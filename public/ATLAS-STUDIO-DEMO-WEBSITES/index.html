@@ -15,8 +15,9 @@ body{font-family:'Archivo',sans-serif;background:var(--bone);color:var(--ink);li
 a{color:inherit;text-decoration:none}
 header{position:sticky;top:0;background:rgba(243,239,231,.95);backdrop-filter:blur(8px);border-bottom:1px solid #ddd5c5;z-index:10}
 .nav{max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-family:'Fraunces',serif;font-weight:900;font-size:22px;letter-spacing:.02em}
-.logo span{color:var(--verm)}
+.logo{display:inline-flex;align-items:center}
+.logo img{height:34px;width:auto;display:block}
+footer .logo img{height:40px}
 .nav a.btn{background:var(--ink);color:#fff;padding:10px 20px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .hero{max-width:1200px;margin:0 auto;padding:80px 24px 40px}
 .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--brass)}
@@ -41,7 +42,7 @@ footer strong{font-family:'Fraunces',serif;font-size:20px;color:var(--ink)}
 </style>
 </head>
 <body>
-<header><div class="nav"><a class="logo" href="index.html">ATLAS<span>.</span> STUDIO</a><a class="btn" href="#demos">View the demos</a></div></header>
+<header><div class="nav"><a class="logo" href="index.html" aria-label="Atlas Studio"><img src="../assets/img/svg-logo-header.svg" alt="Atlas Studio"></a><a class="btn" href="#demos">View the demos</a></div></header>
 <section class="hero">
 <p class="eyebrow">Atlas Studio — Demo Websites</p>
 <h1>Six websites,<br>each one <em>real.</em></h1>
@@ -55,6 +56,6 @@ footer strong{font-family:'Fraunces',serif;font-size:20px;color:var(--ink)}
 <article class="card"><img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=1200&q=80" alt="Fresh Press"><div class="card-body"><span class="num">05 — JUICE BAR</span><h2>Fresh Press</h2><p>Freshness in every sip. Bright orange and yellow, cold-pressed juices, smoothies, bowls and delivery.</p><div class="tags"><span>Juices 18–32 MAD</span><span>Cart + Delivery</span><span>Cold-pressed</span></div><a class="visit" href="fresh-press/index.html">Visit Fresh Press →</a></div></article>
 <article class="card"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&q=80" alt="Bun Club"><div class="card-body"><span class="num">06 — FAST FOOD</span><h2>Bun Club</h2><p>The original burger — savory &amp; delicious. Navy and orange, burgers, tacos, pizza, combos and deals.</p><div class="tags"><span>Burgers 28–65 MAD</span><span>Combos 49–149 MAD</span><span>Cart + Checkout</span></div><a class="visit" href="bun-club/index.html">Visit Bun Club →</a></div></article>
 </main>
-<footer><strong>ATLAS STUDIO</strong><br>Websites that carry weight. — Fès, Morocco</footer>
+<footer><a class="logo" href="index.html" aria-label="Atlas Studio"><img src="../assets/img/svg-logo-header.svg" alt="Atlas Studio"></a><br>Websites that carry weight. — Fès, Morocco</footer>
 </body>
 </html>

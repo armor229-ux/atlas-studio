@@ -73,13 +73,11 @@
 .logoWrap {
   align-self: flex-start;
   display: inline-flex;
+  flex: none;
 }
 .logoWrap svg {
   width: auto;
   height: 40px;
-}
-.logoWrap svg path {
-  fill: #fff;
 }
 @media (min-width: 61.25em) {
   .logoWrap svg {
@@ -96,6 +94,7 @@
   .main {
     flex-direction: row;
     gap: 1rem;
+    min-width: 0;
   }
 }
 .mainRow {
