@@ -1,6 +1,5 @@
 <svg width="158" height="37" viewBox="0 0 158 37" fill="none" xmlns="http://www.w3.org/2000/svg" class="footerlogo">
-<path d="M20.36 4.5L34.36 32.5H29.59L20.36 15.95L11.14 32.5H6.36Z" fill="currentColor"/>
-<rect x="14.64" y="24.86" width="11.45" height="2.16" fill="#101010"/>
+<path d="M20.4 3.4L35 33.2L5.8 33.2ZM20.4 16.4L26.6 29L14.2 29Z" fill="currentColor" fill-rule="evenodd"/><path d="M20.4 3.4L35 33.2L20.4 33.2Z" fill="currentColor" opacity="0.45"/><rect x="12.6" y="29" width="15.6" height="1.8" fill="#fff"/>
 <path d="M44.16 22.22L40.22 22.22L39.6 24L37.06 24L40.68 14.23L43.69 14.23L47.31 24L44.77 24L44.16 22.22ZM40.85 20.41L43.52 20.41L42.19 16.52L40.85 20.41Z" fill="currentColor"/>
 <path d="M48.61 14.23L57.61 14.23L57.61 16.14L54.37 16.14L54.37 24L51.85 24L51.85 16.14L48.61 16.14L48.61 14.23Z" fill="currentColor"/>
 <path d="M60.07 14.23L62.59 14.23L62.59 22.1L67.02 22.1L67.02 24L60.07 24L60.07 14.23Z" fill="currentColor"/>
