@@ -128,7 +128,7 @@
     align-self: center;
     width: 100%;
     max-width: 48rem;
-    margin-top: -8rem;
+    margin-top: -5.5625rem;
   }
 }
 
@@ -225,6 +225,7 @@
 }
 
 .graphics {
+  direction: ltr;
   pointer-events: none;
   flex: 1;
   align-self: center;
