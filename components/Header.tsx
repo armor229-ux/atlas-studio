@@ -57,7 +57,7 @@ export default function Header() {
             aria-label={t.home}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/img/svg-logo-hero-premium.svg" alt="Atlas Studio" className={styles.logo} />
+            <img src="/assets/img/svg-logo-hero-footer.svg" alt="Atlas Studio" className={styles.logo} />
           </a>
           <nav className={styles.nav} aria-label={t.mainNav}>
             {NAV.map((item) => (
