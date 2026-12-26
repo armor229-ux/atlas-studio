@@ -15,36 +15,42 @@ const QUOTES = [
     logo: "/assets/img/logo-maison-table.svg",
     name: "Maison Table",
     slug: "maison-table",
+    titleClass: "titleMaison",
     poster: "/assets/img/preview-maison-table.jpg",
   },
   {
     logo: "/assets/img/logo-amara-cafe.svg",
     name: "Amara Café",
     slug: "amara-cafe",
+    titleClass: "titleAmara",
     poster: "/assets/img/preview-amara-cafe.jpg",
   },
   {
     logo: "/assets/img/logo-forma-estates.svg",
     name: "Forma Estates",
     slug: "forma-estates",
+    titleClass: "titleForma",
     poster: "/assets/img/preview-forma-estates.jpg",
   },
   {
     logo: "/assets/img/logo-azur-hotel.svg",
     name: "Azur Hotel",
     slug: "azur-hotel",
+    titleClass: "titleAzur",
     poster: "/assets/img/preview-azur-hotel.jpg",
   },
   {
     logo: "/assets/img/logo-bun-club.svg",
     name: "Bun Club",
     slug: "bun-club",
+    titleClass: "titleBun",
     poster: "/assets/img/preview-bun-club.jpg",
   },
   {
     logo: "/assets/img/logo-fresh-press.svg",
     name: "Fresh Press",
     slug: "fresh-press",
+    titleClass: "titleFresh",
     poster: "/assets/img/preview-fresh-press.jpg",
   },
 ];
@@ -76,6 +82,13 @@ export default function CustomerQuotes() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
+      {/* Demo display fonts, subset to the six titles only. */}
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Fraunces:wght@600&family=Anton&family=Baloo+2:wght@700&text=MaisonTableAmaraCaf%C3%A9FormaEstatesAZURHOTELBUNCLUBFreshPress%20&display=swap"
+      />
       <div className={styles.inner}>
         <SectionHead label={t.workLabel} color="#ff724a">
           <Headline level="h2">
@@ -101,10 +114,8 @@ export default function CustomerQuotes() {
                   <div className={styles.quoteText}>
                     <div>
                       <div className={styles.quoteTop}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={q.logo} alt="" className={styles.quoteLogo} />
-                        <span className={styles.quoteIndex} aria-hidden="true">
-                          {String(i + 1).padStart(2, "0")} / {String(QUOTES.length).padStart(2, "0")}
+                        <span className={`${styles.quoteLogo} ${styles[q.titleClass]}`} dir="ltr">
+                          {q.name}
                         </span>
                       </div>
                       <blockquote className={`typo quote ${styles.quoteTitle}`}>{t.quotes[i][0]}</blockquote>
@@ -113,7 +124,7 @@ export default function CustomerQuotes() {
                       <div className={styles.quoteAuthorData}>
                         <div className={styles.quoteAuthor}>
                           <div>
-                            <div className={`typo h4 ${styles.authorName}`}>{q.name}</div>
+                            <div className={`typo h4 ${styles.authorName} ${styles[q.titleClass]}`} dir="ltr">{q.name}</div>
                             <div className="typo label">{t.quotes[i][1]}</div>
                           </div>
                         </div>
